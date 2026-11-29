@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+### Responsive top menu
+
+- Switch the shared navigation to a scrollable dropdown when the row runs out of space. Keep Mars Rovers pinned, preserve the current-page indicator, and return keyboard focus to the menu button on Escape.
+- Verified the menu in Chromium at nine viewport sizes, including short landscape windows and widths from 280 to 2560 pixels. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ### Production feed snapshots
 
 - Added hourly Launch Library 2 snapshots after production feed requests returned 502. Switched the JPL News slot to official NASA Science RSS after JPL blocked both production and the scheduled runner. Scheduled refreshes retain the last successful value and honor provider throttling.
