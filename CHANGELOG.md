@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+### Grouped desktop navigation
+
+- Restored the desktop top bar with four direct links and six topic menus. Smaller screens use the categorized drawer with the same destinations.
+- Verified active-page styling, keyboard dismissal and menu layout at seven widths in Chromium. Revert the merged PR through GitHub to roll back.
+
 ### Categorized navigation sidebar
 
 - Replaced the top link grid with a left-hand sidebar and six collapsible categories. The category for the current page opens automatically and highlights the current page. Mars Rovers stays pinned in the top bar.

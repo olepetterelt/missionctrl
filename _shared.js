@@ -1,34 +1,37 @@
+const NAV_QUICK_LINKS = [
+  {id:'dashboard',   label:'Dashboard',    href:'/'},
+  {id:'news',        label:'News',         href:'/news/'},
+  {id:'mars-rovers',label:'Mars Rovers',href:'/mars-rovers/'},
+  {id:'exoplanets',  label:'Exoplanets',   href:'/exoplanets/'},
+];
+
 const NAV_GROUPS = [
-  { label: 'Overview', pages: [
-    {id:'dashboard',   label:'Dashboard',    href:'/'},
-    {id:'news',        label:'News',         href:'/news/'},
-  ] },
-  { label: 'Launches & missions', pages: [
+  { label: 'Launches & Rockets', pages: [
     {id:'launches',    label:'Launches',     href:'/launches/'},
+    {id:'rockets',     label:'Rockets',      href:'/rockets/'},
+  ] },
+  { label: 'Missions & Programs', pages: [
     {id:'missions',    label:'Missions',     href:'/missions/'},
     {id:'artemis',     label:'Artemis',      href:'/artemis/'},
     {id:'starship',    label:'Starship',     href:'/starship/'},
-    {id:'rockets',     label:'Rockets',      href:'/rockets/'},
   ] },
-  { label: 'People & spacecraft', pages: [
+  { label: 'Crew & Orbit', pages: [
     {id:'astronauts',  label:'Astronauts',   href:'/astronauts/'},
     {id:'satellites',  label:'Satellites',   href:'/satellites/'},
     {id:'reentry',     label:'Reentry',      href:'/reentry/'},
   ] },
-  { label: 'Observing the sky', pages: [
+  { label: 'Skywatching', pages: [
     {id:'sky',         label:'Night Sky',    href:'/sky/'},
     {id:'aurora',      label:'Aurora',       href:'/aurora/'},
     {id:'eclipses',    label:'Eclipses',     href:'/eclipses/'},
-    {id:'comets',      label:'Comets',       href:'/comets/'},
-    {id:'exoplanets',  label:'Exoplanets',   href:'/exoplanets/'},
   ] },
-  { label: 'Solar system', pages: [
+  { label: 'Solar System', pages: [
     {id:'solar-system',label:'3D Solar System',href:'/solar-system/'},
     {id:'planets',     label:'Planets',      href:'/planets/'},
-    {id:'mars-rovers',label:'Mars Rovers',href:'/mars-rovers/'},
+    {id:'comets',      label:'Comets',       href:'/comets/'},
     {id:'mars',        label:'Mars Weather', href:'/mars/'},
   ] },
-  { label: 'History & agencies', pages: [
+  { label: 'History & Agencies', pages: [
     {id:'timeline',    label:'Timeline',     href:'/timeline/'},
     {id:'history',     label:'This Day',     href:'/history/'},
     {id:'agencies',    label:'Agencies',     href:'/agencies/'},
@@ -208,6 +211,41 @@ html:has(#nav-pages[open]) { overflow: hidden; }
 }
 `;
 
+const TOP_MENU_CSS = `
+.nav-top-links { display: none; }
+.nav-top-links a, .nav-top-links summary {
+  color: #b4bdd1; text-decoration: none; font-size: 11px; font-weight: 550;
+  white-space: nowrap; border-radius: 5px; padding: 7px 5px;
+}
+.nav-top-links a:hover, .nav-top-links summary:hover,
+.nav-top-links [aria-current="page"], .nav-top-links .nav-active > summary {
+  color: #85beff; background: #182536;
+}
+.nav-top-group { position: relative; }
+.nav-top-group summary { cursor: pointer; list-style: none; }
+.nav-top-group summary::-webkit-details-marker { display: none; }
+.nav-top-group summary::after { content: '⌄'; color: #8890a4; margin-left: 4px; }
+.nav-top-group[open] summary::after { content: '⌃'; }
+.nav-top-group ul {
+  position: absolute; left: 0; top: calc(100% + 6px); min-width: 155px;
+  padding: 6px; margin: 0; list-style: none;
+  box-sizing: border-box; border: 1px solid #2b3443; border-radius: 8px;
+  background: #111720; box-shadow: 0 10px 22px #0007;
+  max-height: calc(100dvh - 60px); overflow-y: auto;
+}
+.nav-top-group:last-child ul { left: auto; right: 0; }
+.nav-top-group li a { display: block; padding: 8px 10px; font-size: 12px; }
+.nav-drawer-quick {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #262b35;
+}
+@media (min-width: 1360px) {
+  .nav-top-links { display: flex; align-items: center; gap: 1px; }
+  .nav-loc-btn { max-width: 84px; }
+  .nav-hamburger, .nav-rovers { display: none; }
+}
+`;
+
 window.SITE_LOC = null;
 
 function openLocOverlay() {
@@ -280,6 +318,39 @@ function tryGPS() {
 
 function resetLocation() { localStorage.removeItem('mc_location'); window.SITE_LOC = null; location.reload(); }
 
+function navPageLink(item, page, className = '') {
+  return `<a class="${className}" href="${item.href}"${item.id === page ? ' aria-current="page"' : ''}>${item.label}</a>`;
+}
+
+function topNavLinks(page) {
+  const direct = NAV_QUICK_LINKS.map(item => navPageLink(item, page)).join('');
+  const groups = NAV_GROUPS.map(group => `<details name="top-menu-group" class="nav-top-group${group.pages.some(item => item.id === page) ? ' nav-active' : ''}">
+    <summary>${group.label}</summary>
+    <ul>${group.pages.map(item => `<li>${navPageLink(item, page)}</li>`).join('')}</ul>
+  </details>`).join('');
+  return `<div class="nav-top-links">${direct}${groups}</div>`;
+}
+
+function wireTopNav(nav) {
+  document.addEventListener('click', event => {
+    const open = nav.querySelector('.nav-top-group[open]');
+    if (open && !open.contains(event.target)) open.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    const open = nav.querySelector('.nav-top-group[open]');
+    if (event.key === 'Escape' && open) {
+      open.open = false;
+      open.querySelector('summary').focus();
+    }
+  });
+  matchMedia('(min-width: 1360px)').addEventListener('change', event => {
+    const open = nav.querySelector('.nav-top-group[open]');
+    if (open) open.open = false;
+    const drawer = document.getElementById('nav-pages');
+    if (event.matches && drawer.open) drawer.close();
+  });
+}
+
 function installNavDrawer(nav, page) {
   const drawer = document.createElement('dialog');
   drawer.id = 'nav-pages';
@@ -291,10 +362,11 @@ function installNavDrawer(nav, page) {
     </button>
   </div>
   <nav class="nav-drawer-links" aria-label="Site pages">
-    `+NAV_GROUPS.map(group => `<details class="nav-drawer-group" name="nav-category"${group.pages.some(item => item.id === (page || 'dashboard')) ? ' open' : ''}>
+    <div class="nav-drawer-quick">${NAV_QUICK_LINKS.map(item => navPageLink(item, page, 'nav-drawer-link')).join('')}</div>
+    ${NAV_GROUPS.map(group => `<details class="nav-drawer-group" name="nav-category"${group.pages.some(item => item.id === (page || 'dashboard')) ? ' open' : ''}>
         <summary>${group.label}</summary>
         <ul>${group.pages.map(item => `<li><a class="nav-drawer-link" href="${item.href}"${item.id === page ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('')}</ul>
-      </details>`).join('')+`
+      </details>`).join('')}
   </nav>`;
   document.body.appendChild(drawer);
 
@@ -341,7 +413,7 @@ async function checkSpaceWeather() {
 
 function injectNav() {
   const style = document.createElement('style');
-  style.textContent = NAV_CSS + DRAWER_CSS;
+  style.textContent = NAV_CSS + DRAWER_CSS + TOP_MENU_CSS;
   document.head.appendChild(style);
 
   const page = document.body.dataset.page || '';
@@ -363,6 +435,7 @@ function injectNav() {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <a href="/mars-rovers/" class="nav-link nav-rovers${page === 'mars-rovers' ? ' active' : ''}"${page === 'mars-rovers' ? ' aria-current="page"' : ''}>Mars Rovers</a>
+    ${topNavLinks(page)}
     <div class="nav-right">
       <span class="nav-dot"></span>
       <span class="nav-clock" id="nav-clock">--:--:-- UTC</span>
@@ -371,6 +444,7 @@ function injectNav() {
   </div>`;
   alert.after(nav);
   installNavDrawer(nav, page);
+  wireTopNav(nav);
 
   // Location overlay
   const overlay = document.createElement('div');
