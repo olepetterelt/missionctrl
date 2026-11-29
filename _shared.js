@@ -29,7 +29,7 @@ const NAV_CSS = `
   border-bottom: 1px solid rgba(255,255,255,0.07);
 }
 .nav-inner {
-  max-width: 1600px; margin: 0 auto;
+  max-width: 2000px; margin: 0 auto;
   display: flex; align-items: center;
   padding: 0 16px; height: 48px; gap: 0;
 }
@@ -41,10 +41,8 @@ const NAV_CSS = `
 .nav-logo-text { color: #dde1ed; font-size: 13px; font-weight: 600; letter-spacing: .1em; }
 .nav-logo-sub  { color: #4a9eff; font-size: 13px; font-weight: 600; letter-spacing: .1em; }
 .nav-links {
-  display: flex; gap: 1px; flex: 1;
-  overflow-x: auto; scrollbar-width: none;
+  display: flex; gap: 1px; flex: 1; min-width: 0; overflow: hidden;
 }
-.nav-links::-webkit-scrollbar { display: none; }
 .nav-link {
   color: #6b7080; font-size: 11px; font-weight: 500;
   text-decoration: none; padding: 5px 9px; border-radius: 5px;
@@ -135,37 +133,40 @@ const NAV_CSS = `
 .loc-suggestion:hover { background: rgba(255,255,255,0.04); color: #dde1ed; }
 `;
 
-const MOBILE_CSS = `
+const COMPACT_NAV_CSS = `
+.nav-hamburger { display: none; }
+#site-nav.nav-compact .nav-links { display: none; }
+#site-nav.nav-compact .nav-links.is-open {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  position: absolute; top: 100%; right: 12px; width: min(680px, calc(100% - 24px));
+  box-sizing: border-box; padding: 8px; background: #111318;
+  border: 1px solid rgba(255,255,255,.12); border-radius: 0 0 9px 9px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  max-height: calc(100vh - 49px); max-height: calc(100dvh - 49px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+#site-nav.nav-compact .nav-links .nav-link {
+  color: #a0a9bd; padding: 10px 12px; font-size: 13px; white-space: normal;
+}
+#site-nav.nav-compact .nav-links .nav-link.active { color: #4a9eff; }
+#site-nav.nav-compact .nav-hamburger {
+  display: flex; flex: 0 0 auto; flex-direction: column; justify-content: center;
+  gap: 4px; cursor: pointer; padding: 8px; margin-right: 4px;
+  background: none; border: none;
+}
+.nav-hamburger:focus-visible { outline: 2px solid #4a9eff; border-radius: 4px; }
+.nav-hamburger span {
+  display: block; width: 18px; height: 2px;
+  background: #a0a9bd; border-radius: 1px; transition: transform .15s, opacity .15s;
+}
+.nav-hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+#site-nav.nav-compact .nav-right { margin-left: auto; min-width: 0; }
 @media (max-width: 768px) {
-  .nav-links { display: none; }
-  .nav-links.mob-open {
-    display: flex; flex-direction: column;
-    position: fixed; top: 48px; left: 0; right: 0;
-    background: rgba(11,13,18,0.98);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding: 8px 0; z-index: 999;
-    max-height: calc(100vh - 48px); overflow-y: auto;
-  }
-  .nav-links.mob-open .nav-link {
-    padding: 11px 20px; border-radius: 0;
-    font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04);
-  }
-  .nav-hamburger {
-    display: flex; flex-direction: column; justify-content: center;
-    gap: 4px; cursor: pointer; padding: 8px; margin-right: 4px;
-    background: none; border: none;
-  }
-  .nav-hamburger span {
-    display: block; width: 18px; height: 2px;
-    background: #8890a4; border-radius: 1px; transition: all .2s;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px,4px); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px,-4px); }
   .nav-clock { display: none; }
-  .nav-right { flex: 0 1 auto; min-width: 0; margin-left: auto; }
-  .nav-loc-btn { min-width: 0; }
-  .nav-loc-btn { max-width: 100px; font-size: 9px; }
+  .nav-right { flex: 0 1 auto; min-width: 0; }
+  .nav-loc-btn { min-width: 0; max-width: 100px; font-size: 9px; }
 }
 @media (max-width: 360px) {
   .nav-inner { padding: 0 8px; }
@@ -174,7 +175,11 @@ const MOBILE_CSS = `
   .nav-rovers { padding-inline: 5px; }
   .nav-right .nav-dot { display: none; }
 }
-@media (min-width: 769px) { .nav-hamburger { display: none; } }
+@media (max-width: 300px) {
+  .nav-logo { gap: 2px; }
+  .nav-logo-text, .nav-logo-sub { font-size: 9px; }
+  #site-nav.nav-compact .nav-hamburger { padding-inline: 5px; }
+}
 `;
 
 window.SITE_LOC = null;
@@ -249,16 +254,53 @@ function tryGPS() {
 
 function resetLocation() { localStorage.removeItem('mc_location'); window.SITE_LOC = null; location.reload(); }
 
-function toggleMobNav() {
-  const links = document.querySelector('.nav-links');
-  const btn = document.getElementById('nav-hamburger');
-  links.classList.toggle('mob-open');
-  btn.classList.toggle('open');
-  if (links.classList.contains('mob-open')) {
-    links.querySelectorAll('.nav-link').forEach(a => {
-      a.addEventListener('click', () => { links.classList.remove('mob-open'); btn.classList.remove('open'); }, { once: true });
-    });
+function configureNavMenu(nav) {
+  const inner = nav.querySelector('.nav-inner');
+  const links = nav.querySelector('.nav-links');
+  const button = nav.querySelector('.nav-hamburger');
+
+  function setOpen(open) {
+    links.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
   }
+
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', event => {
+    if (event.target.closest('a') && nav.classList.contains('nav-compact')) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (!links.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+
+  function fitMenu() {
+    const wasCompact = nav.classList.contains('nav-compact');
+    const focused = document.activeElement;
+    // Measure the single-row layout even when the dropdown is active.
+    nav.classList.remove('nav-compact');
+    const compact = links.scrollWidth > links.clientWidth;
+    nav.classList.toggle('nav-compact', compact);
+    if (!compact) {
+      setOpen(false);
+      if (focused === button) (links.querySelector('[aria-current]') || links.firstElementChild).focus();
+    } else if (focused === button) {
+      button.focus();
+    } else if (!wasCompact && links.contains(focused)) {
+      setOpen(true);
+      focused.focus();
+    }
+  }
+
+  fitMenu();
+  const observer = new ResizeObserver(fitMenu);
+  observer.observe(inner);
+  observer.observe(nav.querySelector('.nav-right'));
+  document.fonts?.ready.then(fitMenu);
 }
 
 // Space weather alert check
@@ -285,7 +327,7 @@ async function checkSpaceWeather() {
 
 function injectNav() {
   const style = document.createElement('style');
-  style.textContent = NAV_CSS + MOBILE_CSS;
+  style.textContent = NAV_CSS + COMPACT_NAV_CSS;
   document.head.appendChild(style);
 
   const page = document.body.dataset.page || '';
@@ -303,12 +345,12 @@ function injectNav() {
       <span class="nav-logo-icon">⬡</span>
       <span class="nav-logo-text">MISSION</span><span class="nav-logo-sub">CTRL.NO</span>
     </a>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" onclick="toggleMobNav()">
+    <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Menu" aria-controls="nav-pages" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <a href="/mars-rovers/" class="nav-link nav-rovers${page === 'mars-rovers' ? ' active' : ''}"${page === 'mars-rovers' ? ' aria-current="page"' : ''}>Mars Rovers</a>
-    <div class="nav-links">
-      ${NAV_PAGES.map(p => `<a href="${p.href}" class="nav-link${p.id === page ? ' active' : ''}">${p.label}</a>`).join('')}
+    <div class="nav-links" id="nav-pages">
+      ${NAV_PAGES.map(p => `<a href="${p.href}" class="nav-link${p.id === page ? ' active' : ''}"${p.id === page ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
     </div>
     <div class="nav-right">
       <span class="nav-dot"></span>
@@ -317,6 +359,7 @@ function injectNav() {
     </div>
   </div>`;
   alert.after(nav);
+  configureNavMenu(nav);
 
   // Location overlay
   const overlay = document.createElement('div');
