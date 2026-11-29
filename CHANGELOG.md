@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+### Next moonrise in the Night Sky panel
+
+- Added the estimated time and compass direction of the next moonrise when the Moon is below the horizon. Both dashboard panels use the same calculation.
+- Verified the above- and below-horizon views in Chromium and checked that the Stavanger estimate crosses the model's horizon. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ### Moon reference for the dashboard Night Sky
 
 - Highlighted the Moon and added directions for finding stars and planets from it. The panel gives compass directions and altitude when the Moon is below the horizon.

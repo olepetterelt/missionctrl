@@ -702,6 +702,35 @@ function observingTime(timestamp){
   }).format(timestamp);
 }
 
+let moonriseForecast;
+function nextMoonrise(now){
+  const minute=Math.floor(now/60000);
+  if(moonriseForecast?.minute===minute && moonriseForecast.lat===LAT_DEG && moonriseForecast.lon===LON_DEG){
+    return moonriseForecast.rise;
+  }
+
+  function moonPosition(time){
+    const jd=jde(new Date(time));
+    const moon=moonPos(jd);
+    return altAz(moon.ra,moon.dec,lstNow(jd),LAT);
+  }
+
+  const step=10*60000;
+  let previous=moonPosition(now);
+  let rise;
+  for(let time=now+step;time<=now+24*3600000;time+=step){
+    const current=moonPosition(time);
+    if(previous.alt<0 && current.alt>=0){
+      const timestamp=time-step+step*(-previous.alt)/(current.alt-previous.alt);
+      rise={timestamp,azimuth:moonPosition(timestamp).az/DEG};
+      break;
+    }
+    previous=current;
+  }
+  moonriseForecast={minute,lat:LAT_DEG,lon:LON_DEG,rise};
+  return rise;
+}
+
 function renderTonight(){
   const location=window.SITE_LOC;
   if(!location)return;
@@ -711,18 +740,12 @@ function renderTonight(){
   const now=Date.now(), step=10*60000;
   const planets=['Mercury','Venus','Mars','Jupiter','Saturn'];
   const visible=new Set();
-  let darkStarted=false, darkEnded=false, moonrise, previousMoon;
+  let darkStarted=false;
   for(let elapsed=0;elapsed<=24*3600000;elapsed+=step){
     const time=now+elapsed, jd=jde(new Date(time)), lst=lstNow(jd);
     const altitude=({ra,dec})=>altAz(ra,dec,lst,LAT).alt/DEG;
-    const moon=altitude(moonPos(jd));
-    if(moonrise===undefined && previousMoon<0 && moon>=0){
-      moonrise=time-step+step*(-previousMoon)/(moon-previousMoon);
-    }
-    previousMoon=moon;
-    if(darkEnded)continue;
     if(altitude(sunPos(jd))>-6){
-      darkEnded=darkStarted;
+      if(darkStarted)break;
       continue;
     }
     darkStarted=true;
@@ -732,7 +755,8 @@ function renderTonight(){
   }
   document.getElementById('tonight-planets').textContent=visible.size ? planets.filter(planet=>visible.has(planet)).join(', ')
     : darkStarted ? 'None reach 10° above the horizon' : 'No civil darkness in the next 24 hours';
-  document.getElementById('tonight-moon').textContent=moonrise===undefined ? 'No rise in the next 24 hours' : observingTime(moonrise);
+  const moonrise=nextMoonrise(now);
+  document.getElementById('tonight-moon').textContent=moonrise ? observingTime(moonrise.timestamp) : 'No rise in the next 24 hours';
 }
 
 const STARS=[
@@ -930,7 +954,13 @@ function renderSkyTargets(){
   const reference=document.getElementById('sky-reference');
   reference.textContent=moon
     ? 'Start by facing the Moon, '+Math.round(moon.altDeg)+'° above the '+skyBearing(moon.azDeg)+' horizon.'
-    : 'The Moon is below the horizon. Use these compass directions for now.';
+    : 'The Moon is below the horizon.';
+  if(!moon){
+    const rise=nextMoonrise(Date.now());
+    reference.textContent+=rise
+      ? ' Next moonrise is around '+observingTime(rise.timestamp)+' on the '+skyBearing(rise.azimuth)+' horizon.'
+      : ' No moonrise is expected in the next 24 hours.';
+  }
   const targets=skyObjects
     .filter(object=>object.name!=='Moon'&&object.name!=='Sun')
     .sort((a,b)=>(a.mag??-2)-(b.mag??-2)||b.altDeg-a.altDeg)
