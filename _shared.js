@@ -487,7 +487,7 @@ function injectNav() {
       document.getElementById('nav-loc-btn').textContent = '📍 ' + (window.SITE_LOC.name || 'Saved location');
       if (window.onLocationReady) setTimeout(() => window.onLocationReady(window.SITE_LOC), 0);
     } catch(e) { localStorage.removeItem('mc_location'); }
-  } else {
+  } else if (page !== 'dashboard') {
     setTimeout(openLocOverlay, 600);
   }
 }
