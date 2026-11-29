@@ -1,8 +1,8 @@
-name: Update JPL small-body snapshots
+name: Update public feed snapshots
 
 on:
   schedule:
-    - cron: '17 0,6,12,18 * * *'
+    - cron: '17 0,6,12,18 * * *'\n    - cron: '17 1-5,7-11,13-17,19-23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -40,4 +40,37 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
             commit -m 'Refresh JPL small-body snapshots'
+          git push origin "HEAD:$remote_branch"
+
+  launch-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh Launch Library and JPL News snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          output=$(mktemp -d)
+          remote_branch=refs/heads/data/launch-library
+          existing=$(git ls-remote origin "$remote_branch")
+          if [ -n "$existing" ]; then
+            git fetch origin "$remote_branch"
+            snapshot=$(git rev-parse FETCH_HEAD)
+            git archive "$snapshot" | tar -x -C "$output"
+          fi
+          node scripts/update-launch-library.mjs "$output"
+          if [ -n "$existing" ]; then
+            git switch --detach "$snapshot"
+          else
+            git switch --orphan launch-library-snapshots
+          fi
+          cp "$output"/* .
+          for file in launch-library.json jpl-news.xml; do\n            if [ -f "$file" ]; then git add "$file"; fi\n          done
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m 'Refresh Launch Library and JPL News snapshots'
           git push origin "HEAD:$remote_branch"

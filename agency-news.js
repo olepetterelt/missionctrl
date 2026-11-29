@@ -46,9 +46,10 @@
           return title && url && Number.isFinite(date) ? [{ title, url, date }] : [];
         }).sort((a, b) => b.date - a.date).slice(0, 3);
         if (!entries.length) throw new Error('No agency entries');
-        previous = { entries, updatedAt: Date.now() };
+        const checked = Number(response.headers.get('X-Source-Checked'));
+        previous = { entries, updatedAt: checked > 0 ? checked : Date.now() };
         try { localStorage.setItem('agency-rss-' + key, JSON.stringify(previous)); } catch {}
-        render(previous, false);
+        render(previous, Date.now() - previous.updatedAt > 2 * 3600000);
       } catch {
         render(previous && Date.now() - previous.updatedAt < 7 * 86400000 ? previous : null, true);
       } finally {

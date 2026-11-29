@@ -26,6 +26,8 @@ The dashboard distinguishes observations, published schedules, catalog records, 
 
 The feed adapters use public metadata and link to publisher records. NASA and NOAA observations retain attribution. The vendored orbit library ships with its license. Publisher availability, attribution and acceptable-use terms still apply. Launch Library 2 returned HTTP 429 and a retry interval in source testing. The [JPL API policy](https://ssd-api.jpl.nasa.gov/) prohibits embedding these APIs and asks clients to send one request at a time. A single GitHub Actions job downloads the three datasets sequentially every six hours. It publishes normalized records with individual timestamps to a dedicated data branch; page requests read the snapshot and never call JPL. A bundled seed covers the initial release. Failed downloads retain the previous record, marked stale after 12 hours and expired after seven days.
 
+Launch Library 2 and JPL News use hourly snapshots on a dedicated GitHub data branch because request-time upstream access failed in production. The website labels snapshots older than two hours as last available and expires them after seven days. The small-body download remains on its six-hour schedule.
+
 Successful payloads are cached at the Cloudflare edge for up to seven days, with revalidation on the listed schedule. Rate-limit responses defer subsequent attempts for the affected feed. A browser can keep a last-known snapshot for seven days, labeled on failure. A new browser may show an unavailable state when it has no snapshot. Edge caches are best-effort and can differ by data center. The site uses the existing Pages infrastructure and no KV, database, subscriptions or added credentials.
 
 ## Existing feeds, calculations, and reference pages
