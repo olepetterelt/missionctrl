@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c1016;
+  --bg2: #131a24;
+  --bg3: #192536;
+  --text: #e6edf6;
+  --muted2: #a9b7ca;
+  --border: #283648;
+  --blue: #86bdff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui,sans-serif; }
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.explorer-page { width: min(1180px,100%); margin: auto; padding: clamp(24px,5vw,58px) clamp(15px,4vw,36px); }
+.explorer-header { border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 24px; }
+.explorer-header h1 { font-size: clamp(32px,6vw,55px); font-weight: 650; line-height: 1.04; letter-spacing: -.045em; margin: 0; }
+.explorer-header p { color: var(--muted2); max-width: 64ch; margin: 10px 0 0; font-size: 15px; }
+.explorer-context { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin: 18px 0 0; }
+.explorer-context p { margin: 0; font-size: 13px; }
+.explorer-button {
+  color: var(--text); background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 7px; padding: 8px 12px; cursor: pointer; font: inherit;
+}
+.explorer-button:hover { border-color: var(--blue); }
+.explorer-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.explorer-card { min-width: 0; padding: clamp(15px,2.2vw,24px); background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; }
+.explorer-card h2 { font-size: 19px; letter-spacing: -.02em; margin: 0 0 6px; }
+.explorer-card h3 { font-size: 14px; margin: 16px 0 4px; }
+.explorer-source, .explorer-note, .explorer-detail { color: var(--muted2); font-size: 12px; margin: 0; overflow-wrap: anywhere; }
+.explorer-entries { list-style: none; margin: 10px 0 0; padding: 0; }
+.explorer-entries > li { padding: 10px 0; overflow-wrap: anywhere; }
+.explorer-entries > li + li { border-top: 1px solid var(--border); }
+.explorer-entries strong, .explorer-entries > li > a:first-child { font-size: 14px; font-weight: 650; }
+.explorer-detail { margin-top: 3px; }
+.explorer-actions { display: flex; gap: 4px 12px; flex-wrap: wrap; margin: 4px 0 0; font-size: 12px; }
+.explorer-help { margin: 18px 0 0; color: var(--muted2); font-size: 13px; max-width: 74ch; }
+@media (max-width: 690px) { .explorer-grid { grid-template-columns: minmax(0,1fr); } }

@@ -2,6 +2,12 @@
 
 ## 2026-11-29
 
+### Observing and spaceflight explorer pages
+
+- Added Observing Calendar, Space Stations, Launch Replay, Near-Earth Objects, and Moon Planner. Reused the existing grouped navigation, data routes, location setting, and astronomy calculations.
+- Added station and docking data to the hourly Launch Library snapshot and requested detailed historical launch records for replay links. Incomplete docking lists and unavailable data are labeled.
+- Verified five pages at desktop and mobile widths in Chromium with real provider responses, plus seven regression tests. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ### Grouped desktop navigation
 
 - Restored the desktop top bar with four direct links and six topic menus. Smaller screens use the categorized drawer with the same destinations.

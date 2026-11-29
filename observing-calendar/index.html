@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan the next seven days of skywatching. Find local ISS passes and planet pairings, and check upcoming eclipses and meteor activity.">
+  <link rel="canonical" href="https://missionctrl.no/observing-calendar/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <title>Observing Calendar — MissionCtrl.no</title>
+  <script src="/_shared.js?v=20261129-explorer-pages"></script>
+  <script defer src="/feed-content.js"></script>
+  <script defer src="/space-data.js"></script>
+  <script defer src="/sky-math.js"></script>
+  <script defer src="/explorer-pages.js"></script>
+</head>
+<body data-page="observing-calendar">
+  <main class="explorer-page">
+    <header class="explorer-header">
+      <h1>Observing Calendar</h1>
+      <p>Plan the next seven days of skywatching. Find local ISS passes and planet pairings, and check upcoming eclipses and meteor activity.</p>
+      <div class="explorer-context"><p id="explorer-location">No location selected</p><button class="explorer-button" type="button" onclick="openLocOverlay()">Change location</button></div>
+    </header>
+    <div class="explorer-grid">
+      <section class="explorer-card">
+        <h2>Visible ISS passes</h2>
+        <p id="passes-source" class="explorer-source">Loading pass predictions…</p>
+        <ul id="passes-entries" class="explorer-entries"></ul>
+      </section>
+      <section class="explorer-card">
+        <h2>Close planet pairings</h2>
+        <p id="pairs-source" class="explorer-source">Choose an observing location.</p>
+        <ul id="pairs-entries" class="explorer-entries"></ul>
+      </section>
+      <section class="explorer-card">
+        <h2>Upcoming eclipses</h2>
+        <p id="eclipses-source" class="explorer-source">Checking the NASA eclipse catalog…</p>
+        <ul id="eclipses-entries" class="explorer-entries"></ul>
+      </section>
+      <section class="explorer-card">
+        <h2>Meteor showers</h2>
+        <p id="meteors-source" class="explorer-source">Checking the published shower calendars…</p>
+        <ul id="meteors-entries" class="explorer-entries"></ul>
+      </section>
+    </div>
+    <p class="explorer-help">Times for local observations use UTC. Eclipse dates are based on the worldwide event and visibility depends on your location.</p>
+  </main>
+</body>
+</html>

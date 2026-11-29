@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the Moon now and plan the next seven days of moonrise, moonset, and phases from your location.">
+  <link rel="canonical" href="https://missionctrl.no/moon-planner/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <title>Moon Planner — MissionCtrl.no</title>
+  <script src="/_shared.js?v=20261129-explorer-pages"></script>
+  <script defer src="/feed-content.js"></script>
+  <script defer src="/space-data.js"></script>
+  <script defer src="/sky-math.js"></script>
+  <script defer src="/explorer-pages.js"></script>
+</head>
+<body data-page="moon-planner">
+  <main class="explorer-page">
+    <header class="explorer-header">
+      <h1>Moon Planner</h1>
+      <p>Find the Moon now and plan the next seven days of moonrise, moonset, and phases from your location.</p>
+      <div class="explorer-context"><p id="explorer-location">No location selected</p><button class="explorer-button" type="button" onclick="openLocOverlay()">Change location</button></div>
+    </header>
+    <div class="explorer-grid">
+      <section class="explorer-card">
+        <h2>Moon now</h2>
+        <p id="moon-now-source" class="explorer-source">Choose an observing location.</p>
+        <ul id="moon-now-entries" class="explorer-entries"></ul>
+      </section>
+      <section class="explorer-card">
+        <h2>Seven-day Moon plan</h2>
+        <p id="moon-week-source" class="explorer-source">Choose an observing location.</p>
+        <ul id="moon-week-entries" class="explorer-entries"></ul>
+      </section>
+    </div>
+    <p class="explorer-help">Rise and set are geometric estimates for a level horizon. Terrain, atmospheric refraction, cloud, and twilight can affect what you see. Dates and times use UTC.</p>
+  </main>
+</body>
+</html>

@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Interactive night sky map based on your location. Stars, planets, ISS passes and visibility data.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Night Sky — MissionCtrl.no</title>
-<script src="/_shared.js?v=20261129-top-groups"></script>
+<script src="/_shared.js?v=20261129-explorer-pages"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -157,7 +157,7 @@ window.onLocationReady = function(loc) {
   drawSky();
 };
 
-const {jde, siderealTime, sunPos, moonPos, planetRaDec, altAz, crossings} = skyMath;
+const {jde, siderealTime, sunPos, moonPos, planetRaDec, altAz, crossings, nextPlanetPair} = skyMath;
 const lstNow = jd => siderealTime(jd, userLon);
 
 const STARS=[
@@ -407,34 +407,6 @@ async function computePasses(){
   }catch(e){
     el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Pass data unavailable — check back later.</div>';
   }
-}
-
-function nextPlanetPair(now, latitude, longitude) {
-  const planets = Object.keys(PLANET_INFO);
-  let closest;
-  for (let time = now; time <= now + 86400000; time += 30 * 60000) {
-    const jd = jde(new Date(time));
-    const lst = siderealTime(jd, longitude);
-    const sun = sunPos(jd);
-    if (altAz(sun.ra, sun.dec, lst, latitude * DEG).alt >= -6 * DEG) continue;
-    const visible = planets.flatMap(name => {
-      const {ra, dec} = planetRaDec(jd, name);
-      const look = altAz(ra, dec, lst, latitude * DEG);
-      return look.alt >= 10 * DEG ? [{ name, ra, dec, ...look }] : [];
-    });
-    for (let i = 0; i < visible.length; i++) {
-      const a = visible[i];
-      for (const b of visible.slice(i + 1)) {
-        const dot = Math.sin(a.dec) * Math.sin(b.dec) +
-          Math.cos(a.dec) * Math.cos(b.dec) * Math.cos(a.ra - b.ra);
-        const separation = Math.acos(Math.max(-1, Math.min(1, dot))) / DEG;
-        if (separation <= 5 && (!closest || separation < closest.separation)) {
-          closest = { a: a.name, b: b.name, alt: a.alt / DEG, az: a.az / DEG, separation, time };
-        }
-      }
-    }
-  }
-  return closest;
 }
 
 function computeSunMoon(){
