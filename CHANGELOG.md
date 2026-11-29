@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+### Dashboard Night Sky colors
+
+- Matched the Night Sky surfaces, borders, and controls to the dashboard's charcoal palette. Kept the chart guides readable and the object colors distinct.
+- Verified the card background, responsive layouts, and object interactions in Chromium. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ### Dashboard Night Sky layout
 
 - Enlarged the sky chart, improved compass and marker contrast, and added a list of visible objects with altitude and direction. The list opens the same object details as the chart and stacks below it on smaller screens.
