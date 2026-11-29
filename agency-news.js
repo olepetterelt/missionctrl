@@ -7,7 +7,7 @@
 
   for (const [key, name, home] of [
     ['nasa', 'NASA', 'https://www.nasa.gov/'],
-    ['jpl', 'NASA Jet Propulsion Laboratory', 'https://www.jpl.nasa.gov/'],
+    ['science', 'NASA Science', 'https://science.nasa.gov/'],
     ['esa', 'European Space Agency', 'https://www.esa.int/'],
   ]) {
     const source = feedElement('div', 'space-data-detail', '');
@@ -46,10 +46,9 @@
           return title && url && Number.isFinite(date) ? [{ title, url, date }] : [];
         }).sort((a, b) => b.date - a.date).slice(0, 3);
         if (!entries.length) throw new Error('No agency entries');
-        const checked = Number(response.headers.get('X-Source-Checked'));
-        previous = { entries, updatedAt: checked > 0 ? checked : Date.now() };
+        previous = { entries, updatedAt: Date.now() };
         try { localStorage.setItem('agency-rss-' + key, JSON.stringify(previous)); } catch {}
-        render(previous, Date.now() - previous.updatedAt > 2 * 3600000);
+        render(previous, false);
       } catch {
         render(previous && Date.now() - previous.updatedAt < 7 * 86400000 ? previous : null, true);
       } finally {

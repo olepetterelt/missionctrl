@@ -52,7 +52,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Refresh Launch Library and JPL News snapshots
+      - name: Refresh Launch Library snapshots
         shell: bash
         run: |
           set -euo pipefail
@@ -71,8 +71,8 @@ jobs:
             git switch --orphan launch-library-snapshots
           fi
           cp "$output"/* .
-          for file in launch-library.json jpl-news.xml; do\n            if [ -f "$file" ]; then git add "$file"; fi\n          done
+          git add launch-library.json
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
-            commit -m 'Refresh Launch Library and JPL News snapshots'
+            commit -m 'Refresh Launch Library snapshots'
           git push origin "HEAD:$remote_branch"

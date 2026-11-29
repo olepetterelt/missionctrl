@@ -4,7 +4,7 @@
 
 ### Production feed snapshots
 
-- Added hourly Launch Library 2 and JPL News snapshots after production feed requests returned 502. Scheduled refreshes retain the last successful value and honor provider throttling.
+- Added hourly Launch Library 2 snapshots after production feed requests returned 502. Switched the JPL News slot to official NASA Science RSS after JPL blocked both production and the scheduled runner. Scheduled refreshes retain the last successful value and honor provider throttling.
 - Verified the adapter tests and JPL RSS parsing locally. Production snapshot checks follow deployment. Revert this PR through GitHub to roll back.
 
 ### Cloudflare Pages snapshot compatibility

@@ -1,6 +1,6 @@
 const sources = {
   nasa: ['https://www.nasa.gov/feed/', 'application/rss+xml', 3600],
-  jpl: ['https://raw.githubusercontent.com/olepetterelt/missionctrl/data/launch-library/jpl-news.xml', 'application/rss+xml', 3600],
+  science: ['https://science.nasa.gov/feed/', 'application/rss+xml', 3600],
   esa: ['https://www.esa.int/rssfeed/TopNews', 'application/rss+xml', 3600],
   research: ['https://science.nasa.gov/blogs/mars/feed/', 'application/rss+xml', 1800],
   photos: ['https://science.nasa.gov/feed/photojournal/gallery/mars/', 'application/rss+xml', 1800],
@@ -26,12 +26,6 @@ export async function onRequestGet({ request }) {
     });
     if (!response.ok) return new Response('Feed unavailable', { status: 502, headers });
     const body = await response.text();
-    if (feed === 'jpl') {
-      const checked = Number(body.match(/<!-- snapshot-checked: (\d+) -->/)?.[1]);
-      const age = Date.now() - checked;
-      if (!Number.isFinite(age) || age < 0 || age > 7 * 86400000) throw new Error('JPL news snapshot expired');
-      headers['X-Source-Checked'] = String(checked);
-    }
     if (type === 'application/json') JSON.parse(body);
     else if (!/<rss[\s>]/i.test(body)) throw new Error('Invalid RSS feed');
     headers['Cache-Control'] = `public, max-age=${ttl}, stale-if-error=86400`;
