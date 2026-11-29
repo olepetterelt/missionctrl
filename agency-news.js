@@ -7,7 +7,7 @@
 
   for (const [key, name, home] of [
     ['nasa', 'NASA', 'https://www.nasa.gov/'],
-    ['jpl', 'NASA Jet Propulsion Laboratory', 'https://www.jpl.nasa.gov/'],
+    ['science', 'NASA Science', 'https://science.nasa.gov/'],
     ['esa', 'European Space Agency', 'https://www.esa.int/'],
   ]) {
     const source = feedElement('div', 'space-data-detail', '');

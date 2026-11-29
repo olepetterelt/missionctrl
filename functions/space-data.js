@@ -231,6 +231,28 @@ const feeds = {
 
 };
 
+export const launchLibraryFeeds = ['crew', 'events', 'launches', 'launchHistory', 'starship', 'artemis', 'reentry'];
+export async function collectLaunchLibraryFeed(name) {
+  if (!launchLibraryFeeds.includes(name)) throw new Error('Unknown Launch Library feed');
+  const feed = feeds[name];
+  const data = await feed.load(feed.ttl);
+  return { data, source: feed.source, url: feed.url, updatedAt: Date.now() };
+}
+
+const launchSnapshotUrl = 'https://raw.githubusercontent.com/olepetterelt/missionctrl/data/launch-library/launch-library.json';
+async function launchSnapshot(name) {
+  try {
+    const payload = (await read(launchSnapshotUrl, 900))?.[name];
+    const age = Date.now() - payload?.updatedAt;
+    if (Array.isArray(payload?.data) && age >= 0 && age <= 7 * day * 1000) {
+      return Response.json({ ...payload, stale: age > 2 * hour * 1000 }, {
+        headers: { 'Cache-Control': 'public, max-age=300' },
+      });
+    }
+  } catch {}
+  return null;
+}
+
 const smallBodyNames = new Set(['approaches', 'comets', 'fireballs']);
 const snapshotUrl = 'https://raw.githubusercontent.com/olepetterelt/missionctrl/data/small-bodies/small-bodies.json';
 
@@ -258,6 +280,10 @@ async function smallBodySnapshot(name, request, env) {
 export async function onRequestGet({ request, waitUntil, env }) {
   const name = new URL(request.url).searchParams.get('feed');
   if (smallBodyNames.has(name)) return smallBodySnapshot(name, request, env);
+  if (launchLibraryFeeds.includes(name)) {
+    const response = await launchSnapshot(name);
+    if (response) return response;
+  }
   if (!Object.hasOwn(feeds, name)) return new Response('Unknown data feed', { status: 404 });
   const feed = feeds[name];
   const cache = globalThis.caches?.default;
