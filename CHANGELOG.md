@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+### Categorized navigation sidebar
+
+- Replaced the top link grid with a left-hand sidebar and six collapsible categories. The category for the current page opens automatically and highlights the current page. Mars Rovers stays pinned in the top bar.
+- Verified all 22 links, accordion behavior, and keyboard dismissal in Chromium across desktop, short landscape, and mobile layouts. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ### Responsive top menu
 
 - Switch the shared navigation to a scrollable dropdown when the row runs out of space. Keep Mars Rovers pinned, preserve the current-page indicator, and return keyboard focus to the menu button on Escape.

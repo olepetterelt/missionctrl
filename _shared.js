@@ -1,25 +1,38 @@
-const NAV_PAGES = [
-  {id:'dashboard',   label:'Dashboard',    href:'/'},
-  {id:'solar-system',label:'3D Solar System',href:'/solar-system/'},
-  {id:'missions',    label:'Missions',     href:'/missions/'},
-  {id:'artemis',     label:'Artemis',      href:'/artemis/'},
-  {id:'launches',    label:'Launches',     href:'/launches/'},
-  {id:'starship',    label:'Starship',     href:'/starship/'},
-  {id:'aurora',      label:'Aurora',       href:'/aurora/'},
-  {id:'eclipses',    label:'Eclipses',     href:'/eclipses/'},
-  {id:'planets',     label:'Planets',      href:'/planets/'},
-  {id:'comets',      label:'Comets',       href:'/comets/'},
-  {id:'exoplanets',  label:'Exoplanets',   href:'/exoplanets/'},
-  {id:'satellites',  label:'Satellites',   href:'/satellites/'},
-  {id:'reentry',     label:'Reentry',      href:'/reentry/'},
-  {id:'sky',         label:'Night Sky',    href:'/sky/'},
-  {id:'mars',        label:'Mars Weather', href:'/mars/'},
-  {id:'astronauts',  label:'Astronauts',   href:'/astronauts/'},
-  {id:'rockets',     label:'Rockets',      href:'/rockets/'},
-  {id:'agencies',    label:'Agencies',     href:'/agencies/'},
-  {id:'timeline',    label:'Timeline',     href:'/timeline/'},
-  {id:'history',     label:'This Day',     href:'/history/'},
-  {id:'news',        label:'News',         href:'/news/'},
+const NAV_GROUPS = [
+  { label: 'Overview', pages: [
+    {id:'dashboard',   label:'Dashboard',    href:'/'},
+    {id:'news',        label:'News',         href:'/news/'},
+  ] },
+  { label: 'Launches & missions', pages: [
+    {id:'launches',    label:'Launches',     href:'/launches/'},
+    {id:'missions',    label:'Missions',     href:'/missions/'},
+    {id:'artemis',     label:'Artemis',      href:'/artemis/'},
+    {id:'starship',    label:'Starship',     href:'/starship/'},
+    {id:'rockets',     label:'Rockets',      href:'/rockets/'},
+  ] },
+  { label: 'People & spacecraft', pages: [
+    {id:'astronauts',  label:'Astronauts',   href:'/astronauts/'},
+    {id:'satellites',  label:'Satellites',   href:'/satellites/'},
+    {id:'reentry',     label:'Reentry',      href:'/reentry/'},
+  ] },
+  { label: 'Observing the sky', pages: [
+    {id:'sky',         label:'Night Sky',    href:'/sky/'},
+    {id:'aurora',      label:'Aurora',       href:'/aurora/'},
+    {id:'eclipses',    label:'Eclipses',     href:'/eclipses/'},
+    {id:'comets',      label:'Comets',       href:'/comets/'},
+    {id:'exoplanets',  label:'Exoplanets',   href:'/exoplanets/'},
+  ] },
+  { label: 'Solar system', pages: [
+    {id:'solar-system',label:'3D Solar System',href:'/solar-system/'},
+    {id:'planets',     label:'Planets',      href:'/planets/'},
+    {id:'mars-rovers',label:'Mars Rovers',href:'/mars-rovers/'},
+    {id:'mars',        label:'Mars Weather', href:'/mars/'},
+  ] },
+  { label: 'History & agencies', pages: [
+    {id:'timeline',    label:'Timeline',     href:'/timeline/'},
+    {id:'history',     label:'This Day',     href:'/history/'},
+    {id:'agencies',    label:'Agencies',     href:'/agencies/'},
+  ] },
 ];
 
 const NAV_CSS = `
@@ -40,19 +53,14 @@ const NAV_CSS = `
 .nav-logo-icon { color: #4a9eff; font-size: 16px; }
 .nav-logo-text { color: #dde1ed; font-size: 13px; font-weight: 600; letter-spacing: .1em; }
 .nav-logo-sub  { color: #4a9eff; font-size: 13px; font-weight: 600; letter-spacing: .1em; }
-.nav-links {
-  display: flex; gap: 1px; flex: 1; min-width: 0; overflow: hidden;
+.nav-rovers {
+  flex: 0 0 auto; color: #a0a9bd; font-size: 11px; font-weight: 500;
+  text-decoration: none; padding: 5px 9px; border-radius: 5px; white-space: nowrap;
 }
-.nav-link {
-  color: #6b7080; font-size: 11px; font-weight: 500;
-  text-decoration: none; padding: 5px 9px; border-radius: 5px;
-  letter-spacing: .04em; white-space: nowrap;
-  transition: color .15s, background .15s;
+.nav-rovers:hover, .nav-rovers.active { color: #4a9eff; background: rgba(74,158,255,.1); }
+#site-nav :focus-visible, #nav-pages :focus-visible {
+  outline: 2px solid #4a9eff; outline-offset: -2px;
 }
-.nav-link:hover  { color: #dde1ed; background: rgba(255,255,255,0.05); }
-.nav-link.active { color: #4a9eff; background: rgba(74,158,255,0.1); }
-.nav-rovers { flex: 0 0 auto; margin-right: 4px; color: #a0a9bd; }
-.nav-link:focus-visible { outline: 2px solid #4a9eff; outline-offset: -2px; }
 .nav-right {
   display: flex; align-items: center; gap: 8px;
   flex-shrink: 0; margin-left: 10px;
@@ -133,36 +141,54 @@ const NAV_CSS = `
 .loc-suggestion:hover { background: rgba(255,255,255,0.04); color: #dde1ed; }
 `;
 
-const COMPACT_NAV_CSS = `
-.nav-hamburger { display: none; }
-#site-nav.nav-compact .nav-links { display: none; }
-#site-nav.nav-compact .nav-links.is-open {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
-  position: absolute; top: 100%; right: 12px; width: min(680px, calc(100% - 24px));
-  box-sizing: border-box; padding: 8px; background: #111318;
-  border: 1px solid rgba(255,255,255,.12); border-radius: 0 0 9px 9px;
-  box-shadow: 0 10px 24px rgba(0,0,0,.35);
-  max-height: calc(100vh - 49px); max-height: calc(100dvh - 49px);
-  overflow-y: auto; overscroll-behavior: contain;
+const DRAWER_CSS = `
+.nav-hamburger, .nav-drawer-close {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 36px; height: 36px; padding: 0;
+  background: transparent; border: 1px solid transparent;
+  border-radius: 6px; color: #a0a9bd; cursor: pointer;
 }
-#site-nav.nav-compact .nav-links .nav-link {
-  color: #a0a9bd; padding: 10px 12px; font-size: 13px; white-space: normal;
+.nav-hamburger { margin-right: 5px; }
+.nav-hamburger:hover, .nav-drawer-close:hover {
+  color: #dde1ed; background: #1b202b; border-color: #303746;
 }
-#site-nav.nav-compact .nav-links .nav-link.active { color: #4a9eff; }
-#site-nav.nav-compact .nav-hamburger {
-  display: flex; flex: 0 0 auto; flex-direction: column; justify-content: center;
-  gap: 4px; cursor: pointer; padding: 8px; margin-right: 4px;
-  background: none; border: none;
+.nav-hamburger svg, .nav-drawer-close svg { width: 18px; height: 18px; }
+.nav-right { margin-left: auto; }
+#nav-pages {
+  inset: 0 auto 0 0; margin: 0; padding: 0; box-sizing: border-box;
+  width: min(340px, 100%); height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  color: #dde1ed; background: #111318; border: 0; border-right: 1px solid #2b303b;
+  box-shadow: 12px 0 36px rgba(0,0,0,.32); overflow: hidden;
 }
-.nav-hamburger:focus-visible { outline: 2px solid #4a9eff; border-radius: 4px; }
-.nav-hamburger span {
-  display: block; width: 18px; height: 2px;
-  background: #a0a9bd; border-radius: 1px; transition: transform .15s, opacity .15s;
+#nav-pages[open] { display: flex; flex-direction: column; }
+#nav-pages::backdrop { background: rgba(3,5,9,.6); }
+html:has(#nav-pages[open]) { overflow: hidden; }
+.nav-drawer-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid #262b35;
 }
-.nav-hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-#site-nav.nav-compact .nav-right { margin-left: auto; min-width: 0; }
+.nav-drawer-heading h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.nav-drawer-links { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px 20px; }
+.nav-drawer-group + .nav-drawer-group { border-top: 1px solid #262b35; }
+.nav-drawer-group summary {
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+  min-height: 44px; padding: 0 10px; border-radius: 6px;
+  cursor: pointer; color: #b4bdd1; font-size: 13px; font-weight: 600;
+}
+.nav-drawer-group summary::-webkit-details-marker { display: none; }
+.nav-drawer-group summary::after {
+  content: ''; width: 6px; height: 6px; margin-right: 3px;
+  border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg);
+}
+.nav-drawer-group[open] summary::after { transform: rotate(225deg); }
+.nav-drawer-group summary:hover { background: #1b202b; color: #dde1ed; }
+.nav-drawer-group ul { list-style: none; padding: 0 0 6px 8px; margin: 0; }
+.nav-drawer-link {
+  display: block; padding: 9px 10px; border-radius: 6px;
+  color: #a0a9bd; font-size: 13px; text-decoration: none;
+}
+.nav-drawer-link:hover { color: #dde1ed; background: #1b202b; }
+.nav-drawer-link[aria-current="page"] { color: #78b9ff; background: #192638; }
 @media (max-width: 768px) {
   .nav-clock { display: none; }
   .nav-right { flex: 0 1 auto; min-width: 0; }
@@ -178,7 +204,7 @@ const COMPACT_NAV_CSS = `
 @media (max-width: 300px) {
   .nav-logo { gap: 2px; }
   .nav-logo-text, .nav-logo-sub { font-size: 9px; }
-  #site-nav.nav-compact .nav-hamburger { padding-inline: 5px; }
+  .nav-hamburger { width: 28px; }
 }
 `;
 
@@ -254,53 +280,41 @@ function tryGPS() {
 
 function resetLocation() { localStorage.removeItem('mc_location'); window.SITE_LOC = null; location.reload(); }
 
-function configureNavMenu(nav) {
-  const inner = nav.querySelector('.nav-inner');
-  const links = nav.querySelector('.nav-links');
+function installNavDrawer(nav, page) {
+  const drawer = document.createElement('dialog');
+  drawer.id = 'nav-pages';
+  drawer.setAttribute('aria-labelledby', 'nav-drawer-title');
+  drawer.innerHTML = `<div class="nav-drawer-heading">
+    <h2 id="nav-drawer-title">Menu</h2>
+    <button type="button" class="nav-drawer-close" aria-label="Close menu" autofocus>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="nav-drawer-links" aria-label="Site pages">
+    `+NAV_GROUPS.map(group => `<details class="nav-drawer-group" name="nav-category"${group.pages.some(item => item.id === (page || 'dashboard')) ? ' open' : ''}>
+        <summary>${group.label}</summary>
+        <ul>${group.pages.map(item => `<li><a class="nav-drawer-link" href="${item.href}"${item.id === page ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('')}</ul>
+      </details>`).join('')+`
+  </nav>`;
+  document.body.appendChild(drawer);
+
   const button = nav.querySelector('.nav-hamburger');
-
-  function setOpen(open) {
-    links.classList.toggle('is-open', open);
-    button.setAttribute('aria-expanded', String(open));
-  }
-
-  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-  links.addEventListener('click', event => {
-    if (event.target.closest('a') && nav.classList.contains('nav-compact')) setOpen(false);
+  button.addEventListener('click', () => {
+    drawer.showModal();
+    button.setAttribute('aria-expanded', 'true');
   });
-  document.addEventListener('click', event => {
-    if (!links.contains(event.target) && !button.contains(event.target)) setOpen(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      button.focus();
+  drawer.querySelector('.nav-drawer-close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', event => {
+    if (event.target === drawer) {
+      const bounds = drawer.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX >= bounds.right ||
+          event.clientY < bounds.top || event.clientY >= bounds.bottom) drawer.close();
     }
   });
-
-  function fitMenu() {
-    const wasCompact = nav.classList.contains('nav-compact');
-    const focused = document.activeElement;
-    // Measure the single-row layout even when the dropdown is active.
-    nav.classList.remove('nav-compact');
-    const compact = links.scrollWidth > links.clientWidth;
-    nav.classList.toggle('nav-compact', compact);
-    if (!compact) {
-      setOpen(false);
-      if (focused === button) (links.querySelector('[aria-current]') || links.firstElementChild).focus();
-    } else if (focused === button) {
-      button.focus();
-    } else if (!wasCompact && links.contains(focused)) {
-      setOpen(true);
-      focused.focus();
-    }
-  }
-
-  fitMenu();
-  const observer = new ResizeObserver(fitMenu);
-  observer.observe(inner);
-  observer.observe(nav.querySelector('.nav-right'));
-  document.fonts?.ready.then(fitMenu);
+  drawer.addEventListener('close', () => {
+    button.setAttribute('aria-expanded', 'false');
+    button.focus();
+  });
 }
 
 // Space weather alert check
@@ -327,7 +341,7 @@ async function checkSpaceWeather() {
 
 function injectNav() {
   const style = document.createElement('style');
-  style.textContent = NAV_CSS + COMPACT_NAV_CSS;
+  style.textContent = NAV_CSS + DRAWER_CSS;
   document.head.appendChild(style);
 
   const page = document.body.dataset.page || '';
@@ -345,13 +359,10 @@ function injectNav() {
       <span class="nav-logo-icon">⬡</span>
       <span class="nav-logo-text">MISSION</span><span class="nav-logo-sub">CTRL.NO</span>
     </a>
-    <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Menu" aria-controls="nav-pages" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="nav-pages" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <a href="/mars-rovers/" class="nav-link nav-rovers${page === 'mars-rovers' ? ' active' : ''}"${page === 'mars-rovers' ? ' aria-current="page"' : ''}>Mars Rovers</a>
-    <div class="nav-links" id="nav-pages">
-      ${NAV_PAGES.map(p => `<a href="${p.href}" class="nav-link${p.id === page ? ' active' : ''}"${p.id === page ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
-    </div>
     <div class="nav-right">
       <span class="nav-dot"></span>
       <span class="nav-clock" id="nav-clock">--:--:-- UTC</span>
@@ -359,7 +370,7 @@ function injectNav() {
     </div>
   </div>`;
   alert.after(nav);
-  configureNavMenu(nav);
+  installNavDrawer(nav, page);
 
   // Location overlay
   const overlay = document.createElement('div');
