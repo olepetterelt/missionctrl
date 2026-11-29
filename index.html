@@ -211,8 +211,28 @@ canvas{display:block;}
 .briefing-webcast{display:inline-block;color:var(--blue);margin-top:6px;}
 .briefing-grid .launch-item{padding:12px 0;}
 @media(max-width:900px){.briefing-grid{grid-template-columns:1fr;}}
+/* Lead story in the dashboard briefing */
+.featured-briefing {
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  min-height:220px;margin-bottom:14px;overflow:hidden;
+  border:1px solid #283648;border-radius:13px;background:#121923;
+}
+.featured-copy {padding:clamp(18px,3vw,34px);align-self:center}
+.featured-kicker {margin:0 0 8px;color:#9fbee1;font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.featured-briefing h2 {font-size:clamp(23px,4vw,41px);line-height:1.08;letter-spacing:-.035em;margin:0;color:var(--text)}
+#featured-detail {font-size:14px;line-height:1.55;color:#b6c2d4;margin:10px 0 14px;max-width:65ch}
+.featured-link {display:inline-flex;padding:8px 11px;border:1px solid #3d5877;border-radius:6px;text-decoration:none;color:#c4e2ff;font-weight:600}
+.featured-link:hover,.featured-link:focus-visible {background:#1c2c41;color:white}
+.featured-credit {color:#a9b7ca;font-size:11px;margin:12px 0 0}
+.featured-briefing img {width:100%;height:100%;min-height:180px;object-fit:cover;display:block}
+.featured-briefing:not([data-kind="story"]) {grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 85% 10%,#1d324d,#121923 70%)}
+.featured-briefing:not([data-kind="story"]) img {display:none}
+@media(max-width:640px){
+  .featured-briefing {grid-template-columns:minmax(0,1fr)}
+  .featured-briefing img {height:160px;min-height:0}
+}
 </style>
-<script src="/_shared.js?v=20261129-top-groups"></script>
+<script src="/_shared.js?v=20261129-dashboard-feature"></script>
 <script src="/feed-content.js"></script>
 <script src="/space-data.js"></script>
 <script src="/sky-math.js"></script>
@@ -226,6 +246,16 @@ canvas{display:block;}
 
 <section aria-labelledby="briefing-title">
 <h1 id="briefing-title">Today in Space</h1>
+<section id="featured-briefing" class="featured-briefing" aria-labelledby="featured-title" data-kind="story">
+  <div class="featured-copy">
+    <p id="featured-kicker" class="featured-kicker">From the Mars archive</p>
+    <h2 id="featured-title">Twilight clouds over Gale Crater</h2>
+    <p id="featured-detail">Curiosity spotted wispy clouds still catching sunlight after the Martian sunset.</p>
+    <a id="featured-link" class="featured-link" href="/mars-rovers/">Explore Mars Rovers →</a>
+    <p id="featured-credit" class="featured-credit">Curiosity Navcam · NASA/JPL-Caltech</p>
+  </div>
+  <img src="/assets/curiosity-twilight-pia26805.jpg" alt="Wispy clouds glow above a dark Martian horizon." width="1536" height="498">
+</section>
 <div class="row briefing-grid">
   <div class="card">
     <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Top stories</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/news/" style="color:var(--blue);text-decoration:none;">More →</a></span></div>
@@ -644,6 +674,29 @@ function nextMoonrise(now){
   return rise;
 }
 
+const featuredCandidates = { sky: null, launch: null, event: null };
+const archiveFeature = {
+  kind: 'story', kicker: 'From the Mars archive', title: 'Twilight clouds over Gale Crater',
+  detail: 'Curiosity spotted wispy clouds still catching sunlight after the Martian sunset.',
+  href: '/mars-rovers/', link: 'Explore Mars Rovers →', credit: 'Curiosity Navcam · NASA/JPL-Caltech',
+};
+
+function renderFeaturedBriefing() {
+  const now = Date.now();
+  const feature = Object.values(featuredCandidates).find(candidate =>
+    candidate && candidate.until > now &&
+    (!candidate.location || candidate.location === window.SITE_LOC)) ?? archiveFeature;
+  const card = document.getElementById('featured-briefing');
+  card.dataset.kind = feature.kind;
+  document.getElementById('featured-kicker').textContent = feature.kicker;
+  document.getElementById('featured-title').textContent = feature.title;
+  document.getElementById('featured-detail').textContent = feature.detail;
+  document.getElementById('featured-credit').textContent = feature.credit;
+  const link = document.getElementById('featured-link');
+  link.href = feature.href;
+  link.textContent = feature.link;
+}
+
 function renderTonight(){
   const location=window.SITE_LOC;
   if(!location)return;
@@ -957,6 +1010,8 @@ async function computeISSPasses(){
   const summary=document.getElementById('tonight-iss');
   const location=window.SITE_LOC;
   if(!location){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Set your location to see passes</div>';return;}
+  featuredCandidates.sky = null;
+  renderFeaturedBriefing();
   summary.textContent='Loading…';
   el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Loading passes…</div>';
   try{
@@ -966,6 +1021,17 @@ async function computeISSPasses(){
     const passes=d.passes.filter(p=>Number.isFinite(p.startUTC) && p.startUTC*1000>Date.now() &&
       Number.isFinite(p.endUTC) && p.endUTC>p.startUTC && Number.isFinite(p.maxEl))
       .sort((a,b)=>a.startUTC-b.startUTC);
+    const highlight = passes.find(pass => pass.startUTC * 1000 <= Date.now()+2*86400000 &&
+      pass.maxEl>=20 && Number.isFinite(pass.maxAz) && Number.isFinite(pass.maxUTC) &&
+      pass.maxUTC>=pass.startUTC && pass.maxUTC<=pass.endUTC);
+    if(highlight)featuredCandidates.sky = {
+      kind:'sky', kicker:'Local observing forecast', title:'ISS over '+(location.name || 'your location'),
+      detail:observingTime(highlight.maxUTC*1000)+' · Face '+skyBearing(highlight.maxAz)+
+        ' and look '+Math.round(highlight.maxEl)+'° up at peak.',
+      href:'/observing-calendar/',link:'See observing calendar →',credit:'N2YO · Predicted visible pass',
+      location,until:highlight.endUTC*1000,
+    };
+    renderFeaturedBriefing();
     summary.textContent=passes.length ? observingTime(passes[0].startUTC*1000)+' · max '+passes[0].maxEl+'°' : 'None in the next 7 days';
     if(!passes.length){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">No visible passes in next 7 days.</div>';return;}
     el.innerHTML='';
@@ -987,6 +1053,7 @@ async function computeISSPasses(){
 }
 computeISSPasses();
 setInterval(renderTonight,60000);
+setInterval(renderFeaturedBriefing,60000);
 
 // ── Aurora ─────────────────────────────────────────
 let kpReading, kpStale = true, windReading;
@@ -1199,12 +1266,14 @@ let openLaunch;
 let countdowns = [];
 
 function renderLaunches(payload) {
+  featuredCandidates.launch = null;
   const list = document.getElementById('launch-list');
   const status = document.getElementById('launch-updated');
   spaceData.status(status, payload);
   if (!payload) {
     countdowns = [];
     list.textContent = 'Launch schedule unavailable.';
+    renderFeaturedBriefing();
     return;
   }
   const launches = payload.data.filter(row => !['Success','Deployed','Failure','Partial Failure','In Flight'].includes(row.status?.abbrev) &&
@@ -1217,6 +1286,15 @@ function renderLaunches(payload) {
       description: row.mission?.description, link: feedLink(row.url),
       webcast: (Array.isArray(row.vid_urls) ? row.vid_urls : []).map(video => feedLink(video?.url)).find(Boolean)
     }));
+  const lead = !payload.stale && launches.find(launch=>launch.status==='Go' &&
+    ['Second','Minute','Hour'].includes(launch.precision) &&
+    launch.net>Date.now() && launch.net<=Date.now()+3*86400000);
+  if(lead)featuredCandidates.launch = {
+    kind:'launch',kicker:'Next launch · Go for launch',title:lead.name,
+    detail:[spaceData.eventDate(lead.net,lead.precision),lead.site].filter(Boolean).join(' · '),
+    href:'/launches/',link:'See launch schedule →',credit:'Launch Library 2 · Schedule can change',until:lead.net,
+  };
+  renderFeaturedBriefing();
   countdowns = [];
   list.replaceChildren(...launches.slice(0,1).map(launch => {
     const button = feedElement('button','launch-item','');
@@ -1319,6 +1397,15 @@ async function fetchNews() {
 pollFeed(fetchNews, 300000);
 
 spaceData.watch('events', 30, payload => {
+  const lead = !payload?.stale && payload?.data.find(event=>['Second','Minute','Hour','Day'].includes(event.precision) &&
+    Date.parse(event.date)>Date.now() && Date.parse(event.date)<=Date.now()+7*86400000);
+  featuredCandidates.event = lead ? {
+    kind:'event',kicker:'Upcoming mission milestone',title:lead.name,
+    detail:[spaceData.eventDate(lead.date,lead.precision),lead.type].filter(Boolean).join(' · '),
+    href:feedLink(lead.url) || '/missions/#watchlist',link:'See event details →',
+    credit:'Launch Library 2 · Published schedule',until:Date.parse(lead.date),
+  } : null;
+  renderFeaturedBriefing();
   const container = document.getElementById('iss-schedule');
   spaceData.status(document.getElementById('iss-schedule-updated'), payload);
   const events = (payload?.data ?? [])

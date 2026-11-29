@@ -8,6 +8,7 @@ const NAV_QUICK_LINKS = [
 const NAV_GROUPS = [
   { label: 'Launches & Rockets', pages: [
     {id:'launches',    label:'Launches',     href:'/launches/'},
+    {id:'launch-replay',label:'Launch Replay',href:'/launch-replay/'},
     {id:'rockets',     label:'Rockets',      href:'/rockets/'},
   ] },
   { label: 'Missions & Programs', pages: [
@@ -17,17 +18,21 @@ const NAV_GROUPS = [
   ] },
   { label: 'Crew & Orbit', pages: [
     {id:'astronauts',  label:'Astronauts',   href:'/astronauts/'},
+    {id:'space-stations',label:'Space Stations',href:'/space-stations/'},
     {id:'satellites',  label:'Satellites',   href:'/satellites/'},
     {id:'reentry',     label:'Reentry',      href:'/reentry/'},
   ] },
   { label: 'Skywatching', pages: [
     {id:'sky',         label:'Night Sky',    href:'/sky/'},
+    {id:'observing-calendar',label:'Observing Calendar',href:'/observing-calendar/'},
     {id:'aurora',      label:'Aurora',       href:'/aurora/'},
     {id:'eclipses',    label:'Eclipses',     href:'/eclipses/'},
+    {id:'moon-planner',label:'Moon Planner',href:'/moon-planner/'},
   ] },
   { label: 'Solar System', pages: [
     {id:'solar-system',label:'3D Solar System',href:'/solar-system/'},
     {id:'planets',     label:'Planets',      href:'/planets/'},
+    {id:'near-earth-objects',label:'Near-Earth Objects',href:'/near-earth-objects/'},
     {id:'comets',      label:'Comets',       href:'/comets/'},
     {id:'mars',        label:'Mars Weather', href:'/mars/'},
   ] },
@@ -482,7 +487,7 @@ function injectNav() {
       document.getElementById('nav-loc-btn').textContent = '📍 ' + (window.SITE_LOC.name || 'Saved location');
       if (window.onLocationReady) setTimeout(() => window.onLocationReady(window.SITE_LOC), 0);
     } catch(e) { localStorage.removeItem('mc_location'); }
-  } else {
+  } else if (page !== 'dashboard') {
     setTimeout(openLocOverlay, 600);
   }
 }

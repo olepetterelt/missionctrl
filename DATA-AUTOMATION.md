@@ -44,6 +44,18 @@ Successful payloads are cached at the Cloudflare edge for up to seven days, with
 | Planets, eclipse viewing guides, Agencies, Astronauts, Rockets, Starship, Artemis, Missions, History, Timeline | Physical descriptions, biographies, specifications, historical narratives, budgets, and selected mission records remain editorial reference content. Where a new feed exists it updates a distinct live panel. |
 | 404 and site assets | No changing observational data. The navigation is shared. |
 
+## Explorer pages
+
+| Page | Source and refresh |
+| --- | --- |
+| Observing Calendar | N2YO ISS passes on load and location change, reused for 30 minutes in the same tab. Local planet pairings are calculated for seven days. NASA eclipse catalogs and IMO annual PDFs are checked daily. Recurring meteor peaks are approximate. |
+| Space Stations | Launch Library 2 crew, station details, active docking records and published events. The browser checks every 30 minutes against the hourly snapshot. A station's published count can exceed the named docking list. |
+| Launch Replay | Launch Library 2 recent launch snapshots checked every three hours. Detailed records contribute video links when available. |
+| Near-Earth Objects | JPL close-approach snapshot checked every 30 minutes. Lists nominal miss distance, timing uncertainty where provided, and TDB catalog times. |
+| Moon Planner | Local geometric Moon calculations on location change and once a minute while visible. The seven-day table uses UTC dates and approximate phases. |
+
+The existing hourly Launch Library job publishes the added station fields and detailed launch-history links. Run it once after the release to populate the new data promptly. No additional credentials are required.
+
 ## Coverage and verification limits
 
 - Crew flags and station assignments can lag a landing or transfer. Unannounced station activities and entries outside the event window cannot be inferred.

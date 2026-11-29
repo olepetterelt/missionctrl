@@ -30,8 +30,15 @@ function launches(search = '', period = 'upcoming') {
   return {
     ttl: search || period === 'previous' ? 3 * hour : hour, source: 'Launch Library 2', url: 'https://thespacedevs.com/llapi',
     async load(ttl) {
-      const data = await read(library + 'launches/' + period + '/?limit=20&mode=normal' +
-        (search ? '&search=' + encodeURIComponent(search) : ''), ttl);
+      const query = library + 'launches/' + period + '/?limit=20&mode=';
+      const suffix = search ? '&search=' + encodeURIComponent(search) : '';
+      let data;
+      try {
+        data = await read(query + (period === 'previous' ? 'detailed' : 'normal') + suffix, ttl);
+      } catch (error) {
+        if (period !== 'previous' || error.retryIn) throw error;
+        data = await read(query + 'normal' + suffix, ttl);
+      }
       return results(data).filter(row => row.name && Number.isFinite(Date.parse(row.net))).map(row => ({
         id: row.id, name: row.name, net: row.net, net_precision: row.net_precision, status: row.status,
         window_start: row.window_start, window_end: row.window_end, url: row.url,
@@ -143,6 +150,32 @@ const feeds = {
         }])).values()];
     },
   },
+  stationStatus: {
+    ttl: 3 * hour, source: 'Launch Library 2', url: 'https://thespacedevs.com/llapi',
+    async load(ttl) {
+      const records = [];
+      for (const id of [4, 18]) {
+        const station = await read(library + 'space_stations/' + id + '/?mode=detailed', ttl);
+        if (station.id !== id || !station.name || !Number.isInteger(station.docked_vehicles)) {
+          throw new Error('Incomplete station record');
+        }
+        records.push({ id, name: station.name, docked: station.docked_vehicles, url: station.url,
+          expeditions: station.active_expeditions?.map(expedition => expedition.name).filter(Boolean) ?? [] });
+      }
+      try {
+        const dockings = results(await read(library + 'docking_events/?docked=true&limit=20&mode=normal', ttl));
+        for (const station of records) {
+          station.vehicles = dockings.filter(row => (row.space_station_target?.id ?? row.docking_location?.spacestation?.id) === station.id &&
+            !row.departure && row.flight_vehicle_chaser?.spacecraft?.name).map(row => ({
+              name: row.flight_vehicle_chaser.spacecraft.name,
+              mission: row.flight_vehicle_chaser.launch?.name,
+              port: row.docking_location?.name, url: row.url,
+            }));
+        }
+      } catch {}
+      return records;
+    },
+  },
   events: {
     ttl: 3 * hour, source: 'Launch Library 2', url: 'https://thespacedevs.com/llapi',
     async load(ttl) {
@@ -231,7 +264,7 @@ const feeds = {
 
 };
 
-export const launchLibraryFeeds = ['crew', 'events', 'launches', 'launchHistory', 'starship', 'artemis', 'reentry'];
+export const launchLibraryFeeds = ['crew', 'events', 'launches', 'launchHistory', 'starship', 'artemis', 'reentry', 'stationStatus'];
 export async function collectLaunchLibraryFeed(name) {
   if (!launchLibraryFeeds.includes(name)) throw new Error('Unknown Launch Library feed');
   const feed = feeds[name];

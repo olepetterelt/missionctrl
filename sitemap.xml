@@ -23,4 +23,9 @@
   <url><loc>https://missionctrl.no/quiz/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://missionctrl.no/history/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://missionctrl.no/news/</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://missionctrl.no/observing-calendar/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://missionctrl.no/space-stations/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://missionctrl.no/launch-replay/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://missionctrl.no/near-earth-objects/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://missionctrl.no/moon-planner/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>

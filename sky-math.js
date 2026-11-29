@@ -126,5 +126,33 @@ function crossings(body, start, latitude, longitude, altitude = 0) {
   return { rise, set };
 }
 
-window.skyMath = { jde, siderealTime, sunPos, moonPos, planetRaDec, altAz, crossings, heliocentric, cometRaDec };
+function nextPlanetPair(now, latitude, longitude) {
+  const planets = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
+  let closest;
+  for (let time = now; time <= now + 86400000; time += 30 * 60000) {
+    const jd = jde(new Date(time));
+    const lst = siderealTime(jd, longitude);
+    const sun = sunPos(jd);
+    if (altAz(sun.ra, sun.dec, lst, latitude * DEG).alt >= -6 * DEG) continue;
+    const visible = planets.flatMap(name => {
+      const {ra, dec} = planetRaDec(jd, name);
+      const look = altAz(ra, dec, lst, latitude * DEG);
+      return look.alt >= 10 * DEG ? [{ name, ra, dec, ...look }] : [];
+    });
+    for (let i = 0; i < visible.length; i++) {
+      const a = visible[i];
+      for (const b of visible.slice(i + 1)) {
+        const dot = Math.sin(a.dec) * Math.sin(b.dec) +
+          Math.cos(a.dec) * Math.cos(b.dec) * Math.cos(a.ra - b.ra);
+        const separation = Math.acos(Math.max(-1, Math.min(1, dot))) / DEG;
+        if (separation <= 5 && (!closest || separation < closest.separation)) {
+          closest = { a: a.name, b: b.name, alt: a.alt / DEG, az: a.az / DEG, separation, time };
+        }
+      }
+    }
+  }
+  return closest;
+}
+
+window.skyMath = { jde, siderealTime, sunPos, moonPos, planetRaDec, altAz, crossings, heliocentric, cometRaDec, nextPlanetPair };
 })();

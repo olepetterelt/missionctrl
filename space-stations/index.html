@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See who’s aboard the ISS and Tiangong, which spacecraft are reported docked, and what’s scheduled next.">
+  <link rel="canonical" href="https://missionctrl.no/space-stations/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <title>Space Stations — MissionCtrl.no</title>
+  <script src="/_shared.js?v=20261129-dashboard-feature"></script>
+  <script defer src="/feed-content.js"></script>
+  <script defer src="/space-data.js"></script>
+  <script defer src="/sky-math.js"></script>
+  <script defer src="/explorer-pages.js"></script>
+</head>
+<body data-page="space-stations">
+  <main class="explorer-page">
+    <header class="explorer-header">
+      <h1>Space Stations</h1>
+      <p>See who’s aboard the ISS and Tiangong, which spacecraft are reported docked, and what’s scheduled next.</p>
+      
+    </header>
+    <div class="explorer-grid">
+      <section class="explorer-card">
+        <h2>International Space Station</h2>
+        <p id="iss-source" class="explorer-source">Checking station data…</p>
+        <ul id="iss-entries" class="explorer-entries"></ul>
+      </section>
+      <section class="explorer-card">
+        <h2>Tiangong</h2>
+        <p id="tiangong-source" class="explorer-source">Checking station data…</p>
+        <ul id="tiangong-entries" class="explorer-entries"></ul>
+      </section>
+    </div>
+    <p class="explorer-help">Crew transfers and dockings can take time to appear in the source. Upcoming events are scheduled dates and can change.</p>
+  </main>
+</body>
+</html>

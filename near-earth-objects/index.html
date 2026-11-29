@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow predicted close approaches to Earth over the next seven days.">
+  <link rel="canonical" href="https://missionctrl.no/near-earth-objects/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <title>Near-Earth Objects — MissionCtrl.no</title>
+  <script src="/_shared.js?v=20261129-dashboard-feature"></script>
+  <script defer src="/feed-content.js"></script>
+  <script defer src="/space-data.js"></script>
+  <script defer src="/sky-math.js"></script>
+  <script defer src="/explorer-pages.js"></script>
+</head>
+<body data-page="near-earth-objects">
+  <main class="explorer-page">
+    <header class="explorer-header">
+      <h1>Near-Earth Objects</h1>
+      <p>Follow predicted close approaches to Earth over the next seven days.</p>
+      
+    </header>
+    <div>
+      <section class="explorer-card">
+        <h2>Upcoming close approaches</h2>
+        <p id="neos-source" class="explorer-source">Loading the latest JPL orbit solutions…</p>
+        <ul id="neos-entries" class="explorer-entries"></ul>
+      </section>
+    </div>
+    <p class="explorer-help">A close approach is not an impact prediction. Distance is the nominal center-to-center estimate. The catalog covers passes within 0.05 AU and lists timing uncertainty when available.</p>
+  </main>
+</body>
+</html>
