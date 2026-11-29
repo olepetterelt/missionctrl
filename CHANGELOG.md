@@ -2,6 +2,10 @@
 
 ## 2026-11-29
 
+### Cloudflare Pages snapshot compatibility
+
+- Read the bundled small-body seed through the Pages asset binding to avoid JSON import syntax in the Functions build. The scheduled data branch remains the source of refreshed snapshots.
+
 ### Automated observations and spaceflight data
 
 - Added keyless crew and station feeds, shared launch schedules, measured Curiosity weather, comet and asteroid data, satellite elements and pass predictions, exoplanet statistics, eclipse catalogs, meteor calendars, NOAA alerts, official agency RSS, and NASA photo records.
