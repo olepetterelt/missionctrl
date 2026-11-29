@@ -86,13 +86,15 @@ canvas{display:block;}
 #sky-canvas{width:100%;height:clamp(410px,38vw,510px);cursor:crosshair;}
 .sky-panel-details{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(14px,2vw,26px);border-left:1px solid var(--border);background:var(--bg2);}
 .sky-panel-details h3{font-size:16px;font-weight:600;margin-bottom:9px;}
-.sky-target-list{list-style:none;min-height:200px;margin:0;padding:0;}
+.sky-reference{margin:0 0 10px;color:var(--muted2);line-height:1.5;}
+.sky-target-list{list-style:none;margin:0;padding:0;}
 .sky-target-list li+li{border-top:1px solid var(--border);}
 .sky-target-list .sky-empty{padding:14px 0;color:var(--muted2);}
 .sky-target{width:100%;display:flex;align-items:center;gap:8px;padding:9px 6px;color:var(--text);background:transparent;border:0;border-radius:5px;cursor:pointer;text-align:left;font:inherit;}
 .sky-target:hover,.sky-target:focus-visible{background:var(--bg3);}
+.sky-target-copy{display:grid;gap:3px;min-width:0;}
 .sky-target-name{font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere;}
-.sky-target-position{margin-left:auto;color:var(--muted2);white-space:nowrap;font:11px var(--mono);}
+.sky-target-position{color:var(--muted2);font-size:12px;line-height:1.4;}
 .sky-legend{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:12px;}
 .sl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);}
 .sl-dot{width:7px;height:7px;border-radius:50%;flex:none;}
@@ -101,7 +103,6 @@ canvas{display:block;}
   .sky-layout{grid-template-columns:minmax(0,1fr);}
   #sky-canvas{height:clamp(265px,92vw,450px);}
   .sky-panel-details{border-left:0;border-top:1px solid var(--border);}
-  .sky-target-list{min-height:0;}
 }
 
 /* sky modal */
@@ -345,7 +346,8 @@ canvas{display:block;}
       <div class="sky-tt" id="sky-tt"></div>
     </div>
     <div class="sky-panel-details">
-      <h3>Above the horizon</h3>
+      <h3>Where to look</h3>
+      <p class="sky-reference" id="sky-reference"></p>
       <ul class="sky-target-list" id="sky-targets"></ul>
       <div class="sky-legend" aria-label="Sky map legend">
         <span class="sl-item"><span class="sl-dot" style="background:#ddeeff"></span>Stars</span>
@@ -776,6 +778,7 @@ const PLANET_INFO={
 };
 
 const SKY_DIRECTIONS = ['N','NE','E','SE','S','SW','W','NW'];
+const SKY_BEARINGS = ['north','northeast','east','southeast','south','southwest','west','northwest'];
 let skyObjects=[];
 function drawSky(){
   const canvas=document.getElementById('sky-canvas');
@@ -878,7 +881,9 @@ function drawSky(){
     mgrd.addColorStop(0,'#f0f4ff');mgrd.addColorStop(0.6,'#a4b8e17a');mgrd.addColorStop(1,'#a4b8e100');
     ctx.fillStyle=mgrd;ctx.beginPath();ctx.arc(mp.x,mp.y,12,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#d7e4ff';ctx.beginPath();ctx.arc(mp.x,mp.y,6,0,Math.PI*2);ctx.fill();
-    label('Moon',mp,'#d7e4ff',11);
+    ctx.strokeStyle='#d7e4ff';ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(mp.x,mp.y,10,0,Math.PI*2);ctx.stroke();
+    label('Moon',mp,'#d7e4ff',14);
     skyObjects.push({name:'Moon',x:mp.x,y:mp.y,r:14,type:'Natural satellite',color:'#d7e4ff',altDeg:mAlt/DEG,azDeg:mAz/DEG,
       extra:`Phase: ${phaseName}. Distance ~384,400 km. Orbital period 27.3 days. Tidally locked.`});
   }
@@ -902,10 +907,32 @@ function drawSky(){
   renderSkyTargets();
 }
 
+function skyBearing(azimuth){
+  return SKY_BEARINGS[Math.round(azimuth/45)%8];
+}
+
+function skyTargetDirections(target,moon){
+  if(!moon)return 'Face '+skyBearing(target.azDeg)+' · look '+Math.round(target.altDeg)+'° up';
+
+  const turn=Math.round((target.azDeg-moon.azDeg+540)%360-180);
+  const elevation=Math.round(target.altDeg-moon.altDeg);
+  const horizontal=Math.abs(turn)===180?'Turn around':turn===0?'Keep facing the same way'
+    : 'Turn '+Math.abs(turn)+'° '+(turn<0?'left':'right');
+  const vertical=elevation===0?'look at the same height'
+    : 'look '+Math.abs(elevation)+'° '+(elevation<0?'lower':'higher');
+  return horizontal+' · '+vertical;
+}
+
 function renderSkyTargets(){
   const list=document.getElementById('sky-targets');
   if(list.contains(document.activeElement))return;
-  const targets=[...skyObjects]
+  const moon=skyObjects.find(object=>object.name==='Moon');
+  const reference=document.getElementById('sky-reference');
+  reference.textContent=moon
+    ? 'Start by facing the Moon, '+Math.round(moon.altDeg)+'° above the '+skyBearing(moon.azDeg)+' horizon.'
+    : 'The Moon is below the horizon. Use these compass directions for now.';
+  const targets=skyObjects
+    .filter(object=>object.name!=='Moon'&&object.name!=='Sun')
     .sort((a,b)=>(a.mag??-2)-(b.mag??-2)||b.altDeg-a.altDeg)
     .slice(0,5);
   const items=targets.map(object=>{
@@ -914,14 +941,17 @@ function renderSkyTargets(){
     button.type='button';
     const dot=feedElement('span','sl-dot','');
     dot.style.backgroundColor=object.color;
-    const direction=SKY_DIRECTIONS[Math.round(object.azDeg/45)%8];
-    const position=feedElement('span','sky-target-position',Math.round(object.altDeg)+'° · '+direction);
-    button.append(dot,feedElement('span','sky-target-name',object.name),position);
+    const copy=feedElement('span','sky-target-copy','');
+    copy.append(
+      feedElement('span','sky-target-name',object.name),
+      feedElement('span','sky-target-position',skyTargetDirections(object,moon))
+    );
+    button.append(dot,copy);
     button.addEventListener('click',()=>openSkyModal(skyObjects.find(target=>target.name===object.name)??object));
     row.append(button);
     return row;
   });
-  list.replaceChildren(...(items.length?items:[feedElement('li','sky-empty','No charted objects are above the horizon.')]));
+  list.replaceChildren(...(items.length?items:[feedElement('li','sky-empty','No other charted objects are above the horizon.')]));
 }
 drawSky();setInterval(drawSky,5000);
 
