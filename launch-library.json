@@ -1,0 +1,2277 @@
+{
+  "crew": {
+    "data": [
+      {
+        "name": "Jessica Watkins",
+        "agency": "NASA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/582/",
+        "station": "International Space Station",
+        "expedition": "Expedition 75",
+        "role": "Flight Engineer"
+      },
+      {
+        "name": "Joshua Kutryk",
+        "agency": "CSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/642/",
+        "station": "International Space Station",
+        "expedition": "Expedition 75",
+        "role": "Flight Engineer"
+      },
+      {
+        "name": "Anna Kikina",
+        "agency": "RFSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/649/",
+        "station": "International Space Station",
+        "expedition": "Expedition 75",
+        "role": "Flight Engineer"
+      },
+      {
+        "name": "Pyotr Dubrov",
+        "agency": "RFSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/650/",
+        "station": "International Space Station",
+        "expedition": "Expedition 75",
+        "role": "Commander"
+      },
+      {
+        "name": "Tang Hongbo",
+        "agency": "CNSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/684/",
+        "station": "Tiangong space station",
+        "expedition": "Shenzhou 24",
+        "role": "Commander"
+      },
+      {
+        "name": "Luke Delaney",
+        "agency": "NASA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/710/",
+        "station": "International Space Station",
+        "expedition": "Expedition 75",
+        "role": "Flight Engineer"
+      },
+      {
+        "name": "Anil Menon",
+        "agency": "NASA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/713/",
+        "station": "International Space Station",
+        "expedition": "Expedition 75",
+        "role": "Flight Engineer"
+      },
+      {
+        "name": "Zhu Yangzhu",
+        "agency": "CNSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/764/",
+        "station": "Tiangong space station",
+        "expedition": "Shenzhou 23",
+        "role": "Commander"
+      },
+      {
+        "name": "Sergey Teteryatnikov",
+        "agency": "RFSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/915/",
+        "station": "International Space Station",
+        "expedition": "Expedition 75",
+        "role": "Flight Engineer"
+      },
+      {
+        "name": "Zhang Zhiyuan",
+        "agency": "CNSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/916/",
+        "station": "Tiangong space station",
+        "expedition": "Shenzhou 23",
+        "role": "Operator"
+      },
+      {
+        "name": "Lai Ka-ying",
+        "agency": "CNSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/917/",
+        "station": "Tiangong space station",
+        "expedition": "Shenzhou 23",
+        "role": "Operator"
+      },
+      {
+        "name": "Wu Yi",
+        "agency": "CNSA",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/925/",
+        "station": "Tiangong space station",
+        "expedition": "Shenzhou 24",
+        "role": "Operator"
+      },
+      {
+        "name": "Muhammad Zeeshan Ali",
+        "agency": "SUPARCO",
+        "url": "https://ll.thespacedevs.com/2.3.0/astronauts/926/",
+        "station": "Tiangong space station",
+        "expedition": "Shenzhou 24",
+        "role": "Operator"
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1795983993840
+  },
+  "events": {
+    "data": [
+      {
+        "name": "Shenzhou 23 Landing",
+        "type": "Spacecraft Landing",
+        "date": "2026-11-29T21:16:00Z",
+        "precision": "Hour",
+        "description": "The Shenzhou 23 Descent Capsule will land in the desert near Jiuquan Satellite Launch Center, China, bringing Zhang Zhiyuan, Lai Ka-ying and Muhammad Zeeshan Ali back to Earth as part of the eleventh mission to the Chinese Space Station.",
+        "stations": [
+          "Tiangong space station"
+        ],
+        "programs": [
+          "Shenzhou",
+          "Tiangong space station"
+        ],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/1579/"
+      },
+      {
+        "name": "NG-25 Cygnus Capture",
+        "type": "Spacecraft Capture",
+        "date": "2026-12-01T07:35:00Z",
+        "precision": "Minute",
+        "description": "NASA TV will livestream the rendezvous and capture of Northrop Grumman's NG-25 Cygnus cargo craft to the International Space Station.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "Commercial Resupply Services",
+          "International Space Station"
+        ],
+        "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-northrop-grumman-crs-25-launch-prelaunch/",
+        "webcast": "https://plus.nasa.gov/scheduled-video/nasas-northrop-grumman-commercial-resupply-services-25-rendezvous-and-capture/"
+      },
+      {
+        "name": "NASA Roman First Images Reveal",
+        "type": "Press Event",
+        "date": "2026-12-07T20:30:00Z",
+        "precision": "Minute",
+        "description": "NASA will release the first images from its Nancy Grace Roman Space Telescope during a live stream from the American Geophysical Union (AGU) Annual Meeting in San Francisco.\r\n\r\nThe images will showcase the unique scientific capabilities of Roman, which will soon capture deep, panoramic, never-before-seen views of the universe to explore the mysteries of dark energy, dark matter, and worlds outside our solar system.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/"
+      },
+      {
+        "name": "Solar Orbiter Venus Flyby",
+        "type": "Flyby",
+        "date": "2026-12-24T00:00:00Z",
+        "precision": "Day",
+        "description": "Solar Orbiter, a partnership between ESA and NASA, will perform a gravity assist maneuver with Venus on December 24, 2026. Throughout its mission it also makes repeated gravity assist flybys of Venus to get closer to the Sun, and to change its orbital inclination, boosting it out of the ecliptic plane, to get the best – and first – views of the Sun’s poles.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2020/01/Solar_Orbiter_journey_around_the_Sun"
+      },
+      {
+        "name": "Europa Clipper Earth Flyby",
+        "type": "Flyby",
+        "date": "2026-12-31T00:00:00Z",
+        "precision": "Month",
+        "description": "NASA’s Europa Clipper will fly by Earth for a second and final gravity assist on its way to Jupiter.",
+        "stations": [],
+        "programs": [],
+        "url": "https://europa.nasa.gov/mission/timeline/"
+      },
+      {
+        "name": "Boeing Starliner-1 Docking",
+        "type": "Docking",
+        "date": "2026-12-31T00:00:00Z",
+        "precision": "Year",
+        "description": "The Starliner-1 spacecraft will dock autonomously to the International Space Station, carrying four astronauts to the International Space Station.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "Commercial Crew Program",
+          "International Space Station"
+        ],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/365/"
+      },
+      {
+        "name": "Boeing Starliner-1 Landing",
+        "type": "Spacecraft Landing",
+        "date": "2026-12-31T00:00:00Z",
+        "precision": "Year",
+        "description": "Following its deorbit burn, the Boeing CST-100 Starliner will reenter the Earth's atmosphere and land at the White Sands Missile Range using its parachutes.",
+        "stations": [],
+        "programs": [
+          "Commercial Crew Program",
+          "International Space Station"
+        ],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/415/"
+      },
+      {
+        "name": "Boeing Starliner-1 Undocking",
+        "type": "Spacecraft Undocking",
+        "date": "2026-12-31T00:00:00Z",
+        "precision": "Year",
+        "description": "The Boeing CST-100 Starliner will undock from the International Space Station and conduct a deorbit burn as part of its first operational mission.\r\n\r\nFollowing the deorbit burn the capsule will renter the Earth's atmosphere and land at the 'White Sands Missile Range' using its parachutes.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "Commercial Crew Program",
+          "International Space Station"
+        ],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/414/"
+      },
+      {
+        "name": "SNC-1 Dream Chaser Berthing",
+        "type": "Spacecraft Berthing",
+        "date": "2026-12-31T00:00:00Z",
+        "precision": "Year",
+        "description": "NASA TV will livestream the rendezvous and capture of Sierra Nevada Corporation's Dream Chaser cargo craft to the International Space Station.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "Commercial Resupply Services",
+          "International Space Station"
+        ],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/362/"
+      },
+      {
+        "name": "SNC-1 Dream Chaser Release & Reentry",
+        "type": "Spacecraft Release",
+        "date": "2026-12-31T01:00:00Z",
+        "precision": "Year",
+        "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will be unberthed from the ISS before re-entering the Earth's atmosphere and landing at Kennedy Space Center.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "Commercial Resupply Services",
+          "International Space Station"
+        ],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/363/"
+      },
+      {
+        "name": "SNC-1 Dream Chaser Landing",
+        "type": "Spacecraft Landing",
+        "date": "2026-12-31T02:00:00Z",
+        "precision": "Year",
+        "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will land autonomously at the Launch and Landing Facility of Kennedy Space Center.",
+        "stations": [],
+        "programs": [
+          "Commercial Resupply Services",
+          "International Space Station"
+        ],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/364/"
+      },
+      {
+        "name": "Lucy Trojan Asteroid (3548) Eurybates & Queta Flyby",
+        "type": "Flyby",
+        "date": "2027-08-12T00:00:00Z",
+        "precision": "Day",
+        "description": "Flyby of the Trojan asteroid (3548) Eurybates and its satellite Queta by NASA's Lucy mission.",
+        "stations": [],
+        "programs": [],
+        "url": "https://lucy.swri.edu/timeline.html"
+      },
+      {
+        "name": "Lucy Trojan Asteroid (15094) Polymele Flyby",
+        "type": "Flyby",
+        "date": "2027-09-15T00:00:00Z",
+        "precision": "Day",
+        "description": "Flyby of the Trojan asteroid (15094) Polymele by NASA's Lucy mission.",
+        "stations": [],
+        "programs": [],
+        "url": "https://lucy.swri.edu/timeline.html"
+      },
+      {
+        "name": "Hayabusa2 Earth Flyby",
+        "type": "Flyby",
+        "date": "2027-12-31T00:00:00Z",
+        "precision": "Month",
+        "description": "As part of its mission extension, JAXA's Hayabusa2 spacecraft will fly by Earth on its way to asteroid 1998 KY26.",
+        "stations": [],
+        "programs": [],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/1284/"
+      },
+      {
+        "name": "Solar Orbiter Venus Flyby",
+        "type": "Flyby",
+        "date": "2028-03-18T00:00:00Z",
+        "precision": "Day",
+        "description": "Solar Orbiter, a partnership between ESA and NASA, will perform a gravity assist maneuver with Venus on March 17, 2028. Throughout its mission it also makes repeated gravity assist flybys of Venus to get closer to the Sun, and to change its orbital inclination, boosting it out of the ecliptic plane, to get the best – and first – views of the Sun’s poles.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2020/01/Solar_Orbiter_journey_around_the_Sun"
+      },
+      {
+        "name": "Lucy Trojan Asteroid (11351) Leucus Flyby",
+        "type": "Flyby",
+        "date": "2028-04-18T00:00:00Z",
+        "precision": "Day",
+        "description": "Flyby of the Trojan asteroid (11351) Leucus by NASA's Lucy mission.",
+        "stations": [],
+        "programs": [],
+        "url": "https://lucy.swri.edu/timeline.html"
+      },
+      {
+        "name": "Hayabusa2 Earth Flyby",
+        "type": "Flyby",
+        "date": "2028-06-30T00:00:00Z",
+        "precision": "Month",
+        "description": "As part of its mission extension, JAXA's Hayabusa2 spacecraft will fly by Earth on its way to asteroid 1998 KY26.",
+        "stations": [],
+        "programs": [],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/1285/"
+      },
+      {
+        "name": "Lucy Trojan Asteroid (21900) Orus Flyby",
+        "type": "Flyby",
+        "date": "2028-11-11T00:00:00Z",
+        "precision": "Day",
+        "description": "Flyby of the Trojan asteroid (21900) Orus by NASA's Lucy mission.",
+        "stations": [],
+        "programs": [],
+        "url": "https://lucy.swri.edu/timeline.html"
+      },
+      {
+        "name": "Juice Earth Flyby",
+        "type": "Flyby",
+        "date": "2029-01-31T00:00:00Z",
+        "precision": "Month",
+        "description": "Fourth flyby of ESA's Jupiter Icy Moons Explorer (Juice) mission on its way to the Jovian system.",
+        "stations": [],
+        "programs": [],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/1018/"
+      },
+      {
+        "name": "Solar Orbiter Venus Flyby",
+        "type": "Flyby",
+        "date": "2029-06-10T00:00:00Z",
+        "precision": "Day",
+        "description": "Solar Orbiter, a partnership between ESA and NASA, will perform a gravity assist maneuver with Venus on June 10, 2029. Throughout its mission it also makes repeated gravity assist flybys of Venus to get closer to the Sun, and to change its orbital inclination, boosting it out of the ecliptic plane, to get the best – and first – views of the Sun’s poles.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2020/01/Solar_Orbiter_journey_around_the_Sun"
+      },
+      {
+        "name": "Solar Orbiter Venus Flyby",
+        "type": "Flyby",
+        "date": "2030-09-03T00:00:00Z",
+        "precision": "Day",
+        "description": "Solar Orbiter, a partnership between ESA and NASA, will perform a gravity assist maneuver with Venus on September 2, 2030. Throughout its mission it also makes repeated gravity assist flybys of Venus to get closer to the Sun, and to change its orbital inclination, boosting it out of the ecliptic plane, to get the best – and first – views of the Sun’s poles.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2020/01/Solar_Orbiter_journey_around_the_Sun"
+      },
+      {
+        "name": "Lucy Earth Flyby",
+        "type": "Flyby",
+        "date": "2030-12-25T00:00:00Z",
+        "precision": "Day",
+        "description": "Third and final Earth flyby of NASA's Lucy mission to the Trojan asteroids.",
+        "stations": [],
+        "programs": [],
+        "url": "https://lucy.swri.edu/timeline.html"
+      },
+      {
+        "name": "Hayabusa2 Asteroid 1998 KY26 Rendezvous",
+        "type": "Spacecraft Event",
+        "date": "2031-07-31T00:00:00Z",
+        "precision": "Month",
+        "description": "As part of its mission extension, JAXA's Hayabusa2 spacecraft will rendezvous with asteroid 1998 KY26.",
+        "stations": [],
+        "programs": [],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/1286/"
+      },
+      {
+        "name": "Juice Jupiter Orbit Insertion",
+        "type": "Orbital Insertion",
+        "date": "2031-07-31T00:00:00Z",
+        "precision": "Month",
+        "description": "Orbital insertion of ESA's Jupiter Icy Moons Explorer (Juice) mission around Jupiter, using a Ganymede gravity assist flyby to reduce its velocity, followed by two engine burns.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2022/12/Juice_mission_milestones"
+      },
+      {
+        "name": "Lucy Trojan Asteroids (617) Patroclus & Menoetius Flyby",
+        "type": "Flyby",
+        "date": "2033-03-03T00:00:00Z",
+        "precision": "Day",
+        "description": "Flyby of the Trojan binary asteroid pair (617) Patroclus and Menoetius by NASA's Lucy mission.",
+        "stations": [],
+        "programs": [],
+        "url": "https://lucy.swri.edu/timeline.html"
+      },
+      {
+        "name": "Juice Ganymede Orbit Insertion",
+        "type": "Orbital Insertion",
+        "date": "2034-12-31T00:00:00Z",
+        "precision": "Month",
+        "description": "Orbital insertion of ESA's Jupiter Icy Moons Explorer (Juice) mission around Ganymede.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2022/12/Juice_mission_milestones"
+      },
+      {
+        "name": "Juice Ganymede Impact",
+        "type": "Spacecraft Event",
+        "date": "2035-12-31T00:00:00Z",
+        "precision": "Year",
+        "description": "After running out of propellant to maintain its trajectory, ESA's Jupiter Icy Moons Explorer (Juice) spacecraft will impact Ganymede due to orbital perturbations.",
+        "stations": [],
+        "programs": [],
+        "url": "https://www.esa.int/ESA_Multimedia/Videos/2022/03/Juice_s_journey_and_Jupiter_system_tour"
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1795983993913
+  },
+  "launches": {
+    "data": [
+      {
+        "id": "13270554-4bdb-42ae-916f-1bb54492204f",
+        "name": "Long March 6C | 4 satellites",
+        "net": "2026-11-29T03:53:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-29T03:46:00Z",
+        "window_end": "2026-11-29T04:15:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/13270554-4bdb-42ae-916f-1bb54492204f/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 6C"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "4 satellites",
+          "description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
+        "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+        "net": "2026-11-29T15:47:23Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 9,
+          "name": "Payload Deployed",
+          "abbrev": "Deployed",
+          "description": "Deployment of the payload(s) has been confirmed."
+        },
+        "window_start": "2026-11-29T15:47:23Z",
+        "window_end": "2026-11-29T15:47:23Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d74afbc7-0de5-491c-be05-4e9c31f736ac/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+          "description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
+        "name": "Falcon 9 Block 5 | USSF-380",
+        "net": "2026-11-30T04:22:05Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-11-30T02:26:00Z",
+        "window_end": "2026-11-30T06:26:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "USSF-380",
+          "description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "8b46d360-6b3b-423f-9036-d5568e485624",
+        "name": "Kinetica 1 | Unknown Payload",
+        "net": "2026-12-01T01:45:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-01T01:38:00Z",
+        "window_end": "2026-12-01T02:03:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8b46d360-6b3b-423f-9036-d5568e485624/",
+        "launch_service_provider": {
+          "name": "CAS Space"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Kinetica 1"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Haiyang Oriental Spaceport"
+          }
+        },
+        "mission": {
+          "name": "Unknown Payload",
+          "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
+        "name": "Kuaizhou 11 | Unknown Payload",
+        "net": "2026-12-02T11:55:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-02T11:48:00Z",
+        "window_end": "2026-12-02T12:33:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
+        "launch_service_provider": {
+          "name": "ExPace"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Kuaizhou 11"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Unknown Payload",
+          "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
+        "name": "Falcon 9 Block 5 | NROL-132",
+        "net": "2026-12-02T20:30:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-02T20:30:00Z",
+        "window_end": "2026-12-03T00:30:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "NROL-132",
+          "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
+        "name": "Falcon 9 Block 5 | CHORUS",
+        "net": "2026-12-04T12:55:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-04T12:55:00Z",
+        "window_end": "2026-12-04T13:24:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "CHORUS",
+          "description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
+        "name": "Long March 12 | SatNet LEO Group TBD?",
+        "net": "2026-12-10T07:00:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-10T07:00:00Z",
+        "window_end": "2026-12-10T10:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 12"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Wenchang Space Launch Site, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "SatNet LEO Group TBD?",
+          "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+        "name": "Ariane 62 | Metop-SG B1",
+        "net": "2026-12-18T00:36:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-18T00:36:00Z",
+        "window_end": "2026-12-18T00:36:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
+        "launch_service_provider": {
+          "name": "Arianespace"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Ariane 62"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Guiana Space Centre, French Guiana"
+          }
+        },
+        "mission": {
+          "name": "Metop-SG B1",
+          "description": "Second of EUMETSAT's second generation of Metop weather satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+        "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Amazon Leo (LF-04)",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "e61d353c-db55-4a57-8184-0fab187231e6",
+        "name": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/e61d353c-db55-4a57-8184-0fab187231e6/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Globalstar 2-R Mission 2 (x 9)",
+          "description": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
+        "name": "Falcon 9 Block 5 | NROL-195",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "NROL-195",
+          "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
+        "name": "Falcon 9 Block 5 | OneWeb 21",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "OneWeb 21",
+          "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "71df1dd0-d658-4762-b0bc-0fca6886aea7",
+        "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer D",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/71df1dd0-d658-4762-b0bc-0fca6886aea7/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "SDA Tranche 2 Transport Layer D",
+          "description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "71ed4649-8d71-42e8-8548-d42ffa2c5a6e",
+        "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer E",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/71ed4649-8d71-42e8-8548-d42ffa2c5a6e/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "SDA Tranche 2 Transport Layer E",
+          "description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+        "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 15-21",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+        "name": "Vega-C | IRIDE 1",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
+        "launch_service_provider": {
+          "name": "Avio S.p.A"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Vega-C"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Guiana Space Centre, French Guiana"
+          }
+        },
+        "mission": {
+          "name": "IRIDE 1",
+          "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "548df42c-ae26-4cc9-921a-f0042941911a",
+        "name": "Electron | BlackSky Gen-3 6",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 11,
+          "name": "Quarter 4",
+          "abbrev": "Q4",
+          "description": "The T-0 is expected in the fourth quarter of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "BlackSky Gen-3 6",
+          "description": "BlackSky Gen-3 Earth-imaging satellites"
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
+        "name": "Electron | BlackSky Gen-3 7",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 11,
+          "name": "Quarter 4",
+          "abbrev": "Q4",
+          "description": "The T-0 is expected in the fourth quarter of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "BlackSky Gen-3 7",
+          "description": "BlackSky Gen-3 Earth-imaging satellites"
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
+        "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer A",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 11,
+          "name": "Quarter 4",
+          "abbrev": "Q4",
+          "description": "The T-0 is expected in the fourth quarter of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/2d0472b9-463d-49c8-afb1-7925e49a3368/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "SDA Tranche 1 Tracking Layer A",
+          "description": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
+        },
+        "vid_urls": []
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1795983994547
+  },
+  "launchHistory": {
+    "data": [
+      {
+        "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
+        "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+        "net": "2026-11-29T15:47:23Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 9,
+          "name": "Payload Deployed",
+          "abbrev": "Deployed",
+          "description": "Deployment of the payload(s) has been confirmed."
+        },
+        "window_start": "2026-11-29T15:47:23Z",
+        "window_end": "2026-11-29T15:47:23Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d74afbc7-0de5-491c-be05-4e9c31f736ac/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+          "description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "13270554-4bdb-42ae-916f-1bb54492204f",
+        "name": "Long March 6C | 4 satellites",
+        "net": "2026-11-29T03:53:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-29T03:46:00Z",
+        "window_end": "2026-11-29T04:15:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/13270554-4bdb-42ae-916f-1bb54492204f/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 6C"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "4 satellites",
+          "description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "a6421db3-7c8a-4cf7-a659-cec195140f7f",
+        "name": "Long March 6A | Yaogan 50-04",
+        "net": "2026-11-27T13:05:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-27T12:53:00Z",
+        "window_end": "2026-11-27T13:15:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a6421db3-7c8a-4cf7-a659-cec195140f7f/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 6A"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Yaogan 50-04",
+          "description": "The Yaogan 50-04 is a Chinese military “remote sensing” satellite of unknown purposes."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "2093e4fc-ac8c-4296-a1b5-deececee6a72",
+        "name": "Electron | Night Owls Never Sleep (StriX Launch 14)",
+        "net": "2026-11-27T00:15:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-27T00:00:00Z",
+        "window_end": "2026-11-27T01:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/2093e4fc-ac8c-4296-a1b5-deececee6a72/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "Night Owls Never Sleep (StriX Launch 14)",
+          "description": "Synthetic aperture radar satellite for Japanese Earth imaging company Synspective."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4",
+        "name": "Long March 2D | Yaogan 49 Group 01",
+        "net": "2026-11-26T09:38:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-26T09:30:00Z",
+        "window_end": "2026-11-26T09:52:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 2D"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Xichang Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Yaogan 49 Group 01",
+          "description": "Chinese reconnaissance satellites of unknown functions."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "c9605b67-8a53-4239-a8ae-577fe3b79799",
+        "name": "Long March 2F/G | Shenzhou 24",
+        "net": "2026-11-25T00:18:52Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-25T00:08:00Z",
+        "window_end": "2026-11-25T00:48:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/c9605b67-8a53-4239-a8ae-577fe3b79799/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 2F/G"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Shenzhou 24",
+          "description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "460d9db7-eaf6-4cd9-b095-cff433534c09",
+        "name": "Falcon 9 Block 5 | USSF-266",
+        "net": "2026-11-24T16:08:59Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-24T15:55:00Z",
+        "window_end": "2026-11-24T19:55:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/460d9db7-eaf6-4cd9-b095-cff433534c09/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "USSF-266",
+          "description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of ascent rocket stage drop zones being fits with previous SDA Transport Layer launches."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "7bdc412b-c965-4517-a131-f57a01189803",
+        "name": "Ariane 64 Block 2 | Amazon Leo (LE-04)",
+        "net": "2026-11-24T11:14:52Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-24T10:45:00Z",
+        "window_end": "2026-11-24T11:14:52Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/7bdc412b-c965-4517-a131-f57a01189803/",
+        "launch_service_provider": {
+          "name": "Arianespace"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Ariane 64"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Guiana Space Centre, French Guiana"
+          }
+        },
+        "mission": {
+          "name": "Amazon Leo (LE-04)",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit that will offer broadband internet access, this constellation will be managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\n35-40 satellites will be carried on each Ariane 6 launch."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "8dd5de11-831b-445f-86f0-bffefe0550d9",
+        "name": "Soyuz 2.1b | Progress MS-36 (97P)",
+        "net": "2026-11-24T10:17:46Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-24T10:17:46Z",
+        "window_end": "2026-11-24T10:17:46Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8dd5de11-831b-445f-86f0-bffefe0550d9/",
+        "launch_service_provider": {
+          "name": "Russian Federal Space Agency (ROSCOSMOS)"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Soyuz 2.1b"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Baikonur Cosmodrome, Republic of Kazakhstan"
+          }
+        },
+        "mission": {
+          "name": "Progress MS-36 (97P)",
+          "description": "Progress resupply mission to the International Space Station."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "951a341f-236b-42fe-a667-4ab2fcf36eac",
+        "name": "Falcon 9 Block 5 | NROL-136",
+        "net": "2026-11-22T12:23:56Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-22T12:16:00Z",
+        "window_end": "2026-11-22T12:46:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/951a341f-236b-42fe-a667-4ab2fcf36eac/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "NROL-136",
+          "description": "Fifteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "76617033-4dc0-4448-b50c-e5b0d5a18539",
+        "name": "Falcon 9 Block 5 | USSF-317",
+        "net": "2026-11-21T04:20:35Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-21T02:32:00Z",
+        "window_end": "2026-11-21T06:32:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/76617033-4dc0-4448-b50c-e5b0d5a18539/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "USSF-317",
+          "description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "a2975167-7c6f-4403-99e1-b40df17c8140",
+        "name": "Long March 8A | SatNet LEO Group 30",
+        "net": "2026-11-20T11:59:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-20T11:51:00Z",
+        "window_end": "2026-11-20T12:17:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a2975167-7c6f-4403-99e1-b40df17c8140/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 8A"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Wenchang Space Launch Site, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "SatNet LEO Group 30",
+          "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "e0a11eb1-0bda-4872-b36b-140247fd5c60",
+        "name": "Long March 2D | Shijian 24",
+        "net": "2026-11-18T22:51:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-18T22:43:00Z",
+        "window_end": "2026-11-18T23:05:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/e0a11eb1-0bda-4872-b36b-140247fd5c60/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 2D"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Shijian 24",
+          "description": "Experimental Chinese satellite of unknown purposes."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "ef9850ad-1096-425b-9d27-f7bbd186e61a",
+        "name": "Vulcan VC6L | Amazon Leo (LV-01)",
+        "net": "2026-11-15T17:40:30Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 4,
+          "name": "Launch Failure",
+          "abbrev": "Failure",
+          "description": "Either the launch vehicle did not reach orbit, or the payload(s) failed to separate."
+        },
+        "window_start": "2026-11-15T17:11:30Z",
+        "window_end": "2026-11-15T17:40:30Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/ef9850ad-1096-425b-9d27-f7bbd186e61a/",
+        "launch_service_provider": {
+          "name": "United Launch Alliance"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Vulcan VC6L"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Amazon Leo (LV-01)",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit that will offer broadband internet access, this constellation will be managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\n45 satellites will be carried on each Vulcan launch."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "db3500ac-965b-4ad8-b417-cb8d8d005586",
+        "name": "Electron | The Mountain God Rises (iQPS Launch 10)",
+        "net": "2026-11-14T05:30:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-14T05:30:00Z",
+        "window_end": "2026-11-14T05:30:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/db3500ac-965b-4ad8-b417-cb8d8d005586/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "The Mountain God Rises (iQPS Launch 10)",
+          "description": "Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "bff2fc91-eddd-4dfc-af26-ac0674cfab4d",
+        "name": "Soyuz 2.1b/Fregat-M | MKA Kinosputnik, KOEN and others",
+        "net": "2026-11-14T01:16:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-14T00:50:00Z",
+        "window_end": "2026-11-14T01:50:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/bff2fc91-eddd-4dfc-af26-ac0674cfab4d/",
+        "launch_service_provider": {
+          "name": "Russian Federal Space Agency (ROSCOSMOS)"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Soyuz 2.1b/Fregat-M"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vostochny Cosmodrome, Siberia, Russian Federation"
+          }
+        },
+        "mission": {
+          "name": "MKA Kinosputnik, KOEN and others",
+          "description": "Share-ride of multiple satellites, including dual-use optical Earth observation satellites and drone-guiding satellites:\r\n\r\n* MKA Kinosputnik\r\n* KOEN, KA MT-LAB\r\n* NPO Kaisant 6U cubesat with a Germes modem\r\n* NPO Kaisant 16U cubesat with Gonets modems"
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "0f867f0c-5422-4d44-93b8-d7faaae7019b",
+        "name": "Starship | Starlink Group 31-2 (Starship Flight 15)",
+        "net": "2026-11-13T22:47:36Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-13T22:45:00Z",
+        "window_end": "2026-11-14T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0f867f0c-5422-4d44-93b8-d7faaae7019b/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "SpaceX Starbase, TX, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 31-2 (Starship Flight 15)",
+          "description": "15th test flight of the two-stage Starship launch vehicle and 4th flight of Starship V3. Second Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-2) into stable Low Earth Orbit and first ever to attempt returning the Starship 2nd stage back to the launch site.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary test objective on Flight 15 will be executing a successful launch, ascent, stage separation, boostback burn, and landing by pad arms catching. This will also be the 1st Starship V3 booster to attempt returning to its launch site.\r\n\r\nStarship will deliver 26 Starlink V3 satellites to orbit for the second time, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "6aa7b90b-e5ed-45d8-a52e-04fbf399d178",
+        "name": "Falcon 9 Block 5 | USSF-627",
+        "net": "2026-11-12T04:36:30Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-12T02:35:00Z",
+        "window_end": "2026-11-12T06:35:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/6aa7b90b-e5ed-45d8-a52e-04fbf399d178/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "USSF-627",
+          "description": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "d66590ab-b273-47ff-b85a-608b62851b4b",
+        "name": "Long March 2D | CAS Pathfinder-1",
+        "net": "2026-11-11T11:41:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-11T11:32:00Z",
+        "window_end": "2026-11-11T12:05:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d66590ab-b273-47ff-b85a-608b62851b4b/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 2D"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "CAS Pathfinder-1",
+          "description": "The Chinese Academy of Science (CAS)' Pathfinder-1 satellites is built for in-orbit validation of critical technologies for the upcoming main missions of CAS' \"Origins” Space Science Program, which consists of 4 upcoming astronomical observatory missions to be launched by 2030:\r\n\r\n* Discovering the Sky at the Longest wavelength (DSL\r\n* Solar Polar Orbit Observatory (SPO)\r\n* Earth 2.0 (ET)\r\n* Enhanced X-ray Timing and Polarimetry (eXTP)\r\n\r\nThe mission consists of a main satellite and 3 sub-satellites, the later of which flies in formation to demonstrate a low frequency radio astronomy interferometry instrument.\r\n\r\nThe main satellite also contains the following science instrument:\r\n* Very Large Area Gamma-ray Space Telescope Pathfinder (VLAST-P)\r\n* a magnetometer (MHI)\r\n* an upper atmosphere LiDAR (HiRAL)\r\n* a Langmuir Probe (LMP)\r\n* a space weather monitor (SWEM)"
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "a2423132-f965-423f-8b03-6891b775dc54",
+        "name": "Long March 12 | SatNet LEO Group 29",
+        "net": "2026-11-08T20:24:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-11-08T20:17:00Z",
+        "window_end": "2026-11-08T20:47:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a2423132-f965-423f-8b03-6891b775dc54/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 12"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Wenchang Space Launch Site, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "SatNet LEO Group 29",
+          "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
+        },
+        "vid_urls": []
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1795983994631
+  },
+  "starship": {
+    "data": [
+      {
+        "id": "b97ec300-56b8-49b1-9a17-43b06bcae6f1",
+        "name": "Starship | SpaceX HLS LEO Demo",
+        "net": "2027-06-30T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2027-06-30T00:00:00Z",
+        "window_end": "2027-06-30T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b97ec300-56b8-49b1-9a17-43b06bcae6f1/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "SpaceX HLS LEO Demo",
+          "description": "The Starship HLS pathfinder spacecraft in support of NASA's Artemis III mission in Low Earth Orbit will be a Version 3 vehicle equipped with a docking mechanism, but with no crew cabin or environmental control systems on board. This Starship HLS will launch after the Artemis III Orion has launched into LEO aboard SLS, and has completed its demonstrations with Blue Origin's Blue Moon lander. Once docked, Orion and Starship will spend about a day connected for checkouts and testing."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "78775018-e720-4a50-a72c-e448a644c7a0",
+        "name": "Starship | Superbird-9",
+        "net": "2028-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 14,
+          "name": "Year",
+          "abbrev": "Y",
+          "description": "The T-0 is expected in the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2028-12-31T00:00:00Z",
+        "window_end": "2028-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/78775018-e720-4a50-a72c-e448a644c7a0/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Superbird-9",
+          "description": "Superbird-9 is a high throughput communication satellite. It is designed to deliver broadcast and broadband missions in Ku band primarily over Japan and Eastern Asia, in response to mobility and broadband demands."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "17b75859-1630-481b-9985-6eef21dcc9a8",
+        "name": "Starship | Starlab",
+        "net": "2029-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 14,
+          "name": "Year",
+          "abbrev": "Y",
+          "description": "The T-0 is expected in the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2029-12-31T00:00:00Z",
+        "window_end": "2029-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/17b75859-1630-481b-9985-6eef21dcc9a8/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlab",
+          "description": "Private space station developed by a joint venture between Voyager Space and Airbus."
+        },
+        "vid_urls": []
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1795983994707
+  },
+  "artemis": {
+    "data": [
+      {
+        "id": "8034d81b-af96-460c-a7b7-5c8e7f1a1d86",
+        "name": "SLS Block 1 | Artemis III",
+        "net": "2027-06-30T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2027-06-30T00:00:00Z",
+        "window_end": "2027-06-30T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/",
+        "launch_service_provider": {
+          "name": "National Aeronautics and Space Administration"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Space Launch System (SLS)"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Artemis III",
+          "description": "Artemis III is the second crew mission as part of the Artemis program. Artemis III will send a crew of 4 on a Low Earth Orbit mission, with the Orion rendezvous and dock with one or both commercial lunar landers in development by SpaceX and Blue Origin, performing in-space tests of the docked vehicles, integrated checkout of life support, communications, and propulsion systems, as well as tests of the new Extravehicular Activity (xEVA) suits."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "372d94b1-88fe-4cc5-9296-d893c9fa9426",
+        "name": "SLS Block 1B | Artemis IV",
+        "net": "2028-06-30T00:00:00Z",
+        "net_precision": {
+          "id": 12,
+          "name": "Year Half 1",
+          "abbrev": "H1",
+          "description": "The T-0 is expected in the first half of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2028-06-30T00:00:00Z",
+        "window_end": "2028-06-30T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
+        "launch_service_provider": {
+          "name": "National Aeronautics and Space Administration"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Space Launch System (SLS)"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Artemis IV",
+          "description": "Artemis IV is planned to be the first human lunar landing mission since the Apollo Program."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "d7042e81-6420-449d-8154-2611641e9822",
+        "name": "SLS Block 1B | Artemis V",
+        "net": "2028-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 13,
+          "name": "Year Half 2",
+          "abbrev": "H2",
+          "description": "The T-0 is expected in the second half of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2028-12-31T00:00:00Z",
+        "window_end": "2028-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/",
+        "launch_service_provider": {
+          "name": "National Aeronautics and Space Administration"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Space Launch System (SLS)"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Artemis V",
+          "description": "Artemis V is planned to be the second human lunar landing mission since the Apollo Program."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "0c84ad4e-3a67-43fb-ab85-77f66127d732",
+        "name": "SLS Block 1B | Artemis VI",
+        "net": "2030-09-30T00:00:00Z",
+        "net_precision": null,
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2030-09-30T00:00:00Z",
+        "window_end": "2030-09-30T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0c84ad4e-3a67-43fb-ab85-77f66127d732/",
+        "launch_service_provider": {
+          "name": "National Aeronautics and Space Administration"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Space Launch System (SLS)"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {},
+        "vid_urls": []
+      },
+      {
+        "id": "724dd8ce-78ec-4dad-b17c-ff66c257fab7",
+        "name": "SLS Block 1B | Artemis VII",
+        "net": "2031-09-30T00:00:00Z",
+        "net_precision": null,
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2031-09-30T00:00:00Z",
+        "window_end": "2031-09-30T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/724dd8ce-78ec-4dad-b17c-ff66c257fab7/",
+        "launch_service_provider": {
+          "name": "National Aeronautics and Space Administration"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Space Launch System (SLS)"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Kennedy Space Center, FL, USA"
+          }
+        },
+        "mission": {},
+        "vid_urls": []
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1795983994786
+  },
+  "reentry": {
+    "data": [
+      {
+        "name": "SNC-1 Dream Chaser Release & Reentry",
+        "date": "2026-12-31T01:00:00Z",
+        "precision": "Year",
+        "url": "https://ll.thespacedevs.com/2.3.0/events/363/",
+        "type": "Spacecraft Release"
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1795983994844
+  }
+}
