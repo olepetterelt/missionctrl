@@ -1,8 +1,5 @@
 (() => {
   const nasa = ['nasa.gov'];
-  const eventHosts = ['thespacedevs.com'];
-  const eventUrl = 'https://ll.thespacedevs.com/2.3.0/events/upcoming/?limit=12&hide_recent_previous=true&ordering=date';
-  const eventCacheKey = 'missionctrl-exploration-events';
   const gallery = {
     curiosity: 'https://mars.nasa.gov/msl/multimedia/raw-images/',
     perseverance: 'https://mars.nasa.gov/mars2020/multimedia/raw-images/',
@@ -70,22 +67,17 @@
     }).sort((a, b) => b.published - a.published);
   }
 
-  function eventsFrom(data) {
-    if (!Array.isArray(data.results)) throw new Error('Invalid event list');
-    return data.results.flatMap(row => {
+  function eventsFrom(rows) {
+    return rows.flatMap(row => {
       const start = Date.parse(row.date);
-      const end = Date.parse(row.date_end);
-      const info = Array.isArray(row.info_urls) ? row.info_urls.map(item => safeLink(item.url)).find(Boolean) : '';
-      const video = Array.isArray(row.vid_urls) ? row.vid_urls.map(item => safeLink(item.url)).find(Boolean) : '';
-      const source = info || safeLink(row.info_url) || safeLink(row.url, eventHosts);
+      const source = safeLink(row.url);
       const title = summary(row.name, 160);
-      const precision = row.date_precision?.name;
-      const timed = precision === 'Hour' || precision === 'Minute' || precision === 'Second';
-      const day = precision === 'Day';
-      if (!source || !title || !Number.isFinite(start) || (Number.isFinite(end) ? end : start + (day ? 86400000 : 3600000)) <= Date.now()) return [];
+      const timed = ['Hour', 'Minute', 'Second'].includes(row.precision);
+      const day = row.precision === 'Day';
+      if (!source || !title || !spaceData.eventUpcoming(row)) return [];
       const date = timed ? dateLabel(row.date) : day ? calendar.format(start) : 'See source for timing';
       return [{ start, timed: timed || day, title, source, date,
-        description: summary(row.description), webcast: video || safeLink(row.video_url) }];
+        description: summary(row.description), webcast: safeLink(row.webcast) }];
     }).sort((a, b) => a.start - b.start);
   }
 
@@ -132,23 +124,6 @@
     return response[format]();
   }
 
-  async function loadEvents() {
-    let cached;
-    try { cached = JSON.parse(sessionStorage.getItem(eventCacheKey)); } catch {}
-    if (Array.isArray(cached?.data?.results) && Date.now() - cached.storedAt < 900000) return eventsFrom(cached.data);
-    try {
-      const response = await fetch(eventUrl, { signal: AbortSignal.timeout(10000) });
-      if (!response.ok) throw new Error('Event feed unavailable');
-      const data = await response.json();
-      const upcoming = eventsFrom(data);
-      try { sessionStorage.setItem(eventCacheKey, JSON.stringify({ data, storedAt: Date.now() })); } catch {}
-      return upcoming;
-    } catch (error) {
-      if (Array.isArray(cached?.data?.results)) return eventsFrom(cached.data);
-      throw error;
-    }
-  }
-
   function replace(target, items) {
     if (!target || target.contains(document.activeElement)) return false;
     target.replaceChildren(...items);
@@ -173,20 +148,22 @@
     ]);
   }
 
+  if (events || spotlight) spaceData.watch('events', 30, payload => {
+    if (!payload) return;
+    const upcoming = eventsFrom(payload.data);
+    replace(events, upcoming.length ? upcoming.slice(0, 8).map(event => renderEvent(event)) :
+      [element('p', 'The event feed has no upcoming listings.')]);
+    const candidate = upcoming.find(event => event.timed);
+    const fallback = document.querySelector('#milestone-spotlight');
+    const curated = Date.parse(fallback?.dataset.start);
+    const expired = Date.parse(fallback?.dataset.end) <= Date.now();
+    updateSpotlight(spotlight, fallback,
+      candidate && (!Number.isFinite(curated) || expired || candidate.start < curated) ? renderEvent(candidate, true) : null);
+  });
+
   async function refresh() {
     if (document.hidden) return;
     const tasks = [];
-    if (events || spotlight) tasks.push((async () => {
-      const upcoming = await loadEvents();
-      replace(events, upcoming.length ? upcoming.slice(0, 8).map(event => renderEvent(event)) :
-        [element('p', 'The event feed has no upcoming listings.')]);
-      const candidate = upcoming.find(event => event.timed);
-      const fallback = document.querySelector('#milestone-spotlight');
-      const curated = Date.parse(fallback?.dataset.start);
-      const expired = Date.parse(fallback?.dataset.end) <= Date.now();
-      updateSpotlight(spotlight, fallback,
-        candidate && (!Number.isFinite(curated) || expired || candidate.start < curated) ? renderEvent(candidate, true) : null);
-    })());
     const roverItem = item => /\b(?:Curiosity|Perseverance|rovers?)\b/i.test(item.title + ' ' + item.description);
     if (research) tasks.push((async () => {
       const stories = rssItems(await load('research', 'text')).filter(roverItem).slice(0, 6);

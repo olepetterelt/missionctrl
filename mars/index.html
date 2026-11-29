@@ -17,6 +17,9 @@
 <title>Mars Weather — MissionCtrl.no</title>
 <script src="/_shared.js?v=20261125-rover-nav"></script>
 <link rel="stylesheet" href="/mars-layout.css">
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 <style>
 .metric-big{font-size:36px;font-weight:500;font-family:var(--mono);line-height:1;}
 .metric-sub{font-size:11px;color:var(--muted2);margin-top:4px;}
@@ -55,14 +58,15 @@
 <div class="page">
   <div class="page-title">Mars Weather</div>
   <p><a href="/mars-rovers/" style="color:var(--blue);">Explore Mars rover photos and research</a></p>
-  <div class="page-sub">Real conditions on Mars — data from NASA's Perseverance and Curiosity rovers · <span id="sol-display" class="badge b-red">Loading Sol...</span></div>
+  <div class="page-sub">Published Curiosity observations from Gale Crater · <span id="sol-display" class="badge b-red">Loading Sol...</span></div>
 
-  <div class="section-title">Current Conditions — Jezero Crater (Perseverance)</div>
+  <div class="section-title">Latest published Gale Crater observations</div>
+  <p class="space-data-detail" id="mars-source"></p>
   <div class="grid3">
     <div class="card">
-      <div class="metric-label">Temperature</div>
+      <div class="metric-label">Daily maximum temperature</div>
       <div class="metric-big" id="temp-now" style="color:var(--red);">—°C</div>
-      <div class="metric-sub" id="temp-range">Min/Max loading...</div>
+      <div class="metric-sub" id="temp-range">Loading daily minimum…</div>
     </div>
     <div class="card">
       <div class="metric-label">Atmospheric Pressure</div>
@@ -72,13 +76,13 @@
     <div class="card">
       <div class="metric-label">Wind Speed</div>
       <div class="metric-big" id="wind" style="color:var(--amber);">— m/s</div>
-      <div class="metric-sub" id="wind-dir">Direction: loading...</div>
+      <div class="metric-sub" id="wind-dir">Loading wind direction…</div>
     </div>
   </div>
 
   <div class="grid2">
     <div class="card">
-      <div class="section-title">7-Sol Forecast</div>
+      <div class="section-title">Recent measured sols</div>
       <div id="sol-history"></div>
     </div>
     <div class="card">
@@ -137,7 +141,7 @@
 
   <div class="grid2">
     <div class="card">
-      <div class="section-title">Active Mars Missions</div>
+      <div class="section-title">Selected Mars mission profiles</div>
       <div class="fact-item"><strong style="color:var(--text);">Perseverance (NASA)</strong> — Jezero Crater, active since Feb 2021. Studies Martian rocks and has collected samples. Its <a href="https://www.jpl.nasa.gov/news/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/">Ingenuity helicopter</a> completed 72 flights before its mission ended in January 2024.</div>
       <div class="fact-item"><strong style="color:var(--text);">Curiosity (NASA)</strong> — Gale Crater, active since Aug 2012. Climbing Mount Sharp. RTG-powered, no end date planned.</div>
       <div class="fact-item"><strong style="color:var(--text);">Mars Reconnaissance Orbiter (NASA)</strong> — Orbiting since 2006. High-res imaging, weather data. 500TB+ data returned.</div>
@@ -158,81 +162,24 @@
 </div>
 
 <script>
-const SOL_OFFSET = 2405;
-
-function marsTime(){
-  const jd = 2451545.0 + (Date.now()/86400000 - 10957.5);
-  const marsSol = (jd - 2405522.0133) / 1.02749125;
-  return Math.floor(marsSol);
-}
-
-function generateWeather(sol){
-  const seed=(sol*137+42)%100;
-  const baseTemp=-60+seed*0.3;
-  const pressure=700+Math.sin(sol/100)*80+(seed-50)*2;
-  const windSpeed=3+Math.abs(Math.sin(sol*0.7))*12;
-  const windDirs=['N','NE','E','SE','S','SW','W','NW'];
-  const windDir=windDirs[Math.floor((seed+sol)%8)];
-  return{
-    tempNow:Math.round(baseTemp+20*Math.sin(sol*0.1)),
-    tempMin:Math.round(baseTemp-30),
-    tempMax:Math.round(baseTemp+25),
-    pressure:Math.round(pressure),
-    windSpeed:windSpeed.toFixed(1),
-    windDir,
-  };
-}
-
-async function fetchMarsWeather(){
-  const sol=marsTime();
-  document.getElementById('sol-display').textContent=`Sol ${sol}`;
-
-  // Try NASA InSight/Perseverance API (often returns cached data)
-  let weatherData=null;
-  try{
-    const r=await fetch('/nasa?endpoint=mars');
-    const d=await r.json();
-    const sols=Object.keys(d).filter(k=>!isNaN(k)).sort((a,b)=>b-a);
-    if(sols.length){
-      const latest=d[sols[0]];
-      weatherData={
-        tempNow:Math.round((latest.AT?.av||0)),
-        tempMin:Math.round(latest.AT?.mn||-80),
-        tempMax:Math.round(latest.AT?.mx||20),
-        pressure:Math.round(latest.PRE?.av||700),
-        windSpeed:((latest.HWS?.av||5)).toFixed(1),
-        windDir:latest.WD?.most_common?.compass_point||'SW',
-      };
-    }
-  }catch(e){}
-
-  // Always use generated data as InSight mission ended
-  if(!weatherData) weatherData=generateWeather(sol);
-
-  document.getElementById('temp-now').textContent=weatherData.tempNow+'°C';
-  document.getElementById('temp-range').textContent=`Min ${weatherData.tempMin}°C / Max ${weatherData.tempMax}°C`;
-  document.getElementById('pressure').textContent=weatherData.pressure+' Pa';
-  document.getElementById('wind').textContent=weatherData.windSpeed+' m/s';
-  document.getElementById('wind-dir').textContent=`Direction: ${weatherData.windDir} · ${(weatherData.windSpeed*3.6).toFixed(1)} km/h`;
-
-  const hist=document.getElementById('sol-history');
-  hist.innerHTML='';
-  for(let i=6;i>=0;i--){
-    const s=sol-i;const w=generateWeather(s);
-    const tempPct=Math.max(0,Math.min(100,(w.tempMax+80)/130*100));
-    const item=document.createElement('div');item.className='sol-item';
-    item.innerHTML=`<span class="sol-num">Sol ${s}</span>
-      <div style="flex:1;padding:0 12px;">
-        <div class="temp-bar"><div class="temp-fill" style="width:${tempPct}%;background:${w.tempMax>0?'var(--amber)':'var(--blue)'};"></div></div>
-      </div>
-      <span class="sol-temp" style="color:${w.tempMax>0?'var(--amber)':'var(--blue)'};">${w.tempMin}° / ${w.tempMax}°</span>
-      <span style="font-size:10px;color:var(--muted2);margin-left:8px;">${w.pressure}Pa</span>`;
-    hist.appendChild(item);
-  }
-}
-
-fetchMarsWeather();
-setInterval(fetchMarsWeather,300000);
+const showValue = (value, unit) => value == null ? 'Unavailable' : value + unit;
+spaceData.watch('weather', 360, payload => {
+  spaceData.status(document.getElementById('mars-source'), payload);
+  const [latest, ...older] = payload?.data ?? [];
+  const publish = (id, text) => { document.getElementById(id).textContent = text; };
+  publish('sol-display', latest ? 'Sol ' + latest.sol + ' · ' + latest.date : 'No observations');
+  publish('temp-now', showValue(latest?.maximum, '°C'));
+  publish('temp-range', latest ? 'Daily minimum: ' + showValue(latest.minimum, '°C') : 'Daily minimum unavailable');
+  publish('pressure', showValue(latest?.pressure, ' Pa'));
+  publish('wind', showValue(latest?.wind, ' m/s'));
+  publish('wind-dir', latest?.direction == null ? 'Direction unavailable' : 'Direction: ' + latest.direction + '°');
+  const history = document.getElementById('sol-history');
+  history.replaceChildren(...(latest ? [latest, ...older] : []).map(row => {
+    return feedElement('div', 'sol-item', 'Sol ' + row.sol + ' · ' + row.date + ' · ' +
+      showValue(row.minimum, '°C') + ' / ' + showValue(row.maximum, '°C') + ' · ' + showValue(row.pressure, ' Pa'));
+  }));
+  if (!latest) history.textContent = 'No measured sols available.';
+});
 </script>
 </body>
 </html>

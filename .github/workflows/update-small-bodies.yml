@@ -1,0 +1,43 @@
+name: Update JPL small-body snapshots
+
+on:
+  schedule:
+    - cron: '17 0,6,12,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: small-body-snapshots
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh public data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          updater="$RUNNER_TEMP/update-small-bodies.mjs"
+          cp scripts/update-small-bodies.mjs "$updater"
+          remote_branch=refs/heads/data/small-bodies
+          existing=$(git ls-remote origin "$remote_branch")
+          if [ -n "$existing" ]; then
+            git fetch origin "$remote_branch"
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan snapshots
+          fi
+          node "$updater" small-bodies.json
+          git add small-bodies.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m 'Refresh JPL small-body snapshots'
+          git push origin "HEAD:$remote_branch"

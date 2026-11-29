@@ -214,6 +214,9 @@ canvas{display:block;}
 </style>
 <script src="/_shared.js?v=20261125-rover-nav"></script>
 <script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<script src="/sky-math.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/exploration.css">
 <script defer src="/exploration.js"></script>
 <script defer src="/exploration-live.js"></script>
@@ -328,6 +331,7 @@ canvas{display:block;}
     <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><span class="card-title">Crew in Space</span>
       <span class="mono" style="font-size:16px;font-weight:500;margin-left:auto;color:var(--text);" id="human-big">—</span>
     </div>
+    <p id="crew-status" class="space-data-detail"></p>
     <div id="crew-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
   </div>
 </div>
@@ -409,10 +413,10 @@ canvas{display:block;}
   </div>
 </div>
 
-<!-- ISS Mission Schedule -->
+<!-- Space Station Schedule -->
 <div class="row">
   <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><span class="card-title">ISS Mission Schedule</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;" id="iss-schedule-updated"></span></div>
+    <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><span class="card-title">Space Station Schedule</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;" id="iss-schedule-updated"></span></div>
     <div id="iss-schedule"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
   </div>
 </div>
@@ -589,112 +593,38 @@ drawMap();
 pollFeed(fetchISS, 30000);
 
 // ── Crew ───────────────────────────────────────────
-const MISSIONS_DB=[
-  {craft:'ISS — Expedition 74',color:'var(--blue)',returnDate:null,crew:[
-    {name:'Sergey Kud-Sverchkov',country:'Russia',role:'Commander'},
-    {name:'Christopher Williams',country:'USA',role:'Flight Engineer'},
-    {name:'Sergey Mikayev',country:'Russia',role:'Flight Engineer'},
-    {name:'Jessica Meir',country:'USA',role:'Flight Engineer (Crew-12)'},
-    {name:'Jack Hathaway',country:'USA',role:'Flight Engineer (Crew-12)'},
-    {name:'Sophie Adenot',country:'France/ESA',role:'Flight Engineer (Crew-12)'},
-    {name:'Andrey Fedyaev',country:'Russia',role:'Flight Engineer (Crew-12)'},
-  ]},
-  {craft:'Tiangong — Shenzhou 21',color:'var(--red)',returnDate:new Date('2026-05-31'),crew:[
-    {name:'Zhang Lu',country:'China',role:'Commander'},
-    {name:'Wu Fei',country:'China',role:'Flight Engineer'},
-    {name:'Zhang Hongzhang',country:'China',role:'Payload Specialist'},
-  ]},
-];
-function fetchCrew(){
-  const now=new Date();
-  const active=MISSIONS_DB.filter(m=>!m.returnDate||m.returnDate>now);
-  const allCrew=active.flatMap(m=>m.crew.map(p=>({...p,craft:m.craft,color:m.color})));
-  document.getElementById('human-n').textContent=allCrew.length;
-  document.getElementById('human-big').textContent=allCrew.length;
-  const el=document.getElementById('crew-list');el.innerHTML='';
-  active.forEach(m=>{
-    const wrap=document.createElement('div');wrap.className='crew-mission';
-    const lbl=document.createElement('div');lbl.className='crew-label';lbl.style.color=m.color;lbl.textContent=m.craft;
-    wrap.appendChild(lbl);
-    const chips=document.createElement('div');chips.className='crew-chips';
-    m.crew.forEach(p=>{
-      const ch=document.createElement('div');ch.className='crew-chip';ch.style.borderLeftColor=m.color;
-      ch.innerHTML=`<div class="cn">${p.name}</div><div class="cc">${p.country} · ${p.role}</div>`;
-      chips.appendChild(ch);
+spaceData.watch('crew', 30, payload => {
+  const people = payload?.data;
+  const list = document.getElementById('crew-list');
+  const status = document.getElementById('crew-status');
+  spaceData.status(status, payload);
+  document.getElementById('human-n').textContent = people?.length ?? '—';
+  document.getElementById('human-big').textContent = people?.length ?? '—';
+  const groups = new Map();
+  for (const person of people ?? []) {
+    const key = person.station || 'Other spacecraft / station unlisted';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(person);
+  }
+  list.replaceChildren(...[...groups].map(([station, members]) => {
+    const group = feedElement('div', 'crew-mission', '');
+    const heading = feedElement('div', 'crew-label', station);
+    const chips = feedElement('div', 'crew-chips', '');
+    members.forEach(person => {
+      const chip = feedElement('div', 'crew-chip', '');
+      chip.style.borderLeftColor = 'var(--blue)';
+      chip.append(feedElement('div', 'cn', person.name),
+        feedElement('div', 'cc', [person.agency, person.role].filter(Boolean).join(' · ')));
+      chips.append(chip);
     });
-    wrap.appendChild(chips);el.appendChild(wrap);
-  });
-  // Live check
-  fetch('https://api.open-notify.org/astros.json')
-    .then(r=>r.ok?r.json():null)
-    .then(d=>{
-      if(!d?.people)return;
-      const known=allCrew.map(p=>p.name.toLowerCase());
-      const unknown=d.people.filter(p=>!known.some(n=>p.name.toLowerCase().includes(n.split(' ')[0].toLowerCase())));
-      if(unknown.length){
-        const wrap=document.createElement('div');wrap.className='crew-mission';
-        const lbl=document.createElement('div');lbl.className='crew-label';lbl.style.color='var(--teal)';lbl.textContent='Other / untracked';
-        wrap.appendChild(lbl);
-        const chips=document.createElement('div');chips.className='crew-chips';
-        unknown.forEach(p=>{
-          const ch=document.createElement('div');ch.className='crew-chip';ch.style.borderLeftColor='var(--teal)';
-          ch.innerHTML=`<div class="cn">${p.name}</div><div class="cc">${p.craft}</div>`;
-          chips.appendChild(ch);
-        });
-        wrap.appendChild(chips);el.appendChild(wrap);
-        document.getElementById('human-n').textContent=allCrew.length+unknown.length;
-        document.getElementById('human-big').textContent=allCrew.length+unknown.length;
-      }
-    }).catch(()=>{});
-}
-fetchCrew();setInterval(fetchCrew,60000);
+    group.append(heading, chips);
+    return group;
+  }));
+  if (!people?.length) list.textContent = payload ? 'No active crew reported.' : 'Current roster unavailable.';
+});
 
-// ── Astronomy math ─────────────────────────────────
-function jde(d){return d.getTime()/86400000+2440587.5;}
-function lstNow(jd){
-  const T=(jd-2451545.0)/36525;
-  let g=100.4606184+36000.7700536*T+0.000387933*T*T;
-  g=((g%360)+360)%360;
-  const ut=(((jd+0.5)%1+1)%1)*360;
-  return((g+ut+LON_DEG)%360)*DEG;
-}
-function sunPos(jd){
-  const n=jd-2451545.0,L=(280.460+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*DEG;
-  const lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*DEG,eps=23.439*DEG;
-  return{ra:Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec:Math.asin(Math.sin(eps)*Math.sin(lam))};
-}
-function moonPos(jd){
-  const D=jd-2451545.0,M=(134.963+13.064993*D)*DEG,L=(218.316+13.176396*D)*DEG,F=(93.272+13.229350*D)*DEG;
-  const lon=(218.316+13.176396*D+6.289*Math.sin(M)-1.274*Math.sin(2*L-M)+0.658*Math.sin(2*L))*DEG;
-  const lat=(5.128*Math.sin(F))*DEG,eps=23.439*DEG;
-  return{ra:Math.atan2(Math.sin(lon)*Math.cos(eps)-Math.tan(lat)*Math.sin(eps),Math.cos(lon)),
-    dec:Math.asin(Math.sin(lat)*Math.cos(eps)+Math.cos(lat)*Math.sin(eps)*Math.sin(lon))};
-}
-function planetRaDec(jd,pl){
-  const cfg={Mercury:{L0:252.251,Lr:149474.0722,a:0.387,e:0.20563,w0:77.457,wr:0.4593},
-    Venus:{L0:181.980,Lr:58519.2130,a:0.723,e:0.00677,w0:131.602,wr:1.4095},
-    Mars:{L0:355.433,Lr:19141.6964,a:1.524,e:0.09341,w0:336.060,wr:1.8449},
-    Jupiter:{L0:34.352,Lr:3036.3027,a:5.203,e:0.04849,w0:14.331,wr:1.3068},
-    Saturn:{L0:50.078,Lr:1223.5110,a:9.537,e:0.05551,w0:93.057,wr:1.9637}};
-  const T=(jd-2451545.0)/36525,p=cfg[pl];if(!p)return null;
-  const Lp=((p.L0+p.Lr*T)%360)*DEG,wp=((p.w0+p.wr*T)%360)*DEG,M=Lp-wp;
-  let E=M;for(let i=0;i<5;i++)E=M+p.e*Math.sin(E);
-  const v=2*Math.atan2(Math.sqrt(1+p.e)*Math.sin(E/2),Math.sqrt(1-p.e)*Math.cos(E/2));
-  const r=p.a*(1-p.e*Math.cos(E));
-  const sun=sunPos(jd),eps=23.439*DEG;
-  const sunLongitude=Math.atan2(Math.sin(sun.ra)/Math.cos(eps),Math.cos(sun.ra));
-  const xs=r*Math.cos(v+wp)+Math.cos(sunLongitude),ys=r*Math.sin(v+wp)+Math.sin(sunLongitude);
-  const longitude=Math.atan2(ys,xs);
-  return{ra:Math.atan2(Math.cos(eps)*Math.sin(longitude),Math.cos(longitude)),
-    dec:Math.asin(Math.sin(eps)*Math.sin(longitude))};
-}
-function altAz(ra,dec,lst,lat){
-  const ha=lst-ra,sinA=Math.sin(dec)*Math.sin(lat)+Math.cos(dec)*Math.cos(lat)*Math.cos(ha);
-  const alt=Math.asin(Math.max(-1,Math.min(1,sinA)));
-  const cosZ=(Math.sin(dec)-Math.sin(alt)*Math.sin(lat))/(Math.cos(alt)*Math.cos(lat)||0.001);
-  const az0=Math.acos(Math.max(-1,Math.min(1,cosZ)));
-  return{alt,az:Math.sin(ha)>0?(2*Math.PI-az0):az0};
-}
+const {jde, siderealTime, sunPos, moonPos, planetRaDec, altAz, crossings} = skyMath;
+const lstNow = jd => siderealTime(jd, LON_DEG);
 
 function observingTime(timestamp){
   return new Intl.DateTimeFormat('en-GB',{
@@ -709,24 +639,7 @@ function nextMoonrise(now){
     return moonriseForecast.rise;
   }
 
-  function moonPosition(time){
-    const jd=jde(new Date(time));
-    const moon=moonPos(jd);
-    return altAz(moon.ra,moon.dec,lstNow(jd),LAT);
-  }
-
-  const step=10*60000;
-  let previous=moonPosition(now);
-  let rise;
-  for(let time=now+step;time<=now+24*3600000;time+=step){
-    const current=moonPosition(time);
-    if(previous.alt<0 && current.alt>=0){
-      const timestamp=time-step+step*(-previous.alt)/(current.alt-previous.alt);
-      rise={timestamp,azimuth:moonPosition(timestamp).az/DEG};
-      break;
-    }
-    previous=current;
-  }
+  const rise=crossings(moonPos, now, LAT_DEG, LON_DEG).rise;
   moonriseForecast={minute,lat:LAT_DEG,lon:LON_DEG,rise};
   return rise;
 }
@@ -1168,84 +1081,46 @@ async function fetchSolar() {
 pollFeed(fetchSolar, 600000);
 
 // ── Asteroids ──────────────────────────────────────
-const ASTEROID_FALLBACK=[
-  {name:'2024 YR4',date:'2026-04-12',distLd:0.8,distKm:0.305,vel:14.2,diaMin:40,diaMax:90,haz:false,
-   desc:'Small asteroid making a close pass. Was briefly flagged as a potential impactor in early 2024 before further observations ruled it out. One of the most studied small asteroids in recent years.'},
-  {name:'2023 DZ2',date:'2026-04-18',distLd:1.4,distKm:0.537,vel:19.8,diaMin:120,diaMax:270,haz:false,
-   desc:'Medium-sized asteroid well-characterised by radar observations. Passes safely beyond lunar distance.'},
-  {name:'2025 BX1',date:'2026-04-22',distLd:2.1,distKm:0.806,vel:11.3,diaMin:8,diaMax:18,haz:false,
-   desc:'Small recently discovered near-Earth asteroid. Typical of many small objects that regularly pass between Earth and Moon without posing any risk.'},
-  {name:'2022 AP7',date:'2026-05-01',distLd:18.4,distKm:7.07,vel:30.1,diaMin:1100,diaMax:2400,haz:true,
-   desc:'One of the largest potentially hazardous asteroids discovered in recent years. Poses no impact risk for at least the next century. Its large size makes it a subject of ongoing study.'},
-  {name:'(433) Eros',date:'2026-05-06',distLd:89.2,distKm:34.2,vel:7.4,diaMin:11000,diaMax:34400,haz:false,
-   desc:'First near-Earth asteroid to be orbited and landed on by a spacecraft (NEAR Shoemaker 2001). S-type asteroid shaped like a bent potato.'},
-  {name:'2015 TB145',date:'2026-05-14',distLd:3.2,distKm:1.23,vel:34.9,diaMin:570,diaMax:640,haz:false,
-   desc:'Nicknamed the "Halloween asteroid". Unusual dead-comet composition. High velocity suggests cometary origin. Passes at safe 3+ lunar distances.'},
-];
-async function fetchAsteroids(){
-  const el=document.getElementById('asteroid-list');
-  const today=new Date(),ds=today.toISOString().split('T')[0];
-  const de=new Date(today.getTime()+7*86400000).toISOString().split('T')[0];
-  let usedLive=false;
-  try{
-    const r=await fetch(`/nasa?endpoint=asteroids&start_date=${ds}&end_date=${de}`);
-    if(!r.ok)throw new Error();
-    const d=await r.json();
-    if(!d.near_earth_objects)throw new Error();
-    const all=[];
-    Object.values(d.near_earth_objects).forEach(day=>day.forEach(a=>all.push(a)));
-    if(!all.length)throw new Error();
-    all.sort((a,b)=>parseFloat(a.close_approach_data[0]?.miss_distance?.kilometers||1e9)-parseFloat(b.close_approach_data[0]?.miss_distance?.kilometers||1e9));
-    el.innerHTML='';
-    all.slice(0,6).forEach(a=>{
-      const ca=a.close_approach_data[0];
-      const dist=parseFloat(ca?.miss_distance?.lunar||0).toFixed(1);
-      const distKm=(parseFloat(ca?.miss_distance?.kilometers||0)/1000000).toFixed(2);
-      const dia=parseFloat(a.estimated_diameter?.meters?.estimated_diameter_max||0).toFixed(0);
-      const haz=a.is_potentially_hazardous_asteroid;
-      const item=document.createElement('div');item.className='ast-item';
-      item.innerHTML=`<div style="flex:1;min-width:0;"><div class="an">${a.name.replace(/[()]/g,'')}</div>
-        <div class="ad">${ca?.close_approach_date||''} · ${distKm}M km · ${dist} LD · Ø~${dia}m</div></div>
-        <span class="badge ${haz?'b-red':'b-green'}">${haz?'Hazardous':'Safe'}</span>`;
-      item.onclick=()=>openAsteroidModal(a);el.appendChild(item);
-    });
-    usedLive=true;
-  }catch(e){}
-  if(!usedLive){
-    el.innerHTML='<div style="font-size:10px;color:var(--muted2);margin-bottom:6px;">Showing known upcoming approaches</div>';
-    ASTEROID_FALLBACK.forEach(a=>{
-      const item=document.createElement('div');item.className='ast-item';
-      item.innerHTML=`<div style="flex:1;min-width:0;"><div class="an">${a.name}</div>
-        <div class="ad">${a.date} · ${a.distKm}M km · ${a.distLd} LD · Ø${a.diaMin}–${a.diaMax}m</div></div>
-        <span class="badge ${a.haz?'b-red':'b-green'}">${a.haz?'Hazardous':'Safe'}</span>`;
-      item.onclick=()=>openAsteroidFallback(a);el.appendChild(item);
-    });
-  }
+const AU_KM = 149597870.7;
+function approachDate(row) {
+  return new Date((row.julianDate - 2440587.5) * 86400000);
 }
-function openAsteroidFallback(a){
-  document.getElementById('am-name').textContent=a.name;
-  document.getElementById('am-sub').textContent=`Close approach: ${a.date} · ${a.haz?'Potentially Hazardous':'Non-hazardous'}`;
-  document.getElementById('am-stats').innerHTML=[['Miss dist.',a.distKm+'M km'],['Lunar dist.',a.distLd+' LD'],['Velocity',a.vel+' km/s'],['Diameter',a.diaMin+'–'+a.diaMax+' m'],['Hazardous',a.haz?'Yes':'No'],['Source','Curated']]
-    .map(s=>`<div class="modal-stat"><div class="lbl">${s[0]}</div><div class="val">${s[1]}</div></div>`).join('');
-  document.getElementById('am-desc').textContent=a.desc;
-  document.getElementById('asteroid-modal').classList.add('open');
-}
-function openAsteroidModal(a){
-  const ca=a.close_approach_data[0];
-  const dist=parseFloat(ca?.miss_distance?.lunar||0).toFixed(2);
-  const distKm=(parseFloat(ca?.miss_distance?.kilometers||0)/1000000).toFixed(3);
-  const vel=parseFloat(ca?.relative_velocity?.kilometers_per_second||0).toFixed(2);
-  const diaMin=parseFloat(a.estimated_diameter?.meters?.estimated_diameter_min||0).toFixed(0);
-  const diaMax=parseFloat(a.estimated_diameter?.meters?.estimated_diameter_max||0).toFixed(0);
-  document.getElementById('am-name').textContent=a.name;
-  document.getElementById('am-sub').textContent=`${ca?.close_approach_date||'—'} · ${a.is_potentially_hazardous_asteroid?'Potentially Hazardous':'Non-hazardous'}`;
-  document.getElementById('am-stats').innerHTML=[['Miss dist.',distKm+'M km'],['Lunar dist.',dist+' LD'],['Velocity',vel+' km/s'],['Diameter',diaMin+'–'+diaMax+'m'],['Hazardous',a.is_potentially_hazardous_asteroid?'Yes':'No'],['NASA ID',a.id]]
-    .map(s=>`<div class="modal-stat"><div class="lbl">${s[0]}</div><div class="val">${s[1]}</div></div>`).join('');
-  document.getElementById('am-desc').textContent=`${a.name} will make a close flyby at ${dist} lunar distances (${distKm}M km). Velocity: ${vel} km/s relative to Earth.`;
+function openAsteroidModal(row) {
+  document.getElementById('am-name').textContent = row.name;
+  document.getElementById('am-sub').textContent = 'Predicted Earth approach · approximate';
+  const stats = [
+    ['Nominal distance', Math.round(row.distance * AU_KM).toLocaleString() + ' km'],
+    ['Relative speed', row.velocity.toFixed(1) + ' km/s'],
+    ['Time uncertainty', row.uncertainty || 'Unavailable'],
+  ];
+  document.getElementById('am-stats').replaceChildren(...stats.map(([label, value]) => {
+    const cell = feedElement('div', 'modal-stat', '');
+    cell.append(feedElement('div', 'lbl', label), feedElement('div', 'val', value));
+    return cell;
+  }));
+  document.getElementById('am-desc').textContent =
+    'The distance is the nominal prediction from the NASA/JPL orbit solution. The published time is in TDB.';
   document.getElementById('asteroid-modal').classList.add('open');
 }
 function closeAsteroidModal(){document.getElementById('asteroid-modal').classList.remove('open');}
-fetchAsteroids();
+spaceData.watch('approaches', 30, payload => {
+  const list = document.getElementById('asteroid-list');
+  const status = feedElement('div', 'space-data-detail', '');
+  spaceData.status(status, payload);
+  const upcoming = (payload?.data ?? []).filter(row => +approachDate(row) > Date.now()).slice(0, 6);
+  list.replaceChildren(status, ...upcoming.map(row => {
+    const button = feedElement('button', 'ast-item', '');
+    button.type = 'button';
+    button.style.cssText = 'width:100%;border:0;background:transparent;color:inherit;text-align:left';
+    const name = feedElement('div', 'an', row.name);
+    const details = feedElement('div', 'ad', approachDate(row).toISOString().slice(0, 10) +
+      ' · ' + Math.round(row.distance * AU_KM).toLocaleString() + ' km nominal miss distance');
+    button.append(name, details);
+    button.addEventListener('click', () => openAsteroidModal(row));
+    return button;
+  }));
+  if (payload && !upcoming.length) list.append(feedElement('div', 'space-data-detail', 'No upcoming approaches in this feed.'));
+});
 
 // ── Active Missions ────────────────────────────────
 const MISSIONS=[
@@ -1320,16 +1195,20 @@ function launchCountdown(launch) {
   return days ? 'T-' + days + 'd ' + PAD2(hours) + 'h' : 'T-' + [hours,mins,secs].map(PAD2).join(':');
 }
 
-let launchTime, openLaunch;
+let openLaunch;
 let countdowns = [];
 
-async function fetchLaunches() {
+function renderLaunches(payload) {
   const list = document.getElementById('launch-list');
   const status = document.getElementById('launch-updated');
-  try {
-    const data = await getFeed('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=6&format=json');
-    if (!Array.isArray(data.results)) throw new Error('Invalid launch feed');
-    const launches = data.results.map(row => ({
+  spaceData.status(status, payload);
+  if (!payload) {
+    countdowns = [];
+    list.textContent = 'Launch schedule unavailable.';
+    return;
+  }
+  const launches = payload.data.filter(row => !['Success','Deployed','Failure','Partial Failure','In Flight'].includes(row.status?.abbrev) &&
+    spaceData.eventUpcoming({date: row.net, end: row.window_end, precision: row.net_precision?.name})).map(row => ({
       id: row.id, name: row.name, vehicle: row.rocket?.configuration?.name,
       net: Date.parse(row.net), precision: row.net_precision?.name,
       windowStart: Date.parse(row.window_start), windowEnd: Date.parse(row.window_end),
@@ -1338,44 +1217,38 @@ async function fetchLaunches() {
       description: row.mission?.description, link: feedLink(row.url),
       webcast: (Array.isArray(row.vid_urls) ? row.vid_urls : []).map(video => feedLink(video?.url)).find(Boolean)
     }));
-    countdowns = [];
-    list.replaceChildren(...launches.slice(0,1).map(launch => {
-      const button = feedElement('button','launch-item','');
-      button.type = 'button';
-      const name = feedElement('span','ln',launch.name);
-      const vehicle = feedElement('span','lv',launch.vehicle || launch.agency || '');
-      const countdown = feedElement('span','lcd',launchCountdown(launch));
-      const label = feedElement('span','badge b-blue',launch.status);
-      const details = feedElement('span','launch-details','');
-      const timing = feedElement('span','launch-timing','');
-      details.append(name,vehicle);
-      timing.append(countdown,label);
-      button.append(details,timing);
-      button.addEventListener('click', () => openLaunchModal(launch));
-      countdowns.push({countdown,launch});
-      const row = feedElement("div","","");
-      row.append(button);
-      if (['Second','Minute','Hour'].includes(launch.precision) && launch.windowEnd > launch.windowStart) {
-        row.append(feedElement('div','lbl','Window: '+observingTime(launch.windowStart)+' – '+observingTime(launch.windowEnd)));
-      }
-      if (launch.webcast) {
-        const link = feedElement("a","briefing-webcast","Watch webcast →");
-        link.href = launch.webcast;
-        row.append(link);
-      }
-      return row;
-    }));
-    if (!launches.length) list.textContent = 'No upcoming launches reported.';
-    if (openLaunch) {
-      const updated = launches.find(launch => launch.id === openLaunch.id);
-      if (updated) openLaunchModal(updated, false);
-      else closeLaunchModal();
+  countdowns = [];
+  list.replaceChildren(...launches.slice(0,1).map(launch => {
+    const button = feedElement('button','launch-item','');
+    button.type = 'button';
+    const name = feedElement('span','ln',launch.name);
+    const vehicle = feedElement('span','lv',launch.vehicle || launch.agency || '');
+    const countdown = feedElement('span','lcd',launchCountdown(launch));
+    const label = feedElement('span','badge b-blue',launch.status);
+    const details = feedElement('span','launch-details','');
+    const timing = feedElement('span','launch-timing','');
+    details.append(name,vehicle);
+    timing.append(countdown,label);
+    button.append(details,timing);
+    button.addEventListener('click', () => openLaunchModal(launch));
+    countdowns.push({countdown,launch});
+    const row = feedElement("div","","");
+    row.append(button);
+    if (['Second','Minute','Hour'].includes(launch.precision) && launch.windowEnd > launch.windowStart) {
+      row.append(feedElement('div','lbl','Window: '+observingTime(launch.windowStart)+' – '+observingTime(launch.windowEnd)));
     }
-    launchTime = Date.now();
-    status.textContent = feedStatus(launchTime, false);
-  } catch {
-    status.textContent = feedStatus(launchTime, true);
-    if (!launchTime) list.textContent = 'Launch schedule unavailable.';
+    if (launch.webcast) {
+      const link = feedElement("a","briefing-webcast","Watch webcast →");
+      link.href = launch.webcast;
+      row.append(link);
+    }
+    return row;
+  }));
+  if (!launches.length) list.textContent = 'No upcoming launches reported.';
+  if (openLaunch) {
+    const updated = launches.find(launch => launch.id === openLaunch.id);
+    if (updated) openLaunchModal(updated, false);
+    else closeLaunchModal();
   }
 }
 
@@ -1412,7 +1285,7 @@ setInterval(() => {
   countdowns.forEach(({countdown,launch}) => { countdown.textContent = launchCountdown(launch); });
   if (openLaunch) document.getElementById('lm-countdown').textContent = launchCountdown(openLaunch);
 },1000);
-pollFeed(fetchLaunches, 300000);
+spaceData.watch('launches', 15, renderLaunches);
 
 // Space news
 let newsTime;
@@ -1445,43 +1318,22 @@ async function fetchNews() {
 }
 pollFeed(fetchNews, 300000);
 
-async function fetchISSSchedule(){
-  const el=document.getElementById('iss-schedule');
-  const now=new Date();
-  const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-  const events=[
-    {date:new Date('2026-04-10T20:07:00Z'),title:'Artemis II splashdown',type:'milestone',detail:'Reid Wiseman, Victor Glover, Christina Koch & Jeremy Hansen return to Earth off San Diego. First crewed lunar mission since 1972.'},
-    {date:new Date('2026-04-20T00:00:00Z'),title:'EVA — solar array maintenance',type:'eva',detail:'Planned spacewalk to inspect and maintain solar array panels on the starboard truss. Duration ~6.5 hours.'},
-    {date:new Date('2026-05-01T00:00:00Z'),title:'Cygnus NG-24 docking',type:'cargo',detail:'Northrop Grumman Cygnus cargo resupply arriving with ~3,700 kg of supplies and experiments.'},
-    {date:new Date('2026-05-15T00:00:00Z'),title:'VEGGIE crop harvest',type:'science',detail:'Harvest of fresh vegetables grown aboard ISS. Part of ongoing plant biology research for long-duration spaceflight.'},
-    {date:new Date('2026-05-31T00:00:00Z'),title:'Shenzhou-21 return',type:'crew',detail:'Zhang Lu, Wu Fei and Zhang Hongzhang return after extended ~7-month mission. Mission extended by one month due to Shenzhou-20 debris damage incident.'},
-    {date:new Date('2026-07-14T00:00:00Z'),title:'Soyuz MS-29 / Expedition 75',type:'crew',detail:'Next Russian crew rotation. Partial crew handover begins Expedition 75.'},
-    {date:new Date('2026-06-15T00:00:00Z'),title:'Dragon Crew-11 launch',type:'crew',detail:'SpaceX Crew Dragon launching next NASA crew to ISS. Exact crew and date TBC.'},
-    {date:new Date('2026-11-02T00:00:00Z'),title:'26th anniversary — continuous habitation',type:'milestone',detail:'ISS marks 26 years of unbroken human habitation, ongoing since November 2, 2000.'},
-  ];
-  const typeColors={milestone:'b-amber',crew:'b-blue',eva:'b-purple',cargo:'b-teal',science:'b-green'};
-  el.innerHTML='';
-  events.forEach(ev=>{
-    const isPast=ev.date<now,diff=Math.floor((ev.date-now)/86400000);
-    let when=isPast?'Completed':diff===0?'Today':diff===1?'Tomorrow':diff<7?`In ${diff} days`:fmt(ev.date);
-    const item=document.createElement('div');item.className='sched-item';
-    item.style.opacity=isPast?'0.4':'1';
-    item.innerHTML=`<div style="display:flex;align-items:flex-start;gap:6px;margin-bottom:3px;">
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:12px;font-weight:500;${isPast?'text-decoration:line-through;':''}">${ev.title}</div>
-        <div style="font-size:10px;color:var(--muted2);">${ev.date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;">
-        <span class="badge ${typeColors[ev.type]}">${ev.type}</span>
-        <span style="font-size:10px;color:${isPast?'var(--muted2)':'var(--amber)'};">${when}</span>
-      </div>
-    </div>
-    <div style="font-size:10px;color:var(--muted2);line-height:1.5;">${ev.detail}</div>`;
-    el.appendChild(item);
-  });
-  document.getElementById('iss-schedule-updated').textContent='Updated '+fmt(now);
-}
-fetchISSSchedule();setInterval(fetchISSSchedule,3600000);
+spaceData.watch('events', 30, payload => {
+  const container = document.getElementById('iss-schedule');
+  spaceData.status(document.getElementById('iss-schedule-updated'), payload);
+  const events = (payload?.data ?? [])
+    .filter(event => event.stations.length && spaceData.eventUpcoming(event)).slice(0, 8);
+  const list = feedElement('ul', '', '');
+  list.style.cssText = 'list-style:none;padding:0';
+  for (const event of events) {
+    const item = spaceData.item(event.name, [event.stations.join(', '), event.type,
+      spaceData.eventDate(event.date, event.precision)].filter(Boolean).join(' · '), event.url);
+    item.classList.add('sched-item');
+    list.append(item);
+  }
+  container.replaceChildren(list);
+  if (!events.length) container.textContent = payload ? 'No upcoming station events in the source window.' : 'Schedule unavailable.';
+});
 
 // ── Meteor Showers ─────────────────────────────────
 const METEORS=[

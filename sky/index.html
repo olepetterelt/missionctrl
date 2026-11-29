@@ -73,10 +73,15 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   .compare-table th,.compare-table td{padding:5px!important;}
 }
 </style>
+<script src="/sky-math.js"></script>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<script defer src="/space-catalogs.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 </head>
 <body data-page="sky">
 <div class="page">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+  <div data-space-data-anchor style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
     <div>
       <div style="font-size:18px;font-weight:500;">Night Sky</div>
       <div style="font-size:12px;color:var(--muted2);" id="sky-location">Waiting for location...</div>
@@ -115,12 +120,14 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
       </div>
       <div class="card">
         <div class="card-hd"><div class="dot" style="background:var(--green);"></div><span class="card-title">Sky Conditions</span></div>
+        <p class="space-data-detail">Approximate times for the selected location · UTC</p>
+        <p class="space-data-detail" id="planet-pair"></p>
         <div class="row"><span style="color:var(--muted2);">Moon phase</span><span id="moon-phase" class="badge b-green">—</span></div>
         <div class="row"><span style="color:var(--muted2);">Moonrise</span><span class="mono" id="moonrise" style="font-size:12px;">—</span></div>
         <div class="row"><span style="color:var(--muted2);">Moonset</span><span class="mono" id="moonset" style="font-size:12px;">—</span></div>
         <div class="row"><span style="color:var(--muted2);">Sunset</span><span class="mono" id="sunset" style="font-size:12px;">—</span></div>
         <div class="row"><span style="color:var(--muted2);">Sunrise</span><span class="mono" id="sunrise" style="font-size:12px;">—</span></div>
-        <div class="row"><span style="color:var(--muted2);">Astro twilight</span><span class="mono" id="astro-twilight" style="font-size:12px;">—</span></div>
+        <div class="row"><span style="color:var(--muted2);">Next astronomical dusk</span><span class="mono" id="astro-twilight" style="font-size:12px;">—</span></div>
       </div>
     </div>
   </div>
@@ -150,61 +157,8 @@ window.onLocationReady = function(loc) {
   drawSky();
 };
 
-function jde(d){return 2451545.0+(d-new Date(2000,0,1,12))/86400000;}
-function lstNow(jd){
-  const T=(jd-2451545.0)/36525;
-  let g=100.4606184+36000.7700536*T+0.000387933*T*T;
-  g=((g%360)+360)%360;
-  const n=new Date();
-  const ut=(n.getUTCHours()+n.getUTCMinutes()/60+n.getUTCSeconds()/3600)*15;
-  return((g+ut+userLon)%360)*DEG;
-}
-function sunPos(jd){
-  const n=jd-2451545.0;
-  const L=(280.460+0.9856474*n)%360;
-  const g=((357.528+0.9856003*n)%360)*DEG;
-  const lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*DEG;
-  const eps=23.439*DEG;
-  return{ra:Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec:Math.asin(Math.sin(eps)*Math.sin(lam))};
-}
-function moonPos(jd){
-  const D=jd-2451545.0;
-  const M=(134.963+13.064993*D)*DEG;
-  const L=(218.316+13.176396*D)*DEG;
-  const F=(93.272+13.229350*D)*DEG;
-  const lon=(218.316+13.176396*D+6.289*Math.sin(M)-1.274*Math.sin(2*L-M)+0.658*Math.sin(2*L))*DEG;
-  const lat=(5.128*Math.sin(F))*DEG;
-  const eps=23.439*DEG;
-  const ra=Math.atan2(Math.sin(lon)*Math.cos(eps)-Math.tan(lat)*Math.sin(eps),Math.cos(lon));
-  const dec=Math.asin(Math.sin(lat)*Math.cos(eps)+Math.cos(lat)*Math.sin(eps)*Math.sin(lon));
-  return{ra,dec};
-}
-function planetRaDec(jd,pl){
-  const cfg={
-    Mercury:{L0:252.251,Lr:149474.0722,a:0.387,e:0.20563,w0:77.457,wr:0.4593},
-    Venus:{L0:181.980,Lr:58519.2130,a:0.723,e:0.00677,w0:131.602,wr:1.4095},
-    Mars:{L0:355.433,Lr:19141.6964,a:1.524,e:0.09341,w0:336.060,wr:1.8449},
-    Jupiter:{L0:34.352,Lr:3036.3027,a:5.203,e:0.04849,w0:14.331,wr:1.3068},
-    Saturn:{L0:50.078,Lr:1223.5110,a:9.537,e:0.05551,w0:93.057,wr:1.9637},
-  };
-  const T=(jd-2451545.0)/36525,p=cfg[pl];if(!p)return null;
-  const Lp=((p.L0+p.Lr*T)%360)*DEG,wp=((p.w0+p.wr*T)%360)*DEG,M=Lp-wp;
-  let E=M;for(let i=0;i<5;i++)E=M+p.e*Math.sin(E);
-  const v=2*Math.atan2(Math.sqrt(1+p.e)*Math.sin(E/2),Math.sqrt(1-p.e)*Math.cos(E/2));
-  const r=p.a*(1-p.e*Math.cos(E));
-  const sun=sunPos(jd);
-  const xs=r*Math.cos(Lp+v-wp)+Math.cos(sun.ra);
-  const ys=r*Math.sin(Lp+v-wp)+Math.sin(sun.ra);
-  return{ra:Math.atan2(ys,xs),dec:0};
-}
-function altAz(ra,dec,lst,lat){
-  const ha=lst-ra;
-  const sinA=Math.sin(dec)*Math.sin(lat)+Math.cos(dec)*Math.cos(lat)*Math.cos(ha);
-  const alt=Math.asin(Math.max(-1,Math.min(1,sinA)));
-  const cosZ=(Math.sin(dec)-Math.sin(alt)*Math.sin(lat))/(Math.cos(alt)*Math.cos(lat)||0.001);
-  const az0=Math.acos(Math.max(-1,Math.min(1,cosZ)));
-  return{alt,az:Math.sin(ha)>0?(2*Math.PI-az0):az0};
-}
+const {jde, siderealTime, sunPos, moonPos, planetRaDec, altAz, crossings} = skyMath;
+const lstNow = jd => siderealTime(jd, userLon);
 
 const STARS=[
   {name:'Sirius',ra:1.7679,dec:-0.2918,mag:-1.46,type:'A-type main sequence'},
@@ -332,7 +286,7 @@ function drawSky(){
     ctx.strokeStyle='rgba(46,212,122,0.25)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(mp.x,mp.y,11,0,Math.PI*2);ctx.stroke();
     ctx.fillStyle='rgba(46,212,122,0.6)';ctx.font='9px monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Moon',mp.x+10,mp.y);
     skyObjects.push({name:'Moon',x:mp.x,y:mp.y,r:14,type:'Natural satellite',color:'#2ed47a',altDeg:mAlt/DEG,azDeg:mAz/DEG,
-      extra:`Phase: ${phaseName}. Distance ~384,400 km. Orbital period 27.3 days. ${mAlt>0?'Visible now.':'Below horizon.'}`});
+      extra:`Phase: ${phaseName}. Distance ~384,400 km. Orbital period 27.3 days. ${mAlt>0?'Above the horizon.':'Below horizon.'}`});
   }
   document.getElementById('moon-phase').textContent=phaseName;
 
@@ -455,30 +409,55 @@ async function computePasses(){
   }
 }
 
-function computeSunMoon(){
-  // Simplified rise/set using latitude
-  const lat=userLat;
-  const now=new Date();
-  const jd=jde(now);
-  const sun=sunPos(jd);
-  const sunDecDeg=sun.dec/DEG;
-  const cosHA=(-Math.sin(-0.833*DEG)-Math.sin(lat*DEG)*Math.sin(sunDecDeg*DEG))/(Math.cos(lat*DEG)*Math.cos(sunDecDeg*DEG));
-  if(Math.abs(cosHA)<=1){
-    const haH=Math.acos(cosHA)/DEG/15;
-    const transit=12-sun.ra/DEG/15;
-    const rise=transit-haH;
-    const set=transit+haH;
-    const fmt=h=>{const hh=Math.floor(((h%24)+24)%24),mm=Math.round((((h%24)+24)%24-hh)*60);return`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;};
-    document.getElementById('sunrise').textContent=fmt(rise);
-    document.getElementById('sunset').textContent=fmt(set);
-    document.getElementById('astro-twilight').textContent=fmt(set+1.5)+' – '+fmt(rise-1.5);
-  } else {
-    document.getElementById('sunrise').textContent=lat>60?'Midnight sun':'Polar night';
-    document.getElementById('sunset').textContent='—';
-    document.getElementById('astro-twilight').textContent='—';
+function nextPlanetPair(now, latitude, longitude) {
+  const planets = Object.keys(PLANET_INFO);
+  let closest;
+  for (let time = now; time <= now + 86400000; time += 30 * 60000) {
+    const jd = jde(new Date(time));
+    const lst = siderealTime(jd, longitude);
+    const sun = sunPos(jd);
+    if (altAz(sun.ra, sun.dec, lst, latitude * DEG).alt >= -6 * DEG) continue;
+    const visible = planets.flatMap(name => {
+      const {ra, dec} = planetRaDec(jd, name);
+      const look = altAz(ra, dec, lst, latitude * DEG);
+      return look.alt >= 10 * DEG ? [{ name, ra, dec, ...look }] : [];
+    });
+    for (let i = 0; i < visible.length; i++) {
+      const a = visible[i];
+      for (const b of visible.slice(i + 1)) {
+        const dot = Math.sin(a.dec) * Math.sin(b.dec) +
+          Math.cos(a.dec) * Math.cos(b.dec) * Math.cos(a.ra - b.ra);
+        const separation = Math.acos(Math.max(-1, Math.min(1, dot))) / DEG;
+        if (separation <= 5 && (!closest || separation < closest.separation)) {
+          closest = { a: a.name, b: b.name, alt: a.alt / DEG, az: a.az / DEG, separation, time };
+        }
+      }
+    }
   }
-  document.getElementById('moonrise').textContent='~'+String(Math.floor(Math.random()*24)).padStart(2,'0')+':'+String(Math.floor(Math.random()*60)).padStart(2,'0');
-  document.getElementById('moonset').textContent='~'+String(Math.floor(Math.random()*24)).padStart(2,'0')+':'+String(Math.floor(Math.random()*60)).padStart(2,'0');
+  return closest;
+}
+
+function computeSunMoon(){
+  const now = Date.now();
+  const moon = crossings(moonPos, now, userLat, userLon);
+  const sun = crossings(sunPos, now, userLat, userLon, -0.833);
+  const twilight = crossings(sunPos, now, userLat, userLon, -18);
+  const format = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+    timeZone: 'UTC', timeZoneName: 'short',
+  });
+  const time = event => event ? format.format(event.timestamp) : 'None in next 24 h';
+  const pair = nextPlanetPair(now, userLat, userLon);
+  const directions = ['north','northeast','east','southeast','south','southwest','west','northwest'];
+  document.getElementById('planet-pair').textContent = pair
+    ? pair.a + ' and ' + pair.b + ' about ' + pair.separation.toFixed(1) + '° apart around ' +
+      format.format(pair.time) + ' · face ' + directions[Math.round(pair.az / 45) % 8] +
+      ', look ' + Math.round(pair.alt) + '° up.'
+    : 'No planet pair within 5° is predicted above 10° elevation during darkness in the next 24 hours.';
+
+  for (const [id, event] of Object.entries({
+    moonrise: moon.rise, moonset: moon.set, sunrise: sun.rise, sunset: sun.set, 'astro-twilight': twilight.set,
+  })) document.getElementById(id).textContent = time(event);
 }
 
 // Initial draw with default location
@@ -486,6 +465,7 @@ fetchISS();
 drawSky();
 computePasses();
 computeSunMoon();
+setInterval(computeSunMoon, 60000);
 setInterval(()=>{fetchISS();drawSky();},10000);
 window.addEventListener('resize',drawSky);
 </script>

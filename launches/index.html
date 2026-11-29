@@ -89,6 +89,9 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   .compare-table th,.compare-table td{padding:5px!important;}
 }
 </style>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 </head>
 <body data-page="launches">
 <div class="page">
@@ -124,6 +127,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   </div>
 
   <div class="section-title">Upcoming Launches</div>
+  <p class="space-data-detail" id="launch-source"></p>
   <div class="launch-list" id="launch-list"><div style="color:var(--muted2);">Loading...</div></div>
 
   <div class="section-title">Active Rocket Fleet</div>
@@ -149,58 +153,6 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script>
 const PAD = n => String(n).padStart(2,'0');
 
-const LAUNCHES = [
-  {
-    name:"Chang'e-7", provider:'CNSA', vehicle:'Long March 5', tag:'cnsa',
-    net:new Date('2026-08-01T00:00:00Z'), status:'Planned', statusClass:'b-amber',
-    site:'Wenchang, China', payload:'Orbiter + lander + rover + hopper',
-    desc:"China's lunar south pole mission. The hopper will search for water ice in permanently shadowed craters using a water molecule analyzer. Cornerstone of China's fourth lunar exploration phase and precursor to the International Lunar Research Station.",
-    rocket:'Long March 5 — China\'s largest operational rocket. LEO payload: 25,000 kg. GTO payload: 14,000 kg. First flight 2016.',
-  },
-  {
-    name:'Artemis III (LEO demo)', provider:'NASA', vehicle:'SLS Block 1', tag:'nasa',
-    net:new Date('2027-06-01T00:00:00Z'), status:'Planned', statusClass:'b-purple',
-    site:'Kennedy Space Center, FL', payload:'Orion + crew',
-    desc:'Crewed test of commercial lunar landers in low Earth orbit. Astronauts will dock Orion with SpaceX Starship HLS and/or Blue Origin Blue Moon and test all integrated systems, including the new AxEMU spacesuits.',
-    rocket:'SLS Block 1 — NASA\'s Space Launch System. LEO payload: 95,000 kg. The most powerful rocket ever flown.',
-  },
-  {
-    name:'Artemis IV — Lunar landing', provider:'NASA', vehicle:'SLS Block 1B', tag:'nasa',
-    net:new Date('2028-02-01T00:00:00Z'), status:'Planned', statusClass:'b-blue',
-    site:'Kennedy Space Center, FL', payload:'Orion + crew',
-    desc:'First crewed lunar landing since Apollo 17, 1972. Astronauts will descend to the lunar south pole aboard a commercial lander. Marks the beginning of sustained human presence on the Moon.',
-    rocket:'SLS Block 1B — Upgraded SLS with Exploration Upper Stage (EUS). Higher lunar payload capability than Block 1.',
-  },
-  {
-    name:"Chang'e-8", provider:'CNSA', vehicle:'Long March 5', tag:'cnsa',
-    net:new Date('2028-06-01T00:00:00Z'), status:'Planned', statusClass:'b-amber',
-    site:'Wenchang, China', payload:'Lander + ISRU equipment',
-    desc:'Follow-up to Chang\'e-7, testing in-situ resource utilization technology. Will attempt to 3D print structures from lunar regolith and test other technologies needed for long-term habitation.',
-    rocket:'Long March 5 — China\'s heavy lift workhorse.',
-  },
-  {
-    name:'Artemis V — Second landing', provider:'NASA', vehicle:'SLS Block 1B', tag:'nasa',
-    net:new Date('2028-11-01T00:00:00Z'), status:'Planned', statusClass:'b-blue',
-    site:'Kennedy Space Center, FL', payload:'Orion + crew',
-    desc:'Second crewed lunar landing, targeting a different south pole location to build geological diversity of samples. First mission to begin building lunar base camp infrastructure.',
-    rocket:'SLS Block 1B.',
-  },
-  {
-    name:'Blue Ghost Mission 2', provider:'Firefly Aerospace / NASA CLPS', vehicle:'Falcon 9', tag:'commercial',
-    net:new Date('2026-10-01T00:00:00Z'), status:'Planned', statusClass:'b-blue',
-    site:'Cape Canaveral, FL', payload:'Commercial lunar lander',
-    desc:'Second Blue Ghost mission, targeting the lunar far side. Carries NASA science payloads. Follow-up to the successful March 2025 landing that was the first commercial lunar landing on the far side.',
-    rocket:'Falcon 9 — SpaceX workhorse. 550 launches+. First stage reusable.',
-  },
-  {
-    name:'VIPER Rover', provider:'NASA', vehicle:'Falcon Heavy', tag:'nasa',
-    net:new Date('2027-04-01T00:00:00Z'), status:'Planned', statusClass:'b-teal',
-    site:'Kennedy Space Center, FL', payload:'Ice-hunting rover',
-    desc:'Volatiles Investigating Polar Exploration Rover. Will drive into permanently shadowed craters at the south pole and drill for water ice samples. Reinstated after 2024 cancellation.',
-    rocket:'Falcon Heavy — SpaceX\'s heavy lift vehicle. 63,800 kg to LEO. Three first-stage cores, all potentially reusable.',
-  },
-];
-
 const ROCKETS = [
   {name:'Falcon 9', agency:'SpaceX', height:'70 m', liftoff:'7,607 kN', leoPayload:'22,800 kg', status:'Active', color:'var(--blue)', flights:'550+'},
   {name:'Falcon Heavy', agency:'SpaceX', height:'70 m', liftoff:'22,819 kN', leoPayload:'63,800 kg', status:'Active', color:'var(--blue)', flights:'10+'},
@@ -212,107 +164,92 @@ const ROCKETS = [
   {name:'Neutron', agency:'Rocket Lab', height:'40 m', liftoff:'6,700 kN', leoPayload:'13,000 kg', status:'Development', color:'var(--purple)', flights:'Planned 2026+'},
 ];
 
-let allLaunches = [...LAUNCHES];
-let displayedLaunches = [...LAUNCHES];
+let allLaunches = [];
+let activeTag = 'all';
+let countdownRows = [];
 
-async function fetchLiveLaunches() {
-  try {
-    const r = await fetch('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=10&format=json');
-    if(!r.ok) throw new Error();
-    const d = await r.json();
-    if(d.results && d.results.length) {
-      allLaunches = d.results.map(l => ({
-        name: l.name, provider: l.launch_service_provider?.name || '',
-        vehicle: l.rocket?.configuration?.name || '',
-        tag: l.launch_service_provider?.name?.toLowerCase().includes('spacex') ? 'spacex' :
-             l.launch_service_provider?.name?.toLowerCase().includes('nasa') ? 'nasa' : 'commercial',
-        net: new Date(l.net), status: l.status?.abbrev || 'TBD',
-        statusClass: 'b-blue', site: l.pad?.location?.name || '—',
-        payload: l.mission?.name || l.name,
-        desc: l.mission?.description || 'No description available.',
-        rocket: l.rocket?.configuration?.description || '',
-      }));
-      displayedLaunches = [...allLaunches];
-    }
-  } catch(e) {
-    allLaunches = [...LAUNCHES];
-    displayedLaunches = [...LAUNCHES];
-  }
+function renderSchedule(payload) {
+  allLaunches = payload?.data.filter(row => !['Success','Deployed','Failure','Partial Failure','In Flight'].includes(row.status?.abbrev) &&
+    spaceData.eventUpcoming({date: row.net, end: row.window_end, precision: row.net_precision?.name})).map(row => {
+    const provider = row.launch_service_provider?.name || '';
+    const tag = /spacex/i.test(provider) ? 'spacex'
+      : /nasa/i.test(provider) ? 'nasa' : 'commercial';
+    return {
+      name: row.name, provider, tag, vehicle: row.rocket?.configuration?.name || '',
+      net: row.net, precision: row.net_precision?.name, status: row.status?.name || 'Date to be confirmed',
+      site: row.pad?.location?.name || '', webcast: feedLink(row.vid_urls?.[0]?.url),
+      payload: row.mission?.name, desc: row.mission?.description, rocket: row.rocket?.configuration?.description,
+    };
+  }) ?? [];
+  spaceData.status(document.getElementById('launch-source'), payload);
   renderLaunches();
-  updateNextLaunch();
 }
 
-function cdStr(net) {
-  const diff = net - Date.now();
-  if(diff < 0) return 'Launched';
-  const d = Math.floor(diff/86400000);
-  const h = Math.floor((diff%86400000)/3600000);
-  const m = Math.floor((diff%3600000)/60000);
-  const s = Math.floor((diff%60000)/1000);
-  return d > 0 ? `T-${d}d ${PAD(h)}h` : `T-${PAD(h)}:${PAD(m)}:${PAD(s)}`;
+function launchRemaining(launch) {
+  if (!['Second', 'Minute', 'Hour'].includes(launch.precision)) return '';
+  const diff = Date.parse(launch.net) - Date.now();
+  if (diff <= 0) return 'Awaiting confirmation';
+  return 'T-' + Math.floor(diff / 86400000) + 'd ' + PAD(Math.floor(diff / 3600000) % 24) + 'h';
 }
 
 function updateNextLaunch() {
-  const next = displayedLaunches.sort((a,b)=>a.net-b.net).find(l => l.net > new Date());
-  if(!next) return;
-  document.getElementById('nl-name').textContent = next.name;
-  document.getElementById('nl-detail').textContent = `${next.vehicle} · ${next.site}`;
-  function tick() {
-    const diff = next.net - Date.now();
-    if(diff < 0) { document.getElementById('cd-d').textContent='00'; return; }
-    document.getElementById('cd-d').textContent = PAD(Math.floor(diff/86400000));
-    document.getElementById('cd-h').textContent = PAD(Math.floor((diff%86400000)/3600000));
-    document.getElementById('cd-m').textContent = PAD(Math.floor((diff%3600000)/60000));
-    document.getElementById('cd-s').textContent = PAD(Math.floor((diff%60000)/1000));
-  }
-  setInterval(tick, 1000); tick();
+  const next = allLaunches.find(row => Date.parse(row.net) > Date.now() &&
+    ['Second', 'Minute'].includes(row.precision) && !/determined|hold|delayed/i.test(row.status));
+  document.getElementById('nl-name').textContent = next?.name || 'No timed launch confirmed';
+  document.getElementById('nl-detail').textContent = next ? [next.vehicle, next.site].filter(Boolean).join(' · ') : '';
+  const seconds = next ? Math.max(0, Math.ceil((Date.parse(next.net) - Date.now()) / 1000)) : 0;
+  [['d',86400], ['h',3600], ['m',60], ['s',1]].forEach(([id, unit], i) => {
+    const value = Math.floor(seconds / unit);
+    document.getElementById('cd-' + id).textContent = next ? PAD(i === 0 ? value : value % (i === 1 ? 24 : 60)) : '—';
+  });
+  for (const [label, launch] of countdownRows) label.textContent = launchRemaining(launch);
 }
 
-function filterLaunches(tag, btn) {
+function filterLaunches(tag, button) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  displayedLaunches = tag === 'all' ? [...allLaunches] : allLaunches.filter(l => l.tag === tag);
+  button.classList.add('active');
+  activeTag = tag;
   renderLaunches();
 }
 
 function renderLaunches() {
-  const el = document.getElementById('launch-list');
-  el.innerHTML = '';
-  const sorted = [...displayedLaunches].sort((a,b) => a.net - b.net);
-  sorted.forEach(l => {
-    const row = document.createElement('div');
-    row.className = 'launch-row';
-    row.innerHTML = `
-      <div class="launch-date">${l.net.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div>
-      <div>
-        <div class="launch-name">${l.name}</div>
-        <div class="launch-vehicle">${l.provider} · ${l.vehicle} · ${l.site}</div>
-      </div>
-      <span class="badge ${l.statusClass}">${l.status}</span>
-      <div class="launch-cd" id="lcd-${l.net.getTime()}">${cdStr(l.net)}</div>`;
-    row.onclick = () => openLaunch(l);
-    el.appendChild(row);
-  });
-  setInterval(() => sorted.forEach(l => {
-    const el = document.getElementById('lcd-'+l.net.getTime());
-    if(el) el.textContent = cdStr(l.net);
-  }), 1000);
+  const list = document.getElementById('launch-list');
+  const shown = allLaunches.filter(row => activeTag === 'all' || row.tag === activeTag);
+  countdownRows = [];
+  list.replaceChildren(...shown.map(launch => {
+    const row = feedElement('button', 'launch-row', '');
+    row.type = 'button';
+    row.style.cssText = 'width:100%;text-align:left;color:inherit;font:inherit';
+    const content = feedElement('div', '', '');
+    content.append(feedElement('div', 'launch-name', launch.name),
+      feedElement('div', 'launch-vehicle', [launch.provider, launch.vehicle, launch.site].filter(Boolean).join(' · ')));
+    const countdown = feedElement('div', 'launch-cd', '');
+    countdownRows.push([countdown, launch]);
+    row.append(feedElement('div', 'launch-date', spaceData.eventDate(launch.net, launch.precision)), content,
+      feedElement('span', 'badge b-blue', launch.status), countdown);
+    row.addEventListener('click', () => openLaunch(launch));
+    return row;
+  }));
+  if (!shown.length) list.textContent = 'No launch listings available for this filter.';
+  updateNextLaunch();
 }
 
-function openLaunch(l) {
-  document.getElementById('m-name').textContent = l.name;
-  document.getElementById('m-provider').textContent = l.provider;
-  document.getElementById('m-badges').innerHTML = `
-    <span class="badge ${l.statusClass}">${l.status}</span>
-    <span class="badge b-blue">${l.vehicle}</span>
-    <span class="badge b-amber">${l.site}</span>`;
-  document.getElementById('m-stats').innerHTML = [
-    ['Launch date', l.net.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})],
-    ['Countdown', cdStr(l.net)],
-    ['Payload', l.payload || '—'],
-  ].map(s=>`<div class="stat"><div class="stat-label">${s[0]}</div><div class="stat-val">${s[1]}</div></div>`).join('');
-  document.getElementById('m-desc').textContent = l.desc;
-  document.getElementById('m-rocket').textContent = l.rocket || '—';
+function openLaunch(launch) {
+  document.getElementById('m-name').textContent = launch.name;
+  document.getElementById('m-provider').textContent = launch.provider;
+  document.getElementById('m-badges').replaceChildren(...[launch.status, launch.vehicle, launch.site]
+    .filter(Boolean).map(value => feedElement('span', 'badge b-blue', value)));
+  document.getElementById('m-stats').replaceChildren(...[
+    ['Launch date', spaceData.eventDate(launch.net, launch.precision)], ['Payload', launch.payload || '—'],
+  ].map(([label, value]) => {
+    const stat = feedElement('div', 'stat', '');
+    stat.append(feedElement('div', 'stat-label', label), feedElement('div', 'stat-val', value));
+    return stat;
+  }));
+  const description = document.getElementById('m-desc');
+  description.textContent = launch.desc || 'No mission description published.';
+  if (launch.webcast) description.append(' ', externalFeedLink(launch.webcast, 'Watch webcast →'));
+  document.getElementById('m-rocket').textContent = launch.rocket || '—';
   document.getElementById('modal').classList.add('open');
 }
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
@@ -336,7 +273,8 @@ function renderRockets() {
   });
 }
 
-fetchLiveLaunches();
+spaceData.watch('launches', 15, renderSchedule);
+setInterval(updateNextLaunch, 1000);
 renderRockets();
 </script>
 </body>

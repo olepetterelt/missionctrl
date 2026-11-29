@@ -68,11 +68,15 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   .compare-table th,.compare-table td{padding:5px!important;}
 }
 </style>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<script defer src="/space-catalogs.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 </head>
 <body data-page="rockets">
 <div class="page">
   <div class="page-title">Rocket Database</div>
-  <div class="page-sub">Active and historic launch vehicles — specs, comparison and flight history</div>
+  <div class="page-sub">Scheduled launches and selected rocket reference profiles</div>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filter('all',this)">All</button>
     <button class="filter-btn" onclick="filter('active',this)">Active</button>
@@ -86,7 +90,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   <div class="section-title">LEO Payload Comparison</div>
   <div class="compare-bar-wrap" id="compare-bars"></div>
 
-  <div class="section-title">All Rockets</div>
+  <div class="section-title">Selected rocket profiles</div>
   <div class="rocket-grid" id="rocket-grid"></div>
 </div>
 
