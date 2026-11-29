@@ -95,12 +95,15 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <link rel="stylesheet" href="/exploration.css">
 <script defer src="/exploration.js"></script>
 <script defer src="/exploration-live.js"></script>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 </head>
 <body data-page="missions">
 <div class="page">
   <div class="page-header">
     <div class="page-title">Space Missions</div>
-    <div class="page-sub">Active, completed and upcoming missions across all agencies</div>
+    <div class="page-sub">Curated mission profiles and an automatically updated event watchlist</div>
   </div>
 
   <div class="filter-bar" id="filter-bar">
@@ -115,7 +118,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
     <button class="filter-btn" onclick="filterMissions('esa')">ESA</button>
   </div>
 
-  <div class="section-title">Active Missions</div>
+  <div class="section-title">Selected mission profiles</div>
   <div class="mission-grid" id="mission-grid"></div>
 
   <section id="watchlist" aria-labelledby="watchlist-heading">
@@ -375,7 +378,7 @@ function resolveStatus(m) {
   const now = new Date();
   if(m.completedDate && m.completedDate <= now) return {status:'Completed', statusClass:'b-purple'};
   if(m.status) return {status:m.status, statusClass:m.statusClass};
-  return {status:'Active', statusClass:'b-green'};
+  return {status:'Reference profile', statusClass:'b-blue'};
 }
 
 function filterMissions(tag) {
@@ -391,11 +394,6 @@ function makeCard(m) {
   const card = document.createElement('div');
   card.className = 'mission-card';
   card.style.cssText += `border-top: 2px solid ${isCompleted ? 'rgba(139,92,246,0.3)' : m.color + '22'};${isCompleted ? 'opacity:0.75;' : ''}`;
-  const progressBar = status !== 'Upcoming' ?
-    `<div class="progress-wrap">
-      <div class="progress-label"><span>Mission progress</span><span>${m.progress}%</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${m.progress}%;background:${isCompleted ? 'var(--purple)' : m.color};"></div></div>
-    </div>` : '';
   card.innerHTML = `
     <div class="mission-card-header">
       <div class="mission-icon" style="background:${m.color}18;">${m.icon}</div>
@@ -409,7 +407,6 @@ function makeCard(m) {
     <div class="mission-stats">
       ${m.stats.slice(0,4).map(s=>`<div class="stat"><div class="stat-label">${s[0]}</div><div class="stat-val">${s[1]}</div></div>`).join('')}
     </div>
-    ${progressBar}
     <div class="mission-footer">
       <div style="font-size:10px;color:var(--muted2);">${isCompleted ? 'Completed: ' + m.completedDate.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Launch: ' + m.launch}</div>
       <span style="color:${isCompleted ? 'var(--purple)' : m.color};font-size:12px;">Details →</span>

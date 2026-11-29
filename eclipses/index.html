@@ -60,11 +60,15 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .fact-item:last-child{border-bottom:none;}
 .fact-item strong{color:var(--text);}
 </style>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<script defer src="/space-catalogs.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 </head>
 <body data-page="eclipses">
 <div class="page">
   <div class="page-title">Eclipse Tracker</div>
-  <div class="page-sub">Upcoming solar and lunar eclipses — visibility from <span id="loc-name">your location</span> and live countdowns</div>
+  <div class="page-sub">Worldwide eclipse catalog and selected regional viewing guides</div>
 
   <!-- Next eclipse hero -->
   <div class="next-card" id="next-card">
@@ -86,10 +90,10 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
     <canvas id="eclipse-sim" width="600" height="120"></canvas>
   </div>
 
-  <div class="section-title">Upcoming Solar Eclipses</div>
+  <div class="section-title">Selected solar eclipse guides</div>
   <div class="eclipse-grid" id="solar-grid"></div>
 
-  <div class="section-title">Upcoming Lunar Eclipses</div>
+  <div class="section-title">Selected lunar eclipse guides</div>
   <div class="eclipse-grid" id="lunar-grid"></div>
 
   <div class="section-title">Eclipse facts</div>
@@ -105,15 +109,6 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 
 <script>
 const PAD = n => String(n).padStart(2,'0');
-let userLat = 59.9, userLon = 10.7, userName = 'Oslo';
-
-window.onLocationReady = function(loc) {
-  userLat = loc.lat; userLon = loc.lon;
-  userName = loc.name || `${loc.lat.toFixed(1)}°N`;
-  document.getElementById('loc-name').textContent = userName;
-  renderAll();
-};
-
 // Comprehensive eclipse data 2025-2035
 const SOLAR_ECLIPSES = [
   {
@@ -196,36 +191,37 @@ const LUNAR_ECLIPSES = [
 let nextEclipse = null;
 let cdInterval = null;
 
-function getVisForLocation(eclipse) {
-  // Simplified visibility check based on stored region notes
-  return eclipse.nordicVis || 'Check visibility maps for your region.';
-}
-
+const eclipseTypes = { A:'Annular', T:'Total', H:'Hybrid', P:'Partial', N:'Penumbral' };
+let upcomingCatalog = null;
 function renderNextEclipse() {
-  const now = Date.now();
-  const allEclipses = [...SOLAR_ECLIPSES, ...LUNAR_ECLIPSES].sort((a,b)=>a.date-b.date);
-  nextEclipse = allEclipses.find(e => e.date > now) || allEclipses[allEclipses.length-1];
-  if(!nextEclipse) return;
-
-  const isSolar = SOLAR_ECLIPSES.includes(nextEclipse);
-  document.getElementById('next-title').textContent = nextEclipse.type + ' Eclipse';
-  document.getElementById('next-sub').textContent = nextEclipse.date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · ' + (isSolar?'Solar':'Lunar');
-  document.getElementById('next-vis').innerHTML = `<div style="padding:10px;background:var(--bg4);border-radius:6px;font-size:12px;color:var(--muted2);"><strong style="color:var(--text);">From ${userName}:</strong> ${getVisForLocation(nextEclipse)}</div>`;
-
-  if(cdInterval) clearInterval(cdInterval);
-  function tick() {
-    const diff = nextEclipse.date - Date.now();
-    if(diff <= 0) { clearInterval(cdInterval); return; }
-    document.getElementById('cd-d').textContent = PAD(Math.floor(diff/86400000));
-    document.getElementById('cd-h').textContent = PAD(Math.floor((diff%86400000)/3600000));
-    document.getElementById('cd-m').textContent = PAD(Math.floor((diff%3600000)/60000));
-    document.getElementById('cd-s').textContent = PAD(Math.floor((diff%60000)/1000));
+  const now=Date.now();
+  nextEclipse=upcomingCatalog?.data.find(row => row.peak>now);
+  clearInterval(cdInterval);
+  const info=document.getElementById('next-vis');
+  info.replaceChildren();
+  if (!nextEclipse) {
+    document.getElementById('next-title').textContent='Next eclipse unavailable';
+    document.getElementById('next-sub').textContent='';
+    for (const unit of ['d','h','m','s']) document.getElementById('cd-'+unit).textContent='—';
+    return;
   }
-  cdInterval = setInterval(tick, 1000); tick();
-
-  // Draw simulation
-  drawEclipseSim(isSolar);
+  const {type,kind,peak,url}=nextEclipse;
+  document.getElementById('next-title').textContent=eclipseTypes[type]+' '+kind+' eclipse';
+  document.getElementById('next-sub').textContent=new Date(peak).toISOString().slice(0,16).replace('T',' ')+' UTC · Approx. global maximum';
+  const source=feedElement('span','space-data-detail','');
+  spaceData.status(source,upcomingCatalog);
+  info.append(source, ' · ', externalFeedLink(feedLink(url),'Check the NASA visibility map'));
+  function tick(){
+    const diff=peak-Date.now();
+    if(diff<=0){renderNextEclipse();return;}
+    const values=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+    ['d','h','m','s'].forEach((unit,index)=>{document.getElementById('cd-'+unit).textContent=PAD(values[index]);});
+  }
+  cdInterval=setInterval(tick,1000);
+  tick();
+  drawEclipseSim(kind==='solar');
 }
+spaceData.watch('eclipses',1440,payload=>{upcomingCatalog=payload;renderNextEclipse();});
 
 function drawEclipseSim(isSolar) {
   const canvas = document.getElementById('eclipse-sim');
@@ -319,7 +315,7 @@ function makeEclipseCard(e, isSolar) {
     <div class="stat-row"><span class="stat-key">Magnitude</span><span class="mono">${e.magnitude?.toFixed(3)||'—'}</span></div>
     <div class="stat-row"><span class="stat-key">Path</span><span style="font-size:10px;text-align:right;max-width:160px;">${e.path}</span></div>
     <div class="eclipse-vis">
-      <div class="vis-lbl">From ${userName}:</div>
+      <div class="vis-lbl">Regional notes</div>
       <div class="vis-val" style="color:${e.nordicVis?.includes('Fully visible')||e.nordicVis?.includes('Excellent')?'var(--green)':e.nordicVis?.includes('Not visible')?'var(--red)':'var(--amber)'};">${e.nordicVis}</div>
     </div>
     <div class="path-note">${e.desc}</div>`;

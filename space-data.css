@@ -1,0 +1,6 @@
+.space-data-panel{margin:0 0 14px;padding:14px;background:var(--bg2,#111318);border:1px solid var(--border,#30343b);border-radius:10px}
+.space-data-panel h2{font-size:15px;font-weight:600;margin:0 0 6px;color:var(--text,#dde1ed)}
+.space-data-panel ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 16px}
+.space-data-panel li{padding:4px 0;min-width:0;overflow-wrap:anywhere}
+.space-data-detail{color:var(--muted2,#8890a4);font-size:11px;line-height:1.55}
+.space-data-detail a,.space-data-panel a{color:var(--blue,#4a9eff)}

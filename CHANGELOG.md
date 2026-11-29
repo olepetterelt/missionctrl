@@ -2,6 +2,13 @@
 
 ## 2026-11-29
 
+### Automated observations and spaceflight data
+
+- Added keyless crew and station feeds, shared launch schedules, measured Curiosity weather, comet and asteroid data, satellite elements and pass predictions, exoplanet statistics, eclipse catalogs, meteor calendars, NOAA alerts, official agency RSS, and NASA photo records.
+- Replaced generated Mars weather, random Moon times, synthetic reentry forecasts, stale live roster entries, and the Aurora page’s misidentified forecast. Added approximate JPL planetary positions and shared local observing calculations.
+- Added cache-backed snapshots and provider rate-limit handling. JPL small-body snapshots refresh sequentially on a separate GitHub data branch, keeping JPL API calls outside the website.
+- Verified source payloads, a Horizons reference position, and Chromium rendering with real-source data. The checked local worker could not reach some upstreams directly. Production egress, the scheduled workflow, and cache behavior still need deployment verification. Revert the merged PR through GitHub to roll back.
+
 ### Next moonrise in the Night Sky panel
 
 - Added the estimated time and compass direction of the next moonrise when the Moon is below the horizon. Both dashboard panels use the same calculation.

@@ -59,6 +59,7 @@ input[type=range]{width:100px;accent-color:var(--blue);}
 .badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:500;}
 .b-blue{background:rgba(74,158,255,.1);color:var(--blue);border:1px solid rgba(74,158,255,.2);}
 </style>
+<script src="/sky-math.js"></script>
 </head>
 <body data-page="solar-system">
 <div id="canvas-wrap">
@@ -75,8 +76,9 @@ input[type=range]{width:100px;accent-color:var(--blue);}
       <span class="ctrl-val" id="speed-val">1×</span>
     </div>
     <div class="ctrl-btns">
+      <button class="ctrl-btn" onclick="showNow()">Now</button>
       <button class="ctrl-btn" onclick="setSpeed(0)">Pause</button>
-      <button class="ctrl-btn" onclick="setSpeed(1)">Real</button>
+      <button class="ctrl-btn" onclick="setSpeed(1)">1×</button>
       <button class="ctrl-btn" onclick="setSpeed(10)">10×</button>
       <button class="ctrl-btn" onclick="setSpeed(100)">100×</button>
       <button class="ctrl-btn" onclick="setSpeed(1000)">1000×</button>
@@ -130,7 +132,7 @@ input[type=range]{width:100px;accent-color:var(--blue);}
 <!-- Date display -->
 <div class="ui" id="date-display">
   <div id="sim-date">—</div>
-  <div style="font-size:10px;margin-top:2px;opacity:.6;">Simulated date</div>
+  <div id="time-mode" style="font-size:10px;margin-top:2px;">Approximate JPL positions</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -391,15 +393,23 @@ function closePlanetInfo() { document.getElementById('planet-info').classList.re
 
 // Speed control
 let speedMultiplier = 1;
+let realTime = true;
+function showNow() {
+  realTime = true;
+  simTime = Date.now();
+  document.getElementById('speed-val').textContent = 'Now';
+  document.getElementById('time-mode').textContent = 'Approximate JPL positions · sizes and distances scaled';
+}
 function setSpeed(v) {
+  realTime = false;
   speedMultiplier = v;
+  document.getElementById('time-mode').textContent = 'Simulated time · approximate JPL orbits';
   document.getElementById('speed-slider').value = Math.min(5, Math.log10(Math.max(1,v)));
   document.getElementById('speed-val').textContent = v+'×';
 }
 document.getElementById('speed-slider').addEventListener('input', e => {
   const v = Math.pow(10, parseFloat(e.target.value));
-  speedMultiplier = v;
-  document.getElementById('speed-val').textContent = v.toFixed(v>=10?0:1)+'×';
+  setSpeed(v);
 });
 document.getElementById('size-slider').addEventListener('input', e => {
   sizeMultiplier = parseFloat(e.target.value);
@@ -430,27 +440,22 @@ document.getElementById('btn-labels').classList.add('active');
 document.getElementById('btn-asteroids').classList.add('active');
 
 // Date tracking
-const J2000 = new Date('2000-01-01T12:00:00Z').getTime();
+const lastSupported = Date.UTC(2050, 0, 1);
 let simTime = Date.now();
+showNow();
 
 // Animation
 const clock = new THREE.Clock();
 function animate() {
   requestAnimationFrame(animate);
   const dt = clock.getDelta();
-
-  // Advance simulation time (1 real second = speedMultiplier Earth days by default)
-  // 1 Earth year = 365.25 days. At speed=1, 1 real day passes per real second
-  simTime += dt * speedMultiplier * 86400000;
-
-  // Update planet positions
-  const tYears = (simTime - J2000) / (365.25 * 86400000);
+  if (realTime) simTime = Date.now();
+  else if (simTime < lastSupported) simTime = Math.min(lastSupported, simTime + dt * speedMultiplier * 86400000);
+  const jd = skyMath.jde(new Date(simTime));
   planetMeshes.forEach(p => {
-    // Angle = mean motion * time. speed property = revolutions per Earth year
-    const angle = tYears * p.pd.speed * Math.PI * 2;
-    p.pivot.rotation.y = angle;
-    p.mesh.position.x = p.pd.distance;
-    // Self rotation (simplified)
+    const position = skyMath.heliocentric(jd, p.pd.name);
+    const scale = p.pd.distance / position.a;
+    p.mesh.position.set(position.x * scale, position.z * scale, -position.y * scale);
     p.mesh.rotation.y += dt * 0.5;
   });
 

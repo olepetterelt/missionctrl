@@ -59,11 +59,15 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .forecast-bar{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-top:4px;}
 .forecast-fill{height:100%;border-radius:2px;transition:width .5s;}
 </style>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<script defer src="/space-catalogs.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 </head>
 <body data-page="aurora">
 <div class="page">
   <div class="page-title">Aurora Forecast</div>
-  <div class="page-sub">Live Kp index · Global aurora probability map · Updated every 5 minutes</div>
+  <div class="page-sub">NOAA space-weather observations and estimated aurora visibility</div>
 
   <div class="layout">
     <div>
@@ -166,7 +170,8 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 
 <script>
 let userLat = 59.9, userLon = 10.7, userName = 'Oslo';
-let kpNow = 0;
+let kpNow = NaN;
+let kpObservedAt;
 
 window.onLocationReady = function(loc) {
   userLat = loc.lat; userLon = loc.lon;
@@ -199,6 +204,7 @@ function kpThresholdForLat(lat) {
 }
 
 function visibilityForKpAndLat(kp, lat) {
+  if (!Number.isFinite(kp)) return {text:'Unavailable', color:'var(--muted2)', cls:'b-blue'};
   const thresh = kpThresholdForLat(lat);
   if(kp >= thresh + 2) return {text:'High chance', cls:'b-green', pct:90};
   if(kp >= thresh + 1) return {text:'Possible', cls:'b-amber', pct:55};
@@ -281,8 +287,10 @@ function drawAuroraMap() {
     ctx.fillRect(0, yCenter - yWidth * 2, W, yWidth * 4);
   };
 
-  drawAuroraOval(kpNow, 'N');
-  drawAuroraOval(kpNow, 'S');
+  if (Number.isFinite(kpNow)) {
+    drawAuroraOval(kpNow, 'N');
+    drawAuroraOval(kpNow, 'S');
+  }
 
   // Polar cap glow at high Kp
   if(kpNow >= 5) {
@@ -320,7 +328,7 @@ function drawAuroraMap() {
   ctx.fillText('66.5°N Arctic', W - 4, arcticY - 2);
   ctx.fillText('66.5°S Antarctic', W - 4, antarcticY - 2);
 
-  document.getElementById('map-updated').textContent = 'Updated ' + new Date().toLocaleTimeString();
+  document.getElementById('map-updated').textContent = kpObservedAt ? 'NOAA observation · ' + new Date(kpObservedAt).toLocaleString() : 'NOAA observation unavailable';
 }
 
 function renderCityTable() {
@@ -347,13 +355,12 @@ function renderForecast(data) {
   // Group by day
   const days = {};
   data.forEach(pt => {
-    const d = pt.time_tag.split('T')[0];
+    const d = pt.time_tag.slice(0,10);
     if(!days[d]) days[d] = [];
-    days[d].push(parseFloat(pt.kp_index || 0));
+    days[d].push(pt.kp);
   });
   Object.entries(days).slice(0,3).forEach(([date, vals]) => {
     const maxKp = Math.max(...vals);
-    const avgKp = vals.reduce((a,b)=>a+b,0)/vals.length;
     const pct = Math.min(100, (maxKp/9)*100);
     const col = maxKp>=5?'var(--green)':maxKp>=3?'var(--amber)':'var(--blue)';
     const d = new Date(date);
@@ -370,12 +377,24 @@ function renderForecast(data) {
 }
 
 async function fetchAllData() {
+  const read = async url => {
+    const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
+    if (!response.ok) throw new Error('NOAA source unavailable');
+    return response.json();
+  };
+  const toTime = value => Date.parse(value?.replace(' ', 'T') + 'Z');
+  const isCurrent = value => {
+    const age = Date.now() - toTime(value);
+    return age >= -60000 && age <= 15 * 60000;
+  };
   // Kp current
   try {
-    const r = await fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json');
-    const d = await r.json();
-    const recent = d.slice(-24);
-    kpNow = parseFloat(recent[recent.length-1]?.kp_index || 0);
+    const d = await read('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json');
+    const recent = d.filter(row => row.kp_index != null && Number(row.kp_index) >= 0 && Number(row.kp_index) <= 9)
+      .sort((a, b) => toTime(a.time_tag) - toTime(b.time_tag)).slice(-24);
+    if (!isCurrent(recent.at(-1)?.time_tag)) throw new Error('Kp is unavailable or stale');
+    kpNow = Number(recent.at(-1).kp_index);
+    kpObservedAt = toTime(recent.at(-1).time_tag);
 
     // Big Kp display
     const kpBig = document.getElementById('kp-big');
@@ -405,34 +424,35 @@ async function fetchAllData() {
     renderCityTable();
     drawAuroraMap();
   } catch(e) {
+    kpNow = NaN;
+    kpObservedAt = undefined;
     document.getElementById('kp-big').textContent = '—';
+    document.getElementById('kp-now-big').textContent = '—';
+    document.getElementById('kp-activity').textContent = 'Unavailable';
+    document.getElementById('kp-bars-main').replaceChildren();
+    updateLocDisplay();
+    renderCityTable();
+    drawAuroraMap();
   }
 
-  // Solar wind
-  try {
-    const r = await fetch('https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json');
-    const d = await r.json();
-    const last = d[d.length-1];
-    if(last) {
-      document.getElementById('sw-speed').textContent = Math.round(last.proton_speed||450)+' km/s';
-      document.getElementById('sw-density').textContent = (last.proton_density||5).toFixed(1)+' p/cm³';
-      const bz = last.bz_gsm || 0;
-      const bzEl = document.getElementById('sw-bz');
-      bzEl.textContent = bz.toFixed(1)+' nT';
-      bzEl.style.color = bz < -5 ? 'var(--green)' : bz < 0 ? 'var(--amber)' : 'var(--red)';
-    }
-  } catch(e) {
-    document.getElementById('sw-speed').textContent = '~450 km/s';
-    document.getElementById('sw-density').textContent = '~5 p/cm³';
-    document.getElementById('sw-bz').textContent = '— nT';
-  }
+  // Plasma and magnetic-field measurements come from separate NOAA products.
+  const [plasma, magnetic, forecast] = await Promise.allSettled([
+    read('https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json'),
+    read('https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json'),
+    read('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json'),
+  ]);
+  const wind = Array.isArray(plasma.value) ? plasma.value.findLast(row => isCurrent(row.time_tag) &&
+    Number.isFinite(row.proton_speed) && row.proton_speed > 0 && Number.isFinite(row.proton_density)) : null;
+  const field = Array.isArray(magnetic.value) ? magnetic.value.findLast(row =>
+    isCurrent(row.time_tag) && Number.isFinite(row.bz_gsm)) : null;
+  document.getElementById('sw-speed').textContent = wind ? Math.round(wind.proton_speed) + ' km/s' : 'Unavailable';
+  document.getElementById('sw-density').textContent = wind ? wind.proton_density.toFixed(1) + ' p/cm³' : 'Unavailable';
+  const bz = document.getElementById('sw-bz');
+  bz.textContent = field ? field.bz_gsm.toFixed(1) + ' nT' : 'Unavailable';
+  bz.style.color = field && field.bz_gsm < 0 ? 'var(--green)' : 'var(--muted2)';
+  renderForecast(Array.isArray(forecast.value) ? forecast.value.filter(row => row.observed === 'predicted' &&
+    toTime(row.time_tag) + 3 * 3600000 > Date.now() && Number.isFinite(row.kp) && row.kp >= 0 && row.kp <= 9) : null);
 
-  // 3-day forecast
-  try {
-    const r = await fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json');
-    const d = await r.json();
-    renderForecast(d);
-  } catch(e) { renderForecast(null); }
 }
 
 fetchAllData();

@@ -67,14 +67,20 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   .compare-table th,.compare-table td{padding:5px!important;}
 }
 </style>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<script defer src="/space-catalogs.js"></script>
+<link rel="stylesheet" href="/space-data.css">
+<script src="/sky-math.js"></script>
+<script defer src="/comet-observing.js"></script>
 </head>
 <body data-page="comets">
 <div class="page">
   <div class="page-title">Comet Tracker</div>
-  <div class="page-sub">Visibility from <span id="loc-name">your location</span> · click any comet for full details</div>
+  <div class="page-sub">Orbital data and selected comet profiles</div>
   <div class="layout">
     <div>
-      <div class="section-title">Current & Recent Comets</div>
+      <div class="section-title">Selected comet profiles</div>
       <div class="comet-grid" id="comet-grid"></div>
       <div class="section-title">Historic Notable Comets</div>
       <div class="comet-grid" id="historic-grid"></div>
@@ -124,16 +130,9 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 </div>
 
 <script>
-let userLat=59.9;
-window.onLocationReady=function(loc){
-  userLat=loc.lat;
-  document.getElementById('loc-name').textContent=loc.name||`${loc.lat.toFixed(1)}°N`;
-  renderAll();
-};
-
 const COMETS=[
   {name:'C/2023 A3 (Tsuchinshan-ATLAS)',type:'Long-period comet',status:'Fading',sc:'b-amber',mag:8.5,q:0.391,period:'~80,000 yr',discovered:'2023',constellation:'Taurus',minLat:-90,maxLat:90,
-   desc:'One of the most spectacular comets of the decade, reaching magnitude ~0 in October 2024 — the brightest comet since Hale-Bopp 1997. Discovered jointly by Purple Mountain Observatory and ATLAS survey. Now fading rapidly. Its hyperbolic orbit suggests it may never return.',
+   desc:'One of the most spectacular comets of the decade, reaching magnitude ~0 in October 2024 — the brightest comet since Hale-Bopp 1997. Discovered jointly by Purple Mountain Observatory and ATLAS survey. Its hyperbolic orbit suggests it may never return.',
    vis:'Currently magnitude ~8.5, requires 100mm+ telescope. Low in western sky after sunset, fading ~0.5 mag/month.',
    orbital:{Eccentricity:'1.000',Perihelion:'0.391 AU',Inclination:'139.0°',Period:'~80,000 yr',Perihelion_date:'2024 Sep 27'}},
   {name:'C/2024 G3 (ATLAS)',type:'Sungrazing comet',status:'Fading',sc:'b-amber',mag:7.0,q:0.089,period:'Unknown',discovered:'2024',constellation:'Sagittarius',minLat:-90,maxLat:10,
@@ -141,7 +140,7 @@ const COMETS=[
    vis:'Magnitude ~7, binoculars needed. Very low altitude from Scandinavia (below 0° from Norway). Best seen from 10°S or further south.',
    orbital:{Eccentricity:'~1.0',Perihelion:'0.089 AU',Inclination:'26°',Period:'Unknown',Perihelion_date:'2025 Jan 13'}},
   {name:'29P/Schwassmann-Wachmann',type:'Centaur / periodic comet',status:'Active',sc:'b-green',mag:10.5,q:5.72,period:'14.9 yr',discovered:'1927',constellation:'Leo',minLat:-90,maxLat:90,
-   desc:'One of the most active comets in the solar system, orbiting between Jupiter and Saturn. Experiences ~6 major outbursts per year, brightening by several magnitudes in hours. Nucleus diameter estimated at 60+ km. Circumpolar from Norway — visible year-round.',
+   desc:'One of the most active comets in the solar system, orbiting between Jupiter and Saturn. Experiences ~6 major outbursts per year, brightening by several magnitudes in hours. Nucleus diameter estimated at 60+ km.',
    vis:'Magnitude ~10.5, requires 150mm telescope. Circumpolar from Norway, so visible all year. Watch for outbursts that can bring it to magnitude 9.',
    orbital:{Eccentricity:'0.044',Perihelion:'5.72 AU',Inclination:'9.4°',Period:'14.9 yr',Perihelion_date:'2019 Mar'}},
   {name:'67P/Churyumov-Gerasimenko',type:'Jupiter-family comet',status:'Outbound',sc:'b-blue',mag:13.0,q:1.21,period:'6.44 yr',discovered:'1969',constellation:'Gemini',minLat:-90,maxLat:90,
@@ -166,38 +165,21 @@ const HISTORIC=[
    vis:'Will not return for ~6,800 years.',orbital:{Eccentricity:'0.999',Perihelion:'0.295 AU',Inclination:'128.9°',Period:'~6,800 yr',Perihelion_date:'2020 Jul 3'}},
 ];
 
-function visRating(c){
-  if(!c.mag)return{r:'Historic / gone',cls:'b-purple',pct:0};
-  const inLat=userLat>=c.minLat&&userLat<=c.maxLat;
-  if(!inLat)return{r:'Not visible from your latitude',cls:'b-red',pct:5};
-  if(c.mag<=4)return{r:'Naked eye',cls:'b-green',pct:100};
-  if(c.mag<=6)return{r:'Binoculars',cls:'b-green',pct:80};
-  if(c.mag<=9)return{r:'Small telescope',cls:'b-amber',pct:55};
-  if(c.mag<=12)return{r:'Medium telescope',cls:'b-amber',pct:35};
-  return{r:'Large telescope only',cls:'b-red',pct:15};
-}
-
 function makeCard(c,faded){
-  const vis=visRating(c);
   const card=document.createElement('div');
   card.className='comet-card';
   if(faded)card.style.opacity='0.65';
   card.innerHTML=`<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
     <div><div class="comet-name">${c.name}</div><div class="comet-type">${c.type}</div></div>
-    <span class="badge ${c.sc}">${c.status}</span>
+    <span class="badge b-purple">Reference</span>
   </div>
   <div class="sg">
-    <div class="st"><div class="sl">Magnitude</div><div class="sv">${c.mag??'—'}</div></div>
     <div class="st"><div class="sl">Perihelion</div><div class="sv">${c.q} AU</div></div>
     <div class="st"><div class="sl">Period</div><div class="sv">${c.period}</div></div>
     <div class="st"><div class="sl">Discovered</div><div class="sv">${c.discovered}</div></div>
   </div>
   <div class="comet-desc">${c.desc.substring(0,140)}...</div>
-  <div class="vis-bar"><div class="vis-fill" style="width:${vis.pct}%;background:${vis.pct>60?'var(--green)':vis.pct>30?'var(--amber)':'var(--red)'};"></div></div>
-  <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:10px;">
-    <span style="color:var(--muted2);">From your location</span>
-    <span class="badge ${vis.cls}" style="font-size:9px;">${vis.r}</span>
-  </div>`;
+  `;
   card.onclick=()=>openComet(c);
   return card;
 }
@@ -210,13 +192,12 @@ function renderAll(){
 }
 
 function openComet(c){
-  const vis=visRating(c);
   document.getElementById('m-name').textContent=c.name;
   document.getElementById('m-type').textContent=c.type;
-  document.getElementById('m-badges').innerHTML=`<span class="badge ${c.sc}">${c.status}</span>${c.mag?`<span class="badge b-blue">Mag ${c.mag}</span>`:''}${c.constellation?`<span class="badge b-amber">${c.constellation}</span>`:''}`;
-  document.getElementById('m-stats').innerHTML=[['Magnitude',c.mag??'—'],['Perihelion',c.q+' AU'],['Period',c.period],['Discovered',c.discovered],['Visibility',vis.r],['From lat.',userLat.toFixed(1)+'°']].map(s=>`<div class="st"><div class="sl">${s[0]}</div><div class="sv">${s[1]}</div></div>`).join('');
+  document.getElementById('m-badges').textContent='Reference profile';
+  document.getElementById('m-stats').textContent='Discovered: '+c.discovered+' · Period: '+c.period;
   document.getElementById('m-desc').textContent=c.desc;
-  document.getElementById('m-vis').textContent=c.vis||vis.r;
+  document.getElementById('m-vis').textContent='';
   document.getElementById('m-orbital').innerHTML=Object.entries(c.orbital).map(([k,v])=>`<div class="st"><div class="sl">${k.replace(/_/g,' ')}</div><div class="sv">${v}</div></div>`).join('');
   document.getElementById('modal').classList.add('open');
 }

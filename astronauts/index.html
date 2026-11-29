@@ -69,6 +69,10 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   .compare-table th,.compare-table td{padding:5px!important;}
 }
 </style>
+<script src="/feed-content.js"></script>
+<script src="/space-data.js"></script>
+<script defer src="/space-catalogs.js"></script>
+<link rel="stylesheet" href="/space-data.css">
 </head>
 <body data-page="astronauts">
 <div class="page">
@@ -76,14 +80,13 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   <div class="page-sub">Current crew in space and notable astronaut profiles — flight history, records and milestones</div>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filter('all',this)">All</button>
-    <button class="filter-btn" onclick="filter('inspace',this)">In Space Now</button>
     <button class="filter-btn" onclick="filter('nasa',this)">NASA</button>
     <button class="filter-btn" onclick="filter('roscosmos',this)">Roscosmos</button>
     <button class="filter-btn" onclick="filter('esa',this)">ESA</button>
     <button class="filter-btn" onclick="filter('cnsa',this)">CNSA</button>
     <button class="filter-btn" onclick="filter('jaxa',this)">JAXA</button>
   </div>
-  <div class="section-title">Current crew &amp; notable astronauts</div>
+  <div class="section-title">Selected astronaut biographies</div>
   <div class="astro-grid" id="astro-grid"></div>
 </div>
 
@@ -112,7 +115,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 
 <script>
 const ASTRONAUTS=[
-  // Currently in space
+  // Selected flight biographies
   {name:'Michael Fincke',agency:'NASA',tag:'nasa',inSpace:true,craft:'ISS',role:'Commander',color:'#4a9eff',init:'MF',
    born:'1967',country:'USA',flightCount:4,totalDays:381,evas:9,
    bio:'Veteran NASA astronaut and former test pilot. Fincke held the US record for most time spent in space (381 days over 3 missions) until surpassed. Commander of Expedition 74. Has conducted 9 spacewalks — a record among NASA astronauts.',
@@ -121,22 +124,22 @@ const ASTRONAUTS=[
   {name:'Reid Wiseman',agency:'NASA',tag:'nasa',inSpace:true,craft:'Artemis II',role:'Commander',color:'#4a9eff',init:'RW',
    born:'1975',country:'USA',flightCount:2,totalDays:216,evas:2,
    bio:'Commander of Artemis II — the first crewed mission to travel to the Moon since Apollo 17 in 1972. Former Navy test pilot and fighter pilot. Previously commanded ISS Expedition 41. Wiseman commanded the first crewed lunar mission of the 21st century, setting a new human distance record of 252,760 miles from Earth.',
-   flights:[{mission:'Expedition 40/41',vehicle:'Soyuz TMA-13M',year:2014,days:165},{mission:'Artemis II (current)',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
+   flights:[{mission:'Expedition 40/41',vehicle:'Soyuz TMA-13M',year:2014,days:165},{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
    records:['Commander of first crewed lunar mission since Apollo 17','Set human distance record: 252,760 miles from Earth (2026)']},
   {name:'Victor Glover',agency:'NASA',tag:'nasa',inSpace:true,craft:'Artemis II',role:'Pilot',color:'#4a9eff',init:'VG',
    born:'1976',country:'USA',flightCount:2,totalDays:184,evas:4,
    bio:'First Black astronaut on a lunar mission. Former Navy test pilot. Previously served as pilot on SpaceX Crew-1 (the first operational crewed Dragon flight). On Artemis II, became the first Black astronaut to travel to the Moon\'s vicinity.',
-   flights:[{mission:'SpaceX Crew-1',vehicle:'Dragon Resilience',year:2020,days:167},{mission:'Artemis II (current)',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
+   flights:[{mission:'SpaceX Crew-1',vehicle:'Dragon Resilience',year:2020,days:167},{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
    records:['First Black astronaut to fly a lunar mission','Flew on first operational SpaceX Crew Dragon mission']},
   {name:'Christina Koch',agency:'NASA',tag:'nasa',inSpace:true,craft:'Artemis II',role:'Mission Specialist',color:'#4a9eff',init:'CK',
    born:'1979',country:'USA',flightCount:2,totalDays:338,evas:6,
    bio:'First woman to fly on a lunar mission. Holds the record for the longest single spaceflight by a woman (328 days during Expedition 59-62). Participated in the first all-female spacewalk. Electrical engineer who worked at South Pole Station before joining NASA.',
-   flights:[{mission:'Expedition 59/60/61/62',vehicle:'Soyuz MS-12',year:2019,days:328},{mission:'Artemis II (current)',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
+   flights:[{mission:'Expedition 59/60/61/62',vehicle:'Soyuz MS-12',year:2019,days:328},{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
    records:['First woman to fly on a lunar mission (2026)','Record for longest single spaceflight by a woman: 328 days','First all-female spacewalk with Jessica Meir']},
   {name:'Jeremy Hansen',agency:'CSA',tag:'esa',inSpace:true,craft:'Artemis II',role:'Mission Specialist',color:'#00c9a7',init:'JH',
    born:'1975',country:'Canada',flightCount:1,totalDays:10,evas:0,
    bio:'First Canadian to fly on a lunar mission and the first non-American to fly beyond Earth orbit. Former Royal Canadian Air Force fighter pilot. Selected as a Canadian Space Agency astronaut in 2009. Artemis II is his first spaceflight.',
-   flights:[{mission:'Artemis II (current)',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
+   flights:[{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
    records:['First Canadian to fly a lunar mission','First non-American to fly beyond Earth orbit since Apollo era']},
   {name:'Oleg Kononenko',agency:'Roscosmos',tag:'roscosmos',inSpace:true,craft:'ISS',role:'Flight Engineer',color:'#e84040',init:'OK',
    born:'1964',country:'Russia',flightCount:5,totalDays:736,evas:6,
@@ -178,7 +181,6 @@ function filter(tag,btn){
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   if(tag==='all')displayed=[...ASTRONAUTS];
-  else if(tag==='inspace')displayed=ASTRONAUTS.filter(a=>a.inSpace);
   else displayed=ASTRONAUTS.filter(a=>a.tag===tag);
   render();
 }
@@ -187,13 +189,10 @@ function render(){
   const g=document.getElementById('astro-grid');g.innerHTML='';
   displayed.forEach(a=>{
     const card=document.createElement('div');card.className='astro-card';
-    if(a.inSpace)card.style.borderTop=`2px solid ${agencyColors[a.agency]||'var(--blue)'}`;
     card.innerHTML=`<div class="astro-header">
       <div class="astro-avatar" style="background:${agencyColors[a.agency]||'var(--blue)'}22;color:${agencyColors[a.agency]||'var(--blue)'};">${a.init}</div>
       <div style="flex:1;min-width:0;"><div class="astro-name">${a.name}</div><div class="astro-agency">${a.agency} · ${a.country}</div></div>
-      ${a.inSpace?`<span class="badge b-green">In space</span>`:''}
     </div>
-    ${a.inSpace?`<div style="font-size:11px;margin-bottom:8px;"><span style="color:var(--muted2);">Currently: </span><span style="color:var(--blue);">${a.craft}</span> · ${a.role}</div>`:''}
     <div class="astro-stat-row"><span class="astro-stat-label">Flights</span><span class="astro-stat-val">${a.flightCount}</span></div>
     <div class="astro-stat-row"><span class="astro-stat-label">Days in space</span><span class="astro-stat-val">${a.totalDays}</span></div>
     <div class="astro-stat-row"><span class="astro-stat-label">EVAs</span><span class="astro-stat-val">${a.evas}</span></div>`;
@@ -207,8 +206,8 @@ function openAstro(a){
   const av=document.getElementById('m-avatar');
   av.textContent=a.init;av.style.background=col+'22';av.style.color=col;
   document.getElementById('m-name').textContent=a.name;
-  document.getElementById('m-agency').textContent=a.agency+' · '+a.country+(a.inSpace?' · Currently in space':'');
-  document.getElementById('m-badges').innerHTML=`${a.inSpace?`<span class="badge b-green">In space — ${a.craft}</span>`:'<span class="badge b-purple">Alumni</span>'}<span class="badge b-blue">${a.flightCount} flights</span><span class="badge b-amber">${a.totalDays} days</span>${a.evas>0?`<span class="badge b-teal">${a.evas} EVAs</span>`:''}`;
+  document.getElementById('m-agency').textContent=a.agency+' · '+a.country;
+  document.getElementById('m-badges').innerHTML=`<span class="badge b-blue">${a.flightCount} flights</span><span class="badge b-amber">${a.totalDays} days</span>${a.evas>0?`<span class="badge b-teal">${a.evas} EVAs</span>`:''}`;
   document.getElementById('m-stats').innerHTML=[['Born',a.born],['Country',a.country],['Agency',a.agency],['Flights',a.flightCount],['Days in space',a.totalDays],['EVAs',a.evas]].map(s=>`<div class="st"><div class="sl">${s[0]}</div><div class="sv">${s[1]}</div></div>`).join('');
   document.getElementById('m-bio').textContent=a.bio;
   document.getElementById('m-flights').innerHTML=a.flights.map(f=>`<div class="mission-hist-item"><span style="color:var(--muted2);font-family:var(--mono);font-size:11px;min-width:40px;">${f.year}</span><div style="flex:1;"><div style="font-size:12px;font-weight:500;">${f.mission}</div><div style="font-size:11px;color:var(--muted2);">${f.vehicle} · ${f.days} days</div></div></div>`).join('');

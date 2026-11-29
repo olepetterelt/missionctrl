@@ -1,4 +1,7 @@
 const sources = {
+  nasa: ['https://www.nasa.gov/feed/', 'application/rss+xml', 3600],
+  jpl: ['https://www.jpl.nasa.gov/feeds/news/', 'application/rss+xml', 3600],
+  esa: ['https://www.esa.int/rssfeed/TopNews', 'application/rss+xml', 3600],
   research: ['https://science.nasa.gov/blogs/mars/feed/', 'application/rss+xml', 1800],
   photos: ['https://science.nasa.gov/feed/photojournal/gallery/mars/', 'application/rss+xml', 1800],
   curiosity: ['https://mars.nasa.gov/api/v1/raw_image_items/?order=sol+desc&per_page=6&page=0&mission=msl', 'application/json', 1800],

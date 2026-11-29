@@ -86,6 +86,10 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   .compare-table th,.compare-table td{padding:5px!important;}
 }
 </style>
+<script src="/space-data.js"></script>
+<script defer src="/space-catalogs.js"></script>
+<link rel="stylesheet" href="/space-data.css">
+<script defer src="/agency-news.js"></script>
 </head>
 <body data-page="news">
 <div class="page">
@@ -146,34 +150,12 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 </div>
 
 <script>
-const FALLBACK_NEWS = [
-  {title:'Artemis II crew completes historic lunar flyby, begins return to Earth',site:'NASA',date:'8 Apr 2026',url:'https://nasa.gov',tag:'artemis',featured:true,
-   desc:'Four astronauts aboard NASA\'s Orion spacecraft completed the first crewed lunar flyby since Apollo 17, setting a new human distance record of 252,760 miles from Earth. The crew — Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen — are now en route home for splashdown off San Diego on April 10.'},
-  {title:"Chang'e-7 targeting August 2026 south pole landing, hopper confirmed",site:'SpaceNews',date:'7 Apr 2026',url:'https://spacenews.com',tag:'china',featured:false,
-   desc:"China's ambitious lunar south pole mission confirmed for August launch window."},
-  {title:'NASA outlines near-monthly robotic lunar landing cadence starting 2027',site:'Ars Technica',date:'6 Apr 2026',url:'https://arstechnica.com',tag:'artemis',featured:false,
-   desc:'NASA administrator confirms plan for aggressive commercial lunar payload delivery schedule.'},
-  {title:'Perseverance rover caches 23rd Mars rock sample near ancient river delta',site:'JPL',date:'5 Apr 2026',url:'https://mars.nasa.gov',tag:'mars',featured:false,
-   desc:'NASA\'s rover continues building the cache of samples awaiting eventual return to Earth.'},
-  {title:'JWST reveals most detailed view yet of early galaxy formation at z>10',site:'ESA/Webb',date:'4 Apr 2026',url:'https://webb.nasa.gov',tag:'science',featured:false,
-   desc:'New observations push back the confirmed boundary of galaxy formation closer to the Big Bang.'},
-  {title:'SpaceX Starship Flight 12 planned for late April from Boca Chica',site:'NASASpaceFlight',date:'3 Apr 2026',url:'https://nasaspaceflight.com',tag:'spacex',featured:false,
-   desc:'Continuing incremental testing of the world\'s largest rocket ahead of NASA HLS certification.'},
-  {title:'ISS Expedition 74 crew conducts plant biology experiment harvest',site:'NASA',date:'2 Apr 2026',url:'https://nasa.gov',tag:'iss',featured:false,
-   desc:'Crew harvests fresh vegetables grown aboard the station as part of ongoing VEGGIE research.'},
-  {title:'Blue Origin completes Blue Moon lander engine qualification tests',site:'Space.com',date:'1 Apr 2026',url:'https://space.com',tag:'artemis',featured:false,
-   desc:'Major milestone toward certification for Artemis IV lunar landing mission in 2028.'},
-  {title:'Tiangong Shenzhou-21 crew approaches 150 days in orbit milestone',site:'CNSA',date:'31 Mar 2026',url:'https://cnsa.gov.cn',tag:'china',featured:false,
-   desc:'Zhang Lu, Wu Fei and Zhang Hongzhang approaching landmark halfway point of their mission.'},
-  {title:'Europa Clipper transmits first engineering data from deep space cruise',site:'JPL',date:'30 Mar 2026',url:'https://nasa.gov',tag:'science',featured:false,
-   desc:'All nine science instruments confirmed healthy as spacecraft continues journey to Jupiter system.'},
-];
-
 const TRENDING = [
   'Artemis II splashdown','Chang\'e-7 water ice','Lunar south pole race','Mars Sample Return delay','Starship HLS certification','Europa ocean habitability','ISS deorbit planning','Solar cycle 25 peak',
 ];
 
-let allNews = [...FALLBACK_NEWS];
+let allNews = [];
+let lastNewsUpdate;
 let matchesNews = () => true;
 let page = 0;
 const PAGE_SIZE = 6;
@@ -202,9 +184,14 @@ async function fetchNews() {
              a.title.toLowerCase().includes('iss')||a.title.toLowerCase().includes('station')?'iss':'science',
         desc: a.summary || '',
       }));
-      document.getElementById('last-updated').textContent = 'Updated ' + new Date().toLocaleTimeString();
+      lastNewsUpdate = new Date();
+      document.getElementById('last-updated').textContent = 'Spaceflight News API · Checked ' + lastNewsUpdate.toLocaleString();
     }
-  } catch(e) {}
+  } catch {
+    document.getElementById('last-updated').textContent = lastNewsUpdate
+      ? 'Spaceflight News API · Last available ' + lastNewsUpdate.toLocaleString()
+      : 'Spaceflight News API unavailable';
+  }
   renderNews();
 }
 
