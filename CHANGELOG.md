@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+### Moon reference for the dashboard Night Sky
+
+- Highlighted the Moon and added directions for finding stars and planets from it. The panel gives compass directions and altitude when the Moon is below the horizon.
+- Verified both Moon states, left and right turns across north, and chart interactions in Chromium at desktop and mobile sizes. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ### Dashboard Night Sky colors
 
 - Matched the Night Sky surfaces, borders, and controls to the dashboard's charcoal palette. Kept the chart guides readable and the object colors distinct.
