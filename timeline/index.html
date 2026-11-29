@@ -143,7 +143,7 @@ const EVENTS = [
    significance:'<strong>Why it mattered:</strong> The discovery of the Van Allen belts was the first major scientific finding of the Space Age, demonstrating that scientific missions could yield genuine discoveries.'},
   {date:'1958-07-29',title:'NASA founded',org:'USA',cat:['first'],icon:'🏛️',
    desc:'President Eisenhower signed the National Aeronautics and Space Act, creating NASA from the existing NACA. The agency absorbed 8,000 NACA employees and three major research laboratories.',
-   stats:{Signed:'July 29, 1958',Operational:'Oct 1, 1958',First admin:'T. Keith Glennan',Budget:'$100M initial'},
+   stats:{Signed:'July 29, 1958',Operational:'Oct 1, 1958','First admin':'T. Keith Glennan',Budget:'$100M initial'},
    significance:'<strong>Why it mattered:</strong> Created a civilian space agency rather than a military one — a deliberate choice to contrast with Soviet secrecy. The model has been enormously influential, with ESA, JAXA, and other agencies following the civilian model.'},
   {date:'1959-09-14',title:'Luna 2 — first spacecraft to reach the Moon',org:'USSR',cat:['first','robotic'],icon:'🌕',
    desc:'Luna 2 became the first human-made object to reach the surface of another celestial body, impacting the Moon\'s surface near the Sea of Serenity. It carried Soviet pennants — the first human artifacts on another world.',
@@ -152,11 +152,11 @@ const EVENTS = [
   // 1961-1969 Human spaceflight
   {date:'1961-04-12',title:'Yuri Gagarin — first human in space',org:'USSR',cat:['first','human'],icon:'👨‍🚀',
    desc:'Yuri Gagarin became the first human to travel into outer space and orbit Earth aboard Vostok 1. The flight lasted 108 minutes. His famous words on launch: "Poyekhali!" (Let\'s go!). He reached an altitude of 327 km.',
-   stats:{Duration:'108 minutes',Orbit:'1 orbit',Max altitude:'327 km',Age:'27 years old'},
+   stats:{Duration:'108 minutes',Orbit:'1 orbit','Max altitude':'327 km',Age:'27 years old'},
    significance:'<strong>Why it mattered:</strong> Proved humans could survive in space. Gagarin became the most famous person on Earth overnight. The flight intensified US urgency — Kennedy\'s Moon speech followed weeks later.'},
   {date:'1961-05-05',title:'Alan Shepard — first American in space',org:'USA',cat:['first','human'],icon:'👨‍🚀',
    desc:'Alan Shepard became the first American in space aboard Freedom 7 in a suborbital flight lasting 15 minutes 22 seconds, reaching 187 km altitude. Unlike Gagarin, Shepard had manual control of his capsule.',
-   stats:{Duration:'15 min 22 sec',Type:'Suborbital',Max altitude:'187 km',Splashdown:'Atlantic Ocean'},
+   stats:{Duration:'15 min 22 sec',Type:'Suborbital','Max altitude':'187 km',Splashdown:'Atlantic Ocean'},
    significance:'<strong>Why it mattered:</strong> America\'s first human spaceflight came 23 days after Gagarin\'s orbital flight. Shepard\'s manual control demonstrated US philosophy of pilot involvement vs. Soviet fully automated approach.'},
   {date:'1961-05-25',title:'Kennedy announces Moon program',org:'USA',cat:['first'],icon:'🎤',
    desc:'President Kennedy addressed Congress: "I believe that this nation should commit itself to achieving the goal, before this decade is out, of landing a man on the Moon and returning him safely to the Earth." One of the most consequential political speeches in history.',
@@ -168,7 +168,7 @@ const EVENTS = [
    significance:'<strong>Why it mattered:</strong> Tereshkova remains the only woman to have flown solo in space. No woman flew again until 1982 (Savitskaya). American women would not fly until Sally Ride in 1983.'},
   {date:'1965-03-18',title:'Alexei Leonov — first spacewalk (EVA)',org:'USSR',cat:['first','human'],icon:'🧑‍🚀',
    desc:'Alexei Leonov performed the first spacewalk (Extra-Vehicular Activity) from Voskhod 2, spending 12 minutes outside the spacecraft. His spacesuit inflated in vacuum, nearly preventing him from re-entering — he had to deflate it to fit through the airlock.',
-   stats:{Duration:'12 minutes outside',Tether:'5.35 m',Suit pressure:'0.4 atm',Problem:'Suit overinflation'},
+   stats:{Duration:'12 minutes outside',Tether:'5.35 m','Suit pressure':'0.4 atm',Problem:'Suit overinflation'},
    significance:'<strong>Why it mattered:</strong> Demonstrated humans could work outside a spacecraft — essential for Moon missions and later satellite servicing. Leonov nearly died when his suit prevented re-entry.'},
   {date:'1966-02-03',title:'Luna 9 — first soft Moon landing',org:'USSR',cat:['first','robotic'],icon:'🌕',
    desc:'Luna 9 made the first successful soft landing on the Moon and transmitted the first photographs from the lunar surface. Scientists had feared the Moon might be covered in deep dust that would swallow a spacecraft — Luna 9 proved the surface was solid.',
@@ -184,7 +184,7 @@ const EVENTS = [
    significance:'<strong>Why it mattered:</strong> "Earthrise" — the photo of Earth rising above the Moon — became one of the most influential photographs in history, helping launch the environmental movement.'},
   {date:'1969-07-20',title:'Apollo 11 — first Moon landing',org:'USA',cat:['first','human'],icon:'🌕',
    desc:'Neil Armstrong and Buzz Aldrin landed the Eagle lunar module in the Sea of Tranquility while Michael Collins orbited above. Armstrong stepped onto the surface at 02:56 UTC July 21. "One small step for man, one giant leap for mankind." 530 million watched on TV.',
-   stats:{Crew:'Armstrong, Aldrin, Collins',Landing site:'Sea of Tranquility',Surface time:'2h 31m',Samples:'21.5 kg returned'},
+   stats:{Crew:'Armstrong, Aldrin, Collins','Landing site':'Sea of Tranquility','Surface time':'2h 31m',Samples:'21.5 kg returned'},
    significance:'<strong>Why it mattered:</strong> The single greatest achievement of the Space Age. Achieved Kennedy\'s goal with 5 months to spare. Only 66 years after the Wright brothers\' first flight, humans walked on another world.'},
   {date:'1970-04-11',title:'Apollo 13 — "Houston, we have a problem"',org:'USA',cat:['disaster','human'],icon:'⚠️',
    desc:'An oxygen tank exploded on the way to the Moon, crippling the spacecraft. The crew used the Lunar Module as a lifeboat, looping around the Moon and returning safely — one of NASA\'s greatest feats of problem-solving. "Successful failure."',
@@ -193,15 +193,15 @@ const EVENTS = [
   // 1970s
   {date:'1971-04-19',title:'Salyut 1 — first space station',org:'USSR',cat:['first'],icon:'🛸',
    desc:'The Soviet Union launched Salyut 1, the world\'s first space station. Soyuz 11 docked successfully in June, with a crew of 3 — but all three cosmonauts died during re-entry due to a valve failure that depressurised the capsule.',
-   stats:{Launch:'Apr 19, 1971',Crew capacity:'3',Orbit:'200 km',Operated:'175 days'},
+   stats:{Launch:'Apr 19, 1971','Crew capacity':'3',Orbit:'200 km',Operated:'175 days'},
    significance:'<strong>Why it mattered:</strong> Inaugurated the era of space stations. The Soyuz 11 tragedy killed the only cosmonauts to die in space (as opposed to during ascent or landing), and led to redesigned spacecraft.'},
   {date:'1972-12-14',title:'Apollo 17 — last humans on the Moon',org:'USA',cat:['human'],icon:'🌕',
    desc:'Eugene Cernan became the last human to walk on the Moon when he stepped off the lunar surface. Gene Cernan\'s last words on the Moon: "...we shall return, with peace and hope for all mankind." No human has returned since.',
-   stats:{Crew:'Cernan, Schmitt, Evans',Surface time:'22h 4m',Samples:'110.5 kg',Distance driven:'35.9 km'},
+   stats:{Crew:'Cernan, Schmitt, Evans','Surface time':'22h 4m',Samples:'110.5 kg','Distance driven':'35.9 km'},
    significance:'<strong>Why it mattered:</strong> The end of an era. Apollo 17 had the only scientist to visit the Moon (geologist Harrison Schmitt). The program was cut short by budget pressures — Apollos 18, 19 and 20 were cancelled.'},
   {date:'1973-05-14',title:'Skylab — first US space station',org:'USA',cat:['first'],icon:'🛸',
    desc:'Skylab was America\'s first space station, launched unmanned and later occupied by three crews totalling 171 days in orbit. It was damaged during launch but saved by a heroic repair mission. It reentered over Australia in 1979.',
-   stats:{Mass:'77 tonnes',Crews:'3 expeditions',Total time:'171 days occupied',Reentry:'Jul 11, 1979'},
+   stats:{Mass:'77 tonnes',Crews:'3 expeditions','Total time':'171 days occupied',Reentry:'Jul 11, 1979'},
    significance:'<strong>Why it mattered:</strong> Proved long-duration spaceflight was survivable and scientifically productive. Conducted extensive solar astronomy and Earth observation.'},
   {date:'1975-07-17',title:'Apollo-Soyuz — US/Soviet handshake in space',org:'USA/USSR',cat:['first','human'],icon:'🤝',
    desc:'The Apollo-Soyuz Test Project saw American and Soviet spacecraft dock in orbit during the Cold War. Astronauts Thomas Stafford and cosmonaut Alexei Leonov shook hands in space — the first international human spaceflight mission.',
@@ -239,7 +239,7 @@ const EVENTS = [
    significance:'<strong>Why it mattered:</strong> First Mars rover. Demonstrated the low-cost "faster, better, cheaper" approach. The internet live coverage set web traffic records in 1997.'},
   {date:'1998-11-20',title:'ISS construction begins',org:'International',cat:['first'],icon:'🛸',
    desc:'The Zarya control module — the first element of the International Space Station — launched on a Russian Proton rocket. The ISS now involves 15 nations and is the largest human-made structure in space, continuously inhabited since November 2000.',
-   stats:{First element:'Zarya, Nov 20, 1998',Mass:'~420 tonnes',Modules:'16+',Crew:'Continuous since Oct 2000'},
+   stats:{'First element':'Zarya, Nov 20, 1998',Mass:'~420 tonnes',Modules:'16+',Crew:'Continuous since Oct 2000'},
    significance:'<strong>Why it mattered:</strong> The largest and most complex engineering project in human history. A symbol of post-Cold War international cooperation — the US and Russia built it together despite geopolitical tensions.'},
   {date:'2001-04-28',title:'Dennis Tito — first space tourist',org:'Russia/Private',cat:['first','human'],icon:'💰',
    desc:'American millionaire Dennis Tito paid $20 million for a week aboard the ISS, becoming the first private space tourist. NASA initially refused to allow it; Russia proceeded anyway. He orbited Earth 128 times over 7 days 22 hours.',
@@ -251,7 +251,7 @@ const EVENTS = [
    significance:'<strong>Why it mattered:</strong> A second organisational failure at NASA — the Columbia Accident Investigation Board found systemic management problems similar to Challenger. Led to the Vision for Space Exploration and ultimately the Moon to Mars program.'},
   {date:'2004-01-04',title:'Mars Exploration Rovers — Spirit and Opportunity',org:'USA',cat:['robotic'],icon:'🤖',
    desc:'Spirit landed January 4 and Opportunity on January 25, 2004. Both were designed for 90-day missions. Opportunity operated for 14 years and 46 days — until a global dust storm silenced it in 2018. Together they drove over 52 km on Mars.',
-   stats:{Spirit:'6 years, 2 months',Opportunity:'14 years, 46 days',Total distance:'52+ km combined',Discovery:'Evidence of ancient water'},
+   stats:{Spirit:'6 years, 2 months',Opportunity:'14 years, 46 days','Total distance':'52+ km combined',Discovery:'Evidence of ancient water'},
    significance:'<strong>Why it mattered:</strong> Found definitive evidence that Mars had liquid water in its distant past. Opportunity\'s extraordinary longevity became a symbol of scientific perseverance.'},
   {date:'2008-09-28',title:'SpaceX Falcon 1 — first private orbital rocket',org:'SpaceX',cat:['first'],icon:'🚀',
    desc:'Falcon 1 became the first privately developed liquid-fuelled rocket to reach Earth orbit, on its fourth attempt. SpaceX had burned through most of its funding on the three previous failures. This launch saved the company and changed the space industry.',
@@ -264,7 +264,7 @@ const EVENTS = [
    significance:'<strong>Why it mattered:</strong> Found that Mars had habitable conditions billions of years ago — not just liquid water but the right chemistry for life. The sky crane landing system was validated for future Mars missions.'},
   {date:'2015-12-21',title:'SpaceX lands Falcon 9 booster — reusability achieved',org:'SpaceX',cat:['first'],icon:'🚀',
    desc:'For the first time in history, a commercial orbital rocket booster returned to land vertically on its launch site at Cape Canaveral. The sight of the booster hovering down on rocket engines was unlike anything seen before. Changed rocketry economics forever.',
-   stats:{Date:'Dec 21, 2015',Mission:'OG-2',Landing site:'LZ-1 Cape Canaveral',Booster:'B1019'},
+   stats:{Date:'Dec 21, 2015',Mission:'OG-2','Landing site':'LZ-1 Cape Canaveral',Booster:'B1019'},
    significance:'<strong>Why it mattered:</strong> Proved that orbital rocket boosters could be reused — dramatically cutting launch costs. Falcon 9 boosters now routinely fly 10-15 times, reducing cost per kg to LEO from ~$54,000 to under $3,000.'},
   {date:'2016-09-27',title:'Elon Musk unveils Interplanetary Transport System',org:'SpaceX',cat:['human'],icon:'🚀',
    desc:'Elon Musk presented SpaceX\'s vision for colonising Mars at the International Astronautical Congress in Guadalajara. The presentation detailed a fully reusable, methane-fuelled system capable of carrying 100 people to Mars. Later evolved into Starship.',
@@ -276,7 +276,7 @@ const EVENTS = [
    significance:'<strong>Why it mattered:</strong> Direct visual confirmation of black holes — previously only inferred from indirect evidence. The orange ring is light bent by gravity before falling in. In 2022 the EHT imaged Sagittarius A* — our own galaxy\'s central black hole.'},
   {date:'2019-07-20',title:'Apollo 11 50th anniversary',org:'Global',cat:['human'],icon:'🌕',
    desc:'The world celebrated the 50th anniversary of the Apollo 11 Moon landing. Buzz Aldrin and Michael Collins (Neil Armstrong died in 2012) participated in ceremonies. A renewed focus on returning to the Moon began with the Artemis program.',
-   stats:{Anniversary:'50 years',Date:'Jul 20, 2019',Collins survived:'Yes (died 2021)',Aldrin:'Survived (born 1930)'},
+   stats:{Anniversary:'50 years',Date:'Jul 20, 2019','Collins survived':'Yes (died 2021)',Aldrin:'Survived (born 1930)'},
    significance:'<strong>Why it mattered:</strong> Marked the longest gap in human Moon visits. At 50 years with no return, the anniversary drove political momentum for Artemis.'},
   {date:'2020-05-30',title:'SpaceX Crew Dragon — first commercial crewed orbital launch',org:'SpaceX/NASA',cat:['first','human'],icon:'🚀',
    desc:'Bob Behnken and Doug Hurley launched to the ISS on SpaceX\'s Crew Dragon capsule — the first crewed orbital launch from American soil since the Shuttle\'s retirement in 2011, and the first crewed orbital mission by a commercial company.',
@@ -314,9 +314,9 @@ const EVENTS = [
 ];
 
 const ERAS = [
-  {label:'Space Race',start:1957,end:1969,col:'var(--red)'},
-  {label:'Stations',start:1970,end:1980,col:'var(--amber)'},
-  {label:'Shuttle Era',start:1981,end:1999,col:'var(--blue)'},
+  {label:'Space Race',start:1957,end:1970,col:'var(--red)'},
+  {label:'Stations',start:1970,end:1981,col:'var(--amber)'},
+  {label:'Shuttle Era',start:1981,end:2000,col:'var(--blue)'},
   {label:'2000s',start:2000,end:2010,col:'var(--teal)'},
   {label:'Commercial',start:2010,end:2020,col:'var(--green)'},
   {label:'2020s',start:2020,end:2030,col:'var(--purple)'},
@@ -414,7 +414,7 @@ function selectEvent(e) {
   panel.innerHTML = `
     <div class="detail-icon">${e.icon}</div>
     <div class="detail-title">${e.title}</div>
-    <div class="detail-date">${new Date(e.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · ${e.org}</div>
+    <div class="detail-date">${new Date(e.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})} · ${e.org}</div>
     <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;">${[...new Set(e.cat)].map(c=>catBadge(c)).join('')}</div>
     <div class="detail-desc">${e.desc}</div>
     ${statRows ? `<div style="margin-bottom:10px;">${statRows}</div>` : ''}

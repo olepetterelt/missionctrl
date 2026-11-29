@@ -436,9 +436,10 @@ async function computePasses(){
     const alt=Math.round((window.SITE_LOC?.alt)||100);
     const url=`/n2yo?type=passes&id=25544&lat=${userLat}&lon=${userLon}&alt=${alt}&days=10&minEl=10`;
     const r=await fetch(url);
-    const d=await r.json();
-    const passes=d.passes;
-    if(!passes||!passes.length){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">No visible passes in next 10 days.</div>';return;}
+    if(!r.ok)throw new Error('Pass request failed');
+    const {passes}=await r.json();
+    if(!Array.isArray(passes))throw new Error('Invalid pass data');
+    if(!passes.length){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">No visible passes in next 10 days.</div>';return;}
     el.innerHTML='';
     passes.slice(0,6).forEach(p=>{
       const start=new Date(p.startUTC*1000);
@@ -450,7 +451,6 @@ async function computePasses(){
       el.appendChild(item);
     });
   }catch(e){
-    // Fallback to estimated passes
     el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Pass data unavailable — check back later.</div>';
   }
 }

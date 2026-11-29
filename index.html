@@ -168,6 +168,9 @@ canvas{display:block;}
 
 /* APOD */
 .apod-img{width:100%;border-radius:6px;object-fit:cover;cursor:pointer;height:150px;margin-bottom:6px;}
+.apod-title{font-size:11px;font-weight:500;margin-bottom:4px;}
+.apod-desc,.apod-unavailable{font-size:10px;color:var(--muted2);line-height:1.5;}
+.apod-link{color:var(--blue);font-size:10px;}
 
 /* mobile */
 @media(max-width:1100px){
@@ -187,6 +190,7 @@ canvas{display:block;}
 @media(max-width:900px){.briefing-grid{grid-template-columns:1fr;}}
 </style>
 <script src="/_shared.js?v=20261125-rover-nav"></script>
+<script src="/feed-content.js"></script>
 <link rel="stylesheet" href="/exploration.css">
 <script defer src="/exploration.js"></script>
 <script defer src="/exploration-live.js"></script>
@@ -1167,25 +1171,7 @@ function openMission(m){
 function closeMissionModal(){document.getElementById('mission-modal').classList.remove('open');}
 
 // ── APOD ───────────────────────────────────────────
-async function fetchAPOD(){
-  const el=document.getElementById('apod-wrap');
-  try{
-    const r=await fetch('/nasa?endpoint=apod');
-    const d=await r.json();
-    if(d.media_type==='image'){
-      el.innerHTML=`<img class="apod-img" src="${d.url}" alt="${d.title}" onclick="window.open('${d.hdurl||d.url}','_blank')" title="Click for HD">
-        <div style="font-size:11px;font-weight:500;margin-bottom:3px;">${d.title}</div>
-        <div style="font-size:10px;color:var(--muted2);line-height:1.5;">${(d.explanation||'').substring(0,160)}…</div>`;
-    } else {
-      el.innerHTML=`<div style="font-size:11px;font-weight:500;margin-bottom:4px;">${d.title}</div>
-        <div style="font-size:10px;color:var(--muted2);line-height:1.5;">${(d.explanation||'').substring(0,200)}…</div>
-        <a href="${d.url}" target="_blank" style="color:var(--blue);font-size:10px;">Watch →</a>`;
-    }
-  }catch(e){
-    el.innerHTML='<div style="font-size:11px;color:var(--muted2);">APOD unavailable. <a href="https://apod.nasa.gov" target="_blank" style="color:var(--blue);">Visit →</a></div>';
-  }
-}
-fetchAPOD();
+renderAPOD(document.getElementById('apod-wrap'), 160);
 
 // ── Launches ───────────────────────────────────────
 const PAD2=n=>String(n).padStart(2,'0');
@@ -1204,21 +1190,6 @@ function launchCountdown(launch) {
   const days = Math.floor(diff / 86400000), hours = Math.floor(diff / 3600000) % 24;
   const mins = Math.floor(diff / 60000) % 60, secs = Math.floor(diff / 1000) % 60;
   return days ? 'T-' + days + 'd ' + PAD2(hours) + 'h' : 'T-' + [hours,mins,secs].map(PAD2).join(':');
-}
-
-function feedElement(tag, className, text) {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
-}
-
-function feedLink(url) {
-  try {
-    const link = new URL(url);
-    if (link.protocol === 'https:' || link.protocol === 'http:') return link.href;
-  } catch {}
-  return '';
 }
 
 let launchTime, openLaunch;
