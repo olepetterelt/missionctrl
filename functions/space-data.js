@@ -1,5 +1,3 @@
-import initialSmallBodies from '../data/small-bodies.json' with { type: 'json' };
-
 const library = 'https://ll.thespacedevs.com/2.3.0/';
 const mars = 'https://mars.nasa.gov/rss/api/?feed=weather&category=msl&feedtype=json';
 const archive = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?format=json&query=';
@@ -236,8 +234,12 @@ const feeds = {
 const smallBodyNames = new Set(['approaches', 'comets', 'fireballs']);
 const snapshotUrl = 'https://raw.githubusercontent.com/olepetterelt/missionctrl/data/small-bodies/small-bodies.json';
 
-async function smallBodySnapshot(name) {
-  let candidate = initialSmallBodies[name];
+async function smallBodySnapshot(name, request, env) {
+  let candidate;
+  try {
+    const response = await env?.ASSETS?.fetch(new URL('/data/small-bodies.json', request.url));
+    if (response?.ok) candidate = (await response.json())?.[name];
+  } catch {}
   try {
     const published = (await read(snapshotUrl, hour))?.[name];
     if (Array.isArray(published?.data) && published.updatedAt > (candidate?.updatedAt ?? 0)) candidate = published;
@@ -253,9 +255,9 @@ async function smallBodySnapshot(name) {
   });
 }
 
-export async function onRequestGet({ request, waitUntil }) {
+export async function onRequestGet({ request, waitUntil, env }) {
   const name = new URL(request.url).searchParams.get('feed');
-  if (smallBodyNames.has(name)) return smallBodySnapshot(name);
+  if (smallBodyNames.has(name)) return smallBodySnapshot(name, request, env);
   if (!Object.hasOwn(feeds, name)) return new Response('Unknown data feed', { status: 404 });
   const feed = feeds[name];
   const cache = globalThis.caches?.default;
