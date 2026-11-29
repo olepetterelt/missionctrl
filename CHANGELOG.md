@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+### Dashboard Night Sky layout
+
+- Enlarged the sky chart, improved compass and marker contrast, and added a list of visible objects with altitude and direction. The list opens the same object details as the chart and stacks below it on smaller screens.
+- Verified the desktop and mobile layouts in Chromium with Stavanger selected. Checked hover, object details, and keyboard focus during chart refreshes. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ### Timeline, Sky, and news fixes
 
 - Fixed Timeline syntax, made its era ranges continuous so Apollo 11 appears, and kept event dates consistent across time zones.

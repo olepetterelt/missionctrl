@@ -75,11 +75,34 @@ html,body{background:var(--bg);color:var(--text);font-family:system-ui,sans-seri
 
 /* sky */
 canvas{display:block;}
-#sky-canvas{width:100%;height:360px;border-radius:6px;background:#030406;cursor:crosshair;}
-.sky-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px;}
-.sl-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted2);}
-.sl-dot{width:7px;height:7px;border-radius:50%;}
+.sky-panel{padding:clamp(14px,2vw,26px);background:linear-gradient(145deg,#151a2b 0%,var(--bg2) 62%);}
+.sky-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.sky-head h2{font-size:clamp(21px,2vw,28px);font-weight:600;line-height:1.15;letter-spacing:-.03em;}
+.sky-head .loc-label{display:block;margin-top:4px;color:#b1b9d2;font-size:12px;}
+.sky-map-link{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #414d70;border-radius:7px;color:#d1ddff;background:#1b253e;text-decoration:none;font-size:12px;}
+.sky-map-link:hover,.sky-map-link:focus-visible{background:#293656;}
+.sky-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,30%);border:1px solid #303b58;border-radius:10px;overflow:hidden;background:#0d1324;}
+.sky-chart{position:relative;min-width:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#172342,#0a1020 72%);}
+#sky-canvas{width:100%;height:clamp(410px,38vw,510px);cursor:crosshair;}
+.sky-panel-details{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(14px,2vw,26px);border-left:1px solid #303b58;background:#11192b;}
+.sky-panel-details h3{font-size:16px;font-weight:600;margin-bottom:9px;}
+.sky-target-list{list-style:none;min-height:200px;margin:0;padding:0;}
+.sky-target-list li+li{border-top:1px solid #27324c;}
+.sky-target-list .sky-empty{padding:14px 0;color:#b1b9d2;}
+.sky-target{width:100%;display:flex;align-items:center;gap:8px;padding:9px 6px;color:var(--text);background:transparent;border:0;border-radius:5px;cursor:pointer;text-align:left;font:inherit;}
+.sky-target:hover,.sky-target:focus-visible{background:#202d48;}
+.sky-target-name{font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere;}
+.sky-target-position{margin-left:auto;color:#bac5e1;white-space:nowrap;font:11px var(--mono);}
+.sky-legend{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:12px;}
+.sl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#bac5e1;}
+.sl-dot{width:7px;height:7px;border-radius:50%;flex:none;}
 .sky-tt{position:absolute;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;pointer-events:none;font-size:11px;display:none;z-index:10;min-width:150px;}
+@media(max-width:720px){
+  .sky-layout{grid-template-columns:minmax(0,1fr);}
+  #sky-canvas{height:clamp(265px,92vw,450px);}
+  .sky-panel-details{border-left:0;border-top:1px solid #303b58;}
+  .sky-target-list{min-height:0;}
+}
 
 /* sky modal */
 .sky-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:2000;align-items:center;justify-content:center;padding:16px;}
@@ -179,7 +202,6 @@ canvas{display:block;}
 }
 @media(max-width:700px){
   .r4,.r3,.r2,.r21,.r12,.r13,.r31{grid-template-columns:1fr!important;}
-  #sky-canvas{height:280px!important;}
   .modal-grid{grid-template-columns:1fr 1fr!important;}
 }
 #briefing-title{font-size:22px;margin:0 0 12px;letter-spacing:.02em;}
@@ -309,24 +331,31 @@ canvas{display:block;}
   </div>
 </div>
 
-<!-- Row 3: Night sky — full width -->
-<div class="card" style="position:relative;">
-  <div class="card-hd">
-    <div class="dot" style="background:var(--purple)"></div>
-    <span class="card-title">Night Sky — <span class="loc-label">—</span></span>
-    <span style="font-size:10px;color:var(--muted2);margin-left:auto;">Hover or click any object · <a href="/sky/" style="color:var(--blue);text-decoration:none;">Full sky map →</a></span>
+<section class="card sky-panel" aria-labelledby="sky-title">
+  <header class="sky-head">
+    <div>
+      <h2 id="sky-title">Night Sky</h2>
+      <span class="loc-label">—</span>
+    </div>
+    <a class="sky-map-link" href="/sky/">Full sky map →</a>
+  </header>
+  <div class="sky-layout">
+    <div class="sky-chart">
+      <canvas id="sky-canvas" aria-label="Local sky chart with north at the top and the horizon at the outer ring"></canvas>
+      <div class="sky-tt" id="sky-tt"></div>
+    </div>
+    <div class="sky-panel-details">
+      <h3>Above the horizon</h3>
+      <ul class="sky-target-list" id="sky-targets"></ul>
+      <div class="sky-legend" aria-label="Sky map legend">
+        <span class="sl-item"><span class="sl-dot" style="background:#ddeeff"></span>Stars</span>
+        <span class="sl-item"><span class="sl-dot" style="background:#f0c080"></span>Planets</span>
+        <span class="sl-item"><span class="sl-dot" style="background:#d7e4ff"></span>Moon</span>
+        <span class="sl-item"><span class="sl-dot" style="background:#ffb769"></span>Sun</span>
+      </div>
+    </div>
   </div>
-  <canvas id="sky-canvas"></canvas>
-  <div class="sky-tt" id="sky-tt"></div>
-  <div class="sky-legend">
-    <div class="sl-item"><div class="sl-dot" style="background:#fff;"></div>Stars</div>
-    <div class="sl-item"><div class="sl-dot" style="background:var(--amber);"></div>Planets</div>
-    <div class="sl-item"><div class="sl-dot" style="background:var(--blue);"></div>ISS</div>
-    <div class="sl-item"><div class="sl-dot" style="background:var(--green);"></div>Moon</div>
-    <div class="sl-item"><div class="sl-dot" style="background:var(--orange);"></div>Sun</div>
-    <div class="sl-item"><div class="sl-dot" style="background:var(--purple);"></div>Satellites</div>
-  </div>
-</div>
+</section>
 
 <!-- Sky object modal (fixed overlay) -->
 <div class="sky-modal" id="sky-modal" onclick="if(event.target===this)closeSkyModal()">
@@ -746,56 +775,64 @@ const PLANET_INFO={
   Saturn:{desc:'Ring system spans 282,000 km but is only ~10m thick. Less dense than liquid water.',size:'116,460 km',dist:'1.2B km avg'},
 };
 
+const SKY_DIRECTIONS = ['N','NE','E','SE','S','SW','W','NW'];
 let skyObjects=[];
 function drawSky(){
   const canvas=document.getElementById('sky-canvas');
-  const W=canvas.offsetWidth||900,H=360;
-  canvas.width=W;canvas.height=H;
+  const W=canvas.clientWidth,H=canvas.clientHeight;
+  if(!W||!H)return;
+  const scale=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(W*scale);
+  canvas.height=Math.round(H*scale);
   const ctx=canvas.getContext('2d');
-  const R=Math.min(W,H)/2-18,CX=W/2,CY=H/2;
+  ctx.scale(canvas.width/W,canvas.height/H);
+  const R=Math.min(W,H)/2-27,CX=W/2,CY=H/2;
   const now=new Date(),jd=jde(now),lst=lstNow(jd);
 
-  // Background
-  ctx.fillStyle='#030406';ctx.fillRect(0,0,W,H);
+  const glow=ctx.createRadialGradient(CX,CY,0,CX,CY,R);
+  glow.addColorStop(0,'#202e51');
+  glow.addColorStop(1,'#10192f');
+  ctx.fillStyle=glow;
+  ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);ctx.fill();
 
-  // Gradient sky glow
-  const grd=ctx.createRadialGradient(CX,CY,0,CX,CY,R);
-  grd.addColorStop(0,'rgba(20,25,60,0.4)');grd.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
-
-  // Grid circles
-  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=0.5;
-  [0.25,0.5,0.75,1].forEach(f=>{ctx.beginPath();ctx.arc(CX,CY,R*f,0,Math.PI*2);ctx.stroke();});
-
-  // Altitude labels
-  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.font='9px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
-  ['60°','45°','30°'].forEach((l,i)=>{ctx.fillText(l,CX,CY-R*[0.33,0.5,0.67][i]);});
-
-  // Cardinal directions
-  ['N','NE','E','SE','S','SW','W','NW'].forEach((d,i)=>{
-    const a=i*Math.PI/4-Math.PI/2;
-    ctx.fillStyle=d==='N'?'rgba(255,80,80,0.6)':'rgba(255,255,255,0.22)';
-    ctx.font=d.length===1?'11px monospace':'9px monospace';
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(d,CX+Math.cos(a)*(R+16),CY+Math.sin(a)*(R+16));
+  ctx.strokeStyle='#344462';
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(CX-R,CY);ctx.lineTo(CX+R,CY);
+  ctx.moveTo(CX,CY-R);ctx.lineTo(CX,CY+R);
+  ctx.stroke();
+  [30,60,90].forEach(distance=>{
+    ctx.beginPath();ctx.arc(CX,CY,R*distance/90,0,Math.PI*2);
+    ctx.strokeStyle=distance===90?'#7486ae':'#405171';
+    ctx.stroke();
   });
 
-  ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.lineWidth=1;
-  ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='#acbadb';ctx.font='11px monospace';ctx.textAlign='right';ctx.textBaseline='bottom';
+  [30,60].forEach(alt=>ctx.fillText(alt+'°',CX-5,CY-R*(1-alt/90)-3));
+  SKY_DIRECTIONS.forEach((direction,i)=>{
+    const angle=i*Math.PI/4-Math.PI/2;
+    ctx.fillStyle=i===0?'#b5c5ff':'#acbadb';
+    ctx.font=direction.length===1?'600 13px system-ui':'11px system-ui';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(direction,CX+Math.cos(angle)*(R+16),CY+Math.sin(angle)*(R+16));
+  });
 
   skyObjects=[];
   function proj(alt,az){
-    if(alt<-6*DEG)return null;
+    if(alt<0)return null;
     const r=R*Math.max(0,1-alt/(Math.PI/2));
     return{x:CX+r*Math.sin(az),y:CY-r*Math.cos(az)};
   }
 
-  // Milky Way band (subtle)
-  ctx.save();ctx.globalAlpha=0.05;ctx.strokeStyle='#a0b8ff';ctx.lineWidth=24;
-  const mwPts=[[5.3,0.44],[5.6,0.2],[5.9,-0.1],[6.1,-0.4],[0.2,-0.6],[0.6,-0.3],[0.9,0.0],[1.2,0.3],[1.5,0.5],[2.0,0.6]];
-  ctx.beginPath();
-  mwPts.forEach((mp,i)=>{const {alt,az}=altAz(mp[0],mp[1],lst,LAT);const p=proj(alt,az);if(!p)return;i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);});
-  ctx.stroke();ctx.restore();
+  function label(name,point,color,offset){
+    ctx.font='500 11px system-ui';ctx.textBaseline='middle';
+    const onLeft=point.x>CX;
+    ctx.textAlign=onLeft?'right':'left';
+    const x=point.x+(onLeft?-offset:offset);
+    ctx.lineWidth=3;ctx.strokeStyle='#10192f';
+    ctx.strokeText(name,x,point.y);
+    ctx.fillStyle=color;ctx.fillText(name,x,point.y);
+  }
 
   // Stars
   STARS.forEach(s=>{
@@ -809,7 +846,7 @@ function drawSky(){
       ctx.fillStyle='rgba(200,220,255,0.15)';ctx.beginPath();ctx.arc(p.x,p.y,sz*3,0,Math.PI*2);ctx.fill();
     }
     if(s.mag<0.5&&alt>10*DEG){
-      ctx.fillStyle='rgba(255,255,255,0.18)';ctx.font='8px system-ui';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(s.name,p.x+sz+3,p.y);
+      label(s.name,p,'#c0cce7',sz+5);
     }
     skyObjects.push({...s,x:p.x,y:p.y,r:7,type:s.type||'Star',color:'#ddeeff',altDeg:alt/DEG,azDeg:az/DEG,
       extra:`${s.type}. Magnitude ${s.mag}. ${alt>0?'Currently above horizon.':'Just below horizon.'}`});
@@ -824,8 +861,8 @@ function drawSky(){
     sgrd.addColorStop(0,'rgba(255,220,100,0.95)');sgrd.addColorStop(0.5,'rgba(251,146,60,0.7)');sgrd.addColorStop(1,'rgba(251,146,60,0)');
     ctx.fillStyle=sgrd;ctx.beginPath();ctx.arc(sp.x,sp.y,18,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#fff5a0';ctx.beginPath();ctx.arc(sp.x,sp.y,6,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='rgba(251,146,60,0.8)';ctx.font='9px monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Sun',sp.x+9,sp.y);
-    skyObjects.push({name:'Sun',x:sp.x,y:sp.y,r:16,type:'Star (our Sun)',color:'#fb923c',altDeg:sAlt/DEG,azDeg:sAz/DEG,
+    label('Sun',sp,'#ffb769',11);
+    skyObjects.push({name:'Sun',x:sp.x,y:sp.y,r:16,type:'Star (our Sun)',color:'#ffb769',altDeg:sAlt/DEG,azDeg:sAz/DEG,
       extra:'Surface temp 5,778K. Distance 149.6M km. Currently in Solar Cycle 25 near solar maximum.'});
   }
 
@@ -838,11 +875,11 @@ function drawSky(){
   const phaseName=phaseNames[Math.round((phase%1)*8)%8];
   if(mp){
     const mgrd=ctx.createRadialGradient(mp.x,mp.y,0,mp.x,mp.y,12);
-    mgrd.addColorStop(0,'rgba(200,230,200,0.9)');mgrd.addColorStop(0.6,'rgba(46,212,122,0.7)');mgrd.addColorStop(1,'rgba(46,212,122,0)');
+    mgrd.addColorStop(0,'#f0f4ff');mgrd.addColorStop(0.6,'#a4b8e17a');mgrd.addColorStop(1,'#a4b8e100');
     ctx.fillStyle=mgrd;ctx.beginPath();ctx.arc(mp.x,mp.y,12,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='rgba(200,240,200,0.9)';ctx.beginPath();ctx.arc(mp.x,mp.y,6,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='rgba(46,212,122,0.7)';ctx.font='9px monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Moon',mp.x+9,mp.y);
-    skyObjects.push({name:'Moon',x:mp.x,y:mp.y,r:14,type:'Natural satellite',color:'#2ed47a',altDeg:mAlt/DEG,azDeg:mAz/DEG,
+    ctx.fillStyle='#d7e4ff';ctx.beginPath();ctx.arc(mp.x,mp.y,6,0,Math.PI*2);ctx.fill();
+    label('Moon',mp,'#d7e4ff',11);
+    skyObjects.push({name:'Moon',x:mp.x,y:mp.y,r:14,type:'Natural satellite',color:'#d7e4ff',altDeg:mAlt/DEG,azDeg:mAz/DEG,
       extra:`Phase: ${phaseName}. Distance ~384,400 km. Orbital period 27.3 days. Tidally locked.`});
   }
 
@@ -855,43 +892,74 @@ function drawSky(){
     ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,sz,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,0.25)';ctx.lineWidth=0.5;ctx.beginPath();ctx.arc(p.x,p.y,sz,0,Math.PI*2);ctx.stroke();
     if(pl==='Saturn'){ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(p.x,p.y,sz*1.9,sz*0.4,0.3,0,Math.PI*2);ctx.stroke();}
-    ctx.fillStyle=col+'aa';ctx.font='9px monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(pl,p.x+sz+3,p.y);
+    label(pl,p,col,sz+6);
     const info=PLANET_INFO[pl]||{};
     skyObjects.push({name:pl,x:p.x,y:p.y,r:12,type:'Planet',color:col,altDeg:alt/DEG,azDeg:az/DEG,
       extra:info.desc||'',size:info.size,dist:info.dist});
   });
 
 
-  // Clip to circle
-  ctx.save();ctx.beginPath();ctx.arc(CX,CY,R+1,0,Math.PI*2);
-  ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+  renderSkyTargets();
+}
+
+function renderSkyTargets(){
+  const list=document.getElementById('sky-targets');
+  if(list.contains(document.activeElement))return;
+  const targets=[...skyObjects]
+    .sort((a,b)=>(a.mag??-2)-(b.mag??-2)||b.altDeg-a.altDeg)
+    .slice(0,5);
+  const items=targets.map(object=>{
+    const row=document.createElement('li');
+    const button=feedElement('button','sky-target','');
+    button.type='button';
+    const dot=feedElement('span','sl-dot','');
+    dot.style.backgroundColor=object.color;
+    const direction=SKY_DIRECTIONS[Math.round(object.azDeg/45)%8];
+    const position=feedElement('span','sky-target-position',Math.round(object.altDeg)+'° · '+direction);
+    button.append(dot,feedElement('span','sky-target-name',object.name),position);
+    button.addEventListener('click',()=>openSkyModal(skyObjects.find(target=>target.name===object.name)??object));
+    row.append(button);
+    return row;
+  });
+  list.replaceChildren(...(items.length?items:[feedElement('li','sky-empty','No charted objects are above the horizon.')]));
 }
 drawSky();setInterval(drawSky,5000);
 
-// Sky interactions
 const skyCvs=document.getElementById('sky-canvas');
 const skyTT=document.getElementById('sky-tt');
-skyCvs.addEventListener('mousemove',e=>{
+function skyObjectAt(event){
   const rect=skyCvs.getBoundingClientRect();
-  const mx=(e.clientX-rect.left)*(skyCvs.width/rect.width);
-  const my=(e.clientY-rect.top)*(skyCvs.height/rect.height);
-  const hit=skyObjects.find(o=>Math.hypot(o.x-mx,o.y-my)<o.r+4);
-  if(hit){
-    skyTT.style.display='block';
-    skyTT.style.left=(e.clientX-rect.left+14)+'px';
-    skyTT.style.top=(e.clientY-rect.top-10)+'px';
-    skyTT.innerHTML=`<div style="font-weight:500;color:${hit.color};margin-bottom:3px;">${hit.name}</div>
-      <div style="color:var(--muted2)">Type: <span style="color:var(--text)">${hit.type}</span></div>
-      <div style="color:var(--muted2)">Altitude: <span style="color:var(--text)">${hit.altDeg.toFixed(1)}°</span></div>
-      ${hit.mag!==undefined?`<div style="color:var(--muted2)">Magnitude: <span style="color:var(--text)">${hit.mag}</span></div>`:''}`;
-    skyCvs.style.cursor='pointer';
-  } else {skyTT.style.display='none';skyCvs.style.cursor='crosshair';}
+  const x=event.clientX-rect.left,y=event.clientY-rect.top;
+  let closest;
+  let best=Infinity;
+  for(const object of skyObjects){
+    const distance=Math.hypot(object.x-x,object.y-y);
+    if(distance<object.r+4&&distance<best){
+      closest=object;
+      best=distance;
+    }
+  }
+  return closest;
+}
+
+skyCvs.addEventListener('mousemove',event=>{
+  const hit=skyObjectAt(event);
+  skyTT.style.display=hit?'block':'none';
+  skyCvs.style.cursor=hit?'pointer':'crosshair';
+  if(!hit)return;
+  skyTT.replaceChildren(
+    feedElement('strong','',hit.name),
+    feedElement('div','',hit.type),
+    feedElement('div','','Altitude '+hit.altDeg.toFixed(1)+'°')
+  );
+  const rect=skyCvs.getBoundingClientRect();
+  const x=event.clientX-rect.left,y=event.clientY-rect.top;
+  skyTT.style.left=Math.max(0,Math.min(x+14,rect.width-skyTT.offsetWidth-8))+'px';
+  skyTT.style.top=Math.max(0,Math.min(y+12,rect.height-skyTT.offsetHeight-8))+'px';
 });
-skyCvs.addEventListener('click',e=>{
-  const rect=skyCvs.getBoundingClientRect();
-  const mx=(e.clientX-rect.left)*(skyCvs.width/rect.width);
-  const my=(e.clientY-rect.top)*(skyCvs.height/rect.height);
-  const hit=skyObjects.find(o=>Math.hypot(o.x-mx,o.y-my)<o.r+4);
+skyCvs.addEventListener('mouseleave',()=>{skyTT.style.display='none';});
+skyCvs.addEventListener('click',event=>{
+  const hit=skyObjectAt(event);
   if(hit)openSkyModal(hit);
 });
 function openSkyModal(obj){
