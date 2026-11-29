@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29
+
+### Timeline, Sky, and news fixes
+
+- Fixed Timeline syntax, made its era ranges continuous so Apollo 11 appears, and kept event dates consistent across time zones.
+- Showed an unavailable state when the Sky ISS pass request fails and when NASA’s Picture of the Day cannot load. The dashboard and News now share the APOD renderer.
+- Cleared the featured News card for empty filters, preserved filters across refreshes, and fixed pagination. News and APOD render feed text as text and use validated links.
+- Verified JavaScript syntax and exercised era coverage, API failure states, APOD image and video cards, and News filtering and pagination with local fixtures. Production verification is pending. Revert the merged PR through GitHub to roll back.
+
 ## 2026-11-25
 
 ### Mars Rovers navigation and shared styles
