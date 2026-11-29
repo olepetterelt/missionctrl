@@ -75,32 +75,32 @@ html,body{background:var(--bg);color:var(--text);font-family:system-ui,sans-seri
 
 /* sky */
 canvas{display:block;}
-.sky-panel{padding:clamp(14px,2vw,26px);background:linear-gradient(145deg,#151a2b 0%,var(--bg2) 62%);}
+.sky-panel{padding:clamp(14px,2vw,26px);}
 .sky-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
 .sky-head h2{font-size:clamp(21px,2vw,28px);font-weight:600;line-height:1.15;letter-spacing:-.03em;}
-.sky-head .loc-label{display:block;margin-top:4px;color:#b1b9d2;font-size:12px;}
-.sky-map-link{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #414d70;border-radius:7px;color:#d1ddff;background:#1b253e;text-decoration:none;font-size:12px;}
-.sky-map-link:hover,.sky-map-link:focus-visible{background:#293656;}
-.sky-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,30%);border:1px solid #303b58;border-radius:10px;overflow:hidden;background:#0d1324;}
-.sky-chart{position:relative;min-width:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#172342,#0a1020 72%);}
+.sky-head .loc-label{display:block;margin-top:4px;color:var(--muted2);font-size:12px;}
+.sky-map-link{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--border2);border-radius:7px;color:var(--blue);background:var(--bg3);text-decoration:none;font-size:12px;}
+.sky-map-link:hover,.sky-map-link:focus-visible{background:var(--bg4);}
+.sky-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,30%);border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2);}
+.sky-chart{position:relative;min-width:0;display:grid;place-items:center;background:var(--bg);}
 #sky-canvas{width:100%;height:clamp(410px,38vw,510px);cursor:crosshair;}
-.sky-panel-details{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(14px,2vw,26px);border-left:1px solid #303b58;background:#11192b;}
+.sky-panel-details{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(14px,2vw,26px);border-left:1px solid var(--border);background:var(--bg2);}
 .sky-panel-details h3{font-size:16px;font-weight:600;margin-bottom:9px;}
 .sky-target-list{list-style:none;min-height:200px;margin:0;padding:0;}
-.sky-target-list li+li{border-top:1px solid #27324c;}
-.sky-target-list .sky-empty{padding:14px 0;color:#b1b9d2;}
+.sky-target-list li+li{border-top:1px solid var(--border);}
+.sky-target-list .sky-empty{padding:14px 0;color:var(--muted2);}
 .sky-target{width:100%;display:flex;align-items:center;gap:8px;padding:9px 6px;color:var(--text);background:transparent;border:0;border-radius:5px;cursor:pointer;text-align:left;font:inherit;}
-.sky-target:hover,.sky-target:focus-visible{background:#202d48;}
+.sky-target:hover,.sky-target:focus-visible{background:var(--bg3);}
 .sky-target-name{font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere;}
-.sky-target-position{margin-left:auto;color:#bac5e1;white-space:nowrap;font:11px var(--mono);}
+.sky-target-position{margin-left:auto;color:var(--muted2);white-space:nowrap;font:11px var(--mono);}
 .sky-legend{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:12px;}
-.sl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#bac5e1;}
+.sl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);}
 .sl-dot{width:7px;height:7px;border-radius:50%;flex:none;}
 .sky-tt{position:absolute;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;pointer-events:none;font-size:11px;display:none;z-index:10;min-width:150px;}
 @media(max-width:720px){
   .sky-layout{grid-template-columns:minmax(0,1fr);}
   #sky-canvas{height:clamp(265px,92vw,450px);}
-  .sky-panel-details{border-left:0;border-top:1px solid #303b58;}
+  .sky-panel-details{border-left:0;border-top:1px solid var(--border);}
   .sky-target-list{min-height:0;}
 }
 
@@ -790,12 +790,12 @@ function drawSky(){
   const now=new Date(),jd=jde(now),lst=lstNow(jd);
 
   const glow=ctx.createRadialGradient(CX,CY,0,CX,CY,R);
-  glow.addColorStop(0,'#202e51');
-  glow.addColorStop(1,'#10192f');
+  glow.addColorStop(0,'#20232a');
+  glow.addColorStop(1,'#14161b');
   ctx.fillStyle=glow;
   ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);ctx.fill();
 
-  ctx.strokeStyle='#344462';
+  ctx.strokeStyle='#343942';
   ctx.lineWidth=1;
   ctx.beginPath();
   ctx.moveTo(CX-R,CY);ctx.lineTo(CX+R,CY);
@@ -803,15 +803,15 @@ function drawSky(){
   ctx.stroke();
   [30,60,90].forEach(distance=>{
     ctx.beginPath();ctx.arc(CX,CY,R*distance/90,0,Math.PI*2);
-    ctx.strokeStyle=distance===90?'#7486ae':'#405171';
+    ctx.strokeStyle=distance===90?'#76808f':'#474e5a';
     ctx.stroke();
   });
 
-  ctx.fillStyle='#acbadb';ctx.font='11px monospace';ctx.textAlign='right';ctx.textBaseline='bottom';
+  ctx.fillStyle='#aeb7c7';ctx.font='11px monospace';ctx.textAlign='right';ctx.textBaseline='bottom';
   [30,60].forEach(alt=>ctx.fillText(alt+'°',CX-5,CY-R*(1-alt/90)-3));
   SKY_DIRECTIONS.forEach((direction,i)=>{
     const angle=i*Math.PI/4-Math.PI/2;
-    ctx.fillStyle=i===0?'#b5c5ff':'#acbadb';
+    ctx.fillStyle=i===0?'#dde1ed':'#aeb7c7';
     ctx.font=direction.length===1?'600 13px system-ui':'11px system-ui';
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(direction,CX+Math.cos(angle)*(R+16),CY+Math.sin(angle)*(R+16));
@@ -829,7 +829,7 @@ function drawSky(){
     const onLeft=point.x>CX;
     ctx.textAlign=onLeft?'right':'left';
     const x=point.x+(onLeft?-offset:offset);
-    ctx.lineWidth=3;ctx.strokeStyle='#10192f';
+    ctx.lineWidth=3;ctx.strokeStyle='#14161b';
     ctx.strokeText(name,x,point.y);
     ctx.fillStyle=color;ctx.fillText(name,x,point.y);
   }
