@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1795988976781
+    "updatedAt": 1796006707740
   },
   "events": {
     "data": [
@@ -399,7 +399,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1795988977397
+    "updatedAt": 1796006709175
   },
   "launches": {
     "data": [
@@ -452,10 +452,10 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 9,
-          "name": "Payload Deployed",
-          "abbrev": "Deployed",
-          "description": "Deployment of the payload(s) has been confirmed."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-11-29T15:47:23Z",
         "window_end": "2026-11-29T15:47:23Z",
@@ -1166,7 +1166,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1795988978676
+    "updatedAt": 1796006710363
   },
   "launchHistory": {
     "data": [
@@ -1181,10 +1181,10 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 9,
-          "name": "Payload Deployed",
-          "abbrev": "Deployed",
-          "description": "Deployment of the payload(s) has been confirmed."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-11-29T15:47:23Z",
         "window_end": "2026-11-29T15:47:23Z",
@@ -2079,7 +2079,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1795988980625
+    "updatedAt": 1796006714142
   },
   "starship": {
     "data": [
@@ -2200,7 +2200,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1795988981111
+    "updatedAt": 1796006714804
   },
   "artemis": {
     "data": [
@@ -2381,7 +2381,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1795988981892
+    "updatedAt": 1796006715461
   },
   "reentry": {
     "data": [
@@ -2395,7 +2395,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1795988982150
+    "updatedAt": 1796006715720
   },
   "stationStatus": {
     "data": [
