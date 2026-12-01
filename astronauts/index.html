@@ -73,10 +73,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script src="/space-data.js"></script>
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="astronauts">
-<div class="page">
-  <div class="page-title">Astronauts</div>
+<div class="page" role="main">
+  <h1 class="page-title">Astronauts</h1>
   <div class="page-sub">Current crew in space and notable astronaut profiles — flight history, records and milestones</div>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filter('all',this)">All</button>

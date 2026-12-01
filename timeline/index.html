@@ -93,11 +93,13 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script src="/space-data.js"></script>
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="timeline">
+<main class="content-page timeline-page">
 
 <div class="page-header">
-  <div class="page-title">Space History Timeline</div>
+  <h1 class="page-title">Space History Timeline</h1>
   <div class="page-sub">From Sputnik to today — every major milestone in human spaceflight and exploration</div>
 </div>
 
@@ -130,6 +132,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   </div>
 </div>
 
+</main>
 <script>
 const EVENTS = [
   // 1957-1960 Space Race begins

@@ -63,10 +63,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script src="/space-data.js"></script>
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="aurora">
-<div class="page">
-  <div class="page-title">Aurora Forecast</div>
+<div class="page" role="main">
+  <h1 class="page-title">Aurora Forecast</h1>
   <div class="page-sub">NOAA space-weather observations and estimated aurora visibility</div>
 
   <div class="layout">
@@ -104,7 +105,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
       <!-- Solar wind -->
       <div class="card">
         <div class="card-hd"><div class="live-dot"></div><span class="card-title">Solar Wind & IMF</span></div>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <div class="solar-wind-grid">
           <div style="background:var(--bg4);border-radius:6px;padding:10px;text-align:center;">
             <div style="font-size:10px;color:var(--muted2);margin-bottom:4px;">Wind speed</div>
             <div style="font-size:18px;font-weight:500;font-family:var(--mono);color:var(--blue);" id="sw-speed">— km/s</div>

@@ -63,10 +63,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script src="/space-data.js"></script>
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="exoplanets">
-<div class="page">
-  <div class="page-title">Exoplanet Explorer</div>
+<div class="page" role="main">
+  <h1 class="page-title">Exoplanet Explorer</h1>
   <div class="page-sub">Confirmed planets beyond our solar system — data from NASA Exoplanet Archive</div>
 
   <div class="stats-row">
@@ -89,7 +90,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   <div class="layout">
     <div>
       <div class="section-title">Notable Exoplanets — <span id="count-label">showing all</span></div>
-      <div class="planet-list">
+      <div class="planet-list" tabindex="0" role="region" aria-label="Scrollable exoplanet comparison">
         <div class="planet-row header">
           <div>Name</div><div>Size (R⊕)</div><div>Mass (M⊕)</div><div>Period</div><div>Distance</div><div>Type</div>
         </div>

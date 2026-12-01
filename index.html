@@ -240,11 +240,12 @@ canvas{display:block;}
 <link rel="stylesheet" href="/exploration.css">
 <script defer src="/exploration.js"></script>
 <script defer src="/exploration-live.js"></script>
+<link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="dashboard">
-<div class="dash">
+<main class="dash">
 
-<section aria-labelledby="briefing-title">
+<section class="briefing-section" aria-labelledby="briefing-title">
 <h1 id="briefing-title">Today in Space</h1>
 <section id="featured-briefing" class="featured-briefing" aria-labelledby="featured-title" data-kind="story">
   <div class="featured-copy">
@@ -256,12 +257,8 @@ canvas{display:block;}
   </div>
   <img src="/assets/curiosity-twilight-pia26805.jpg" alt="Wispy clouds glow above a dark Martian horizon." width="1536" height="498">
 </section>
-<div class="row briefing-grid">
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Top stories</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/news/" style="color:var(--blue);text-decoration:none;">More →</a></span></div>
-    <div class="lbl" id="news-updated"></div><div id="news-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
-  </div>
-  <div class="card">
+<div class="row briefing-grid" id="briefing-grid">
+  <div class="card briefing-launch">
     <div class="card-hd"><div class="dot" style="background:var(--amber)"></div><span class="card-title">Next launch</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/launches/" style="color:var(--blue);text-decoration:none;">All launches →</a></span></div>
     <div class="lbl" id="launch-updated"></div><div id="launch-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
     <div class="imodal" id="launch-modal">
@@ -284,6 +281,10 @@ canvas{display:block;}
       <div class="stat-cell"><dt class="lbl">Aurora conditions now</dt><dd class="val" id="tonight-aurora" style="margin:0;"></dd></div>
     </dl>
   </section>
+  <div class="card">
+    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Top stories</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/news/" style="color:var(--blue);text-decoration:none;">More →</a></span></div>
+    <div class="lbl" id="news-updated"></div><div id="news-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
+  </div>
 </div>
 <div class="exploration-grid">
   <section class="card" aria-labelledby="milestone-heading">
@@ -299,6 +300,7 @@ canvas{display:block;}
 </div>
 </section>
 
+<h2 class="dashboard-section-title">Mission telemetry</h2>
 <!-- Row 1: Clock · ISS stats · Solar · Aurora quick stats -->
 <div class="row r4">
   <div class="card">
@@ -493,7 +495,7 @@ canvas{display:block;}
   </div>
 </div>
 
-</div><!-- /dash -->
+</main><!-- /dash -->
 
 <script>
 const PAD=n=>String(n).padStart(2,'0');
@@ -687,6 +689,11 @@ function renderFeaturedBriefing() {
     candidate && candidate.until > now &&
     (!candidate.location || candidate.location === window.SITE_LOC)) ?? archiveFeature;
   const card = document.getElementById('featured-briefing');
+  const launchIsFeatured = feature.kind === 'launch' && Boolean(feature.launchId) &&
+    feature.launchId === document.getElementById('launch-list').dataset.launchId;
+  card.hidden = launchIsFeatured;
+  document.getElementById('briefing-grid').classList.toggle('briefing-grid--launch-lead', launchIsFeatured);
+  if (launchIsFeatured) return;
   card.dataset.kind = feature.kind;
   document.getElementById('featured-kicker').textContent = feature.kicker;
   document.getElementById('featured-title').textContent = feature.title;
@@ -1272,6 +1279,7 @@ function renderLaunches(payload) {
   spaceData.status(status, payload);
   if (!payload) {
     countdowns = [];
+    delete list.dataset.launchId;
     list.textContent = 'Launch schedule unavailable.';
     renderFeaturedBriefing();
     return;
@@ -1290,17 +1298,19 @@ function renderLaunches(payload) {
     ['Second','Minute','Hour'].includes(launch.precision) &&
     launch.net>Date.now() && launch.net<=Date.now()+3*86400000);
   if(lead)featuredCandidates.launch = {
-    kind:'launch',kicker:'Next launch · Go for launch',title:lead.name,
+    kind:'launch',launchId:lead.id,kicker:'Next launch · Go for launch',title:lead.name,
     detail:[spaceData.eventDate(lead.net,lead.precision),lead.site].filter(Boolean).join(' · '),
     href:'/launches/',link:'See launch schedule →',credit:'Launch Library 2 · Schedule can change',until:lead.net,
   };
-  renderFeaturedBriefing();
   countdowns = [];
+  list.dataset.launchId = launches[0]?.id ?? '';
   list.replaceChildren(...launches.slice(0,1).map(launch => {
     const button = feedElement('button','launch-item','');
     button.type = 'button';
     const name = feedElement('span','ln',launch.name);
-    const vehicle = feedElement('span','lv',launch.vehicle || launch.agency || '');
+    const vehicle = feedElement('span','lv',[
+      launch.vehicle || launch.agency, spaceData.eventDate(launch.net,launch.precision)
+    ].filter(Boolean).join(' · '));
     const countdown = feedElement('span','lcd',launchCountdown(launch));
     const label = feedElement('span','badge b-blue',launch.status);
     const details = feedElement('span','launch-details','');
@@ -1323,6 +1333,7 @@ function renderLaunches(payload) {
     return row;
   }));
   if (!launches.length) list.textContent = 'No upcoming launches reported.';
+  renderFeaturedBriefing();
   if (openLaunch) {
     const updated = launches.find(launch => launch.id === openLaunch.id);
     if (updated) openLaunchModal(updated, false);

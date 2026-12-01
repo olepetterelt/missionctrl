@@ -1,6 +1,6 @@
 (() => {
   const page = document.body.dataset.page;
-  const anchor = document.querySelector('[data-space-data-anchor]') || document.querySelector('.page-sub, .page-header, .page-title');
+  const anchor = document.querySelector('[data-space-data-anchor]') || document.querySelector('.page-header') || document.querySelector('.page-sub') || document.querySelector('.page-title');
   if (!anchor) return;
   const { panel, item, eventDate, eventUpcoming } = spaceData;
   const dated = rows => rows.filter(eventUpcoming).slice(0, 8).map(row =>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01
+
+### Page layout refresh
+
+- Brought back a quieter charcoal palette across the dashboard, catalogs, and observing tools. Unified page spacing and headings and kept the existing top bar.
+- Streamlined the dashboard briefing, avoided repeating the same launch in two cards, and served the archive photo from the site. Repaired the rocket comparison bars, improved narrow-screen layouts, and made long feed lists expandable.
+- Checked all 28 routes at desktop and mobile widths in Chromium, using captured source responses for feed checks. Ran the seven data regression tests. Revert the merged PR through GitHub to roll back.
+
 ## 2026-11-29
 
 ### Always-available dashboard lead

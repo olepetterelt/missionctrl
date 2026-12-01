@@ -65,6 +65,7 @@
 
   function status(target, payload) {
     target.replaceChildren();
+    target.dataset.freshness = !payload ? 'unavailable' : payload.stale ? 'stale' : 'current';
     if (!payload) {
       target.textContent = 'Source unavailable.';
       return;
@@ -118,12 +119,21 @@
     const heading = feedElement('h2', '', title);
     const note = feedElement('p', 'space-data-detail', 'Loading…');
     const list = feedElement('ul', '', '');
-    card.append(heading, note, list);
+    const more = document.createElement('details');
+    more.className = 'space-data-more';
+    more.hidden = true;
+    const summary = feedElement('summary', '', '');
+    const remaining = feedElement('ul', '', '');
+    more.append(summary, remaining);
+    card.append(heading, note, list, more);
     target.after(card);
     watch(feed, minutes, payload => {
       status(note, payload);
       const items = payload ? format(payload.data) : [];
-      list.replaceChildren(...items);
+      list.replaceChildren(...items.slice(0, 6));
+      remaining.replaceChildren(...items.slice(6));
+      more.hidden = items.length <= 6;
+      summary.textContent = 'Show ' + remaining.childElementCount + ' more';
       if (payload && !items.length) {
         list.append(feedElement('li', 'space-data-detail', 'No matching entries reported.'));
       }
