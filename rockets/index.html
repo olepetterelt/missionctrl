@@ -72,11 +72,14 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script src="/space-data.js"></script>
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="rockets">
-<div class="page">
-  <div class="page-title">Rocket Database</div>
-  <div class="page-sub">Scheduled launches and selected rocket reference profiles</div>
+<div class="page" role="main">
+  <header class="page-header">
+    <h1 class="page-title">Rocket Database</h1>
+    <p class="page-sub">Compare launch vehicles and see what’s flying next.</p>
+  </header>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filter('all',this)">All</button>
     <button class="filter-btn" onclick="filter('active',this)">Active</button>
@@ -87,8 +90,10 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
     <button class="filter-btn" onclick="filter('esa',this)">ESA</button>
   </div>
 
-  <div class="section-title">LEO Payload Comparison</div>
-  <div class="compare-bar-wrap" id="compare-bars"></div>
+  <section class="card rocket-comparison" data-space-data-anchor>
+    <h2 class="section-title">Payload to low Earth orbit</h2>
+    <div class="compare-bar-wrap" id="compare-bars"></div>
+  </section>
 
   <div class="section-title">Selected rocket profiles</div>
   <div class="rocket-grid" id="rocket-grid"></div>
@@ -170,7 +175,8 @@ function renderCompareBars(){
     const pct=Math.max(2,(kg/max)*100);
     return`<div class="compare-bar-row">
       <span class="compare-bar-label">${r.name}</span>
-      <div class="compare-bar" style="width:${pct}%;background:${r.color}33;border:1px solid ${r.color}55;color:${r.color};">${r.leo}</div>
+      <div class="compare-track" aria-hidden="true"><div class="compare-bar" style="width:${pct}%;background:${r.color};"></div></div>
+      <span class="compare-value">${r.leo}</span>
     </div>`;
   }).join('');
 }

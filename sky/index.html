@@ -78,12 +78,13 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script src="/space-data.js"></script>
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="sky">
-<div class="page">
-  <div data-space-data-anchor style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+<div class="page" role="main">
+  <header class="page-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
     <div>
-      <div style="font-size:18px;font-weight:500;">Night Sky</div>
+      <h1 class="page-title">Night Sky</h1>
       <div style="font-size:12px;color:var(--muted2);" id="sky-location">Waiting for location...</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -91,11 +92,12 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
       <span class="badge b-amber" id="sky-sidereal"></span>
       <button onclick="resetLocation()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--muted2);cursor:pointer;font-size:11px;">Reset location</button>
     </div>
-  </div>
-  <div class="layout">
+  </header>
+  <div class="layout" data-space-data-anchor>
     <div>
       <div class="sky-wrap card" style="padding:10px;">
-        <canvas id="sky-canvas"></canvas>
+        <canvas id="sky-canvas" aria-label="Sky chart. North is at the top and the outer ring marks the horizon."></canvas>
+        <p class="sky-chart-note">Outer ring: horizon. Center: directly overhead.</p>
         <div class="sky-tooltip" id="sky-tt"></div>
         <div class="legend">
           <div class="legend-item"><div class="legend-dot" style="background:#fff;"></div>Stars</div>

@@ -15,6 +15,7 @@
       name: 'Curiosity',
       title: 'Twilight clouds over Gale Crater',
       photo: 'https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26805/PIA26805.jpg?fit=clip&h=603&w=1536',
+      previewPhoto: '/assets/curiosity-twilight-pia26805.jpg',
       alt: 'Wispy clouds glow above a dark Martian horizon in a black-and-white panorama.',
       camera: 'Navigation cameras',
       captured: '2026-10-31',
@@ -74,7 +75,7 @@
     return `<article class="exploration-item"${preview ? '' : ` id="${rover.id}"`}>
       <h3>${rover.name} · ${rover.title}</h3>
       <figure>
-        <img src="${rover.photo}" alt="${rover.alt}" loading="lazy">
+        <img src="${preview && rover.previewPhoto ? rover.previewPhoto : rover.photo}" alt="${rover.alt}" loading="lazy">
         <figcaption>${rover.camera} · ${date(rover.captured)} · Sol ${rover.sol} · ${rover.credit}</figcaption>
       </figure>
       <p>${rover.summary}</p>
