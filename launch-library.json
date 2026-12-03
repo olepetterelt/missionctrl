@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251634340
+    "updatedAt": 1796283235899
   },
   "events": {
     "data": [
@@ -368,7 +368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251634733
+    "updatedAt": 1796283236192
   },
   "launches": {
     "data": [
@@ -1135,7 +1135,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251635779
+    "updatedAt": 1796283236650
   },
   "launchHistory": {
     "data": [
@@ -2028,7 +2028,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251638514
+    "updatedAt": 1796283239498
   },
   "starship": {
     "data": [
@@ -2149,7 +2149,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251639096
+    "updatedAt": 1796283240589
   },
   "artemis": {
     "data": [
@@ -2330,7 +2330,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251640314
+    "updatedAt": 1796283245107
   },
   "reentry": {
     "data": [
@@ -2344,7 +2344,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251640732
+    "updatedAt": 1796283246198
   },
   "stationStatus": {
     "data": [
@@ -2352,7 +2352,7 @@
         "id": 4,
         "name": "International Space Station",
         "docked": 6,
-        "url": "https://ll.thespacedevs.com/2.3.0/space_stations/4/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/space_stations/4/",
         "expeditions": [
           "Expedition 75"
         ],
@@ -2422,6 +2422,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796251643872
+    "updatedAt": 1796283252603
   }
 }
