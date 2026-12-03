@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283235899
+    "updatedAt": 1796335738864
   },
   "events": {
     "data": [
@@ -368,19 +368,19 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283236192
+    "updatedAt": 1796335739353
   },
   "launches": {
     "data": [
       {
-        "id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
-        "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
-        "net": "2026-12-02T11:56:00Z",
+        "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
+        "name": "Soyuz 2.1b | 16 x Rassvet-3",
+        "net": "2026-12-03T04:00:00Z",
         "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
         },
         "status": {
           "id": 3,
@@ -388,46 +388,8 @@
           "abbrev": "Success",
           "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
-        "window_start": "2026-12-02T11:48:00Z",
-        "window_end": "2026-12-02T12:33:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
-        "launch_service_provider": {
-          "name": "ExPace"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Kuaizhou 11"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "DEAR-6 & DEAR-11",
-          "description": "2 commercial experiments hoisting spacecraft developed and operated by Chinese company AZSPACE. DEAR-11 carries an additional experiment return capsule for returning payload back to Earth."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
-        "name": "Soyuz 2.1b | 16 x Rassvet-3",
-        "net": "2026-12-02T21:00:00Z",
-        "net_precision": {
-          "id": 5,
-          "name": "Day",
-          "abbrev": "DAY",
-          "description": "The T-0 is expected on the given day."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-02T21:00:00Z",
-        "window_end": "2026-12-02T21:00:00Z",
+        "window_start": "2026-12-03T04:00:00Z",
+        "window_end": "2026-12-03T04:00:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
         "launch_service_provider": {
           "name": "Russian Federal Space Agency (ROSCOSMOS)"
@@ -527,7 +489,7 @@
       {
         "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
         "name": "Falcon 9 Block 5 | OneWeb 21",
-        "net": "2026-12-06T15:44:00Z",
+        "net": "2026-12-06T15:54:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -535,13 +497,13 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-06T15:44:00Z",
-        "window_end": "2026-12-06T16:48:00Z",
+        "window_start": "2026-12-06T15:54:00Z",
+        "window_end": "2026-12-06T15:54:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
         "launch_service_provider": {
           "name": "SpaceX"
@@ -603,7 +565,7 @@
       {
         "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
         "name": "Falcon 9 Block 5 | NROL-53",
-        "net": "2026-12-10T13:50:00Z",
+        "net": "2026-12-10T14:01:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -611,13 +573,13 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-10T13:50:00Z",
-        "window_end": "2026-12-10T15:53:00Z",
+        "window_start": "2026-12-10T14:01:00Z",
+        "window_end": "2026-12-10T15:21:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
         "launch_service_provider": {
           "name": "SpaceX"
@@ -863,6 +825,44 @@
         "mission": {
           "name": "Starlink Group 15-21",
           "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "SpaceX Starbase, TX, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 31-3 (Starship Flight 16)",
+          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit."
         },
         "vid_urls": []
       },
@@ -1135,28 +1135,28 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283236650
+    "updatedAt": 1796335739471
   },
   "launchHistory": {
     "data": [
       {
         "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
         "name": "Soyuz 2.1b | 16 x Rassvet-3",
-        "net": "2026-12-02T21:00:00Z",
+        "net": "2026-12-03T04:00:00Z",
         "net_precision": {
-          "id": 5,
-          "name": "Day",
-          "abbrev": "DAY",
-          "description": "The T-0 is expected on the given day."
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
         },
         "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
-        "window_start": "2026-12-02T21:00:00Z",
-        "window_end": "2026-12-02T21:00:00Z",
+        "window_start": "2026-12-03T04:00:00Z",
+        "window_end": "2026-12-03T04:00:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
         "launch_service_provider": {
           "name": "Russian Federal Space Agency (ROSCOSMOS)"
@@ -2028,10 +2028,48 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283239498
+    "updatedAt": 1796335747376
   },
   "starship": {
     "data": [
+      {
+        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "SpaceX Starbase, TX, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 31-3 (Starship Flight 16)",
+          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit."
+        },
+        "vid_urls": []
+      },
       {
         "id": "b97ec300-56b8-49b1-9a17-43b06bcae6f1",
         "name": "Starship | SpaceX HLS LEO Demo",
@@ -2149,7 +2187,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283240589
+    "updatedAt": 1796335748028
   },
   "artemis": {
     "data": [
@@ -2330,7 +2368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283245107
+    "updatedAt": 1796335748748
   },
   "reentry": {
     "data": [
@@ -2344,7 +2382,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283246198
+    "updatedAt": 1796335749150
   },
   "stationStatus": {
     "data": [
@@ -2422,6 +2460,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796283252603
+    "updatedAt": 1796335757091
   }
 }
