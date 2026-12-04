@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382288402
+    "updatedAt": 1796413479416
   },
   "events": {
     "data": [
@@ -368,7 +368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382288972
+    "updatedAt": 1796413479932
   },
   "launches": {
     "data": [
@@ -383,10 +383,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-04T12:55:00Z",
         "window_end": "2026-12-04T13:24:00Z",
@@ -413,7 +413,7 @@
       {
         "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
         "name": "Falcon 9 Block 5 | NROL-132",
-        "net": "2026-12-04T20:02:00Z",
+        "net": "2026-12-05T19:48:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -426,8 +426,8 @@
           "abbrev": "Go",
           "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-04T20:02:00Z",
-        "window_end": "2026-12-04T23:02:00Z",
+        "window_start": "2026-12-05T19:48:00Z",
+        "window_end": "2026-12-05T22:48:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
         "launch_service_provider": {
           "name": "SpaceX"
@@ -483,6 +483,44 @@
         "mission": {
           "name": "OneWeb 21",
           "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
+        "name": "Long March 4B | Unknown Payload",
+        "net": "2026-12-09T23:25:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-09T23:19:00Z",
+        "window_end": "2026-12-09T23:41:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 4B"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Unknown Payload",
+          "description": "Details TBD."
         },
         "vid_urls": []
       },
@@ -1093,52 +1131,66 @@
           "description": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
         },
         "vid_urls": []
-      },
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1796413480757
+  },
+  "launchHistory": {
+    "data": [
       {
-        "id": "c5783e2b-d458-4b99-9936-4043c236190b",
-        "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer F",
-        "net": "2026-12-31T00:00:00Z",
+        "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
+        "name": "Falcon 9 Block 5 | CHORUS",
+        "net": "2026-12-04T12:55:00Z",
         "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/c5783e2b-d458-4b99-9936-4043c236190b/",
+        "window_start": "2026-12-04T12:55:00Z",
+        "window_end": "2026-12-04T13:24:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
           "location": {
-            "name": "Vandenberg SFB, CA, USA"
+            "name": "Cape Canaveral SFS, FL, USA"
           }
         },
         "mission": {
-          "name": "SDA Tranche 1 Transport Layer F",
-          "description": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
+          "name": "CHORUS",
+          "description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY."
         },
-        "vid_urls": []
-      }
-    ],
-    "source": "Launch Library 2",
-    "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382289088
-  },
-  "launchHistory": {
-    "data": [
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=jH1r8hpNY78"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Mn8S3YsgJXU"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=95gIKH_Bk4A"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
+          }
+        ]
+      },
       {
         "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
         "name": "Soyuz 2.1b | 16 x Rassvet-3",
@@ -1981,54 +2033,11 @@
             "url": "https://www.youtube.com/watch?v=kyR8kZ2XlhQ"
           }
         ]
-      },
-      {
-        "id": "bff2fc91-eddd-4dfc-af26-ac0674cfab4d",
-        "name": "Soyuz 2.1b/Fregat-M | MKA Kinosputnik, KOEN and others",
-        "net": "2026-11-14T01:16:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-14T00:50:00Z",
-        "window_end": "2026-11-14T01:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/bff2fc91-eddd-4dfc-af26-ac0674cfab4d/",
-        "launch_service_provider": {
-          "name": "Russian Federal Space Agency (ROSCOSMOS)"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Soyuz 2.1b/Fregat-M",
-            "description": "Soyuz-2, GRAU index 14A14, is the collective designation for the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit. The first-stage boosters and two core stages feature uprated engines with improved injection systems, compared to the previous versions of the Soyuz. Digital flight control and telemetry systems allow the rocket to be launched from a fixed launch platform, whereas the launch platforms for earlier Soyuz rockets had to be rotated as the rocket could not perform a roll to change its heading in flight."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vostochny Cosmodrome, Siberia, Russian Federation"
-          }
-        },
-        "mission": {
-          "name": "MKA Kinosputnik, KOEN and others",
-          "description": "Share-ride of multiple satellites, including dual-use optical Earth observation satellites and drone-guiding satellites:\r\n\r\n* MKA Kinosputnik\r\n* KOEN, KA MT-LAB\r\n* NPO Kaisant 6U cubesat with a Germes modem\r\n* NPO Kaisant 16U cubesat with Gonets modems"
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=ATvKzYP7CPw"
-          }
-        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382291655
+    "updatedAt": 1796413484828
   },
   "starship": {
     "data": [
@@ -2187,7 +2196,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382292209
+    "updatedAt": 1796413485545
   },
   "artemis": {
     "data": [
@@ -2368,7 +2377,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382293132
+    "updatedAt": 1796413486487
   },
   "reentry": {
     "data": [
@@ -2382,7 +2391,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382293493
+    "updatedAt": 1796413486830
   },
   "stationStatus": {
     "data": [
@@ -2460,6 +2469,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796382297928
+    "updatedAt": 1796413491340
   }
 }
