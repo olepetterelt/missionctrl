@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335738864
+    "updatedAt": 1796371128960
   },
   "events": {
     "data": [
@@ -368,48 +368,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335739353
+    "updatedAt": 1796371129284
   },
   "launches": {
     "data": [
-      {
-        "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
-        "name": "Soyuz 2.1b | 16 x Rassvet-3",
-        "net": "2026-12-03T04:00:00Z",
-        "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-03T04:00:00Z",
-        "window_end": "2026-12-03T04:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
-        "launch_service_provider": {
-          "name": "Russian Federal Space Agency (ROSCOSMOS)"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Soyuz 2.1b"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Plesetsk Cosmodrome, Russian Federation"
-          }
-        },
-        "mission": {
-          "name": "16 x Rassvet-3",
-          "description": "Note: Payload identities uncertain.\r\n\r\nBatch of 16 Rassvet-3 Low Earth Orbit communication satellites for the Russian Byuro-1440 (Bureau 1440) constellation for broadband high-speed internet access in Russia."
-        },
-        "vid_urls": []
-      },
       {
         "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
         "name": "Falcon 9 Block 5 | CHORUS",
@@ -1131,18 +1093,56 @@
           "description": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
         },
         "vid_urls": []
+      },
+      {
+        "id": "c5783e2b-d458-4b99-9936-4043c236190b",
+        "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer F",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 11,
+          "name": "Quarter 4",
+          "abbrev": "Q4",
+          "description": "The T-0 is expected in the fourth quarter of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/c5783e2b-d458-4b99-9936-4043c236190b/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "SDA Tranche 1 Transport Layer F",
+          "description": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
+        },
+        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335739471
+    "updatedAt": 1796371129454
   },
   "launchHistory": {
     "data": [
       {
         "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
         "name": "Soyuz 2.1b | 16 x Rassvet-3",
-        "net": "2026-12-03T04:00:00Z",
+        "net": "2026-12-03T03:30:00Z",
         "net_precision": {
           "id": 2,
           "name": "Hour",
@@ -1155,8 +1155,8 @@
           "abbrev": "Success",
           "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
-        "window_start": "2026-12-03T04:00:00Z",
-        "window_end": "2026-12-03T04:00:00Z",
+        "window_start": "2026-12-03T03:30:00Z",
+        "window_end": "2026-12-03T03:30:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
         "launch_service_provider": {
           "name": "Russian Federal Space Agency (ROSCOSMOS)"
@@ -2028,7 +2028,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335747376
+    "updatedAt": 1796371129656
   },
   "starship": {
     "data": [
@@ -2187,7 +2187,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335748028
+    "updatedAt": 1796371130162
   },
   "artemis": {
     "data": [
@@ -2368,7 +2368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335748748
+    "updatedAt": 1796371130963
   },
   "reentry": {
     "data": [
@@ -2382,7 +2382,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335749150
+    "updatedAt": 1796371132625
   },
   "stationStatus": {
     "data": [
@@ -2460,6 +2460,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796335757091
+    "updatedAt": 1796371139217
   }
 }
