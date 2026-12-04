@@ -3,12 +3,12 @@
     "data": [
       {
         "name": "2026 WZ4",
-        "julianDate": 2461379.470055655,
-        "distance": 0.00131101481862026,
-        "minimumDistance": 0.0013090580744466,
-        "maximumDistance": 0.00131297140876271,
-        "velocity": 12.1271638496229,
-        "uncertainty": "00:01"
+        "julianDate": 2461379.469854032,
+        "distance": 0.00131081301307082,
+        "minimumDistance": 0.00130963796580036,
+        "maximumDistance": 0.00131198800878437,
+        "velocity": 12.1269428483418,
+        "uncertainty": "< 00:01"
       },
       {
         "name": "2026 XT",
@@ -48,12 +48,12 @@
       },
       {
         "name": "2026 WJ5",
-        "julianDate": 2461378.762597878,
-        "distance": 0.0114513927893518,
-        "minimumDistance": 0.0114298269853076,
-        "maximumDistance": 0.0114729581507307,
-        "velocity": 7.94848260695953,
-        "uncertainty": "00:01"
+        "julianDate": 2461378.762660471,
+        "distance": 0.0114524103425526,
+        "minimumDistance": 0.0114314983349488,
+        "maximumDistance": 0.0114733218812798,
+        "velocity": 7.94841802830523,
+        "uncertainty": "< 00:01"
       },
       {
         "name": "2026 XP",
@@ -66,29 +66,29 @@
       },
       {
         "name": "2026 XK",
-        "julianDate": 2461381.093018507,
-        "distance": 0.0163370788823492,
-        "minimumDistance": 0.0162884556564715,
-        "maximumDistance": 0.0163856989721177,
-        "velocity": 5.51044973501876,
+        "julianDate": 2461381.093019335,
+        "distance": 0.0163368101018555,
+        "minimumDistance": 0.0162894989767211,
+        "maximumDistance": 0.0163841182749115,
+        "velocity": 5.51035494296081,
         "uncertainty": "< 00:01"
       },
       {
         "name": "2026 WN4",
-        "julianDate": 2461379.830495248,
-        "distance": 0.0171100885228991,
-        "minimumDistance": 0.0169344797396515,
-        "maximumDistance": 0.0172856714697913,
-        "velocity": 6.5524120156279,
+        "julianDate": 2461379.830346923,
+        "distance": 0.0171797310039781,
+        "minimumDistance": 0.0170782230474079,
+        "maximumDistance": 0.0172812304029589,
+        "velocity": 6.5785156149309,
         "uncertainty": "< 00:01"
       },
       {
         "name": "2026 XV",
-        "julianDate": 2461381.896127686,
-        "distance": 0.0198786238498531,
-        "minimumDistance": 0.0198193705546303,
-        "maximumDistance": 0.0199378755668075,
-        "velocity": 7.57329232655579,
+        "julianDate": 2461381.89612544,
+        "distance": 0.0198801088249304,
+        "minimumDistance": 0.0198213786177001,
+        "maximumDistance": 0.0199388374813071,
+        "velocity": 7.5739071108897,
         "uncertainty": "< 00:01"
       },
       {
@@ -111,11 +111,11 @@
       },
       {
         "name": "2016 NV",
-        "julianDate": 2461383.279951492,
-        "distance": 0.0366182597528176,
-        "minimumDistance": 0.0366180259751786,
-        "maximumDistance": 0.0366184935304565,
-        "velocity": 10.4160210337591,
+        "julianDate": 2461383.279953019,
+        "distance": 0.0366182595170788,
+        "minimumDistance": 0.0366180279467859,
+        "maximumDistance": 0.0366184910873717,
+        "velocity": 10.4160212455936,
         "uncertainty": "< 00:01"
       },
       {
@@ -139,7 +139,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1796371128388
+    "updatedAt": 1796417709210
   },
   "comets": {
     "data": [
@@ -706,7 +706,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1796371128500
+    "updatedAt": 1796417709436
   },
   "fireballs": {
     "data": [
@@ -773,6 +773,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1796371128525
+    "updatedAt": 1796417709502
   }
 }
