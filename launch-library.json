@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502901190
+    "updatedAt": 1796505546277
   },
   "events": {
     "data": [
@@ -368,7 +368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502903848
+    "updatedAt": 1796505546595
   },
   "launches": {
     "data": [
@@ -383,10 +383,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 6,
+          "name": "Launch in Flight",
+          "abbrev": "In Flight",
+          "description": "The launch vehicle has lifted off from the launchpad."
         },
         "window_start": "2026-12-05T19:48:00Z",
         "window_end": "2026-12-05T23:48:00Z",
@@ -1135,10 +1135,59 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502903917
+    "updatedAt": 1796505547350
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
+        "name": "Falcon 9 Block 5 | NROL-132",
+        "net": "2026-12-05T21:00:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 6,
+          "name": "Launch in Flight",
+          "abbrev": "In Flight",
+          "description": "The launch vehicle has lifted off from the launchpad."
+        },
+        "window_start": "2026-12-05T19:48:00Z",
+        "window_end": "2026-12-05T23:48:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "NROL-132",
+          "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+        },
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=ojZZHkUU55g"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=616dSPCHYio"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
+          }
+        ]
+      },
       {
         "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
         "name": "Falcon 9 Block 5 | CHORUS",
@@ -1990,54 +2039,11 @@
             "url": "https://www.youtube.com/watch?v=qcA9uMBhTmo"
           }
         ]
-      },
-      {
-        "id": "db3500ac-965b-4ad8-b417-cb8d8d005586",
-        "name": "Electron | The Mountain God Rises (iQPS Launch 10)",
-        "net": "2026-11-14T05:30:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-14T05:30:00Z",
-        "window_end": "2026-11-14T05:30:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/db3500ac-965b-4ad8-b417-cb8d8d005586/",
-        "launch_service_provider": {
-          "name": "Rocket Lab"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Electron",
-            "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-          }
-        },
-        "mission": {
-          "name": "The Mountain God Rises (iQPS Launch 10)",
-          "description": "Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=kyR8kZ2XlhQ"
-          }
-        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502908240
+    "updatedAt": 1796505549812
   },
   "starship": {
     "data": [
@@ -2196,7 +2202,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502909086
+    "updatedAt": 1796505550416
   },
   "artemis": {
     "data": [
@@ -2377,7 +2383,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502909766
+    "updatedAt": 1796505551183
   },
   "reentry": {
     "data": [
@@ -2391,7 +2397,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502910085
+    "updatedAt": 1796505551545
   },
   "stationStatus": {
     "data": [
@@ -2469,6 +2475,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796502914451
+    "updatedAt": 1796505556715
   }
 }
