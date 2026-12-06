@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505546277
+    "updatedAt": 1796527047384
   },
   "events": {
     "data": [
@@ -368,7 +368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505546595
+    "updatedAt": 1796527047715
   },
   "launches": {
     "data": [
@@ -383,10 +383,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-05T19:48:00Z",
         "window_end": "2026-12-05T23:48:00Z",
@@ -1135,7 +1135,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505547350
+    "updatedAt": 1796527047837
   },
   "launchHistory": {
     "data": [
@@ -1150,10 +1150,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-05T19:48:00Z",
         "window_end": "2026-12-05T23:48:00Z",
@@ -1178,7 +1178,7 @@
         },
         "vid_urls": [
           {
-            "url": "https://www.youtube.com/watch?v=ojZZHkUU55g"
+            "url": "https://www.youtube.com/watch?v=z-838WHey7A"
           },
           {
             "url": "https://www.youtube.com/watch?v=616dSPCHYio"
@@ -2043,7 +2043,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505549812
+    "updatedAt": 1796527048055
   },
   "starship": {
     "data": [
@@ -2202,7 +2202,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505550416
+    "updatedAt": 1796527049592
   },
   "artemis": {
     "data": [
@@ -2383,7 +2383,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505551183
+    "updatedAt": 1796527050338
   },
   "reentry": {
     "data": [
@@ -2397,7 +2397,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505551545
+    "updatedAt": 1796527050643
   },
   "stationStatus": {
     "data": [
@@ -2475,6 +2475,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796505556715
+    "updatedAt": 1796527053509
   }
 }
