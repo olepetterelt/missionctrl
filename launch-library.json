@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657390375
+    "updatedAt": 1796695690064
   },
   "events": {
     "data": [
@@ -98,6 +98,16 @@
         "programs": [],
         "url": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/",
         "webcast": "https://www.youtube.com/watch?v=sdqmf-ZuWJ4"
+      },
+      {
+        "name": "BepiColombo JAXA MMO separation",
+        "type": "Spacecraft Release",
+        "date": "2026-12-09T22:47:00Z",
+        "precision": "Minute",
+        "description": "Separation in high Mercury orbit of JAXA’s Mercury Magnetospheric Orbiter (MMO) “Mio” from the Mercury Planetary Orbiter (MPO) for the ESA-JAXA BepiColombo mission.",
+        "stations": [],
+        "programs": [],
+        "url": "https://ll.thespacedevs.com/2.3.0/events/1580/"
       },
       {
         "name": "Solar Orbiter Venus Flyby",
@@ -368,7 +378,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657391355
+    "updatedAt": 1796695690661
   },
   "launches": {
     "data": [
@@ -383,10 +393,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-07T15:50:00Z",
         "window_end": "2026-12-07T15:50:00Z",
@@ -525,8 +535,46 @@
         "vid_urls": []
       },
       {
+        "id": "548df42c-ae26-4cc9-921a-f0042941911a",
+        "name": "Electron | BlackSky Gen-3 6",
+        "net": "2026-12-11T06:00:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-11T06:00:00Z",
+        "window_end": "2026-12-11T14:30:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "BlackSky Gen-3 6",
+          "description": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
+        },
+        "vid_urls": []
+      },
+      {
         "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-        "name": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+        "name": "Falcon 9 Block 5 | USSF-321",
         "net": "2026-12-13T00:20:00Z",
         "net_precision": {
           "id": 1,
@@ -535,10 +583,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
         "window_start": "2026-12-13T00:20:00Z",
         "window_end": "2026-12-13T04:20:00Z",
@@ -557,8 +605,8 @@
           }
         },
         "mission": {
-          "name": "USSF-xxx (\"TH-4\")",
-          "description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture."
+          "name": "USSF-321",
+          "description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture."
         },
         "vid_urls": []
       },
@@ -601,6 +649,44 @@
         "vid_urls": []
       },
       {
+        "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+        "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
+        "net": "2026-12-16T02:35:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-16T02:35:00Z",
+        "window_end": "2026-12-16T06:35:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "USSF-xxx (\"R-8\")",
+          "description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
+        },
+        "vid_urls": []
+      },
+      {
         "id": "22e117bf-041c-49d5-9d09-7b180036e143",
         "name": "Ariane 62 | Metop-SG B1",
         "net": "2026-12-18T00:36:00Z",
@@ -635,6 +721,44 @@
         "mission": {
           "name": "Metop-SG B1",
           "description": "Second of EUMETSAT's second generation of Metop weather satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+        "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+        "net": "2026-12-18T21:14:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-18T21:14:00Z",
+        "window_end": "2026-12-19T01:14:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 15-21",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
         },
         "vid_urls": []
       },
@@ -753,44 +877,6 @@
         "vid_urls": []
       },
       {
-        "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-        "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "Starlink Group 15-21",
-          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-        },
-        "vid_urls": []
-      },
-      {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
         "net": "2026-12-31T00:00:00Z",
@@ -863,44 +949,6 @@
         "mission": {
           "name": "IRIDE 1",
           "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "548df42c-ae26-4cc9-921a-f0042941911a",
-        "name": "Electron | BlackSky Gen-3 6",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
-        "launch_service_provider": {
-          "name": "Rocket Lab"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Electron"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-          }
-        },
-        "mission": {
-          "name": "BlackSky Gen-3 6",
-          "description": "BlackSky Gen-3 Earth-imaging satellites"
         },
         "vid_urls": []
       },
@@ -1093,32 +1141,40 @@
           "description": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
         },
         "vid_urls": []
-      },
+      }
+    ],
+    "source": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "updatedAt": 1796695690864
+  },
+  "launchHistory": {
+    "data": [
       {
-        "id": "c5783e2b-d458-4b99-9936-4043c236190b",
-        "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer F",
-        "net": "2026-12-31T00:00:00Z",
+        "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
+        "name": "Falcon 9 Block 5 | OneWeb 21",
+        "net": "2026-12-07T15:50:00Z",
         "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/c5783e2b-d458-4b99-9936-4043c236190b/",
+        "window_start": "2026-12-07T15:50:00Z",
+        "window_end": "2026-12-07T15:50:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1127,18 +1183,21 @@
           }
         },
         "mission": {
-          "name": "SDA Tranche 1 Transport Layer F",
-          "description": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
+          "name": "OneWeb 21",
+          "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit."
         },
-        "vid_urls": []
-      }
-    ],
-    "source": "Launch Library 2",
-    "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657391458
-  },
-  "launchHistory": {
-    "data": [
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=-vXedsRcBMI"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=AR5Vge3Cf48"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2OdEavMdqmBpqy"
+          }
+        ]
+      },
       {
         "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
         "name": "Falcon 9 Block 5 | NROL-132",
@@ -1993,57 +2052,11 @@
           "description": "Experimental Chinese satellite of unknown purposes."
         },
         "vid_urls": []
-      },
-      {
-        "id": "ef9850ad-1096-425b-9d27-f7bbd186e61a",
-        "name": "Vulcan VC6L | Amazon Leo (LV-01)",
-        "net": "2026-11-15T17:40:30Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 4,
-          "name": "Launch Failure",
-          "abbrev": "Failure",
-          "description": "Either the launch vehicle did not reach orbit, or the payload(s) failed to separate."
-        },
-        "window_start": "2026-11-15T17:11:30Z",
-        "window_end": "2026-11-15T17:40:30Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/ef9850ad-1096-425b-9d27-f7bbd186e61a/",
-        "launch_service_provider": {
-          "name": "United Launch Alliance"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Vulcan VC6L",
-            "description": "Vulcan Centaur is a two-stage-to-orbit, heavy-lift launch vehicle under development by United Launch Alliance (ULA) since 2014. It is principally designed to meet launch demands for the U.S. government's National Security Space Launch (NSSL) program for use by the United States Space Force and U.S. intelligence agencies for national security satellite launches. It will replace both of ULA's existing launchers (Atlas V and Delta IV Heavy) in this role, as these launchers are retiring."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Cape Canaveral SFS, FL, USA"
-          }
-        },
-        "mission": {
-          "name": "Amazon Leo (LV-01)",
-          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit that will offer broadband internet access, this constellation will be managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\n45 satellites will be carried on each Vulcan launch."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=qM5A1ZO9oh8"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=qcA9uMBhTmo"
-          }
-        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657398542
+    "updatedAt": 1796695691103
   },
   "starship": {
     "data": [
@@ -2240,7 +2253,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657399384
+    "updatedAt": 1796695691931
   },
   "artemis": {
     "data": [
@@ -2421,7 +2434,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657400315
+    "updatedAt": 1796695692484
   },
   "reentry": {
     "data": [
@@ -2435,7 +2448,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657400716
+    "updatedAt": 1796695692890
   },
   "stationStatus": {
     "data": [
@@ -2513,6 +2526,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796657419017
+    "updatedAt": 1796695695323
   }
 }
