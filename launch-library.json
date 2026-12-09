@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796755036475
+    "updatedAt": 1796815971151
   },
   "events": {
     "data": [
@@ -367,7 +367,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796784063472
+    "updatedAt": 1796815971547
   },
   "launches": {
     "data": [
@@ -1134,7 +1134,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796784063589
+    "updatedAt": 1796815971736
   },
   "launchHistory": {
     "data": [
@@ -2045,7 +2045,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796755039979
+    "updatedAt": 1796815977361
   },
   "starship": {
     "data": [
@@ -2242,7 +2242,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796784084185
+    "updatedAt": 1796815978330
   },
   "artemis": {
     "data": [
@@ -2423,7 +2423,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796755041227
+    "updatedAt": 1796815979371
   },
   "reentry": {
     "data": [
@@ -2437,7 +2437,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796755042677
+    "updatedAt": 1796815979732
   },
   "stationStatus": {
     "data": [
@@ -2448,6 +2448,44 @@
         "url": "https://ll.thespacedevs.com/2.3.0/space_stations/4/",
         "expeditions": [
           "Expedition 75"
+        ],
+        "vehicles": [
+          {
+            "name": "Progress MS-34",
+            "mission": "Soyuz 2.1a | Progress MS-34 (95P)",
+            "port": "Zvezda aft",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/638/"
+          },
+          {
+            "name": "Soyuz MS-29",
+            "mission": "Soyuz 2.1a | Soyuz MS-29",
+            "port": "Prichal nadir",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/642/"
+          },
+          {
+            "name": "Progress MS-35",
+            "mission": "Soyuz 2.1b | Progress MS-35 (96P)",
+            "port": "Poisk zenith",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/643/"
+          },
+          {
+            "name": "Crew Dragon Grace",
+            "mission": "Falcon 9 Block 5 | Crew-13",
+            "port": "Harmony forward",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/644/"
+          },
+          {
+            "name": "Progress MS-36",
+            "mission": "Soyuz 2.1b | Progress MS-36 (97P)",
+            "port": "Rassvet nadir",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/647/"
+          },
+          {
+            "name": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
+            "mission": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+            "port": "Unity nadir",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/648/"
+          }
         ]
       },
       {
@@ -2458,11 +2496,25 @@
         "expeditions": [
           "Shenzhou 23",
           "Shenzhou 24"
+        ],
+        "vehicles": [
+          {
+            "name": "Tianzhou-10",
+            "mission": "Long March 7 | Tianzhou-10",
+            "port": "Tianhe aft",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/639/"
+          },
+          {
+            "name": "Shenzhou 24",
+            "mission": "Long March 2F/G | Shenzhou 24",
+            "port": "Tianhe forward",
+            "url": "https://ll.thespacedevs.com/2.3.0/docking_events/646/"
+          }
         ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796784110639
+    "updatedAt": 1796815985327
   }
 }
