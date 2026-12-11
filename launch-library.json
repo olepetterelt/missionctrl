@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797002113412
+    "updatedAt": 1797006490164
   },
   "events": {
     "data": [
@@ -357,7 +357,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797002113866
+    "updatedAt": 1797006490735
   },
   "launches": {
     "data": [
@@ -402,18 +402,18 @@
       {
         "id": "a2987e9d-6996-4d39-a386-4de61b3f122d",
         "name": "Angara 1.2 | Kosmos (Unknown Payload)",
-        "net": "2026-12-11T06:00:00Z",
+        "net": "2026-12-11T13:30:00Z",
         "net_precision": {
-          "id": 5,
-          "name": "Day",
-          "abbrev": "DAY",
-          "description": "The T-0 is expected on the given day."
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-11T06:00:00Z",
         "window_end": "2026-12-11T21:00:00Z",
@@ -448,10 +448,10 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-11T14:00:00Z",
         "window_end": "2026-12-11T15:20:00Z",
@@ -1124,7 +1124,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797002114013
+    "updatedAt": 1797006490928
   },
   "launchHistory": {
     "data": [
@@ -1139,10 +1139,10 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-11T14:00:00Z",
         "window_end": "2026-12-11T15:20:00Z",
@@ -1152,7 +1152,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1164,23 +1165,33 @@
           "name": "NROL-53",
           "description": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=wTJnX7n0Vss"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=pWOkk3kEZ-c"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2rJRYjqaenZgAn"
+          }
+        ]
       },
       {
         "id": "a2987e9d-6996-4d39-a386-4de61b3f122d",
         "name": "Angara 1.2 | Kosmos (Unknown Payload)",
-        "net": "2026-12-11T06:00:00Z",
+        "net": "2026-12-11T13:30:00Z",
         "net_precision": {
-          "id": 5,
-          "name": "Day",
-          "abbrev": "DAY",
-          "description": "The T-0 is expected on the given day."
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-11T06:00:00Z",
         "window_end": "2026-12-11T21:00:00Z",
@@ -1190,7 +1201,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Angara 1.2"
+            "name": "Angara 1.2",
+            "description": "The Angara 1.2 is the base launcher for the Angara launch family that uses a modular approach to create multiple launch vehicle configurations for various mission requirements. The Angara 1.2 consists of a standard Universal Rocket Module for the core stage and either a modified Block I Upper Stage or a Briz-KM upper stage."
           }
         },
         "pad": {
@@ -1228,7 +1240,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Long March 4B"
+            "name": "Long March 4B",
+            "description": "The Long March 4B (Chinese: 长征四号乙火箭), also known as the Chang Zheng 4B, CZ-4B and LM-4B is a Chinese orbital carrier rocket. Launched from Launch Complex 1 at the Taiyuan Satellite Launch Center, it is a 3-stage rocket, used mostly to place satellites into low Earth and sun synchronous orbits."
           }
         },
         "pad": {
@@ -1266,7 +1279,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Long March 4B"
+            "name": "Long March 4B",
+            "description": "The Long March 4B (Chinese: 长征四号乙火箭), also known as the Chang Zheng 4B, CZ-4B and LM-4B is a Chinese orbital carrier rocket. Launched from Launch Complex 1 at the Taiyuan Satellite Launch Center, it is a 3-stage rocket, used mostly to place satellites into low Earth and sun synchronous orbits."
           }
         },
         "pad": {
@@ -1304,7 +1318,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1316,7 +1331,17 @@
           "name": "OneWeb 21",
           "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=-vXedsRcBMI"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=AR5Vge3Cf48"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2OdEavMdqmBpqy"
+          }
+        ]
       },
       {
         "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
@@ -1342,7 +1367,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1354,7 +1380,17 @@
           "name": "NROL-132",
           "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=z-838WHey7A"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=616dSPCHYio"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
+          }
+        ]
       },
       {
         "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
@@ -1380,7 +1416,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1392,7 +1429,20 @@
           "name": "CHORUS",
           "description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=jH1r8hpNY78"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Mn8S3YsgJXU"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=95gIKH_Bk4A"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
+          }
+        ]
       },
       {
         "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
@@ -1418,7 +1468,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Soyuz 2.1b"
+            "name": "Soyuz 2.1b",
+            "description": "Soyuz-2 is the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit.  The 2.1b version adds an upgraded engine (RD-0124) with improved performance to the second stage."
           }
         },
         "pad": {
@@ -1456,7 +1507,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Kuaizhou 11"
+            "name": "Kuaizhou 11",
+            "description": "The Kuaizhou-11 (KZ-11), is a planned Chinese commercial launch vehicle.\r\n\r\nReportedly, the payload is about 1000 kg for low earth orbit and 700 kg for a sun-synchronous orbit.\r\n\r\nThe three stage rocket is possibly based on the DF-31 missile. It consists of three solid-fueled stages. The principal diameter is 2.2 m and the launch weight is 78 tons. the first stage features four grid rudders. The vehicle is launched from a launch truck."
           }
         },
         "pad": {
@@ -1494,7 +1546,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Kinetica 1"
+            "name": "Kinetica 1",
+            "description": "Kinetica 1 (also known as Lijian-1, Chinese: 力箭一号) is a Chinese solid-propellant light launch vehicle. It is capable of placing about 2 tons into low earth orbit and 1.5 tons into sun-synchronous orbit. It is developed by CAS Space, a subsidiary of the Chinese Academy of Sciences. Kinetica 1 is a light launcher whose first stage seems to be derived from the DF-31 long-range intercontinental ballistic missile. It is 30 m high and has a diameter of 2.65 m, with a liftoff mass of 135 t. It's the largest Chinese solid propellant launcher to date, with four stages with a thrust of 200, 100, 50 and 10 tons respectively. The fairing has a diameter of 3.35 meters."
           }
         },
         "pad": {
@@ -1532,7 +1585,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1544,7 +1598,17 @@
           "name": "USSF-380",
           "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=6l2g2CgK1nM"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=IwYSJ4ne7GM"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB"
+          }
+        ]
       },
       {
         "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
@@ -1570,7 +1634,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1582,7 +1647,20 @@
           "name": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
           "description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=p60kliiJUTs"
+          },
+          {
+            "url": "https://plus.nasa.gov/scheduled-video/nasas-northrop-grumman-commercial-resupply-services-25-launch/"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2gqOaJVRyzQolq"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=qroRtpNHVFU"
+          }
+        ]
       },
       {
         "id": "13270554-4bdb-42ae-916f-1bb54492204f",
@@ -1608,7 +1686,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Long March 6C"
+            "name": "Long March 6C",
+            "description": "The Long March 6C is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6A, with its solid rocket boosters deleted, with 2 YF-100 engines on the first stage and 1 YF-115 engine on the second stage."
           }
         },
         "pad": {
@@ -1646,7 +1725,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Long March 6A"
+            "name": "Long March 6A",
+            "description": "The Long March 6A is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6, with 2 YF-100 engines on the first stage as opposed to 1 on the Long March 6, augmented by 4 solid rocket boosters. The Long March 6A is China's first rocket with solid rocket boosters. The maiden launch of the Long March 6A took place 29 March 2022, successfully reaching orbit. It was also the first launch from the newly built launch complex 9A in Taiyuan."
           }
         },
         "pad": {
@@ -1684,7 +1764,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Electron"
+            "name": "Electron",
+            "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research."
           }
         },
         "pad": {
@@ -1696,7 +1777,11 @@
           "name": "Night Owls Never Sleep (StriX Launch 14)",
           "description": "Synthetic aperture radar satellite for Japanese Earth imaging company Synspective."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=p75NOkFoyXs"
+          }
+        ]
       },
       {
         "id": "b00f0e9a-48d6-4f26-9cb5-7d19169ff7c4",
@@ -1722,7 +1807,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Long March 2D"
+            "name": "Long March 2D",
+            "description": "The Long March 2D, also known as the Chang Zheng 2D, CZ-2D and LM-2D, is a Chinese orbital carrier rocket. It is a 2-stage carrier rocket mainly used for launching LEO and SSO satellites."
           }
         },
         "pad": {
@@ -1760,7 +1846,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Long March 2F/G"
+            "name": "Long March 2F/G",
+            "description": "The Long March 2F is a Chinese orbital carrier rocket, part of the Long March 2 rocket family. Designed to launch the crewed Shenzhou spacecraft, the Long March 2F is a human-rated two-stage version of the Long March 2E rocket, which in turn was based on the Long March 2C launch vehicle. It is launched from complex SLS at the Jiuquan Satellite Launch Center.\r\n\r\nThe Long March 2F/G version includes longer boosters for increased lift capability, among other improvements."
           }
         },
         "pad": {
@@ -1772,7 +1859,14 @@
           "name": "Shenzhou 24",
           "description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=SeWm3kfVx20"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Jd_rM2JlOi4"
+          }
+        ]
       },
       {
         "id": "460d9db7-eaf6-4cd9-b095-cff433534c09",
@@ -1798,7 +1892,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
           }
         },
         "pad": {
@@ -1810,7 +1905,20 @@
           "name": "USSF-266",
           "description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=Fb7P2xSoF28"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Mx26fq3CcnQ"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=0HG7obl5IAo"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2JQXBjLyYOQrpX"
+          }
+        ]
       },
       {
         "id": "7bdc412b-c965-4517-a131-f57a01189803",
@@ -1836,7 +1944,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Ariane 64"
+            "name": "Ariane 64",
+            "description": "Ariane 6 variant with four upgraded P160C solid boosters, enabling heavier payloads. Each P160C booster holds 14 additional tons of propellant, compared to the P120C boosters of the Block 1 variant."
           }
         },
         "pad": {
@@ -1848,7 +1957,17 @@
           "name": "Amazon Leo (LE-04)",
           "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit that will offer broadband internet access, this constellation will be managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\n35-40 satellites will be carried on each Ariane 6 launch."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=k2adMyxSoJE"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=w9Wokj3rBH4"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=F4xjWb4OEs4"
+          }
+        ]
       },
       {
         "id": "8dd5de11-831b-445f-86f0-bffefe0550d9",
@@ -1874,7 +1993,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Soyuz 2.1b"
+            "name": "Soyuz 2.1b",
+            "description": "Soyuz-2 is the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit.  The 2.1b version adds an upgraded engine (RD-0124) with improved performance to the second stage."
           }
         },
         "pad": {
@@ -1886,12 +2006,22 @@
           "name": "Progress MS-36 (97P)",
           "description": "Progress resupply mission to the International Space Station."
         },
-        "vid_urls": []
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=LwQMevphh10"
+          },
+          {
+            "url": "https://plus.nasa.gov/scheduled-video/progress-97-cargo-ship-launch/"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=-UddWcF9BTM"
+          }
+        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797002122161
+    "updatedAt": 1797006494763
   },
   "starship": {
     "data": [
@@ -2088,7 +2218,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1796948163683
+    "updatedAt": 1797006495471
   },
   "artemis": {
     "data": [
@@ -2269,7 +2399,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797002131114
+    "updatedAt": 1797006496148
   },
   "reentry": {
     "data": [
@@ -2283,7 +2413,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797002134239
+    "updatedAt": 1797006496457
   },
   "stationStatus": {
     "data": [
@@ -2361,6 +2491,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797002139090
+    "updatedAt": 1797006504498
   }
 }
