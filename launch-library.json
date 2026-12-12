@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006490164
+    "updatedAt": 1797065264887
   },
   "events": {
     "data": [
@@ -357,48 +357,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006490735
+    "updatedAt": 1797065265430
   },
   "launches": {
     "data": [
-      {
-        "id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
-        "name": "Long March 4B | Gaofen 7-02",
-        "net": "2026-12-11T03:11:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-11T03:03:00Z",
-        "window_end": "2026-12-11T03:31:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
-        "launch_service_provider": {
-          "name": "China Aerospace Science and Technology Corporation"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Long March 4B"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "Gaofen 7-02",
-          "description": "Gaofen 7-02 is an optical satellite for mapping purposes for the National Administration of Surveying, Mapping, and Geoinformation of China (NASMG). It is similar to the earlier Gaofen 7."
-        },
-        "vid_urls": []
-      },
       {
         "id": "a2987e9d-6996-4d39-a386-4de61b3f122d",
         "name": "Angara 1.2 | Kosmos (Unknown Payload)",
@@ -478,7 +440,7 @@
       {
         "id": "548df42c-ae26-4cc9-921a-f0042941911a",
         "name": "Electron | BlackSky Gen-3 6",
-        "net": "2026-12-12T12:45:00Z",
+        "net": "2026-12-13T12:15:00Z",
         "net_precision": {
           "id": 2,
           "name": "Hour",
@@ -491,8 +453,8 @@
           "abbrev": "Go",
           "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-12T12:45:00Z",
-        "window_end": "2026-12-12T14:35:00Z",
+        "window_start": "2026-12-13T12:15:00Z",
+        "window_end": "2026-12-13T14:35:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
         "launch_service_provider": {
           "name": "Rocket Lab"
@@ -667,7 +629,7 @@
       },
       {
         "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-        "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
+        "name": "Falcon 9 Block 5 | USSF-491",
         "net": "2026-12-17T02:21:00Z",
         "net_precision": {
           "id": 1,
@@ -676,10 +638,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
         "window_start": "2026-12-17T02:21:00Z",
         "window_end": "2026-12-17T06:21:00Z",
@@ -698,8 +660,8 @@
           }
         },
         "mission": {
-          "name": "USSF-xxx (\"R-8\")",
-          "description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
+          "name": "USSF-491",
+          "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
         },
         "vid_urls": []
       },
@@ -970,44 +932,6 @@
         "vid_urls": []
       },
       {
-        "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
-        "name": "Falcon 9 Block 5 | NROL-195",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "NROL-195",
-          "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
-        },
-        "vid_urls": []
-      },
-      {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
         "net": "2026-12-31T00:00:00Z",
@@ -1120,11 +1044,87 @@
           "description": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
         },
         "vid_urls": []
+      },
+      {
+        "id": "dca8749f-1552-485a-8061-f1ad79055b8d",
+        "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer C",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 11,
+          "name": "Quarter 4",
+          "abbrev": "Q4",
+          "description": "The T-0 is expected in the fourth quarter of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/dca8749f-1552-485a-8061-f1ad79055b8d/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "SDA Tranche 1 Tracking Layer C",
+          "description": "Tranche 1 Tracking Layer C is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "a9ee8337-127d-4f17-9e3a-a07999f80099",
+        "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer D",
+        "net": "2026-12-31T00:00:00Z",
+        "net_precision": {
+          "id": 11,
+          "name": "Quarter 4",
+          "abbrev": "Q4",
+          "description": "The T-0 is expected in the fourth quarter of the given year."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2026-12-31T00:00:00Z",
+        "window_end": "2026-12-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a9ee8337-127d-4f17-9e3a-a07999f80099/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "SDA Tranche 1 Tracking Layer D",
+          "description": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
+        },
+        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006490928
+    "updatedAt": 1797065265485
   },
   "launchHistory": {
     "data": [
@@ -2021,7 +2021,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006494763
+    "updatedAt": 1797065270630
   },
   "starship": {
     "data": [
@@ -2066,12 +2066,12 @@
       {
         "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
         "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
-        "net": "2027-03-31T00:00:00Z",
+        "net": "2027-01-31T00:00:00Z",
         "net_precision": {
-          "id": 8,
-          "name": "Quarter 1",
-          "abbrev": "Q1",
-          "description": "The T-0 is expected in the first quarter of the given year."
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
         },
         "status": {
           "id": 2,
@@ -2079,8 +2079,8 @@
           "abbrev": "TBD",
           "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
         },
-        "window_start": "2027-03-31T00:00:00Z",
-        "window_end": "2027-03-31T00:00:00Z",
+        "window_start": "2027-01-31T00:00:00Z",
+        "window_end": "2027-01-31T00:00:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
         "launch_service_provider": {
           "name": "SpaceX"
@@ -2218,7 +2218,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006495471
+    "updatedAt": 1797065271134
   },
   "artemis": {
     "data": [
@@ -2399,7 +2399,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006496148
+    "updatedAt": 1797065271976
   },
   "reentry": {
     "data": [
@@ -2413,7 +2413,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006496457
+    "updatedAt": 1797065272293
   },
   "stationStatus": {
     "data": [
@@ -2491,6 +2491,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797006504498
+    "updatedAt": 1797065276221
   }
 }
