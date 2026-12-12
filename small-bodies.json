@@ -11,15 +11,6 @@
         "uncertainty": "00:08"
       },
       {
-        "name": "2026 XE4",
-        "julianDate": 2461386.00963084,
-        "distance": 0.00244748286467516,
-        "minimumDistance": 0.00243835037521866,
-        "maximumDistance": 0.00245661496709775,
-        "velocity": 19.4561757966605,
-        "uncertainty": "< 00:01"
-      },
-      {
         "name": "2026 QQ8",
         "julianDate": 2461388.070118974,
         "distance": 0.0090369005698778,
@@ -36,15 +27,6 @@
         "maximumDistance": 0.0100088587577181,
         "velocity": 3.20954968155284,
         "uncertainty": "00:01"
-      },
-      {
-        "name": "2026 XX4",
-        "julianDate": 2461385.626839312,
-        "distance": 0.0103871393751194,
-        "minimumDistance": 0.0102459038526502,
-        "maximumDistance": 0.0105283684655316,
-        "velocity": 17.5618826815341,
-        "uncertainty": "< 00:01"
       },
       {
         "name": "2026 XH2",
@@ -101,15 +83,6 @@
         "uncertainty": "01:20"
       },
       {
-        "name": "2026 WB4",
-        "julianDate": 2461386.168330384,
-        "distance": 0.0190956900999781,
-        "minimumDistance": 0.0190209203386465,
-        "maximumDistance": 0.0191704422979088,
-        "velocity": 3.09889854186994,
-        "uncertainty": "00:01"
-      },
-      {
         "name": "2026 XY",
         "julianDate": 2461390.72010972,
         "distance": 0.0198859032404025,
@@ -128,13 +101,13 @@
         "uncertainty": "< 00:01"
       },
       {
-        "name": "2026 XM3",
-        "julianDate": 2461385.780984446,
-        "distance": 0.0248023557202396,
-        "minimumDistance": 0.0247040890778346,
-        "maximumDistance": 0.0249006210485368,
-        "velocity": 11.2967376657758,
-        "uncertainty": "< 00:01"
+        "name": "2026 XE5",
+        "julianDate": 2461392.545744354,
+        "distance": 0.0232980974308181,
+        "minimumDistance": 0.0210136332021234,
+        "maximumDistance": 0.0255913437968902,
+        "velocity": 7.71433629575805,
+        "uncertainty": "03:00"
       },
       {
         "name": "2026 XO1",
@@ -162,11 +135,20 @@
         "maximumDistance": 0.0371037063210376,
         "velocity": 11.1608746794177,
         "uncertainty": "< 00:01"
+      },
+      {
+        "name": "2025 YN",
+        "julianDate": 2461392.770347485,
+        "distance": 0.0468909929130219,
+        "minimumDistance": 0.0450557098645015,
+        "maximumDistance": 0.0490554833200453,
+        "velocity": 13.1099995333454,
+        "uncertainty": "1_08:56"
       }
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1797002124771
+    "updatedAt": 1797068481058
   },
   "comets": {
     "data": [
@@ -200,30 +182,30 @@
       },
       {
         "name": "C/2026 V4 (GOTO)",
-        "distance": 5.116,
+        "distance": 5.115,
         "perihelion": "2027-07-30.8",
         "epoch": 2461366.5,
         "orbit": [
-          1.0022,
-          5.116,
+          1.0016,
+          5.115,
           125.66,
-          22.03,
+          22.04,
           294.42,
-          2461617.35
+          2461617.37
         ]
       },
       {
         "name": "C/2026 V3 (Lemmon)",
-        "distance": 2.713,
-        "perihelion": "2028-01-30.0",
-        "epoch": 2461360.5,
+        "distance": 2.714,
+        "perihelion": "2028-01-30.1",
+        "epoch": 2461361.5,
         "orbit": [
-          0.9366,
-          2.713,
-          36.54,
+          0.9362,
+          2.714,
+          36.53,
           94.4,
-          108.82,
-          2461800.57
+          108.83,
+          2461800.64
         ]
       },
       {
@@ -244,14 +226,14 @@
         "name": "P/2026 V1 (Lemmon)",
         "distance": 3.862,
         "perihelion": "2027-03-27.2",
-        "epoch": 2461354.5,
+        "epoch": 2461355.5,
         "orbit": [
           0.4476,
           3.862,
           13.3,
           105.99,
           347.22,
-          2461491.77
+          2461491.78
         ]
       },
       {
@@ -269,6 +251,20 @@
         ]
       },
       {
+        "name": "C/2026 S2 (ATLAS)",
+        "distance": 4.374,
+        "perihelion": "2027-06-02.3",
+        "epoch": 2461341.5,
+        "orbit": [
+          0.9966,
+          4.374,
+          158.46,
+          351.97,
+          304.14,
+          2461558.89
+        ]
+      },
+      {
         "name": "C/2025 N1 (ATLAS)",
         "distance": 1.352,
         "perihelion": "2025-10-29.4",
@@ -280,20 +276,6 @@
           323.03,
           128.8,
           2460977.94
-        ]
-      },
-      {
-        "name": "C/2026 S2 (ATLAS)",
-        "distance": 4.374,
-        "perihelion": "2027-06-02.3",
-        "epoch": 2461340.5,
-        "orbit": [
-          0.9969,
-          4.374,
-          158.46,
-          351.97,
-          304.14,
-          2461558.9
         ]
       },
       {
@@ -398,14 +380,14 @@
         "name": "C/2026 W3 (Leonard)",
         "distance": 3.316,
         "perihelion": "2028-12-30.7",
-        "epoch": 2461290.5,
+        "epoch": 2461293.5,
         "orbit": [
-          0.9988,
+          0.9989,
           3.316,
           90.35,
           328.84,
           287.58,
-          2462136.27
+          2462136.24
         ]
       },
       {
@@ -706,7 +688,7 @@
         "name": "C/2024 J3 (ATLAS)",
         "distance": 3.866,
         "perihelion": "2026-11-25.4",
-        "epoch": 2461130.5,
+        "epoch": 2461131.5,
         "orbit": [
           1.0002,
           3.866,
@@ -733,7 +715,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1797002124808
+    "updatedAt": 1797068481139
   },
   "fireballs": {
     "data": [
@@ -800,6 +782,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1797002124822
+    "updatedAt": 1797068481153
   }
 }
