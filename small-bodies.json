@@ -3,11 +3,11 @@
     "data": [
       {
         "name": "2026 XT4",
-        "julianDate": 2461388.541865337,
-        "distance": 0.00151589252504612,
-        "minimumDistance": 0.00151281592412413,
-        "maximumDistance": 0.00151896778764417,
-        "velocity": 4.92742301502173,
+        "julianDate": 2461388.541839628,
+        "distance": 0.00151469065190725,
+        "minimumDistance": 0.00151367098356193,
+        "maximumDistance": 0.0015157101619243,
+        "velocity": 4.92483076888998,
         "uncertainty": "< 00:01"
       },
       {
@@ -39,11 +39,11 @@
       },
       {
         "name": "2026 XU1",
-        "julianDate": 2461388.66070477,
-        "distance": 0.0177107032496632,
-        "minimumDistance": 0.0176525684814614,
-        "maximumDistance": 0.0177688367351583,
-        "velocity": 9.41946632652299,
+        "julianDate": 2461388.660688383,
+        "distance": 0.0177011123311504,
+        "minimumDistance": 0.0176523190835898,
+        "maximumDistance": 0.0177499046650064,
+        "velocity": 9.41456511773559,
         "uncertainty": "< 00:01"
       },
       {
@@ -112,7 +112,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1797136396855
+    "updatedAt": 1797198325430
   },
   "comets": {
     "data": [
@@ -679,7 +679,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1797136397157
+    "updatedAt": 1797198325530
   },
   "fireballs": {
     "data": [
@@ -746,6 +746,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1797136397246
+    "updatedAt": 1797198325557
   }
 }
