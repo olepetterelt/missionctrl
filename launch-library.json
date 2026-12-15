@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226947337
+    "updatedAt": 1797306193058
   },
   "events": {
     "data": [
@@ -97,16 +97,6 @@
         "stations": [],
         "programs": [],
         "url": "https://www.esa.int/ESA_Multimedia/Images/2020/01/Solar_Orbiter_journey_around_the_Sun"
-      },
-      {
-        "name": "Europa Clipper Earth Flyby",
-        "type": "Flyby",
-        "date": "2026-12-31T00:00:00Z",
-        "precision": "Month",
-        "description": "NASA’s Europa Clipper will fly by Earth for a second and final gravity assist on its way to Jupiter.",
-        "stations": [],
-        "programs": [],
-        "url": "https://europa.nasa.gov/mission/timeline/"
       },
       {
         "name": "Boeing Starliner-1 Docking",
@@ -357,63 +347,25 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226947804
+    "updatedAt": 1797306193548
   },
   "launches": {
     "data": [
       {
-        "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-        "name": "Falcon 9 Block 5 | USSF-321",
-        "net": "2026-12-14T02:10:58Z",
+        "id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
+        "name": "Long March 12 | SatNet LEO Group 31",
+        "net": "2026-12-14T07:25:00Z",
         "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
           "id": 3,
           "name": "Launch Successful",
           "abbrev": "Success",
           "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-14T00:11:00Z",
-        "window_end": "2026-12-14T04:11:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "USSF-321",
-          "description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
-        "name": "Long March 12 | SatNet LEO Group TBD?",
-        "net": "2026-12-14T07:25:00Z",
-        "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
-        },
-        "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
         },
         "window_start": "2026-12-14T07:18:00Z",
         "window_end": "2026-12-14T07:48:00Z",
@@ -432,15 +384,15 @@
           }
         },
         "mission": {
-          "name": "SatNet LEO Group TBD?",
+          "name": "SatNet LEO Group 31",
           "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
         },
         "vid_urls": []
       },
       {
         "id": "548df42c-ae26-4cc9-921a-f0042941911a",
-        "name": "Electron | BlackSky Gen-3 6",
-        "net": "2026-12-14T12:00:00Z",
+        "name": "Electron | Insight In Shining Armor (BlackSky Gen-3 6)",
+        "net": "2026-12-14T12:34:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -448,10 +400,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-14T11:45:00Z",
         "window_end": "2026-12-14T14:35:00Z",
@@ -470,46 +422,8 @@
           }
         },
         "mission": {
-          "name": "BlackSky Gen-3 6",
-          "description": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
-        "name": "HASTE | Blizzard",
-        "net": "2026-12-15T17:30:00Z",
-        "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
-        },
-        "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
-        },
-        "window_start": "2026-12-15T17:30:00Z",
-        "window_end": "2026-12-15T23:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/04522dea-1450-48f5-bc9d-2d7f1e637f9b/",
-        "launch_service_provider": {
-          "name": "Rocket Lab"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Electron"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Wallops Flight Facility, Virginia, USA"
-          }
-        },
-        "mission": {
-          "name": "Blizzard",
-          "description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."
+          "name": "Insight In Shining Armor (BlackSky Gen-3 6)",
+          "description": "Note: Payload and customer identities were not publicly announced.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
         },
         "vid_urls": []
       },
@@ -548,6 +462,44 @@
         "mission": {
           "name": "Unknown Payload",
           "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
+        "name": "HASTE | Blizzard",
+        "net": "2026-12-16T17:30:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-16T17:30:00Z",
+        "window_end": "2026-12-16T23:15:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/04522dea-1450-48f5-bc9d-2d7f1e637f9b/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Wallops Flight Facility, Virginia, USA"
+          }
+        },
+        "mission": {
+          "name": "Blizzard",
+          "description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."
         },
         "vid_urls": []
       },
@@ -628,6 +580,44 @@
         "vid_urls": []
       },
       {
+        "id": "71b49ac5-941f-4804-9943-e9346877914a",
+        "name": "Long March 6A | Unknown Payload",
+        "net": "2026-12-18T17:10:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-18T17:04:00Z",
+        "window_end": "2026-12-18T17:25:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 6A"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Unknown Payload",
+          "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
         "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
         "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
         "net": "2026-12-19T08:53:00Z",
@@ -700,6 +690,44 @@
         "mission": {
           "name": "Starlink Group 15-21",
           "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+        "net": "2026-12-20T21:00:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-20T21:00:00Z",
+        "window_end": "2026-12-20T22:15:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "SpaceX Starbase, TX, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 31-3 (Starship Flight 16)",
+          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
         },
         "vid_urls": []
       },
@@ -782,21 +810,21 @@
       {
         "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
         "name": "Vega-C | IRIDE 1",
-        "net": "2026-12-23T00:00:00Z",
+        "net": "2026-12-23T09:44:00Z",
         "net_precision": {
-          "id": 5,
-          "name": "Day",
-          "abbrev": "DAY",
-          "description": "The T-0 is expected on the given day."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
         },
-        "window_start": "2026-12-23T00:00:00Z",
-        "window_end": "2026-12-23T00:00:00Z",
+        "window_start": "2026-12-23T09:44:00Z",
+        "window_end": "2026-12-23T09:44:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
         "launch_service_provider": {
           "name": "Avio S.p.A"
@@ -852,44 +880,6 @@
         "mission": {
           "name": "Globalstar 2-R Mission 2 (x 9)",
           "description": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Starship"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "SpaceX Starbase, TX, USA"
-          }
-        },
-        "mission": {
-          "name": "Starlink Group 31-3 (Starship Flight 16)",
-          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit."
         },
         "vid_urls": []
       },
@@ -1124,10 +1114,95 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226948524
+    "updatedAt": 1797306194478
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "548df42c-ae26-4cc9-921a-f0042941911a",
+        "name": "Electron | Insight In Shining Armor (BlackSky Gen-3 6)",
+        "net": "2026-12-14T12:34:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-14T11:45:00Z",
+        "window_end": "2026-12-14T14:35:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron",
+            "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "Insight In Shining Armor (BlackSky Gen-3 6)",
+          "description": "Note: Payload and customer identities were not publicly announced.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "5ce59e3a-c343-430f-ae4e-e608ba536754",
+        "name": "Long March 12 | SatNet LEO Group 31",
+        "net": "2026-12-14T07:25:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-14T07:18:00Z",
+        "window_end": "2026-12-14T07:48:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 12",
+            "description": "The Long March 12 carrier rocket is a Chinese medium-lift launch vehicle currently under development by the Shanghai Academy of Spaceflight Technology, using kerosene and liquid oxygen as propellant. It will be capable of placing at least 10 tonnes of payload in low Earth orbit and at least 6 tonnes in a 700 km Sun-synchronous orbit."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Wenchang Space Launch Site, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "SatNet LEO Group 31",
+          "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
+        },
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=f_72kKO26wk"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=olmTsPOEWuA"
+          }
+        ]
+      },
       {
         "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
         "name": "Falcon 9 Block 5 | USSF-321",
@@ -1919,133 +1994,32 @@
             "url": "https://www.youtube.com/watch?v=Jd_rM2JlOi4"
           }
         ]
-      },
-      {
-        "id": "460d9db7-eaf6-4cd9-b095-cff433534c09",
-        "name": "Falcon 9 Block 5 | USSF-266",
-        "net": "2026-11-24T16:08:59Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-24T15:55:00Z",
-        "window_end": "2026-11-24T19:55:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/460d9db7-eaf6-4cd9-b095-cff433534c09/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9",
-            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "USSF-266",
-          "description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=Fb7P2xSoF28"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=Mx26fq3CcnQ"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=0HG7obl5IAo"
-          },
-          {
-            "url": "https://x.com/i/broadcasts/2JQXBjLyYOQrpX"
-          }
-        ]
-      },
-      {
-        "id": "7bdc412b-c965-4517-a131-f57a01189803",
-        "name": "Ariane 64 Block 2 | Amazon Leo (LE-04)",
-        "net": "2026-11-24T11:14:52Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-24T10:45:00Z",
-        "window_end": "2026-11-24T11:14:52Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/7bdc412b-c965-4517-a131-f57a01189803/",
-        "launch_service_provider": {
-          "name": "Arianespace"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Ariane 64",
-            "description": "Ariane 6 variant with four upgraded P160C solid boosters, enabling heavier payloads. Each P160C booster holds 14 additional tons of propellant, compared to the P120C boosters of the Block 1 variant."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Guiana Space Centre, French Guiana"
-          }
-        },
-        "mission": {
-          "name": "Amazon Leo (LE-04)",
-          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit that will offer broadband internet access, this constellation will be managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\n35-40 satellites will be carried on each Ariane 6 launch."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=k2adMyxSoJE"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=w9Wokj3rBH4"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=F4xjWb4OEs4"
-          }
-        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226953158
+    "updatedAt": 1797306200355
   },
   "starship": {
     "data": [
       {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-31T00:00:00Z",
+        "net": "2026-12-20T21:00:00Z",
         "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
         },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
+        "window_start": "2026-12-20T21:00:00Z",
+        "window_end": "2026-12-20T22:15:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
         "launch_service_provider": {
           "name": "SpaceX"
@@ -2062,7 +2036,7 @@
         },
         "mission": {
           "name": "Starlink Group 31-3 (Starship Flight 16)",
-          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit."
+          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
         },
         "vid_urls": []
       },
@@ -2221,7 +2195,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226953695
+    "updatedAt": 1797306201136
   },
   "artemis": {
     "data": [
@@ -2402,7 +2376,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226954417
+    "updatedAt": 1797306201926
   },
   "reentry": {
     "data": [
@@ -2416,7 +2390,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226954838
+    "updatedAt": 1797306202662
   },
   "stationStatus": {
     "data": [
@@ -2494,6 +2468,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797226960245
+    "updatedAt": 1797306206948
   }
 }
