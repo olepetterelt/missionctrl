@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380785201
+    "updatedAt": 1797410338309
   },
   "events": {
     "data": [
@@ -363,25 +363,25 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380785290
+    "updatedAt": 1797410339039
   },
   "launches": {
     "data": [
       {
         "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
-        "name": "Kinetica 1 | Unknown Payload",
-        "net": "2026-12-16T03:15:00Z",
+        "name": "Kinetica 1 | 2 satellites",
+        "net": "2026-12-16T03:21:00Z",
         "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-16T03:11:00Z",
         "window_end": "2026-12-16T04:26:00Z",
@@ -400,8 +400,8 @@
           }
         },
         "mission": {
-          "name": "Unknown Payload",
-          "description": "Details TBD."
+          "name": "2 satellites",
+          "description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6\r\n\r\n* China Mobile 03"
         },
         "vid_urls": []
       },
@@ -706,6 +706,44 @@
         "mission": {
           "name": "SatNet LEO Group TBD?",
           "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+        "name": "Electron | LOXSAT 1",
+        "net": "2026-12-21T01:45:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-21T01:45:00Z",
+        "window_end": "2026-12-21T01:45:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "LOXSAT 1",
+          "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future."
         },
         "vid_urls": []
       },
@@ -1052,44 +1090,6 @@
         "vid_urls": []
       },
       {
-        "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
-        "name": "Electron | LOXSAT 1",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 14,
-          "name": "Year",
-          "abbrev": "Y",
-          "description": "The T-0 is expected in the given year."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
-        "launch_service_provider": {
-          "name": "Rocket Lab"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Electron"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-          }
-        },
-        "mission": {
-          "name": "LOXSAT 1",
-          "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future."
-        },
-        "vid_urls": []
-      },
-      {
         "id": "4c78e865-8f03-4f47-a081-b507da270d19",
         "name": "Falcon 9 Block 5 | USSF-31",
         "net": "2026-12-31T00:00:00Z",
@@ -1130,10 +1130,49 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380785506
+    "updatedAt": 1797410339233
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
+        "name": "Kinetica 1 | 2 satellites",
+        "net": "2026-12-16T03:21:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-16T03:11:00Z",
+        "window_end": "2026-12-16T04:26:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/",
+        "launch_service_provider": {
+          "name": "CAS Space"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Kinetica 1",
+            "description": "Kinetica 1 (also known as Lijian-1, Chinese: 力箭一号) is a Chinese solid-propellant light launch vehicle. It is capable of placing about 2 tons into low earth orbit and 1.5 tons into sun-synchronous orbit. It is developed by CAS Space, a subsidiary of the Chinese Academy of Sciences. Kinetica 1 is a light launcher whose first stage seems to be derived from the DF-31 long-range intercontinental ballistic missile. It is 30 m high and has a diameter of 2.65 m, with a liftoff mass of 135 t. It's the largest Chinese solid propellant launcher to date, with four stages with a thrust of 200, 100, 50 and 10 tons respectively. The fairing has a diameter of 3.35 meters."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Haiyang Oriental Spaceport"
+          }
+        },
+        "mission": {
+          "name": "2 satellites",
+          "description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6\r\n\r\n* China Mobile 03"
+        },
+        "vid_urls": []
+      },
       {
         "id": "548df42c-ae26-4cc9-921a-f0042941911a",
         "name": "Electron | Insight In Shining Armor (BlackSky Gen-3 6)",
@@ -1964,57 +2003,11 @@
           "description": "Chinese reconnaissance satellites of unknown functions."
         },
         "vid_urls": []
-      },
-      {
-        "id": "c9605b67-8a53-4239-a8ae-577fe3b79799",
-        "name": "Long March 2F/G | Shenzhou 24",
-        "net": "2026-11-25T00:18:52Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-25T00:08:00Z",
-        "window_end": "2026-11-25T00:48:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/c9605b67-8a53-4239-a8ae-577fe3b79799/",
-        "launch_service_provider": {
-          "name": "China Aerospace Science and Technology Corporation"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Long March 2F/G",
-            "description": "The Long March 2F is a Chinese orbital carrier rocket, part of the Long March 2 rocket family. Designed to launch the crewed Shenzhou spacecraft, the Long March 2F is a human-rated two-stage version of the Long March 2E rocket, which in turn was based on the Long March 2C launch vehicle. It is launched from complex SLS at the Jiuquan Satellite Launch Center.\r\n\r\nThe Long March 2F/G version includes longer boosters for increased lift capability, among other improvements."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "Shenzhou 24",
-          "description": "Shenzhou 24 will be the 24th flight of the Shenzhou program.\r\n\r\nThe first astronaut from Pakistan, Muhammad Zeeshan Ali, will fly on this on a short duration mission, with Chinese astronaut Zhu Yangzhu of Shenzhou 23 to undergo a year long expedition and stay on the CSS in exchange."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=SeWm3kfVx20"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=Jd_rM2JlOi4"
-          }
-        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380785757
+    "updatedAt": 1797410346517
   },
   "starship": {
     "data": [
@@ -2211,7 +2204,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380786751
+    "updatedAt": 1797410347386
   },
   "artemis": {
     "data": [
@@ -2392,7 +2385,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380787760
+    "updatedAt": 1797410347959
   },
   "reentry": {
     "data": [
@@ -2406,7 +2399,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380788276
+    "updatedAt": 1797410348361
   },
   "stationStatus": {
     "data": [
@@ -2461,7 +2454,7 @@
         "id": 18,
         "name": "Tiangong space station",
         "docked": 2,
-        "url": "https://ll.thespacedevs.com/2.3.0/space_stations/18/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/space_stations/18/",
         "expeditions": [
           "Shenzhou 23",
           "Shenzhou 24"
@@ -2484,6 +2477,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797380790975
+    "updatedAt": 1797410354045
   }
 }
