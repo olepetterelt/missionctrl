@@ -84,10 +84,26 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797343199380
+    "updatedAt": 1797380785201
   },
   "events": {
     "data": [
+      {
+        "name": "Crew-13 Crew Dragon Relocation",
+        "type": "Spacecraft Relocation",
+        "date": "2026-12-21T11:20:00Z",
+        "precision": "Minute",
+        "description": "The Crew-13 Dragon spacecraft will be moved from the forward port of Harmony/PMA-2 to the zenith port of Harmony module/PMA-3, to clear the Harmony module’s forward port for upcoming spacecraft operations with Starliner-1.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "Commercial Crew Program",
+          "International Space Station"
+        ],
+        "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+        "webcast": "https://plus.nasa.gov/scheduled-video/nasas-spacex-crew-13-dragon-spacecraft-port-relocation/"
+      },
       {
         "name": "Solar Orbiter Venus Flyby",
         "type": "Flyby",
@@ -347,7 +363,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797343199830
+    "updatedAt": 1797380785290
   },
   "launches": {
     "data": [
@@ -628,10 +644,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
         "window_start": "2026-12-20T21:00:00Z",
         "window_end": "2026-12-20T22:15:00Z",
@@ -1114,7 +1130,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797343200046
+    "updatedAt": 1797380785506
   },
   "launchHistory": {
     "data": [
@@ -1998,7 +2014,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797306200355
+    "updatedAt": 1797380785757
   },
   "starship": {
     "data": [
@@ -2013,10 +2029,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
         "window_start": "2026-12-20T21:00:00Z",
         "window_end": "2026-12-20T22:15:00Z",
@@ -2195,7 +2211,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797343218506
+    "updatedAt": 1797380786751
   },
   "artemis": {
     "data": [
@@ -2376,7 +2392,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797306201926
+    "updatedAt": 1797380787760
   },
   "reentry": {
     "data": [
@@ -2390,7 +2406,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797306202662
+    "updatedAt": 1797380788276
   },
   "stationStatus": {
     "data": [
@@ -2445,7 +2461,7 @@
         "id": 18,
         "name": "Tiangong space station",
         "docked": 2,
-        "url": "https://ll.thespacedevs.com/2.3.0/space_stations/18/",
+        "url": "https://ll.thespacedevs.com/2.3.0/space_stations/18/?format=json",
         "expeditions": [
           "Shenzhou 23",
           "Shenzhou 24"
@@ -2468,6 +2484,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797306206948
+    "updatedAt": 1797380790975
   }
 }
