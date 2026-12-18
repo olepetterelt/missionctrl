@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554892323
+    "updatedAt": 1797571788409
   },
   "events": {
     "data": [
@@ -363,7 +363,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554893041
+    "updatedAt": 1797571789098
   },
   "launches": {
     "data": [
@@ -522,7 +522,7 @@
       {
         "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
         "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-        "net": "2026-12-19T16:35:00Z",
+        "net": "2026-12-20T20:45:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -535,8 +535,8 @@
           "abbrev": "Go",
           "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-19T16:35:00Z",
-        "window_end": "2026-12-19T20:35:00Z",
+        "window_start": "2026-12-20T20:45:00Z",
+        "window_end": "2026-12-21T00:45:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
         "launch_service_provider": {
           "name": "SpaceX"
@@ -634,44 +634,6 @@
         "vid_urls": []
       },
       {
-        "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
-        "name": "Electron | LOXSAT 1",
-        "net": "2026-12-21T01:45:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
-        },
-        "window_start": "2026-12-21T01:45:00Z",
-        "window_end": "2026-12-21T01:45:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
-        "launch_service_provider": {
-          "name": "Rocket Lab"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Electron"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-          }
-        },
-        "mission": {
-          "name": "LOXSAT 1",
-          "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future."
-        },
-        "vid_urls": []
-      },
-      {
         "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
         "name": "Kuaizhou 11 | Unknown Payload",
         "net": "2026-12-21T18:35:00Z",
@@ -706,6 +668,44 @@
         "mission": {
           "name": "Unknown Payload",
           "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+        "name": "Electron | LOXSAT 1",
+        "net": "2026-12-22T01:45:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-22T01:45:00Z",
+        "window_end": "2026-12-22T01:45:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "LOXSAT 1",
+          "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future."
         },
         "vid_urls": []
       },
@@ -853,6 +853,44 @@
         "pad": {
           "location": {
             "name": "Jiuquan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Unknown Payload",
+          "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
+        "name": "Smart Dragon 3 | Unknown Payload",
+        "net": "2026-12-27T00:00:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-27T00:00:00Z",
+        "window_end": "2026-12-27T04:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+        "launch_service_provider": {
+          "name": "China Rocket Co. Ltd."
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Smart Dragon 3"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Haiyang Oriental Spaceport"
           }
         },
         "mission": {
@@ -1088,49 +1126,11 @@
           "description": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
         },
         "vid_urls": []
-      },
-      {
-        "id": "4541ce85-0e38-42ac-a9a0-20474bb5f2cd",
-        "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer D",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/4541ce85-0e38-42ac-a9a0-20474bb5f2cd/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "SDA Tranche 1 Transport Layer D",
-          "description": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554893307
+    "updatedAt": 1797571789281
   },
   "launchHistory": {
     "data": [
@@ -2017,7 +2017,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554898582
+    "updatedAt": 1797571792827
   },
   "starship": {
     "data": [
@@ -2214,7 +2214,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554899152
+    "updatedAt": 1797571793356
   },
   "artemis": {
     "data": [
@@ -2395,7 +2395,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554900057
+    "updatedAt": 1797571794235
   },
   "reentry": {
     "data": [
@@ -2409,7 +2409,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554900435
+    "updatedAt": 1797571794682
   },
   "stationStatus": {
     "data": [
@@ -2487,6 +2487,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797554903099
+    "updatedAt": 1797571799353
   }
 }
