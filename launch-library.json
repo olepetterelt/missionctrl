@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602214635
+    "updatedAt": 1797620319653
   },
   "events": {
     "data": [
@@ -363,25 +363,25 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602214729
+    "updatedAt": 1797620320323
   },
   "launches": {
     "data": [
       {
         "id": "71b49ac5-941f-4804-9943-e9346877914a",
-        "name": "Long March 6A | Unknown Payload",
-        "net": "2026-12-18T17:10:00Z",
+        "name": "Long March 6A | Yaogan 50-05",
+        "net": "2026-12-18T17:12:00Z",
         "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-18T17:04:00Z",
         "window_end": "2026-12-18T17:25:00Z",
@@ -400,46 +400,8 @@
           }
         },
         "mission": {
-          "name": "Unknown Payload",
-          "description": "Details TBD."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "22e117bf-041c-49d5-9d09-7b180036e143",
-        "name": "Ariane 62 | Metop-SG B1",
-        "net": "2026-12-19T00:37:05Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
-        },
-        "window_start": "2026-12-19T00:37:05Z",
-        "window_end": "2026-12-19T00:37:05Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
-        "launch_service_provider": {
-          "name": "Arianespace"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Ariane 62"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Guiana Space Centre, French Guiana"
-          }
-        },
-        "mission": {
-          "name": "Metop-SG B1",
-          "description": "Second of EUMETSAT's second generation of Metop weather satellites."
+          "name": "Yaogan 50-05",
+          "description": "The Yaogan 50-05 is a Chinese military “remote sensing” satellite of unknown purposes."
         },
         "vid_urls": []
       },
@@ -672,44 +634,6 @@
         "vid_urls": []
       },
       {
-        "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-        "name": "Falcon 9 Block 5 | Starlink Group 15-19",
-        "net": "2026-12-22T20:16:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
-        },
-        "window_start": "2026-12-22T20:16:00Z",
-        "window_end": "2026-12-23T00:16:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "Starlink Group 15-19",
-          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-        },
-        "vid_urls": []
-      },
-      {
         "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
         "name": "Vega-C | IRIDE 1",
         "net": "2026-12-23T09:44:25Z",
@@ -744,6 +668,44 @@
         "mission": {
           "name": "IRIDE 1",
           "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+        "name": "Falcon 9 Block 5 | Starlink Group 15-19",
+        "net": "2026-12-23T20:02:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-23T20:02:00Z",
+        "window_end": "2026-12-24T00:02:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 15-19",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
         },
         "vid_urls": []
       },
@@ -862,6 +824,44 @@
         "vid_urls": []
       },
       {
+        "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+        "name": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")",
+        "net": "2026-12-28T01:48:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-28T01:48:00Z",
+        "window_end": "2026-12-28T05:48:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "USSF-xxx (\"R-9\")",
+          "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
+        },
+        "vid_urls": []
+      },
+      {
         "id": "2827cda3-4066-4607-a3f5-2baac564cafd",
         "name": "Long March 12 | SatNet LEO Group TBD?",
         "net": "2026-12-28T20:00:00Z",
@@ -900,8 +900,8 @@
         "vid_urls": []
       },
       {
-        "id": "e61d353c-db55-4a57-8184-0fab187231e6",
-        "name": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+        "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+        "name": "Ariane 62 | Metop-SG B1",
         "net": "2026-12-31T00:00:00Z",
         "net_precision": {
           "id": 7,
@@ -917,23 +917,23 @@
         },
         "window_start": "2026-12-31T00:00:00Z",
         "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/e61d353c-db55-4a57-8184-0fab187231e6/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
         "launch_service_provider": {
-          "name": "SpaceX"
+          "name": "Arianespace"
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Ariane 62"
           }
         },
         "pad": {
           "location": {
-            "name": "Cape Canaveral SFS, FL, USA"
+            "name": "Guiana Space Centre, French Guiana"
           }
         },
         "mission": {
-          "name": "Globalstar 2-R Mission 2 (x 9)",
-          "description": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers."
+          "name": "Metop-SG B1",
+          "description": "Second of EUMETSAT's second generation of Metop weather satellites."
         },
         "vid_urls": []
       },
@@ -976,14 +976,14 @@
         "vid_urls": []
       },
       {
-        "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
-        "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer A",
+        "id": "dc570565-4dcf-4ab9-8174-bf88efef477f",
+        "name": "Long March 12A | Flight 2",
         "net": "2026-12-31T00:00:00Z",
         "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
+          "id": 14,
+          "name": "Year",
+          "abbrev": "Y",
+          "description": "The T-0 is expected in the given year."
         },
         "status": {
           "id": 2,
@@ -993,35 +993,35 @@
         },
         "window_start": "2026-12-31T00:00:00Z",
         "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/2d0472b9-463d-49c8-afb1-7925e49a3368/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/dc570565-4dcf-4ab9-8174-bf88efef477f/",
         "launch_service_provider": {
-          "name": "SpaceX"
+          "name": "China Aerospace Science and Technology Corporation"
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Long March 12A"
           }
         },
         "pad": {
           "location": {
-            "name": "Vandenberg SFB, CA, USA"
+            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
           }
         },
         "mission": {
-          "name": "SDA Tranche 1 Tracking Layer A",
-          "description": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
+          "name": "Flight 2",
+          "description": "Second test launch of CASC/SAST’s Long March 12A rocket. Payload identities are TBD."
         },
         "vid_urls": []
       },
       {
-        "id": "dca8749f-1552-485a-8061-f1ad79055b8d",
-        "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer C",
+        "id": "9e27a1ed-e81a-4918-b32b-0380cf3a9f8f",
+        "name": "Mir | Demo Flight",
         "net": "2026-12-31T00:00:00Z",
         "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
+          "id": 14,
+          "name": "Year",
+          "abbrev": "Y",
+          "description": "The T-0 is expected in the given year."
         },
         "status": {
           "id": 2,
@@ -1031,45 +1031,45 @@
         },
         "window_start": "2026-12-31T00:00:00Z",
         "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/dca8749f-1552-485a-8061-f1ad79055b8d/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/9e27a1ed-e81a-4918-b32b-0380cf3a9f8f/",
         "launch_service_provider": {
-          "name": "SpaceX"
+          "name": "Agency for Defense Development"
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "Mir"
           }
         },
         "pad": {
           "location": {
-            "name": "Vandenberg SFB, CA, USA"
+            "name": "Sea Launch"
           }
         },
         "mission": {
-          "name": "SDA Tranche 1 Tracking Layer C",
-          "description": "Tranche 1 Tracking Layer C is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
+          "name": "Demo Flight",
+          "description": "Note: Launch vehicle name is provisional.\r\n\r\nFirst orbital full version launch of the South Korean military small satellite launch vehicle, after 2 sub-orbital tests of individual stages on 30 March and 30 December 2022, and 1 orbital test flight without the 2nd stage on 4 December 2023. Details TBD."
         },
         "vid_urls": []
       },
       {
-        "id": "a9ee8337-127d-4f17-9e3a-a07999f80099",
-        "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer D",
-        "net": "2026-12-31T00:00:00Z",
+        "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
+        "name": "Falcon 9 Block 5 | NROL-195",
+        "net": "2027-01-03T08:50:00Z",
         "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
         },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a9ee8337-127d-4f17-9e3a-a07999f80099/",
+        "window_start": "2027-01-03T08:50:00Z",
+        "window_end": "2027-01-03T12:50:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1084,56 +1084,95 @@
           }
         },
         "mission": {
-          "name": "SDA Tranche 1 Tracking Layer D",
-          "description": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
+          "name": "NROL-195",
+          "description": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
         },
         "vid_urls": []
       },
       {
-        "id": "4541ce85-0e38-42ac-a9a0-20474bb5f2cd",
-        "name": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer D",
-        "net": "2026-12-31T00:00:00Z",
+        "id": "21561fba-dc41-41b3-9d18-e13339fc3396",
+        "name": "H3-30 | IGS Optical Time Diversification 1",
+        "net": "2027-01-10T23:00:00Z",
         "net_precision": {
-          "id": 11,
-          "name": "Quarter 4",
-          "abbrev": "Q4",
-          "description": "The T-0 is expected in the fourth quarter of the given year."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/4541ce85-0e38-42ac-a9a0-20474bb5f2cd/",
+        "window_start": "2027-01-10T23:00:00Z",
+        "window_end": "2027-01-11T01:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/21561fba-dc41-41b3-9d18-e13339fc3396/",
         "launch_service_provider": {
-          "name": "SpaceX"
+          "name": "Mitsubishi Heavy Industries"
         },
         "rocket": {
           "configuration": {
-            "name": "Falcon 9"
+            "name": "H3-30"
           }
         },
         "pad": {
           "location": {
-            "name": "Vandenberg SFB, CA, USA"
+            "name": "Tanegashima Space Center, Japan"
           }
         },
         "mission": {
-          "name": "SDA Tranche 1 Transport Layer D",
-          "description": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance."
+          "name": "IGS Optical Time Diversification 1",
+          "description": "The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite. The satellite is operated by the Cabinet Satellite Information Center. The satellite serves both Japan's national defense and civil natural disaster monitoring.\r\n\r\nThe Time Diversification series include reconnaissance satellites in medium inclination LEO to improve revisiting time for specific locations."
         },
         "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602214816
+    "updatedAt": 1797620320524
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "71b49ac5-941f-4804-9943-e9346877914a",
+        "name": "Long March 6A | Yaogan 50-05",
+        "net": "2026-12-18T17:12:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-18T17:04:00Z",
+        "window_end": "2026-12-18T17:25:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 6A",
+            "description": "The Long March 6A is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6, with 2 YF-100 engines on the first stage as opposed to 1 on the Long March 6, augmented by 4 solid rocket boosters. The Long March 6A is China's first rocket with solid rocket boosters. The maiden launch of the Long March 6A took place 29 March 2022, successfully reaching orbit. It was also the first launch from the newly built launch complex 9A in Taiyuan."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Yaogan 50-05",
+          "description": "The Yaogan 50-05 is a Chinese military “remote sensing” satellite of unknown purposes."
+        },
+        "vid_urls": []
+      },
       {
         "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
         "name": "Falcon 9 Block 5 | USSF-491",
@@ -1194,10 +1233,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 9,
-          "name": "Payload Deployed",
-          "abbrev": "Deployed",
-          "description": "Deployment of the payload(s) has been confirmed."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-16T17:30:00Z",
         "window_end": "2026-12-16T23:15:00Z",
@@ -1974,50 +2013,11 @@
           "description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD."
         },
         "vid_urls": []
-      },
-      {
-        "id": "a6421db3-7c8a-4cf7-a659-cec195140f7f",
-        "name": "Long March 6A | Yaogan 50-04",
-        "net": "2026-11-27T13:05:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-27T12:53:00Z",
-        "window_end": "2026-11-27T13:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a6421db3-7c8a-4cf7-a659-cec195140f7f/",
-        "launch_service_provider": {
-          "name": "China Aerospace Science and Technology Corporation"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Long March 6A",
-            "description": "The Long March 6A is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6, with 2 YF-100 engines on the first stage as opposed to 1 on the Long March 6, augmented by 4 solid rocket boosters. The Long March 6A is China's first rocket with solid rocket boosters. The maiden launch of the Long March 6A took place 29 March 2022, successfully reaching orbit. It was also the first launch from the newly built launch complex 9A in Taiyuan."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "Yaogan 50-04",
-          "description": "The Yaogan 50-04 is a Chinese military “remote sensing” satellite of unknown purposes."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602221499
+    "updatedAt": 1797620320710
   },
   "starship": {
     "data": [
@@ -2214,7 +2214,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602221602
+    "updatedAt": 1797620321471
   },
   "artemis": {
     "data": [
@@ -2395,7 +2395,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602222894
+    "updatedAt": 1797620322315
   },
   "reentry": {
     "data": [
@@ -2409,7 +2409,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602224254
+    "updatedAt": 1797620322829
   },
   "stationStatus": {
     "data": [
@@ -2487,6 +2487,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797602230131
+    "updatedAt": 1797620328139
   }
 }
