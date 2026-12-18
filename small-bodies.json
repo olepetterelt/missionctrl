@@ -2,15 +2,6 @@
   "approaches": {
     "data": [
       {
-        "name": "2026 XH7",
-        "julianDate": 2461392.245038032,
-        "distance": 0.012192395739558,
-        "minimumDistance": 0.0121327939272104,
-        "maximumDistance": 0.0122519914947511,
-        "velocity": 6.49048476996495,
-        "uncertainty": "< 00:01"
-      },
-      {
         "name": "2026 XC10",
         "julianDate": 2461394.094637624,
         "distance": 0.0141980364438147,
@@ -56,15 +47,6 @@
         "uncertainty": "< 00:01"
       },
       {
-        "name": "2026 YC",
-        "julianDate": 2461391.792448439,
-        "distance": 0.0295385882659924,
-        "minimumDistance": 0.0288913383674783,
-        "maximumDistance": 0.0301858137553193,
-        "velocity": 10.1669508386464,
-        "uncertainty": "00:48"
-      },
-      {
         "name": "2026 XT6",
         "julianDate": 2461397.973204274,
         "distance": 0.0341844762782644,
@@ -81,6 +63,15 @@
         "maximumDistance": 0.0345073092749125,
         "velocity": 13.1339544955407,
         "uncertainty": "< 00:01"
+      },
+      {
+        "name": "2026 XJ9",
+        "julianDate": 2461398.515248437,
+        "distance": 0.0392590313801468,
+        "minimumDistance": 0.0387059543150691,
+        "maximumDistance": 0.0398120791637777,
+        "velocity": 7.47454026713642,
+        "uncertainty": "00:07"
       },
       {
         "name": "2026 XW4",
@@ -117,11 +108,20 @@
         "maximumDistance": 0.0480927968099641,
         "velocity": 11.2343580171902,
         "uncertainty": "< 00:01"
+      },
+      {
+        "name": "2026 YO",
+        "julianDate": 2461398.841582373,
+        "distance": 0.0493564663045992,
+        "minimumDistance": 0.0478003051806397,
+        "maximumDistance": 0.0509126121051456,
+        "velocity": 19.9548367232551,
+        "uncertainty": "00:38"
       }
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1797545400148
+    "updatedAt": 1797571772912
   },
   "comets": {
     "data": [
@@ -688,7 +688,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1797545400194
+    "updatedAt": 1797571773100
   },
   "fireballs": {
     "data": [
@@ -755,6 +755,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1797545400210
+    "updatedAt": 1797571773156
   }
 }
