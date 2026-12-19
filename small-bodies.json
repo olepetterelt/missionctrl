@@ -47,6 +47,15 @@
         "uncertainty": "< 00:01"
       },
       {
+        "name": "2026 YX",
+        "julianDate": 2461394.603856794,
+        "distance": 0.0310349678140834,
+        "minimumDistance": 0.0307528696374679,
+        "maximumDistance": 0.0313170919656725,
+        "velocity": 10.4011481713219,
+        "uncertainty": "00:24"
+      },
+      {
         "name": "2026 XT6",
         "julianDate": 2461397.973204274,
         "distance": 0.0341844762782644,
@@ -121,7 +130,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1797657613596
+    "updatedAt": 1797682760279
   },
   "comets": {
     "data": [
@@ -688,7 +697,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1797657613851
+    "updatedAt": 1797682760479
   },
   "fireballs": {
     "data": [
@@ -755,6 +764,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1797657613926
+    "updatedAt": 1797682760546
   }
 }
