@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667574851
+    "updatedAt": 1797682759609
   },
   "events": {
     "data": [
@@ -363,7 +363,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667575284
+    "updatedAt": 1797682760414
   },
   "launches": {
     "data": [
@@ -408,7 +408,7 @@
       {
         "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
         "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-        "net": "2026-12-19T08:54:00Z",
+        "net": "2026-12-19T11:18:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -416,10 +416,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 6,
+          "name": "Launch in Flight",
+          "abbrev": "In Flight",
+          "description": "The launch vehicle has lifted off from the launchpad."
         },
         "window_start": "2026-12-19T08:54:00Z",
         "window_end": "2026-12-19T11:18:00Z",
@@ -750,7 +750,7 @@
       {
         "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
         "name": "Long March 4B | Unknown Payload",
-        "net": "2026-12-26T10:00:00Z",
+        "net": "2026-12-26T11:40:00Z",
         "net_precision": {
           "id": 2,
           "name": "Hour",
@@ -758,13 +758,13 @@
           "description": "The T-0 is accurate to the hour."
         },
         "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-26T10:00:00Z",
-        "window_end": "2026-12-26T13:00:00Z",
+        "window_start": "2026-12-26T11:32:00Z",
+        "window_end": "2026-12-26T11:54:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
@@ -1130,10 +1130,59 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667576849
+    "updatedAt": 1797682760947
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+        "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+        "net": "2026-12-19T11:18:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 6,
+          "name": "Launch in Flight",
+          "abbrev": "In Flight",
+          "description": "The launch vehicle has lifted off from the launchpad."
+        },
+        "window_start": "2026-12-19T08:54:00Z",
+        "window_end": "2026-12-19T11:18:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Amazon Leo (LF-04)",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit."
+        },
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=8aPGY741lMg"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=DS0Njsyy3ts"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj"
+          }
+        ]
+      },
       {
         "id": "71b49ac5-941f-4804-9943-e9346877914a",
         "name": "Long March 6A | Yaogan 50-05",
@@ -1974,50 +2023,11 @@
             "url": "https://www.youtube.com/watch?v=qroRtpNHVFU"
           }
         ]
-      },
-      {
-        "id": "13270554-4bdb-42ae-916f-1bb54492204f",
-        "name": "Long March 6C | 4 satellites",
-        "net": "2026-11-29T03:53:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-29T03:46:00Z",
-        "window_end": "2026-11-29T04:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/13270554-4bdb-42ae-916f-1bb54492204f/",
-        "launch_service_provider": {
-          "name": "China Aerospace Science and Technology Corporation"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Long March 6C",
-            "description": "The Long March 6C is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6A, with its solid rocket boosters deleted, with 2 YF-100 engines on the first stage and 1 YF-115 engine on the second stage."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Taiyuan Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "4 satellites",
-          "description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667579778
+    "updatedAt": 1797682763872
   },
   "starship": {
     "data": [
@@ -2214,7 +2224,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667580615
+    "updatedAt": 1797682764673
   },
   "artemis": {
     "data": [
@@ -2395,7 +2405,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667581386
+    "updatedAt": 1797682765248
   },
   "reentry": {
     "data": [
@@ -2409,7 +2419,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667581638
+    "updatedAt": 1797682765630
   },
   "stationStatus": {
     "data": [
@@ -2487,6 +2497,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797667587133
+    "updatedAt": 1797682771515
   }
 }
