@@ -2,6 +2,15 @@
   "approaches": {
     "data": [
       {
+        "name": "2026 YO1",
+        "julianDate": 2461398.280059629,
+        "distance": 0.00640605561471123,
+        "minimumDistance": 0.0063798350346584,
+        "maximumDistance": 0.00643228200467717,
+        "velocity": 5.98657017008847,
+        "uncertainty": "00:28"
+      },
+      {
         "name": "2026 YV",
         "julianDate": 2461395.918308684,
         "distance": 0.00682706467100695,
@@ -121,7 +130,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1797743406106
+    "updatedAt": 1797769615782
   },
   "comets": {
     "data": [
@@ -688,7 +697,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1797743406316
+    "updatedAt": 1797769615868
   },
   "fireballs": {
     "data": [
@@ -755,6 +764,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1797743406392
+    "updatedAt": 1797769615885
   }
 }
