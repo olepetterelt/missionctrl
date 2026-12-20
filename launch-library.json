@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773175430
+    "updatedAt": 1797791319288
   },
   "events": {
     "data": [
@@ -363,57 +363,19 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773175970
+    "updatedAt": 1797791319932
   },
   "launches": {
     "data": [
       {
-        "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-        "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-        "net": "2026-12-20T20:59:29Z",
+        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+        "net": "2026-12-20T21:01:29Z",
         "net_precision": {
           "id": 0,
           "name": "Second",
           "abbrev": "SEC",
           "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
-        },
-        "window_start": "2026-12-20T20:45:00Z",
-        "window_end": "2026-12-21T00:45:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "Starlink Group 15-21",
-          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-20T21:00:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
         },
         "status": {
           "id": 1,
@@ -634,8 +596,8 @@
         "vid_urls": []
       },
       {
-        "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-        "name": "Falcon 9 Block 5 | Starlink Group 15-19",
+        "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+        "name": "Falcon 9 Block 5 | Starlink Group 15-21",
         "net": "2026-12-23T20:02:00Z",
         "net_precision": {
           "id": 1,
@@ -651,7 +613,7 @@
         },
         "window_start": "2026-12-23T20:02:00Z",
         "window_end": "2026-12-24T00:02:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -666,7 +628,7 @@
           }
         },
         "mission": {
-          "name": "Starlink Group 15-19",
+          "name": "Starlink Group 15-21",
           "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
         },
         "vid_urls": []
@@ -858,6 +820,44 @@
         "mission": {
           "name": "SatNet LEO Group TBD?",
           "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+        "name": "Falcon 9 Block 5 | Starlink Group 15-19",
+        "net": "2026-12-30T18:21:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-30T18:21:00Z",
+        "window_end": "2026-12-30T22:21:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 15-19",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
         },
         "vid_urls": []
       },
@@ -1130,7 +1130,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773176031
+    "updatedAt": 1797791320704
   },
   "launchHistory": {
     "data": [
@@ -2027,19 +2027,19 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773176122
+    "updatedAt": 1797791322534
   },
   "starship": {
     "data": [
       {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-20T21:00:00Z",
+        "net": "2026-12-20T21:01:29Z",
         "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
         },
         "status": {
           "id": 1,
@@ -2224,7 +2224,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773176703
+    "updatedAt": 1797791323415
   },
   "artemis": {
     "data": [
@@ -2405,7 +2405,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773177616
+    "updatedAt": 1797791324204
   },
   "reentry": {
     "data": [
@@ -2419,7 +2419,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773177832
+    "updatedAt": 1797791324692
   },
   "stationStatus": {
     "data": [
@@ -2497,6 +2497,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797773180903
+    "updatedAt": 1797791327624
   }
 }
