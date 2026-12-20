@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728632235
+    "updatedAt": 1797743390451
   },
   "events": {
     "data": [
@@ -363,7 +363,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728632974
+    "updatedAt": 1797743391023
   },
   "launches": {
     "data": [
@@ -408,12 +408,12 @@
       {
         "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
         "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-        "net": "2026-12-20T20:45:00Z",
+        "net": "2026-12-20T20:59:29Z",
         "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
         },
         "status": {
           "id": 1,
@@ -1130,7 +1130,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728634636
+    "updatedAt": 1797743391094
   },
   "launchHistory": {
     "data": [
@@ -2027,7 +2027,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728639704
+    "updatedAt": 1797743395431
   },
   "starship": {
     "data": [
@@ -2224,7 +2224,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728640312
+    "updatedAt": 1797743396200
   },
   "artemis": {
     "data": [
@@ -2405,7 +2405,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728641307
+    "updatedAt": 1797743396811
   },
   "reentry": {
     "data": [
@@ -2419,7 +2419,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728641799
+    "updatedAt": 1797743397193
   },
   "stationStatus": {
     "data": [
@@ -2497,6 +2497,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797728646092
+    "updatedAt": 1797743401464
   }
 }
