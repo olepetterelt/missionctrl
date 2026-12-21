@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819141579
+    "updatedAt": 1797831992588
   },
   "events": {
     "data": [
@@ -363,13 +363,13 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819143168
+    "updatedAt": 1797831993131
   },
   "launches": {
     "data": [
       {
         "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
-        "name": "Long March 8A | SatNet LEO Group TBD?",
+        "name": "Long March 8A | SatNet LEO Group 32",
         "net": "2026-12-21T00:46:00Z",
         "net_precision": {
           "id": 1,
@@ -378,10 +378,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-21T00:35:00Z",
         "window_end": "2026-12-21T01:00:00Z",
@@ -400,7 +400,7 @@
           }
         },
         "mission": {
-          "name": "SatNet LEO Group TBD?",
+          "name": "SatNet LEO Group 32",
           "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
         },
         "vid_urls": []
@@ -1130,13 +1130,13 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819144039
+    "updatedAt": 1797831993177
   },
   "launchHistory": {
     "data": [
       {
         "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
-        "name": "Long March 8A | SatNet LEO Group TBD?",
+        "name": "Long March 8A | SatNet LEO Group 32",
         "net": "2026-12-21T00:46:00Z",
         "net_precision": {
           "id": 1,
@@ -1145,10 +1145,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-21T00:35:00Z",
         "window_end": "2026-12-21T01:00:00Z",
@@ -1168,7 +1168,7 @@
           }
         },
         "mission": {
-          "name": "SatNet LEO Group TBD?",
+          "name": "SatNet LEO Group 32",
           "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites."
         },
         "vid_urls": [
@@ -2018,7 +2018,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819146059
+    "updatedAt": 1797831995809
   },
   "starship": {
     "data": [
@@ -2215,7 +2215,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819146916
+    "updatedAt": 1797831996408
   },
   "artemis": {
     "data": [
@@ -2396,7 +2396,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819147584
+    "updatedAt": 1797831996953
   },
   "reentry": {
     "data": [
@@ -2410,7 +2410,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819148048
+    "updatedAt": 1797831997311
   },
   "stationStatus": {
     "data": [
@@ -2488,6 +2488,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797819151419
+    "updatedAt": 1797831999822
   }
 }
