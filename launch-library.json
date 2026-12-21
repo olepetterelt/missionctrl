@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867211320
+    "updatedAt": 1797879807598
   },
   "events": {
     "data": [
@@ -376,7 +376,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867212403
+    "updatedAt": 1797879808652
   },
   "launches": {
     "data": [
@@ -459,7 +459,7 @@
       {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-21T21:01:35Z",
+        "net": "2026-12-21T21:10:35Z",
         "net_precision": {
           "id": 0,
           "name": "Second",
@@ -1143,10 +1143,49 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867212505
+    "updatedAt": 1797879809684
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
+        "name": "Kuaizhou 11 | Unknown Payload",
+        "net": "2026-12-21T18:35:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-21T18:28:00Z",
+        "window_end": "2026-12-21T18:50:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+        "launch_service_provider": {
+          "name": "ExPace"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Kuaizhou 11",
+            "description": "The Kuaizhou-11 (KZ-11), is a planned Chinese commercial launch vehicle.\r\n\r\nReportedly, the payload is about 1000 kg for low earth orbit and 700 kg for a sun-synchronous orbit.\r\n\r\nThe three stage rocket is possibly based on the DF-31 missile. It consists of three solid-fueled stages. The principal diameter is 2.2 m and the launch weight is 78 tons. the first stage features four grid rudders. The vehicle is launched from a launch truck."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Unknown Payload",
+          "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
       {
         "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
         "name": "Long March 8A | SatNet LEO Group 32",
@@ -1978,67 +2017,18 @@
           "description": "3 navigation signal augmentation satellites by Huoyan Location Digital Intelligence Technology Service Co., Ltd. and MinoSpace using Low Earth orbit Positioning, Navigation and Timing (LEO-PNT) technology."
         },
         "vid_urls": []
-      },
-      {
-        "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
-        "name": "Falcon 9 Block 5 | USSF-380",
-        "net": "2026-11-30T04:22:05Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-11-30T02:26:00Z",
-        "window_end": "2026-11-30T06:26:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9",
-            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "USSF-380",
-          "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=6l2g2CgK1nM"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=IwYSJ4ne7GM"
-          },
-          {
-            "url": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB"
-          }
-        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867214598
+    "updatedAt": 1797879812511
   },
   "starship": {
     "data": [
       {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-21T21:01:35Z",
+        "net": "2026-12-21T21:10:35Z",
         "net_precision": {
           "id": 0,
           "name": "Second",
@@ -2228,7 +2218,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867215360
+    "updatedAt": 1797879814853
   },
   "artemis": {
     "data": [
@@ -2409,7 +2399,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867216849
+    "updatedAt": 1797879815491
   },
   "reentry": {
     "data": [
@@ -2423,7 +2413,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867217206
+    "updatedAt": 1797879816072
   },
   "stationStatus": {
     "data": [
@@ -2501,6 +2491,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797867220032
+    "updatedAt": 1797879818029
   }
 }
