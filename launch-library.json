@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958318264
+    "updatedAt": 1797976914249
   },
   "events": {
     "data": [
@@ -360,86 +360,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958318773
+    "updatedAt": 1797976914981
   },
   "launches": {
     "data": [
-      {
-        "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
-        "name": "Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02",
-        "net": "2026-12-21T18:37:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-21T18:28:00Z",
-        "window_end": "2026-12-21T18:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
-        "launch_service_provider": {
-          "name": "ExPace"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Kuaizhou 1A"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "CentiSpace-1 Group 07-01 & 02",
-          "description": "2 Chinese commercial small satellites by Beijing-based company Future Navigation for providing GNSS augmentation signals services from LEO. They are part of a planned 160 satellites constellation."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-21T21:13:57Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 9,
-          "name": "Payload Deployed",
-          "abbrev": "Deployed",
-          "description": "Deployment of the payload(s) has been confirmed."
-        },
-        "window_start": "2026-12-21T21:00:00Z",
-        "window_end": "2026-12-21T22:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Starship"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "SpaceX Starbase, TX, USA"
-          }
-        },
-        "mission": {
-          "name": "Starlink Group 31-3 (Starship Flight 16)",
-          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
-        },
-        "vid_urls": []
-      },
       {
         "id": "82949491-5117-4e7c-8d48-10304d2868ca",
         "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
@@ -481,7 +405,7 @@
       {
         "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
         "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
-        "net": "2026-12-23T01:45:00Z",
+        "net": "2026-12-23T04:45:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -494,8 +418,8 @@
           "abbrev": "Go",
           "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-23T01:45:00Z",
-        "window_end": "2026-12-23T01:45:00Z",
+        "window_start": "2026-12-23T04:45:00Z",
+        "window_end": "2026-12-23T04:45:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
         "launch_service_provider": {
           "name": "Rocket Lab"
@@ -534,7 +458,7 @@
         },
         "window_start": "2026-12-23T20:02:00Z",
         "window_end": "2026-12-24T00:02:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -724,7 +648,7 @@
         },
         "window_start": "2026-12-28T01:48:00Z",
         "window_end": "2026-12-28T05:48:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -800,7 +724,7 @@
         },
         "window_start": "2026-12-30T18:21:00Z",
         "window_end": "2026-12-30T22:21:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -817,44 +741,6 @@
         "mission": {
           "name": "Starlink Group 15-19",
           "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "22e117bf-041c-49d5-9d09-7b180036e143",
-        "name": "Ariane 62 | Metop-SG B1",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
-        "launch_service_provider": {
-          "name": "Arianespace"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Ariane 62"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Guiana Space Centre, French Guiana"
-          }
-        },
-        "mission": {
-          "name": "Metop-SG B1",
-          "description": "Second of EUMETSAT's second generation of Metop weather satellites."
         },
         "vid_urls": []
       },
@@ -952,7 +838,7 @@
         },
         "window_start": "2027-01-03T08:50:00Z",
         "window_end": "2027-01-03T12:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1123,14 +1009,167 @@
           "description": "Aspera houses an ultraviolet telescope and will examine hot gas in the  intergalactic medium, thought to be contributing to the birth of stars and planets. Aspera will be the first NASA astrophysics mission to gather and map these ultraviolet light signatures, potentially unlocking a deeper understanding of the origins of stars, planets, and life in the universe."
         },
         "vid_urls": []
+      },
+      {
+        "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+        "name": "Ariane 62 | Metop-SG B1",
+        "net": "2027-01-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2027-01-31T00:00:00Z",
+        "window_end": "2027-01-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
+        "launch_service_provider": {
+          "name": "Arianespace"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Ariane 62"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Guiana Space Centre, French Guiana"
+          }
+        },
+        "mission": {
+          "name": "Metop-SG B1",
+          "description": "Second of EUMETSAT's second generation of Metop weather satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+        "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+        "net": "2027-01-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2027-01-31T00:00:00Z",
+        "window_end": "2027-01-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/?format=json",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Amazon Leo (LF-05)",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "602dd99f-c8da-43cb-b984-424ce57a50de",
+        "name": "Falcon 9 Block 5 | Amazon Leo (LF-06)",
+        "net": "2027-01-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2027-01-31T00:00:00Z",
+        "window_end": "2027-01-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/?format=json",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Amazon Leo (LF-06)",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+        },
+        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958319088
+    "updatedAt": 1797976915157
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "82949491-5117-4e7c-8d48-10304d2868ca",
+        "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+        "net": "2026-12-22T21:00:00Z",
+        "net_precision": {
+          "id": 5,
+          "name": "Day",
+          "abbrev": "DAY",
+          "description": "The T-0 is expected on the given day."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-22T21:00:00Z",
+        "window_end": "2026-12-23T09:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/?format=json",
+        "launch_service_provider": {
+          "name": "Russian Space Forces"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Soyuz 2.1b/Fregat",
+            "description": "Soyuz-2, GRAU index 14A14, is the collective designation for the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit. The first-stage boosters and two core stages feature uprated engines with improved injection systems, compared to the previous versions of the Soyuz. Digital flight control and telemetry systems allow the rocket to be launched from a fixed launch platform, whereas the launch platforms for earlier Soyuz rockets had to be rotated as the rocket could not perform a roll to change its heading in flight.\r\n\r\nThe Soyuz 2.1b represents the latest development stage of the proven rocket.\r\n\r\nIt uses the new RD-0124 engines in the first three stages, coupled with an improved injection system that significantly boosts the performance of the Soyuz.\r\nFurthermore, she wears a new, digital startup control system.\r\nThis will allow the Soyuz 2.1b to carry around 1.2 tonnes more payload into low earth orbit compared to its predecessor."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Plesetsk Cosmodrome, Russian Federation"
+          }
+        },
+        "mission": {
+          "name": "Kosmos (EKS 7/Tundra 7?)",
+          "description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites."
+        },
+        "vid_urls": []
+      },
       {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
@@ -1142,14 +1181,14 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 9,
-          "name": "Payload Deployed",
-          "abbrev": "Deployed",
-          "description": "Deployment of the payload(s) has been confirmed."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-21T21:00:00Z",
         "window_end": "2026-12-21T22:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1201,7 +1240,7 @@
         },
         "window_start": "2026-12-21T18:28:00Z",
         "window_end": "2026-12-21T18:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
         "launch_service_provider": {
           "name": "ExPace"
         },
@@ -1240,7 +1279,7 @@
         },
         "window_start": "2026-12-21T00:35:00Z",
         "window_end": "2026-12-21T01:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1283,7 +1322,7 @@
         },
         "window_start": "2026-12-19T08:54:00Z",
         "window_end": "2026-12-19T11:18:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1332,7 +1371,7 @@
         },
         "window_start": "2026-12-18T17:04:00Z",
         "window_end": "2026-12-18T17:25:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1371,7 +1410,7 @@
         },
         "window_start": "2026-12-17T02:21:00Z",
         "window_end": "2026-12-17T06:21:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1420,7 +1459,7 @@
         },
         "window_start": "2026-12-16T17:30:00Z",
         "window_end": "2026-12-16T23:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/04522dea-1450-48f5-bc9d-2d7f1e637f9b/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/04522dea-1450-48f5-bc9d-2d7f1e637f9b/?format=json",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -1463,7 +1502,7 @@
         },
         "window_start": "2026-12-16T03:11:00Z",
         "window_end": "2026-12-16T04:26:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
         "launch_service_provider": {
           "name": "CAS Space"
         },
@@ -1502,7 +1541,7 @@
         },
         "window_start": "2026-12-14T11:45:00Z",
         "window_end": "2026-12-14T14:35:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/?format=json",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -1541,7 +1580,7 @@
         },
         "window_start": "2026-12-14T07:18:00Z",
         "window_end": "2026-12-14T07:48:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1688,7 +1727,7 @@
         },
         "window_start": "2026-12-11T06:00:00Z",
         "window_end": "2026-12-11T21:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a2987e9d-6996-4d39-a386-4de61b3f122d/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a2987e9d-6996-4d39-a386-4de61b3f122d/?format=json",
         "launch_service_provider": {
           "name": "Russian Space Forces"
         },
@@ -1727,7 +1766,7 @@
         },
         "window_start": "2026-12-11T03:03:00Z",
         "window_end": "2026-12-11T03:31:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1766,7 +1805,7 @@
         },
         "window_start": "2026-12-09T23:19:00Z",
         "window_end": "2026-12-09T23:41:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/269aaac7-1875-4fd8-88df-dadfdea16c50/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1955,7 +1994,7 @@
         },
         "window_start": "2026-12-03T03:22:00Z",
         "window_end": "2026-12-03T03:22:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/?format=json",
         "launch_service_provider": {
           "name": "Russian Federal Space Agency (ROSCOSMOS)"
         },
@@ -1975,91 +2014,14 @@
           "description": "Note: Payload identities uncertain.\r\n\r\nBatch of 16 Rassvet-3 Low Earth Orbit communication satellites for the Russian Byuro-1440 (Bureau 1440) constellation for broadband high-speed internet access in Russia."
         },
         "vid_urls": []
-      },
-      {
-        "id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
-        "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
-        "net": "2026-12-02T11:56:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-02T11:48:00Z",
-        "window_end": "2026-12-02T12:33:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
-        "launch_service_provider": {
-          "name": "ExPace"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Kuaizhou 11",
-            "description": "The Kuaizhou-11 (KZ-11), is a planned Chinese commercial launch vehicle.\r\n\r\nReportedly, the payload is about 1000 kg for low earth orbit and 700 kg for a sun-synchronous orbit.\r\n\r\nThe three stage rocket is possibly based on the DF-31 missile. It consists of three solid-fueled stages. The principal diameter is 2.2 m and the launch weight is 78 tons. the first stage features four grid rudders. The vehicle is launched from a launch truck."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "DEAR-6 & DEAR-11",
-          "description": "2 commercial experiments hoisting spacecraft developed and operated by Chinese company AZSPACE. DEAR-11 carries an additional experiment return capsule for returning payload back to Earth."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958319485
+    "updatedAt": 1797976915344
   },
   "starship": {
     "data": [
-      {
-        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-21T21:13:57Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 9,
-          "name": "Payload Deployed",
-          "abbrev": "Deployed",
-          "description": "Deployment of the payload(s) has been confirmed."
-        },
-        "window_start": "2026-12-21T21:00:00Z",
-        "window_end": "2026-12-21T22:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Starship"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "SpaceX Starbase, TX, USA"
-          }
-        },
-        "mission": {
-          "name": "Starlink Group 31-3 (Starship Flight 16)",
-          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
-        },
-        "vid_urls": []
-      },
       {
         "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
         "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
@@ -2078,7 +2040,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2116,7 +2078,7 @@
         },
         "window_start": "2027-06-30T00:00:00Z",
         "window_end": "2027-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/b97ec300-56b8-49b1-9a17-43b06bcae6f1/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b97ec300-56b8-49b1-9a17-43b06bcae6f1/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2215,7 +2177,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958319745
+    "updatedAt": 1797976915627
   },
   "artemis": {
     "data": [
@@ -2275,7 +2237,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2313,7 +2275,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2346,7 +2308,7 @@
         },
         "window_start": "2030-09-30T00:00:00Z",
         "window_end": "2030-09-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0c84ad4e-3a67-43fb-ab85-77f66127d732/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0c84ad4e-3a67-43fb-ab85-77f66127d732/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2376,7 +2338,7 @@
         },
         "window_start": "2031-09-30T00:00:00Z",
         "window_end": "2031-09-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/724dd8ce-78ec-4dad-b17c-ff66c257fab7/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/724dd8ce-78ec-4dad-b17c-ff66c257fab7/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2396,7 +2358,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958320108
+    "updatedAt": 1797976916297
   },
   "reentry": {
     "data": [
@@ -2410,7 +2372,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958320508
+    "updatedAt": 1797976916586
   },
   "stationStatus": {
     "data": [
@@ -2488,6 +2450,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797958323165
+    "updatedAt": 1797976919701
   }
 }
