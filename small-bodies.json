@@ -130,10 +130,24 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1797948652020
+    "updatedAt": 1797981162037
   },
   "comets": {
     "data": [
+      {
+        "name": "C/2026 X5 (Wright)",
+        "distance": 1.349,
+        "perihelion": "2027-01-28.0",
+        "epoch": 2461393.5,
+        "orbit": [
+          0.9937,
+          1.349,
+          140.79,
+          300.04,
+          208.22,
+          2461433.58
+        ]
+      },
       {
         "name": "C/2026 X2-B (Liao-Gao)",
         "distance": 0.668,
@@ -443,20 +457,6 @@
         ]
       },
       {
-        "name": "C/2026 A2 (Bok)",
-        "distance": 1.938,
-        "perihelion": "2026-12-22.3",
-        "epoch": 2461281.5,
-        "orbit": [
-          0.9977,
-          1.938,
-          82.31,
-          206.59,
-          155.94,
-          2461396.85
-        ]
-      },
-      {
         "name": "P/2026 P1 (PANSTARRS)",
         "distance": 3.614,
         "perihelion": "2026-11-26.9",
@@ -468,6 +468,20 @@
           19.46,
           337.77,
           2461371.42
+        ]
+      },
+      {
+        "name": "C/2026 A2 (Bok)",
+        "distance": 1.938,
+        "perihelion": "2026-12-22.3",
+        "epoch": 2461281.5,
+        "orbit": [
+          0.9977,
+          1.938,
+          82.31,
+          206.59,
+          155.94,
+          2461396.85
         ]
       },
       {
@@ -569,20 +583,6 @@
         ]
       },
       {
-        "name": "C/2026 AZ17 (Bok)",
-        "distance": 2.473,
-        "perihelion": "2026-11-23.2",
-        "epoch": 2461228.5,
-        "orbit": [
-          0.9619,
-          2.473,
-          36.23,
-          149.97,
-          146.91,
-          2461367.72
-        ]
-      },
-      {
         "name": "C/2026 M5 (PANSTARRS)",
         "distance": 4.984,
         "perihelion": "2026-10-08.7",
@@ -594,6 +594,20 @@
           114.5,
           144.27,
           2461322.21
+        ]
+      },
+      {
+        "name": "C/2026 AZ17 (Bok)",
+        "distance": 2.473,
+        "perihelion": "2026-11-23.2",
+        "epoch": 2461228.5,
+        "orbit": [
+          0.9619,
+          2.473,
+          36.23,
+          149.97,
+          146.91,
+          2461367.72
         ]
       },
       {
@@ -679,25 +693,11 @@
           310.72,
           2462082.49
         ]
-      },
-      {
-        "name": "C/2025 M2 (PANSTARRS)",
-        "distance": 2.721,
-        "perihelion": "2027-11-23.5",
-        "epoch": 2461135.5,
-        "orbit": [
-          1.0019,
-          2.721,
-          173.22,
-          305.53,
-          96.75,
-          2461733.01
-        ]
       }
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1797948652431
+    "updatedAt": 1797981162313
   },
   "fireballs": {
     "data": [
@@ -764,6 +764,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1797948652523
+    "updatedAt": 1797981162389
   }
 }
