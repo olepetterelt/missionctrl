@@ -130,7 +130,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1797900126418
+    "updatedAt": 1797948652020
   },
   "comets": {
     "data": [
@@ -569,20 +569,6 @@
         ]
       },
       {
-        "name": "C/2026 M5 (PANSTARRS)",
-        "distance": 4.984,
-        "perihelion": "2026-10-08.7",
-        "epoch": 2461228.5,
-        "orbit": [
-          0.9361,
-          4.984,
-          147.46,
-          114.5,
-          144.27,
-          2461322.21
-        ]
-      },
-      {
         "name": "C/2026 AZ17 (Bok)",
         "distance": 2.473,
         "perihelion": "2026-11-23.2",
@@ -594,6 +580,20 @@
           149.97,
           146.91,
           2461367.72
+        ]
+      },
+      {
+        "name": "C/2026 M5 (PANSTARRS)",
+        "distance": 4.984,
+        "perihelion": "2026-10-08.7",
+        "epoch": 2461228.5,
+        "orbit": [
+          0.9361,
+          4.984,
+          147.46,
+          114.5,
+          144.27,
+          2461322.21
         ]
       },
       {
@@ -697,7 +697,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1797900126502
+    "updatedAt": 1797948652431
   },
   "fireballs": {
     "data": [
@@ -764,6 +764,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1797900126531
+    "updatedAt": 1797948652523
   }
 }
