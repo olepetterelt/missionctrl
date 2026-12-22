@@ -84,26 +84,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929958700
+    "updatedAt": 1797948653460
   },
   "events": {
     "data": [
-      {
-        "name": "Crew-13 Crew Dragon Relocation",
-        "type": "Spacecraft Relocation",
-        "date": "2026-12-21T11:20:00Z",
-        "precision": "Minute",
-        "description": "The Crew-13 Dragon spacecraft will be moved from the forward port of Harmony/PMA-2 to the zenith port of Harmony module/PMA-3, to clear the Harmony module’s forward port for upcoming spacecraft operations with Starliner-1.",
-        "stations": [
-          "International Space Station"
-        ],
-        "programs": [
-          "Commercial Crew Program",
-          "International Space Station"
-        ],
-        "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
-        "webcast": "https://www.youtube.com/watch?v=R19FrlmQu7I"
-      },
       {
         "name": "NASA Moon Base Fireside Chat",
         "type": "Press Event",
@@ -389,7 +373,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929959408
+    "updatedAt": 1797948654163
   },
   "launches": {
     "data": [
@@ -1156,7 +1140,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929961117
+    "updatedAt": 1797948655025
   },
   "launchHistory": {
     "data": [
@@ -2047,7 +2031,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929962999
+    "updatedAt": 1797948655307
   },
   "starship": {
     "data": [
@@ -2244,7 +2228,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929963770
+    "updatedAt": 1797948655557
   },
   "artemis": {
     "data": [
@@ -2425,7 +2409,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929964461
+    "updatedAt": 1797948656253
   },
   "reentry": {
     "data": [
@@ -2439,7 +2423,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929964748
+    "updatedAt": 1797948656682
   },
   "stationStatus": {
     "data": [
@@ -2517,6 +2501,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797929967080
+    "updatedAt": 1797948659848
   }
 }
