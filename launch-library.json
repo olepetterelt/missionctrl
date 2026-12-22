@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879807598
+    "updatedAt": 1797900125604
   },
   "events": {
     "data": [
@@ -376,7 +376,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879808652
+    "updatedAt": 1797900125743
   },
   "launches": {
     "data": [
@@ -420,19 +420,19 @@
       },
       {
         "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
-        "name": "Kuaizhou 11 | Unknown Payload",
-        "net": "2026-12-21T18:35:00Z",
+        "name": "Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02",
+        "net": "2026-12-21T18:37:00Z",
         "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-21T18:28:00Z",
         "window_end": "2026-12-21T18:50:00Z",
@@ -442,7 +442,7 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Kuaizhou 11"
+            "name": "Kuaizhou 1A"
           }
         },
         "pad": {
@@ -451,15 +451,15 @@
           }
         },
         "mission": {
-          "name": "Unknown Payload",
-          "description": "Details TBD."
+          "name": "CentiSpace-1 Group 07-01 & 02",
+          "description": "2 Chinese commercial small satellites by Beijing-based company Future Navigation for providing GNSS augmentation signals services from LEO. They are part of a planned 160 satellites constellation."
         },
         "vid_urls": []
       },
       {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-21T21:10:35Z",
+        "net": "2026-12-21T21:13:56Z",
         "net_precision": {
           "id": 0,
           "name": "Second",
@@ -467,10 +467,10 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 9,
+          "name": "Payload Deployed",
+          "abbrev": "Deployed",
+          "description": "Deployment of the payload(s) has been confirmed."
         },
         "window_start": "2026-12-21T21:00:00Z",
         "window_end": "2026-12-21T22:15:00Z",
@@ -497,7 +497,7 @@
       {
         "id": "22e117bf-041c-49d5-9d09-7b180036e143",
         "name": "Ariane 62 | Metop-SG B1",
-        "net": "2026-12-22T00:36:00Z",
+        "net": "2026-12-23T00:36:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -510,8 +510,8 @@
           "abbrev": "Go",
           "description": "Current T-0 confirmed by official or reliable sources."
         },
-        "window_start": "2026-12-22T00:36:00Z",
-        "window_end": "2026-12-22T00:36:00Z",
+        "window_start": "2026-12-23T00:36:00Z",
+        "window_end": "2026-12-23T00:36:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
         "launch_service_provider": {
           "name": "Arianespace"
@@ -567,44 +567,6 @@
         "mission": {
           "name": "LOX'd & Loaded (LOXSAT 1)",
           "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
-        "name": "Vega-C | IRIDE 1",
-        "net": "2026-12-23T09:44:25Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
-        },
-        "window_start": "2026-12-23T09:44:25Z",
-        "window_end": "2026-12-23T09:44:25Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
-        "launch_service_provider": {
-          "name": "Avio S.p.A"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Vega-C"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Guiana Space Centre, French Guiana"
-          }
-        },
-        "mission": {
-          "name": "IRIDE 1",
-          "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
         },
         "vid_urls": []
       },
@@ -681,6 +643,44 @@
         "mission": {
           "name": "Unknown Payload",
           "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+        "name": "Vega-C | IRIDE 1",
+        "net": "2026-12-26T09:44:25Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2026-12-26T09:44:25Z",
+        "window_end": "2026-12-26T09:44:25Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
+        "launch_service_provider": {
+          "name": "Avio S.p.A"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Vega-C"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Guiana Space Centre, French Guiana"
+          }
+        },
+        "mission": {
+          "name": "IRIDE 1",
+          "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
         },
         "vid_urls": []
       },
@@ -1143,25 +1143,77 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879809684
+    "updatedAt": 1797900125904
   },
   "launchHistory": {
     "data": [
       {
-        "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
-        "name": "Kuaizhou 11 | Unknown Payload",
-        "net": "2026-12-21T18:35:00Z",
+        "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+        "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+        "net": "2026-12-21T21:13:56Z",
         "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
         },
         "status": {
+          "id": 9,
+          "name": "Payload Deployed",
+          "abbrev": "Deployed",
+          "description": "Deployment of the payload(s) has been confirmed."
+        },
+        "window_start": "2026-12-21T21:00:00Z",
+        "window_end": "2026-12-21T22:15:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Starship",
+            "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "SpaceX Starbase, TX, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 31-3 (Starship Flight 16)",
+          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
+        },
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=sZ1Q-9AcoAs"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=7A95TdC6PCg"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Mx-Z-yyhORk"
+          }
+        ]
+      },
+      {
+        "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
+        "name": "Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02",
+        "net": "2026-12-21T18:37:00Z",
+        "net_precision": {
           "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-21T18:28:00Z",
         "window_end": "2026-12-21T18:50:00Z",
@@ -1171,8 +1223,8 @@
         },
         "rocket": {
           "configuration": {
-            "name": "Kuaizhou 11",
-            "description": "The Kuaizhou-11 (KZ-11), is a planned Chinese commercial launch vehicle.\r\n\r\nReportedly, the payload is about 1000 kg for low earth orbit and 700 kg for a sun-synchronous orbit.\r\n\r\nThe three stage rocket is possibly based on the DF-31 missile. It consists of three solid-fueled stages. The principal diameter is 2.2 m and the launch weight is 78 tons. the first stage features four grid rudders. The vehicle is launched from a launch truck."
+            "name": "Kuaizhou 1A",
+            "description": "Kuaizhou is a family of Chinese \"quick-reaction\" orbital launch vehicles. Flying since 2013, Kuaizhou 1 and 1A consist of three solid-fueled rocket stages, with a liquid-fueled fourth stage as part of the satellite system."
           }
         },
         "pad": {
@@ -1181,8 +1233,8 @@
           }
         },
         "mission": {
-          "name": "Unknown Payload",
-          "description": "Details TBD."
+          "name": "CentiSpace-1 Group 07-01 & 02",
+          "description": "2 Chinese commercial small satellites by Beijing-based company Future Navigation for providing GNSS augmentation signals services from LEO. They are part of a planned 160 satellites constellation."
         },
         "vid_urls": []
       },
@@ -1978,57 +2030,18 @@
           "description": "2 commercial experiments hoisting spacecraft developed and operated by Chinese company AZSPACE. DEAR-11 carries an additional experiment return capsule for returning payload back to Earth."
         },
         "vid_urls": []
-      },
-      {
-        "id": "8b46d360-6b3b-423f-9036-d5568e485624",
-        "name": "Kinetica 1 | Tiangang Group 01",
-        "net": "2026-12-01T01:49:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-01T01:38:00Z",
-        "window_end": "2026-12-01T02:03:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/8b46d360-6b3b-423f-9036-d5568e485624/",
-        "launch_service_provider": {
-          "name": "CAS Space"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Kinetica 1",
-            "description": "Kinetica 1 (also known as Lijian-1, Chinese: 力箭一号) is a Chinese solid-propellant light launch vehicle. It is capable of placing about 2 tons into low earth orbit and 1.5 tons into sun-synchronous orbit. It is developed by CAS Space, a subsidiary of the Chinese Academy of Sciences. Kinetica 1 is a light launcher whose first stage seems to be derived from the DF-31 long-range intercontinental ballistic missile. It is 30 m high and has a diameter of 2.65 m, with a liftoff mass of 135 t. It's the largest Chinese solid propellant launcher to date, with four stages with a thrust of 200, 100, 50 and 10 tons respectively. The fairing has a diameter of 3.35 meters."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Haiyang Oriental Spaceport"
-          }
-        },
-        "mission": {
-          "name": "Tiangang Group 01",
-          "description": "3 navigation signal augmentation satellites by Huoyan Location Digital Intelligence Technology Service Co., Ltd. and MinoSpace using Low Earth orbit Positioning, Navigation and Timing (LEO-PNT) technology."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879812511
+    "updatedAt": 1797900126120
   },
   "starship": {
     "data": [
       {
         "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
         "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-        "net": "2026-12-21T21:10:35Z",
+        "net": "2026-12-21T21:13:56Z",
         "net_precision": {
           "id": 0,
           "name": "Second",
@@ -2036,10 +2049,10 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 9,
+          "name": "Payload Deployed",
+          "abbrev": "Deployed",
+          "description": "Deployment of the payload(s) has been confirmed."
         },
         "window_start": "2026-12-21T21:00:00Z",
         "window_end": "2026-12-21T22:15:00Z",
@@ -2218,7 +2231,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879814853
+    "updatedAt": 1797900126925
   },
   "artemis": {
     "data": [
@@ -2399,7 +2412,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879815491
+    "updatedAt": 1797900127692
   },
   "reentry": {
     "data": [
@@ -2413,7 +2426,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879816072
+    "updatedAt": 1797900128098
   },
   "stationStatus": {
     "data": [
@@ -2491,6 +2504,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797879818029
+    "updatedAt": 1797900130545
   }
 }
