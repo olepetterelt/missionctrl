@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976914249
+    "updatedAt": 1797981163983
   },
   "events": {
     "data": [
@@ -110,6 +110,36 @@
         "stations": [],
         "programs": [],
         "url": "https://www.esa.int/ESA_Multimedia/Images/2020/01/Solar_Orbiter_journey_around_the_Sun"
+      },
+      {
+        "name": "US EVA-102",
+        "type": "EVA",
+        "date": "2026-12-24T12:00:00Z",
+        "precision": "Minute",
+        "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "International Space Station"
+        ],
+        "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+        "webcast": "https://plus.nasa.gov/scheduled-video/u-s-spacewalk-102/"
+      },
+      {
+        "name": "US EVA-103",
+        "type": "EVA",
+        "date": "2026-12-26T00:00:00Z",
+        "precision": "Day",
+        "description": "Two astronauts will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "International Space Station"
+        ],
+        "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+        "webcast": "https://plus.nasa.gov/scheduled-video/u-s-spacewalk-103/"
       },
       {
         "name": "Boeing Starliner-1 Docking",
@@ -360,7 +390,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976914981
+    "updatedAt": 1797981164543
   },
   "launches": {
     "data": [
@@ -1127,7 +1157,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976915157
+    "updatedAt": 1797981164604
   },
   "launchHistory": {
     "data": [
@@ -1149,7 +1179,7 @@
         },
         "window_start": "2026-12-22T21:00:00Z",
         "window_end": "2026-12-23T09:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/",
         "launch_service_provider": {
           "name": "Russian Space Forces"
         },
@@ -1188,7 +1218,7 @@
         },
         "window_start": "2026-12-21T21:00:00Z",
         "window_end": "2026-12-21T22:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1240,7 +1270,7 @@
         },
         "window_start": "2026-12-21T18:28:00Z",
         "window_end": "2026-12-21T18:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
         "launch_service_provider": {
           "name": "ExPace"
         },
@@ -1279,7 +1309,7 @@
         },
         "window_start": "2026-12-21T00:35:00Z",
         "window_end": "2026-12-21T01:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1322,7 +1352,7 @@
         },
         "window_start": "2026-12-19T08:54:00Z",
         "window_end": "2026-12-19T11:18:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1371,7 +1401,7 @@
         },
         "window_start": "2026-12-18T17:04:00Z",
         "window_end": "2026-12-18T17:25:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1410,7 +1440,7 @@
         },
         "window_start": "2026-12-17T02:21:00Z",
         "window_end": "2026-12-17T06:21:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1459,7 +1489,7 @@
         },
         "window_start": "2026-12-16T17:30:00Z",
         "window_end": "2026-12-16T23:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/04522dea-1450-48f5-bc9d-2d7f1e637f9b/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/04522dea-1450-48f5-bc9d-2d7f1e637f9b/",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -1502,7 +1532,7 @@
         },
         "window_start": "2026-12-16T03:11:00Z",
         "window_end": "2026-12-16T04:26:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/987c220c-0e1f-41ed-95b4-5980efa8e907/",
         "launch_service_provider": {
           "name": "CAS Space"
         },
@@ -1541,7 +1571,7 @@
         },
         "window_start": "2026-12-14T11:45:00Z",
         "window_end": "2026-12-14T14:35:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/548df42c-ae26-4cc9-921a-f0042941911a/",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -1580,7 +1610,7 @@
         },
         "window_start": "2026-12-14T07:18:00Z",
         "window_end": "2026-12-14T07:48:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5ce59e3a-c343-430f-ae4e-e608ba536754/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1727,7 +1757,7 @@
         },
         "window_start": "2026-12-11T06:00:00Z",
         "window_end": "2026-12-11T21:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a2987e9d-6996-4d39-a386-4de61b3f122d/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a2987e9d-6996-4d39-a386-4de61b3f122d/",
         "launch_service_provider": {
           "name": "Russian Space Forces"
         },
@@ -1766,7 +1796,7 @@
         },
         "window_start": "2026-12-11T03:03:00Z",
         "window_end": "2026-12-11T03:31:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/4fa7ff46-0475-41a1-ab4b-3eeea7386f54/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1805,7 +1835,7 @@
         },
         "window_start": "2026-12-09T23:19:00Z",
         "window_end": "2026-12-09T23:41:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/269aaac7-1875-4fd8-88df-dadfdea16c50/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/269aaac7-1875-4fd8-88df-dadfdea16c50/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1994,7 +2024,7 @@
         },
         "window_start": "2026-12-03T03:22:00Z",
         "window_end": "2026-12-03T03:22:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
         "launch_service_provider": {
           "name": "Russian Federal Space Agency (ROSCOSMOS)"
         },
@@ -2018,7 +2048,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976915344
+    "updatedAt": 1797981166733
   },
   "starship": {
     "data": [
@@ -2078,7 +2108,7 @@
         },
         "window_start": "2027-06-30T00:00:00Z",
         "window_end": "2027-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/b97ec300-56b8-49b1-9a17-43b06bcae6f1/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b97ec300-56b8-49b1-9a17-43b06bcae6f1/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2177,7 +2207,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976915627
+    "updatedAt": 1797981166938
   },
   "artemis": {
     "data": [
@@ -2358,7 +2388,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976916297
+    "updatedAt": 1797981167221
   },
   "reentry": {
     "data": [
@@ -2372,7 +2402,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976916586
+    "updatedAt": 1797981167471
   },
   "stationStatus": {
     "data": [
@@ -2450,6 +2480,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797976919701
+    "updatedAt": 1797981170455
   }
 }
