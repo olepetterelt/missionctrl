@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981163983
+    "updatedAt": 1797992832161
   },
   "events": {
     "data": [
@@ -390,7 +390,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981164543
+    "updatedAt": 1797992832676
   },
   "launches": {
     "data": [
@@ -412,7 +412,7 @@
         },
         "window_start": "2026-12-22T21:00:00Z",
         "window_end": "2026-12-23T09:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/?format=json",
         "launch_service_provider": {
           "name": "Russian Space Forces"
         },
@@ -1157,7 +1157,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981164604
+    "updatedAt": 1797992832857
   },
   "launchHistory": {
     "data": [
@@ -2048,7 +2048,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981166733
+    "updatedAt": 1797992834664
   },
   "starship": {
     "data": [
@@ -2070,7 +2070,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2207,7 +2207,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981166938
+    "updatedAt": 1797992835259
   },
   "artemis": {
     "data": [
@@ -2388,7 +2388,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981167221
+    "updatedAt": 1797992835976
   },
   "reentry": {
     "data": [
@@ -2402,7 +2402,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981167471
+    "updatedAt": 1797992836353
   },
   "stationStatus": {
     "data": [
@@ -2480,6 +2480,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797981170455
+    "updatedAt": 1797992838975
   }
 }
