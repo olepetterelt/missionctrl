@@ -84,23 +84,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046665405
+    "updatedAt": 1798066996407
   },
   "events": {
     "data": [
-      {
-        "name": "Starship Ship 43 RTLS Catch Attempt",
-        "type": "Spacecraft Landing",
-        "date": "2026-12-22T19:46:06Z",
-        "precision": "Second",
-        "description": "SpaceX is attempting to catch Starship Ship 43 after reentry from orbit, at Starbase Texas.",
-        "stations": [],
-        "programs": [
-          "SpaceX Starship"
-        ],
-        "url": "https://www.spacex.com/launches/starship-flight-16",
-        "webcast": "https://www.youtube.com/watch?v=gF_CCoCEYy8"
-      },
       {
         "name": "Solar Orbiter Venus Flyby",
         "type": "Flyby",
@@ -124,7 +111,7 @@
           "International Space Station"
         ],
         "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-        "webcast": "https://plus.nasa.gov/scheduled-video/u-s-spacewalk-102/"
+        "webcast": "https://www.youtube.com/watch?v=0ZozwjqRTt4"
       },
       {
         "name": "US EVA-103",
@@ -390,7 +377,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046665926
+    "updatedAt": 1798066996802
   },
   "launches": {
     "data": [
@@ -435,7 +422,7 @@
       {
         "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
         "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-        "net": "2026-12-23T22:49:25Z",
+        "net": "2026-12-23T23:08:47Z",
         "net_precision": {
           "id": 0,
           "name": "Second",
@@ -509,44 +496,6 @@
         "vid_urls": []
       },
       {
-        "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-        "name": "Electron | BlackSky Gen-3 7",
-        "net": "2026-12-26T05:15:00Z",
-        "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
-        },
-        "status": {
-          "id": 8,
-          "name": "To Be Confirmed",
-          "abbrev": "TBC",
-          "description": "Awaiting official confirmation - current date is known with some certainty."
-        },
-        "window_start": "2026-12-26T05:15:00Z",
-        "window_end": "2026-12-26T15:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
-        "launch_service_provider": {
-          "name": "Rocket Lab"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Electron"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-          }
-        },
-        "mission": {
-          "name": "BlackSky Gen-3 7",
-          "description": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
-        },
-        "vid_urls": []
-      },
-      {
         "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
         "name": "Long March 4B | Unknown Payload",
         "net": "2026-12-26T11:40:00Z",
@@ -581,6 +530,44 @@
         "mission": {
           "name": "Unknown Payload",
           "description": "Details TBD."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
+        "name": "Electron | BlackSky Gen-3 7",
+        "net": "2026-12-26T12:45:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 1,
+          "name": "Go for Launch",
+          "abbrev": "Go",
+          "description": "Current T-0 confirmed by official or reliable sources."
+        },
+        "window_start": "2026-12-26T12:45:00Z",
+        "window_end": "2026-12-26T15:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "BlackSky Gen-3 7",
+          "description": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
         },
         "vid_urls": []
       },
@@ -1157,7 +1144,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046666106
+    "updatedAt": 1798066996923
   },
   "launchHistory": {
     "data": [
@@ -1274,7 +1261,7 @@
         },
         "window_start": "2026-12-21T18:28:00Z",
         "window_end": "2026-12-21T18:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
         "launch_service_provider": {
           "name": "ExPace"
         },
@@ -2052,7 +2039,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046666431
+    "updatedAt": 1798066997249
   },
   "starship": {
     "data": [
@@ -2074,7 +2061,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2211,7 +2198,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046666640
+    "updatedAt": 1798066997478
   },
   "artemis": {
     "data": [
@@ -2392,7 +2379,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046666858
+    "updatedAt": 1798066997837
   },
   "reentry": {
     "data": [
@@ -2406,7 +2393,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046668077
+    "updatedAt": 1798066998141
   },
   "stationStatus": {
     "data": [
@@ -2484,6 +2471,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798046669587
+    "updatedAt": 1798067001115
   }
 }
