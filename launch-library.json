@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992832161
+    "updatedAt": 1798006057769
   },
   "events": {
     "data": [
@@ -390,7 +390,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992832676
+    "updatedAt": 1798006058353
   },
   "launches": {
     "data": [
@@ -412,7 +412,7 @@
         },
         "window_start": "2026-12-22T21:00:00Z",
         "window_end": "2026-12-23T09:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/",
         "launch_service_provider": {
           "name": "Russian Space Forces"
         },
@@ -435,7 +435,7 @@
       {
         "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
         "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
-        "net": "2026-12-23T04:45:00Z",
+        "net": "2026-12-23T05:16:00Z",
         "net_precision": {
           "id": 1,
           "name": "Minute",
@@ -443,13 +443,13 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 6,
+          "name": "Launch in Flight",
+          "abbrev": "In Flight",
+          "description": "The launch vehicle has lifted off from the launchpad."
         },
-        "window_start": "2026-12-23T04:45:00Z",
-        "window_end": "2026-12-23T04:45:00Z",
+        "window_start": "2026-12-23T05:16:00Z",
+        "window_end": "2026-12-23T05:16:00Z",
         "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
         "launch_service_provider": {
           "name": "Rocket Lab"
@@ -488,7 +488,7 @@
         },
         "window_start": "2026-12-23T20:02:00Z",
         "window_end": "2026-12-24T00:02:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -678,7 +678,7 @@
         },
         "window_start": "2026-12-28T01:48:00Z",
         "window_end": "2026-12-28T05:48:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -754,7 +754,7 @@
         },
         "window_start": "2026-12-30T18:21:00Z",
         "window_end": "2026-12-30T22:21:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -868,7 +868,7 @@
         },
         "window_start": "2027-01-03T08:50:00Z",
         "window_end": "2027-01-03T12:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -944,7 +944,7 @@
         },
         "window_start": "2027-01-19T19:35:00Z",
         "window_end": "2027-01-19T19:35:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/07e945c1-2ec6-4d29-a500-1afbe920440f/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/07e945c1-2ec6-4d29-a500-1afbe920440f/?format=json",
         "launch_service_provider": {
           "name": "United Launch Alliance"
         },
@@ -1157,10 +1157,53 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992832857
+    "updatedAt": 1798006058493
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+        "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
+        "net": "2026-12-23T05:16:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 6,
+          "name": "Launch in Flight",
+          "abbrev": "In Flight",
+          "description": "The launch vehicle has lifted off from the launchpad."
+        },
+        "window_start": "2026-12-23T05:16:00Z",
+        "window_end": "2026-12-23T05:16:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/?format=json",
+        "launch_service_provider": {
+          "name": "Rocket Lab"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Electron",
+            "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+          }
+        },
+        "mission": {
+          "name": "LOX'd & Loaded (LOXSAT 1)",
+          "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future."
+        },
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=XXhtGLsOodw"
+          }
+        ]
+      },
       {
         "id": "82949491-5117-4e7c-8d48-10304d2868ca",
         "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
@@ -1270,7 +1313,7 @@
         },
         "window_start": "2026-12-21T18:28:00Z",
         "window_end": "2026-12-21T18:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
         "launch_service_provider": {
           "name": "ExPace"
         },
@@ -2005,50 +2048,11 @@
             "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
           }
         ]
-      },
-      {
-        "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
-        "name": "Soyuz 2.1b | 16 x Rassvet-3",
-        "net": "2026-12-03T03:22:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-03T03:22:00Z",
-        "window_end": "2026-12-03T03:22:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
-        "launch_service_provider": {
-          "name": "Russian Federal Space Agency (ROSCOSMOS)"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Soyuz 2.1b",
-            "description": "Soyuz-2 is the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit.  The 2.1b version adds an upgraded engine (RD-0124) with improved performance to the second stage."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Plesetsk Cosmodrome, Russian Federation"
-          }
-        },
-        "mission": {
-          "name": "16 x Rassvet-3",
-          "description": "Note: Payload identities uncertain.\r\n\r\nBatch of 16 Rassvet-3 Low Earth Orbit communication satellites for the Russian Byuro-1440 (Bureau 1440) constellation for broadband high-speed internet access in Russia."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992834664
+    "updatedAt": 1798006061042
   },
   "starship": {
     "data": [
@@ -2207,7 +2211,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992835259
+    "updatedAt": 1798006061631
   },
   "artemis": {
     "data": [
@@ -2388,7 +2392,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992835976
+    "updatedAt": 1798006062144
   },
   "reentry": {
     "data": [
@@ -2402,7 +2406,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992836353
+    "updatedAt": 1798006062457
   },
   "stationStatus": {
     "data": [
@@ -2480,6 +2484,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1797992838975
+    "updatedAt": 1798006064943
   }
 }
