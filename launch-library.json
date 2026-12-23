@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798066996407
+    "updatedAt": 1798069494519
   },
   "events": {
     "data": [
@@ -377,7 +377,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798066996802
+    "updatedAt": 1798069494632
   },
   "launches": {
     "data": [
@@ -430,10 +430,10 @@
           "description": "The T-0 is accurate to the second."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 5,
+          "name": "On Hold",
+          "abbrev": "Hold",
+          "description": "The countdown has been paused, but the launch can still happen within the launch window."
         },
         "window_start": "2026-12-23T20:02:00Z",
         "window_end": "2026-12-24T00:02:00Z",
@@ -1144,10 +1144,62 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798066996923
+    "updatedAt": 1798069494727
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+        "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+        "net": "2026-12-23T23:08:47Z",
+        "net_precision": {
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
+        },
+        "status": {
+          "id": 5,
+          "name": "On Hold",
+          "abbrev": "Hold",
+          "description": "The countdown has been paused, but the launch can still happen within the launch window."
+        },
+        "window_start": "2026-12-23T20:02:00Z",
+        "window_end": "2026-12-24T00:02:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9",
+            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "Starlink Group 15-21",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+        },
+        "vid_urls": [
+          {
+            "url": "https://www.youtube.com/watch?v=Rz3I3dsrDwM"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=tPTZZkW_K4Y"
+          },
+          {
+            "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=z9uME3O2xHk"
+          }
+        ]
+      },
       {
         "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
         "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
@@ -1996,50 +2048,11 @@
             "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
           }
         ]
-      },
-      {
-        "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
-        "name": "Soyuz 2.1b | 16 x Rassvet-3",
-        "net": "2026-12-03T03:22:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-03T03:22:00Z",
-        "window_end": "2026-12-03T03:22:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
-        "launch_service_provider": {
-          "name": "Russian Federal Space Agency (ROSCOSMOS)"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Soyuz 2.1b",
-            "description": "Soyuz-2 is the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit.  The 2.1b version adds an upgraded engine (RD-0124) with improved performance to the second stage."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Plesetsk Cosmodrome, Russian Federation"
-          }
-        },
-        "mission": {
-          "name": "16 x Rassvet-3",
-          "description": "Note: Payload identities uncertain.\r\n\r\nBatch of 16 Rassvet-3 Low Earth Orbit communication satellites for the Russian Byuro-1440 (Bureau 1440) constellation for broadband high-speed internet access in Russia."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798066997249
+    "updatedAt": 1798069494800
   },
   "starship": {
     "data": [
@@ -2137,7 +2150,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/78775018-e720-4a50-a72c-e448a644c7a0/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/78775018-e720-4a50-a72c-e448a644c7a0/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2175,7 +2188,7 @@
         },
         "window_start": "2029-12-31T00:00:00Z",
         "window_end": "2029-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/17b75859-1630-481b-9985-6eef21dcc9a8/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/17b75859-1630-481b-9985-6eef21dcc9a8/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2198,7 +2211,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798066997478
+    "updatedAt": 1798069494963
   },
   "artemis": {
     "data": [
@@ -2220,7 +2233,7 @@
         },
         "window_start": "2027-06-30T00:00:00Z",
         "window_end": "2027-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2258,7 +2271,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2296,7 +2309,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2379,7 +2392,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798066997837
+    "updatedAt": 1798069495073
   },
   "reentry": {
     "data": [
@@ -2393,7 +2406,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798066998141
+    "updatedAt": 1798069495361
   },
   "stationStatus": {
     "data": [
@@ -2471,6 +2484,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798067001115
+    "updatedAt": 1798069497123
   }
 }
