@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097314849
+    "updatedAt": 1798120895023
   },
   "events": {
     "data": [
@@ -377,7 +377,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097316389
+    "updatedAt": 1798120895693
   },
   "launches": {
     "data": [
@@ -1144,7 +1144,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097316694
+    "updatedAt": 1798120895794
   },
   "launchHistory": {
     "data": [
@@ -1166,7 +1166,7 @@
         },
         "window_start": "2026-12-23T05:16:00Z",
         "window_end": "2026-12-23T05:16:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -2039,7 +2039,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097317153
+    "updatedAt": 1798120896811
   },
   "starship": {
     "data": [
@@ -2137,7 +2137,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/78775018-e720-4a50-a72c-e448a644c7a0/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/78775018-e720-4a50-a72c-e448a644c7a0/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2175,7 +2175,7 @@
         },
         "window_start": "2029-12-31T00:00:00Z",
         "window_end": "2029-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/17b75859-1630-481b-9985-6eef21dcc9a8/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/17b75859-1630-481b-9985-6eef21dcc9a8/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2198,7 +2198,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097317354
+    "updatedAt": 1798120897016
   },
   "artemis": {
     "data": [
@@ -2258,7 +2258,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2379,7 +2379,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097317556
+    "updatedAt": 1798120898984
   },
   "reentry": {
     "data": [
@@ -2393,7 +2393,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097318087
+    "updatedAt": 1798120899358
   },
   "stationStatus": {
     "data": [
@@ -2471,6 +2471,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798097321510
+    "updatedAt": 1798120901331
   }
 }
