@@ -103,7 +103,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1798120897462
+    "updatedAt": 1798153174286
   },
   "comets": {
     "data": [
@@ -737,6 +737,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1798120897774
+    "updatedAt": 1798153189492
   }
 }
