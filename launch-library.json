@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120895023
+    "updatedAt": 1798127035921
   },
   "events": {
     "data": [
@@ -377,25 +377,25 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120895693
+    "updatedAt": 1798127036656
   },
   "launches": {
     "data": [
       {
         "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
-        "name": "Long March 2C | Unknown Payload",
-        "net": "2026-12-24T14:25:00Z",
+        "name": "Long March 2C | Yaogan 51-01 to 03",
+        "net": "2026-12-24T14:27:00Z",
         "net_precision": {
-          "id": 2,
-          "name": "Hour",
-          "abbrev": "HR",
-          "description": "The T-0 is accurate to the hour."
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-24T14:21:00Z",
         "window_end": "2026-12-24T14:46:00Z",
@@ -414,8 +414,8 @@
           }
         },
         "mission": {
-          "name": "Unknown Payload",
-          "description": "Details TBD."
+          "name": "Yaogan 51-01 to 03",
+          "description": "3 Chinese military “remote sensing” satellite of unknown purposes."
         },
         "vid_urls": []
       },
@@ -665,7 +665,7 @@
         },
         "window_start": "2026-12-30T18:21:00Z",
         "window_end": "2026-12-30T22:21:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1144,10 +1144,49 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120895794
+    "updatedAt": 1798127036906
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
+        "name": "Long March 2C | Yaogan 51-01 to 03",
+        "net": "2026-12-24T14:27:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-24T14:21:00Z",
+        "window_end": "2026-12-24T14:46:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 2C",
+            "description": "The Long March 2C is a family of expendable launch vehicles made and operated by China. It is a two stage launch vehicle with storable propellants, consisting of Nitrogen Tetroxide and Unsymmetrical Dimethylhydrazine."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Xichang Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Yaogan 51-01 to 03",
+          "description": "3 Chinese military “remote sensing” satellite of unknown purposes."
+        },
+        "vid_urls": []
+      },
       {
         "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
         "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
@@ -1996,50 +2035,11 @@
             "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
           }
         ]
-      },
-      {
-        "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
-        "name": "Soyuz 2.1b | 16 x Rassvet-3",
-        "net": "2026-12-03T03:22:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-03T03:22:00Z",
-        "window_end": "2026-12-03T03:22:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
-        "launch_service_provider": {
-          "name": "Russian Federal Space Agency (ROSCOSMOS)"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Soyuz 2.1b",
-            "description": "Soyuz-2 is the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit.  The 2.1b version adds an upgraded engine (RD-0124) with improved performance to the second stage."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Plesetsk Cosmodrome, Russian Federation"
-          }
-        },
-        "mission": {
-          "name": "16 x Rassvet-3",
-          "description": "Note: Payload identities uncertain.\r\n\r\nBatch of 16 Rassvet-3 Low Earth Orbit communication satellites for the Russian Byuro-1440 (Bureau 1440) constellation for broadband high-speed internet access in Russia."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120896811
+    "updatedAt": 1798127038126
   },
   "starship": {
     "data": [
@@ -2198,7 +2198,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120897016
+    "updatedAt": 1798127038568
   },
   "artemis": {
     "data": [
@@ -2258,7 +2258,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2296,7 +2296,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2379,7 +2379,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120898984
+    "updatedAt": 1798127039076
   },
   "reentry": {
     "data": [
@@ -2393,7 +2393,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120899358
+    "updatedAt": 1798127039344
   },
   "stationStatus": {
     "data": [
@@ -2471,6 +2471,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798120901331
+    "updatedAt": 1798127042391
   }
 }
