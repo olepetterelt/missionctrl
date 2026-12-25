@@ -85,7 +85,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1798179103683
+    "updatedAt": 1798206948114
   },
   "comets": {
     "data": [
@@ -652,7 +652,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1798179103816
+    "updatedAt": 1798206948323
   },
   "fireballs": {
     "data": [
@@ -719,6 +719,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1798153189492
+    "updatedAt": 1798206948391
   }
 }
