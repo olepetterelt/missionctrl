@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220928698
+    "updatedAt": 1798239567266
   },
   "events": {
     "data": [
@@ -102,6 +102,43 @@
         ],
         "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
         "webcast": "https://plus.nasa.gov/scheduled-video/u-s-spacewalk-103/"
+      },
+      {
+        "name": "Artemis III SLS Wet Dress Rehearsal Rollout",
+        "type": "Rollout",
+        "date": "2026-12-28T11:00:00Z",
+        "precision": "Minute",
+        "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
+        "stations": [],
+        "programs": [
+          "Artemis"
+        ],
+        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+        "webcast": "https://www.youtube.com/watch?v=PhI1EBqEcmc"
+      },
+      {
+        "name": "Artemis III Wet Dress Rehearsal",
+        "type": "Wet Dress Rehearsal",
+        "date": "2027-01-06T12:00:00Z",
+        "precision": "Minute",
+        "description": "The Space Launch System (SLS) rocket for the Artemis III mission, without the payload section, will perform a Wet Dress Rehearsal to test newly redesigned, manufactured, and installed quick disconnect hardware that previously experienced hydrogen leaks during Artemis I and II missions. During the WDR, cryogenic propellants will be loaded into the roughly 733,000-gallon core stage tanks.\r\n\r\nThe tanking test will include practicing terminal count, the final 10 minutes of the countdown. The countdown will stop just after T-30 seconds, when the ground launch sequencer hands control over to the automated launch sequencer. Teams will then reset the clock to T-10 minutes and conduct a quick disconnect pressurization test of the ground support cryogenic lines, helping prevent any contaminants from entering the system.",
+        "stations": [],
+        "programs": [
+          "Artemis"
+        ],
+        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
+      },
+      {
+        "name": "Artemis III Wet Dress Rehearsal Press Conference",
+        "type": "Press Event",
+        "date": "2027-01-07T18:00:00Z",
+        "precision": "Minute",
+        "description": "Following a fueling test of NASA’s SLS (Space Launch System) rocket at the launch pad for the Artemis III Moon mission, leaders will discuss initial results during a news conference.\r\n\r\nParticipants in the news conference include:\r\n\r\n- Jeremy Parsons, Artemis program manager\r\n- Nate Rychlik, Artemis III mission manager\r\n- John Blevins, SLS chief engineer\r\n- Charlie Blackwell-Thompson, Artemis launch director",
+        "stations": [],
+        "programs": [
+          "Artemis"
+        ],
+        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
       },
       {
         "name": "Boeing Starliner-1 Docking",
@@ -352,7 +389,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220929139
+    "updatedAt": 1798239568270
   },
   "launches": {
     "data": [
@@ -374,7 +411,7 @@
         },
         "window_start": "2026-12-26T11:32:00Z",
         "window_end": "2026-12-26T11:54:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -397,12 +434,12 @@
       {
         "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
         "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-        "net": "2026-12-26T19:18:00Z",
+        "net": "2026-12-26T20:00:00Z",
         "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
+          "id": 0,
+          "name": "Second",
+          "abbrev": "SEC",
+          "description": "The T-0 is accurate to the second."
         },
         "status": {
           "id": 1,
@@ -412,7 +449,7 @@
         },
         "window_start": "2026-12-26T19:18:00Z",
         "window_end": "2026-12-26T23:18:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -450,7 +487,7 @@
         },
         "window_start": "2026-12-27T00:41:00Z",
         "window_end": "2026-12-27T01:02:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/fa12ae06-9a43-447b-836b-977e5a3fdc97/?format=json",
         "launch_service_provider": {
           "name": "China Rocket Co. Ltd."
         },
@@ -488,7 +525,7 @@
         },
         "window_start": "2026-12-27T12:15:00Z",
         "window_end": "2026-12-27T15:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/?format=json",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -526,7 +563,7 @@
         },
         "window_start": "2026-12-28T09:44:25Z",
         "window_end": "2026-12-28T09:44:25Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/?format=json",
         "launch_service_provider": {
           "name": "Avio S.p.A"
         },
@@ -602,7 +639,7 @@
         },
         "window_start": "2026-12-31T00:00:00Z",
         "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/?format=json",
         "launch_service_provider": {
           "name": "Russian Space Forces"
         },
@@ -678,7 +715,7 @@
         },
         "window_start": "2027-01-10T23:00:00Z",
         "window_end": "2027-01-11T01:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/21561fba-dc41-41b3-9d18-e13339fc3396/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/21561fba-dc41-41b3-9d18-e13339fc3396/?format=json",
         "launch_service_provider": {
           "name": "Mitsubishi Heavy Industries"
         },
@@ -716,7 +753,7 @@
         },
         "window_start": "2027-01-16T14:00:00Z",
         "window_end": "2027-01-16T18:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/2827cda3-4066-4607-a3f5-2baac564cafd/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/2827cda3-4066-4607-a3f5-2baac564cafd/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1119,7 +1156,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220929237
+    "updatedAt": 1798239568426
   },
   "launchHistory": {
     "data": [
@@ -1223,7 +1260,7 @@
         },
         "window_start": "2026-12-21T21:00:00Z",
         "window_end": "2026-12-21T22:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2014,7 +2051,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220929446
+    "updatedAt": 1798239568704
   },
   "starship": {
     "data": [
@@ -2173,7 +2210,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220929817
+    "updatedAt": 1798239568947
   },
   "artemis": {
     "data": [
@@ -2233,7 +2270,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2354,7 +2391,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220930291
+    "updatedAt": 1798239569153
   },
   "reentry": {
     "data": [
@@ -2368,7 +2405,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220930681
+    "updatedAt": 1798239569429
   },
   "stationStatus": {
     "data": [
@@ -2446,6 +2483,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798220933201
+    "updatedAt": 1798239571689
   }
 }
