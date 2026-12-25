@@ -47,15 +47,6 @@
         "uncertainty": "00:01"
       },
       {
-        "name": "2026 XJ9",
-        "julianDate": 2461398.515402245,
-        "distance": 0.0392756869118233,
-        "minimumDistance": 0.0387990161447737,
-        "maximumDistance": 0.0397523302475337,
-        "velocity": 7.47909334390325,
-        "uncertainty": "00:02"
-      },
-      {
         "name": "2021 PF7",
         "julianDate": 2461401.30438746,
         "distance": 0.0397311205479323,
@@ -90,20 +81,11 @@
         "maximumDistance": 0.0497312846351713,
         "velocity": 11.9043200991385,
         "uncertainty": "00:08"
-      },
-      {
-        "name": "2026 YO",
-        "julianDate": 2461398.843535303,
-        "distance": 0.0494688026700588,
-        "minimumDistance": 0.0484637024587495,
-        "maximumDistance": 0.0504738922441188,
-        "velocity": 19.9805172144608,
-        "uncertainty": "00:03"
       }
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1798153174286
+    "updatedAt": 1798179103683
   },
   "comets": {
     "data": [
@@ -670,7 +652,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1798120897709
+    "updatedAt": 1798179103816
   },
   "fireballs": {
     "data": [
