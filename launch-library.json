@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206951504
+    "updatedAt": 1798220928698
   },
   "events": {
     "data": [
@@ -352,48 +352,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206951621
+    "updatedAt": 1798220929139
   },
   "launches": {
     "data": [
-      {
-        "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
-        "name": "Long March 2C | Yaogan 51-01 to 03",
-        "net": "2026-12-24T14:27:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-24T14:21:00Z",
-        "window_end": "2026-12-24T14:46:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
-        "launch_service_provider": {
-          "name": "China Aerospace Science and Technology Corporation"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Long March 2C"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Xichang Satellite Launch Center, People's Republic of China"
-          }
-        },
-        "mission": {
-          "name": "Yaogan 51-01 to 03",
-          "description": "3 Chinese military “remote sensing” satellite of unknown purposes."
-        },
-        "vid_urls": []
-      },
       {
         "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
         "name": "Long March 4B | Unknown Payload",
@@ -450,7 +412,7 @@
         },
         "window_start": "2026-12-26T19:18:00Z",
         "window_end": "2026-12-26T23:18:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1115,11 +1077,49 @@
           "description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer."
         },
         "vid_urls": []
+      },
+      {
+        "id": "5276b922-e440-466b-9b19-5851a2d67e75",
+        "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer F",
+        "net": "2027-01-31T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2027-01-31T00:00:00Z",
+        "window_end": "2027-01-31T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5276b922-e440-466b-9b19-5851a2d67e75/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "SDA Tranche 2 Transport Layer F",
+          "description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer."
+        },
+        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206953505
+    "updatedAt": 1798220929237
   },
   "launchHistory": {
     "data": [
@@ -2014,7 +2014,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206953724
+    "updatedAt": 1798220929446
   },
   "starship": {
     "data": [
@@ -2173,7 +2173,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206954248
+    "updatedAt": 1798220929817
   },
   "artemis": {
     "data": [
@@ -2195,7 +2195,7 @@
         },
         "window_start": "2027-06-30T00:00:00Z",
         "window_end": "2027-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2233,7 +2233,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2354,7 +2354,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206954997
+    "updatedAt": 1798220930291
   },
   "reentry": {
     "data": [
@@ -2368,7 +2368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206955391
+    "updatedAt": 1798220930681
   },
   "stationStatus": {
     "data": [
@@ -2446,6 +2446,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798206963677
+    "updatedAt": 1798220933201
   }
 }
