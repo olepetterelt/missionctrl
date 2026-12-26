@@ -84,7 +84,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269587305
+    "updatedAt": 1798290876523
   },
   "events": {
     "data": [
@@ -389,14 +389,14 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269587775
+    "updatedAt": 1798290877321
   },
   "launches": {
     "data": [
       {
-        "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
-        "name": "Long March 4B | Unknown Payload",
-        "net": "2026-12-26T11:40:00Z",
+        "id": "82949491-5117-4e7c-8d48-10304d2868ca",
+        "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+        "net": "2026-12-26T05:30:00Z",
         "net_precision": {
           "id": 2,
           "name": "Hour",
@@ -404,10 +404,48 @@
           "description": "The T-0 is accurate to the hour."
         },
         "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-25T21:00:00Z",
+        "window_end": "2026-12-26T09:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/",
+        "launch_service_provider": {
+          "name": "Russian Space Forces"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Soyuz 2.1b/Fregat"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Plesetsk Cosmodrome, Russian Federation"
+          }
+        },
+        "mission": {
+          "name": "Kosmos (EKS 7/Tundra 7?)",
+          "description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
+        "name": "Long March 4B | Yaogan 56-04 to 09",
+        "net": "2026-12-26T11:40:00Z",
+        "net_precision": {
           "id": 1,
-          "name": "Go for Launch",
-          "abbrev": "Go",
-          "description": "Current T-0 confirmed by official or reliable sources."
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-26T11:32:00Z",
         "window_end": "2026-12-26T11:54:00Z",
@@ -426,8 +464,8 @@
           }
         },
         "mission": {
-          "name": "Unknown Payload",
-          "description": "Details TBD."
+          "name": "Yaogan 56-04 to 09",
+          "description": "6 Chinese military “remote sensing” satellite of unknown purposes."
         },
         "vid_urls": []
       },
@@ -622,44 +660,6 @@
         "vid_urls": []
       },
       {
-        "id": "82949491-5117-4e7c-8d48-10304d2868ca",
-        "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-        "net": "2026-12-31T00:00:00Z",
-        "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2026-12-31T00:00:00Z",
-        "window_end": "2026-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/?format=json",
-        "launch_service_provider": {
-          "name": "Russian Space Forces"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Soyuz 2.1b/Fregat"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Plesetsk Cosmodrome, Russian Federation"
-          }
-        },
-        "mission": {
-          "name": "Kosmos (EKS 7/Tundra 7?)",
-          "description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites."
-        },
-        "vid_urls": []
-      },
-      {
         "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
         "name": "Falcon 9 Block 5 | Starlink Group 15-19",
         "net": "2027-01-02T17:38:00Z",
@@ -677,7 +677,7 @@
         },
         "window_start": "2027-01-02T17:38:00Z",
         "window_end": "2027-01-02T21:38:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -715,7 +715,7 @@
         },
         "window_start": "2027-01-10T23:00:00Z",
         "window_end": "2027-01-11T01:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/21561fba-dc41-41b3-9d18-e13339fc3396/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/21561fba-dc41-41b3-9d18-e13339fc3396/",
         "launch_service_provider": {
           "name": "Mitsubishi Heavy Industries"
         },
@@ -753,7 +753,7 @@
         },
         "window_start": "2027-01-16T14:00:00Z",
         "window_end": "2027-01-16T18:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/2827cda3-4066-4607-a3f5-2baac564cafd/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/2827cda3-4066-4607-a3f5-2baac564cafd/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -791,7 +791,7 @@
         },
         "window_start": "2027-01-19T19:35:00Z",
         "window_end": "2027-01-19T19:35:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/07e945c1-2ec6-4d29-a500-1afbe920440f/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/07e945c1-2ec6-4d29-a500-1afbe920440f/",
         "launch_service_provider": {
           "name": "United Launch Alliance"
         },
@@ -829,7 +829,7 @@
         },
         "window_start": "2027-01-22T06:00:00Z",
         "window_end": "2027-01-22T06:20:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
         "launch_service_provider": {
           "name": "Space One"
         },
@@ -867,7 +867,7 @@
         },
         "window_start": "2027-01-29T00:00:00Z",
         "window_end": "2027-01-29T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0d6ad64c-3aed-4041-b095-e1d951bc6d29/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0d6ad64c-3aed-4041-b095-e1d951bc6d29/",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -905,7 +905,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
         "launch_service_provider": {
           "name": "Arianespace"
         },
@@ -943,7 +943,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/?format=api",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -981,7 +981,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/?format=api",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1057,7 +1057,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1133,7 +1133,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/5276b922-e440-466b-9b19-5851a2d67e75/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5276b922-e440-466b-9b19-5851a2d67e75/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1156,10 +1156,88 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269587882
+    "updatedAt": 1798290877426
   },
   "launchHistory": {
     "data": [
+      {
+        "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
+        "name": "Long March 4B | Yaogan 56-04 to 09",
+        "net": "2026-12-26T11:40:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-26T11:32:00Z",
+        "window_end": "2026-12-26T11:54:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+        "launch_service_provider": {
+          "name": "China Aerospace Science and Technology Corporation"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Long March 4B",
+            "description": "The Long March 4B (Chinese: 长征四号乙火箭), also known as the Chang Zheng 4B, CZ-4B and LM-4B is a Chinese orbital carrier rocket. Launched from Launch Complex 1 at the Taiyuan Satellite Launch Center, it is a 3-stage rocket, used mostly to place satellites into low Earth and sun synchronous orbits."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Jiuquan Satellite Launch Center, People's Republic of China"
+          }
+        },
+        "mission": {
+          "name": "Yaogan 56-04 to 09",
+          "description": "6 Chinese military “remote sensing” satellite of unknown purposes."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "82949491-5117-4e7c-8d48-10304d2868ca",
+        "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+        "net": "2026-12-26T05:30:00Z",
+        "net_precision": {
+          "id": 2,
+          "name": "Hour",
+          "abbrev": "HR",
+          "description": "The T-0 is accurate to the hour."
+        },
+        "status": {
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+        },
+        "window_start": "2026-12-25T21:00:00Z",
+        "window_end": "2026-12-26T09:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82949491-5117-4e7c-8d48-10304d2868ca/",
+        "launch_service_provider": {
+          "name": "Russian Space Forces"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Soyuz 2.1b/Fregat",
+            "description": "Soyuz-2, GRAU index 14A14, is the collective designation for the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit. The first-stage boosters and two core stages feature uprated engines with improved injection systems, compared to the previous versions of the Soyuz. Digital flight control and telemetry systems allow the rocket to be launched from a fixed launch platform, whereas the launch platforms for earlier Soyuz rockets had to be rotated as the rocket could not perform a roll to change its heading in flight.\r\n\r\nThe Soyuz 2.1b represents the latest development stage of the proven rocket.\r\n\r\nIt uses the new RD-0124 engines in the first three stages, coupled with an improved injection system that significantly boosts the performance of the Soyuz.\r\nFurthermore, she wears a new, digital startup control system.\r\nThis will allow the Soyuz 2.1b to carry around 1.2 tonnes more payload into low earth orbit compared to its predecessor."
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Plesetsk Cosmodrome, Russian Federation"
+          }
+        },
+        "mission": {
+          "name": "Kosmos (EKS 7/Tundra 7?)",
+          "description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites."
+        },
+        "vid_urls": []
+      },
       {
         "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
         "name": "Long March 2C | Yaogan 51-01 to 03",
@@ -1946,112 +2024,11 @@
             "url": "https://x.com/i/broadcasts/2OdEavMdqmBpqy"
           }
         ]
-      },
-      {
-        "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-        "name": "Falcon 9 Block 5 | NROL-132",
-        "net": "2026-12-05T21:00:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-05T19:48:00Z",
-        "window_end": "2026-12-05T23:48:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9",
-            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Vandenberg SFB, CA, USA"
-          }
-        },
-        "mission": {
-          "name": "NROL-132",
-          "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=z-838WHey7A"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=616dSPCHYio"
-          },
-          {
-            "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk"
-          }
-        ]
-      },
-      {
-        "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
-        "name": "Falcon 9 Block 5 | CHORUS",
-        "net": "2026-12-04T12:55:00Z",
-        "net_precision": {
-          "id": 1,
-          "name": "Minute",
-          "abbrev": "MIN",
-          "description": "The T-0 is accurate to the minute."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-04T12:55:00Z",
-        "window_end": "2026-12-04T13:24:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9",
-            "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability."
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Cape Canaveral SFS, FL, USA"
-          }
-        },
-        "mission": {
-          "name": "CHORUS",
-          "description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY/Rose, an experimental communication satellite for Amazon's Kuiper Government Solutions to demonstrate data relay capabilities for NASA as a potential replacement for the Tracking and Data Relay Satellites (TDRS)."
-        },
-        "vid_urls": [
-          {
-            "url": "https://www.youtube.com/watch?v=jH1r8hpNY78"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=Mn8S3YsgJXU"
-          },
-          {
-            "url": "https://www.youtube.com/watch?v=95gIKH_Bk4A"
-          },
-          {
-            "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM"
-          }
-        ]
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269589709
+    "updatedAt": 1798290879452
   },
   "starship": {
     "data": [
@@ -2210,7 +2187,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269590215
+    "updatedAt": 1798290879584
   },
   "artemis": {
     "data": [
@@ -2391,7 +2368,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269591873
+    "updatedAt": 1798290879945
   },
   "reentry": {
     "data": [
@@ -2405,7 +2382,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269592806
+    "updatedAt": 1798290880367
   },
   "stationStatus": {
     "data": [
@@ -2483,6 +2460,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798269595038
+    "updatedAt": 1798290883036
   }
 }
