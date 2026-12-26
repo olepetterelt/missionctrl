@@ -29,15 +29,6 @@
         "uncertainty": "00:11"
       },
       {
-        "name": "2026 XF3",
-        "julianDate": 2461400.296712966,
-        "distance": 0.0349636635464721,
-        "minimumDistance": 0.0346240491786985,
-        "maximumDistance": 0.0353032523062841,
-        "velocity": 6.21767809142187,
-        "uncertainty": "00:01"
-      },
-      {
         "name": "2026 XD5",
         "julianDate": 2461402.846646693,
         "distance": 0.0383640972902854,
@@ -85,7 +76,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1798239568957
+    "updatedAt": 1798264790080
   },
   "comets": {
     "data": [
@@ -652,7 +643,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1798239569127
+    "updatedAt": 1798264790282
   },
   "fireballs": {
     "data": [
@@ -719,6 +710,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1798239569180
+    "updatedAt": 1798264790351
   }
 }
