@@ -81,7 +81,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385046698
+    "updatedAt": 1798404125765
   },
   "events": {
     "data": [
@@ -112,6 +112,20 @@
         ],
         "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
         "webcast": "https://www.youtube.com/watch?v=PhI1EBqEcmc"
+      },
+      {
+        "name": "US EVA-104",
+        "type": "EVA",
+        "date": "2026-12-29T12:30:00Z",
+        "precision": "Minute",
+        "description": "Two astronauts will perform the 3rd of 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will continue installing the spare pump module, including connecting the fluid connectors to the new pump module. The crew also will store the failed pump in its permanent storage location on the space station.",
+        "stations": [
+          "International Space Station"
+        ],
+        "programs": [
+          "International Space Station"
+        ],
+        "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/"
       },
       {
         "name": "Artemis III Wet Dress Rehearsal",
@@ -386,7 +400,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385047495
+    "updatedAt": 1798404126552
   },
   "launches": {
     "data": [
@@ -408,7 +422,7 @@
         },
         "window_start": "2026-12-26T19:18:00Z",
         "window_end": "2026-12-26T23:18:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -468,7 +482,7 @@
       },
       {
         "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-        "name": "Electron | BlackSky Gen-3 7",
+        "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
         "net": "2026-12-27T13:56:00Z",
         "net_precision": {
           "id": 1,
@@ -477,10 +491,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-27T12:15:00Z",
         "window_end": "2026-12-27T15:00:00Z",
@@ -788,7 +802,7 @@
         },
         "window_start": "2027-01-29T00:00:00Z",
         "window_end": "2027-01-29T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0d6ad64c-3aed-4041-b095-e1d951bc6d29/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0d6ad64c-3aed-4041-b095-e1d951bc6d29/",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -826,7 +840,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
         "launch_service_provider": {
           "name": "Arianespace"
         },
@@ -864,7 +878,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -902,7 +916,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -978,7 +992,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/e59ff9a4-f72f-4841-8546-3c94346ecdba/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/e59ff9a4-f72f-4841-8546-3c94346ecdba/",
         "launch_service_provider": {
           "name": "Indian Space Research Organization"
         },
@@ -1054,7 +1068,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/",
         "launch_service_provider": {
           "name": "Astra Space"
         },
@@ -1092,7 +1106,7 @@
         },
         "window_start": "2027-02-01T03:30:00Z",
         "window_end": "2027-02-01T08:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
         "launch_service_provider": {
           "name": "Japan Aerospace Exploration Agency"
         },
@@ -1130,7 +1144,7 @@
         },
         "window_start": "2027-02-15T00:00:00Z",
         "window_end": "2027-02-15T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/d1a3807e-f304-467c-a095-e08b86924347/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d1a3807e-f304-467c-a095-e08b86924347/",
         "launch_service_provider": {
           "name": "Firefly Aerospace"
         },
@@ -1153,13 +1167,13 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385047660
+    "updatedAt": 1798404126750
   },
   "launchHistory": {
     "data": [
       {
         "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-        "name": "Electron | BlackSky Gen-3 7",
+        "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
         "net": "2026-12-27T13:56:00Z",
         "net_precision": {
           "id": 1,
@@ -1168,10 +1182,10 @@
           "description": "The T-0 is accurate to the minute."
         },
         "status": {
-          "id": 6,
-          "name": "Launch in Flight",
-          "abbrev": "In Flight",
-          "description": "The launch vehicle has lifted off from the launchpad."
+          "id": 3,
+          "name": "Launch Successful",
+          "abbrev": "Success",
+          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
         },
         "window_start": "2026-12-27T12:15:00Z",
         "window_end": "2026-12-27T15:00:00Z",
@@ -1904,7 +1918,7 @@
         },
         "window_start": "2026-12-14T00:11:00Z",
         "window_end": "2026-12-14T04:11:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2029,7 +2043,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385047978
+    "updatedAt": 1798404127044
   },
   "starship": {
     "data": [
@@ -2188,7 +2202,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385048132
+    "updatedAt": 1798404127250
   },
   "artemis": {
     "data": [
@@ -2248,7 +2262,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2286,7 +2300,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2369,7 +2383,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385048276
+    "updatedAt": 1798404127780
   },
   "reentry": {
     "data": [
@@ -2383,7 +2397,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385048678
+    "updatedAt": 1798404128111
   },
   "stationStatus": {
     "data": [
@@ -2460,6 +2474,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798385050901
+    "updatedAt": 1798404130158
   }
 }
