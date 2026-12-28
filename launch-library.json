@@ -81,7 +81,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440365813
+    "updatedAt": 1798445872128
   },
   "events": {
     "data": [
@@ -400,7 +400,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440366841
+    "updatedAt": 1798445872595
   },
   "launches": {
     "data": [
@@ -422,7 +422,7 @@
         },
         "window_start": "2026-12-27T12:15:00Z",
         "window_end": "2026-12-27T15:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -498,7 +498,7 @@
         },
         "window_start": "2026-12-30T01:20:00Z",
         "window_end": "2026-12-30T05:20:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -840,7 +840,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -878,7 +878,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -954,7 +954,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1030,7 +1030,7 @@
         },
         "window_start": "2027-02-01T03:30:00Z",
         "window_end": "2027-02-01T08:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/?format=json",
         "launch_service_provider": {
           "name": "Japan Aerospace Exploration Agency"
         },
@@ -1106,7 +1106,7 @@
         },
         "window_start": "2027-02-27T06:50:00Z",
         "window_end": "2027-02-27T08:30:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/2cbdca30-7ede-47c3-bc09-61edc815dfb8/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/2cbdca30-7ede-47c3-bc09-61edc815dfb8/?format=json",
         "launch_service_provider": {
           "name": "Mitsubishi Heavy Industries"
         },
@@ -1144,7 +1144,7 @@
         },
         "window_start": "2027-02-28T00:00:00Z",
         "window_end": "2027-02-28T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0b85fcca-5252-48d7-9ccb-c10b1da9d183/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0b85fcca-5252-48d7-9ccb-c10b1da9d183/?format=json",
         "launch_service_provider": {
           "name": "Arianespace"
         },
@@ -1167,7 +1167,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440367034
+    "updatedAt": 1798445872763
   },
   "launchHistory": {
     "data": [
@@ -1228,7 +1228,7 @@
         },
         "window_start": "2026-12-27T00:41:00Z",
         "window_end": "2026-12-27T01:02:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/fa12ae06-9a43-447b-836b-977e5a3fdc97/?format=json",
         "launch_service_provider": {
           "name": "China Rocket Co. Ltd."
         },
@@ -1320,7 +1320,7 @@
         },
         "window_start": "2026-12-26T11:32:00Z",
         "window_end": "2026-12-26T11:54:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -2043,7 +2043,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440368250
+    "updatedAt": 1798445873039
   },
   "starship": {
     "data": [
@@ -2202,7 +2202,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440368571
+    "updatedAt": 1798445873237
   },
   "artemis": {
     "data": [
@@ -2224,7 +2224,7 @@
         },
         "window_start": "2027-06-30T00:00:00Z",
         "window_end": "2027-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/?format=json",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2383,7 +2383,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440368748
+    "updatedAt": 1798445873439
   },
   "reentry": {
     "data": [
@@ -2397,7 +2397,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440369280
+    "updatedAt": 1798445873905
   },
   "stationStatus": {
     "data": [
@@ -2474,6 +2474,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798440373116
+    "updatedAt": 1798445875504
   }
 }
