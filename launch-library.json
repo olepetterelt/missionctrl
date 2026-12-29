@@ -81,23 +81,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528508879
+    "updatedAt": 1798542517769
   },
   "events": {
     "data": [
-      {
-        "name": "Artemis III SLS Wet Dress Rehearsal Rollout",
-        "type": "Rollout",
-        "date": "2026-12-28T11:00:00Z",
-        "precision": "Minute",
-        "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
-        "stations": [],
-        "programs": [
-          "Artemis"
-        ],
-        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
-        "webcast": "https://www.youtube.com/watch?v=PhI1EBqEcmc"
-      },
       {
         "name": "US EVA-104",
         "type": "EVA",
@@ -386,48 +373,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528509392
+    "updatedAt": 1798542518437
   },
   "launches": {
     "data": [
-      {
-        "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
-        "name": "Vega-C | IRIDE 1",
-        "net": "2026-12-28T09:44:25Z",
-        "net_precision": {
-          "id": 0,
-          "name": "Second",
-          "abbrev": "SEC",
-          "description": "The T-0 is accurate to the second."
-        },
-        "status": {
-          "id": 3,
-          "name": "Launch Successful",
-          "abbrev": "Success",
-          "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-        },
-        "window_start": "2026-12-28T09:44:25Z",
-        "window_end": "2026-12-28T09:44:25Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
-        "launch_service_provider": {
-          "name": "Avio S.p.A"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Vega-C"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Guiana Space Centre, French Guiana"
-          }
-        },
-        "mission": {
-          "name": "IRIDE 1",
-          "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
-        },
-        "vid_urls": []
-      },
       {
         "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
         "name": "Falcon 9 Block 5 | USSF-494",
@@ -864,7 +813,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/e59ff9a4-f72f-4841-8546-3c94346ecdba/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/e59ff9a4-f72f-4841-8546-3c94346ecdba/",
         "launch_service_provider": {
           "name": "Indian Space Research Organization"
         },
@@ -978,7 +927,7 @@
         },
         "window_start": "2027-02-01T03:30:00Z",
         "window_end": "2027-02-01T08:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
         "launch_service_provider": {
           "name": "Japan Aerospace Exploration Agency"
         },
@@ -1054,7 +1003,7 @@
         },
         "window_start": "2027-02-27T06:50:00Z",
         "window_end": "2027-02-27T08:30:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/2cbdca30-7ede-47c3-bc09-61edc815dfb8/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/2cbdca30-7ede-47c3-bc09-61edc815dfb8/",
         "launch_service_provider": {
           "name": "Mitsubishi Heavy Industries"
         },
@@ -1092,7 +1041,7 @@
         },
         "window_start": "2027-02-28T00:00:00Z",
         "window_end": "2027-02-28T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0b85fcca-5252-48d7-9ccb-c10b1da9d183/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0b85fcca-5252-48d7-9ccb-c10b1da9d183/",
         "launch_service_provider": {
           "name": "Arianespace"
         },
@@ -1149,11 +1098,49 @@
           "description": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defense communications and interoperability requirements."
         },
         "vid_urls": []
+      },
+      {
+        "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
+        "name": "Falcon 9 Block 5 | Transporter 19 (Dedicated SSO Rideshare)",
+        "net": "2027-02-28T00:00:00Z",
+        "net_precision": {
+          "id": 7,
+          "name": "Month",
+          "abbrev": "M",
+          "description": "The T-0 is expected in the given month."
+        },
+        "status": {
+          "id": 2,
+          "name": "To Be Determined",
+          "abbrev": "TBD",
+          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
+        },
+        "window_start": "2027-02-28T00:00:00Z",
+        "window_end": "2027-02-28T00:00:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/22023c17-c196-4b56-bfd4-7fc5e9db84c0/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "Transporter 19 (Dedicated SSO Rideshare)",
+          "description": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers."
+        },
+        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528509551
+    "updatedAt": 1798542518488
   },
   "launchHistory": {
     "data": [
@@ -2036,7 +2023,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528509960
+    "updatedAt": 1798542518716
   },
   "starship": {
     "data": [
@@ -2195,7 +2182,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528510117
+    "updatedAt": 1798542518851
   },
   "artemis": {
     "data": [
@@ -2255,7 +2242,7 @@
         },
         "window_start": "2028-06-30T00:00:00Z",
         "window_end": "2028-06-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/372d94b1-88fe-4cc5-9296-d893c9fa9426/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2293,7 +2280,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/d7042e81-6420-449d-8154-2611641e9822/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2326,7 +2313,7 @@
         },
         "window_start": "2030-09-30T00:00:00Z",
         "window_end": "2030-09-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/0c84ad4e-3a67-43fb-ab85-77f66127d732/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/0c84ad4e-3a67-43fb-ab85-77f66127d732/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2356,7 +2343,7 @@
         },
         "window_start": "2031-09-30T00:00:00Z",
         "window_end": "2031-09-30T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/724dd8ce-78ec-4dad-b17c-ff66c257fab7/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/724dd8ce-78ec-4dad-b17c-ff66c257fab7/",
         "launch_service_provider": {
           "name": "National Aeronautics and Space Administration"
         },
@@ -2376,7 +2363,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528510297
+    "updatedAt": 1798542519492
   },
   "reentry": {
     "data": [
@@ -2390,7 +2377,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528511869
+    "updatedAt": 1798542519862
   },
   "stationStatus": {
     "data": [
@@ -2467,6 +2454,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798528514990
+    "updatedAt": 1798542522326
   }
 }
