@@ -29,31 +29,13 @@
         "uncertainty": "< 00:01"
       },
       {
-        "name": "2026 YS2",
-        "julianDate": 2461403.334845626,
-        "distance": 0.0337043329028621,
-        "minimumDistance": 0.0334674814186648,
-        "maximumDistance": 0.0339411810845908,
-        "velocity": 12.5056629935848,
-        "uncertainty": "00:03"
-      },
-      {
-        "name": "2026 XD5",
-        "julianDate": 2461402.846646693,
-        "distance": 0.0383640972902854,
-        "minimumDistance": 0.0378797482091866,
-        "maximumDistance": 0.0388484075201432,
-        "velocity": 6.63305111825413,
-        "uncertainty": "00:01"
-      },
-      {
-        "name": "2024 XH2",
-        "julianDate": 2461402.782834208,
-        "distance": 0.0414412302788231,
-        "minimumDistance": 0.0414402378836362,
-        "maximumDistance": 0.0414422226740641,
-        "velocity": 8.3950350350406,
-        "uncertainty": "< 00:01"
+        "name": "2026 YX2",
+        "julianDate": 2461409.373422963,
+        "distance": 0.0192807293456505,
+        "minimumDistance": 0.0189703690736776,
+        "maximumDistance": 0.0195925503531574,
+        "velocity": 7.37353824452343,
+        "uncertainty": "01:20"
       },
       {
         "name": "2026 XM6",
@@ -63,6 +45,24 @@
         "maximumDistance": 0.0422753370517834,
         "velocity": 10.2718639350323,
         "uncertainty": "00:03"
+      },
+      {
+        "name": "2026 YW2",
+        "julianDate": 2461403.771727146,
+        "distance": 0.0445254049248422,
+        "minimumDistance": 0.0440449232447012,
+        "maximumDistance": 0.0450058809676714,
+        "velocity": 14.0776502240639,
+        "uncertainty": "00:44"
+      },
+      {
+        "name": "2026 YM",
+        "julianDate": 2461410.481115563,
+        "distance": 0.0452629080067286,
+        "minimumDistance": 0.045034228907726,
+        "maximumDistance": 0.0454915813591059,
+        "velocity": 6.83760872184895,
+        "uncertainty": "< 00:01"
       },
       {
         "name": "2026 YS1",
@@ -76,7 +76,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1798497226895
+    "updatedAt": 1798528506437
   },
   "comets": {
     "data": [
@@ -643,7 +643,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1798497227103
+    "updatedAt": 1798528506713
   },
   "fireballs": {
     "data": [
@@ -710,6 +710,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1798497227193
+    "updatedAt": 1798528506781
   }
 }
