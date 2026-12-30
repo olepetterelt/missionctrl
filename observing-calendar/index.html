@@ -15,6 +15,39 @@
   <script defer src="/explorer-pages.js"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
   <script type="module" src="/observations.js"></script>
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+#plan-week{gap:6px}
+#plan-week .night-row{display:grid;align-items:center;gap:10px;grid-template-columns:112px minmax(0,1fr) 194px}
+#plan-week .night-row button{font:12px var(--mono)}
+#plan-week .night-row canvas{width:100%;height:27px;border-radius:4px}
+#plan-week .night-row button:disabled{opacity:.8}
+#week-head{margin-bottom:4px}
+#journal-items h3{overflow-wrap:anywhere}
+#session-log{margin-top:20px}
+#session-log form,#session-log label{min-width:0}
+#session-log textarea{max-width:100%}
+#session-log,#week{scroll-margin-top:65px}
+#log-form :is(input,textarea,select){display:block;width:100%;margin:4px 0}
+#log-form label{font-size:12px;color:#b7c6df}
+#log-form textarea{background:#151f2b;color:#eef5ff;font:14px/1.5 system-ui;resize:vertical;border:1px solid #354457;padding:10px;border-radius:6px}
+#journal-items{max-height:500px;overflow:auto;scrollbar-width:thin}
+#journal-items article{padding:13px 0;border-top:1px solid #2a3442}
+#journal-items p{white-space:pre-wrap;margin:5px 0 9px}
+#session-log .split{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+#plan-week .night-row .axis{display:flex;justify-content:space-between;font-size:11px;color:#a2b1c4}
+#session-log .status{color:#7edab7}
+#session-log .notice{color:#f3c886}
+#journal-items button{min-height:32px}
+#week-legend i{width:12px;height:12px;display:inline-block;border-radius:2px;margin-right:4px;vertical-align:middle}
+@media(max-width:740px){
+ #plan-week .night-row{grid-template-columns:1fr auto;gap:4px}
+ #plan-week .night-row canvas,#plan-week .axis{grid-column:1/-1;grid-row:2}
+ #plan-week .night-row button{font-size:11px}
+ #session-log .split{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<script type="module" src="/observing-calendar/journal.js"></script>
 </head>
 <body data-page="observing-calendar">
   <main class="explorer-page">
@@ -23,6 +56,26 @@
       <p>Plan the next seven days of skywatching. Find local ISS passes and planet pairings, and check upcoming eclipses and meteor activity.</p>
       <div class="explorer-context"><p id="explorer-location">No location selected</p><button class="explorer-button" type="button" onclick="openLocOverlay()">Change location</button></div>
     </header>
+    <div class="lab">
+      <section class="frame stack" id="week">
+        <div class="strip spread" id="week-head"><h2>Seven nights</h2><a class="action" href="#session-log">Observation journal ↓</a></div>
+        <div class="strip">
+          <select id="week-location" aria-label="Chart location">
+            <option value="saved">My location</option><option value="oslo">Oslo · example</option><option value="tromso">Tromsø · example</option>
+            <option value="hawaii">Maunakea · example</option><option value="chile">Paranal · example</option><option value="sydney">Sydney · example</option>
+          </select>
+          <select id="subject" aria-label="Viewing target">
+            <option>Dark sky</option><option>Moon</option><option>Mercury</option><option>Venus</option><option>Mars</option><option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option>
+          </select>
+          <input type="date" id="week-start" aria-label="First date in UTC" min="2000-01-01" max="2049-12-24" required>
+          <button id="tonight">Today</button>
+        </div>
+        <p class="note" id="week-summary"></p>
+        <div id="plan-week" class="stack"></div>
+        <div id="week-legend" class="strip note"></div>
+        <p class="note" id="rules"></p>
+      </section>
+    </div>
     <div class="explorer-grid">
       <section class="explorer-card">
         <h2>Visible ISS passes</h2>
@@ -46,6 +99,32 @@
       </section>
     </div>
     <p class="explorer-help">Times for local observations use UTC. Eclipse dates are based on the worldwide event and visibility depends on your location.</p>
+    <div class="lab">
+      <section class="frame stack" id="session-log">
+        <div class="strip spread">
+          <h2>Observation journal</h2><div class="strip">
+            <button id="download">Export JSON</button><button id="upload">Import JSON</button>
+            <input id="backup" type="file" hidden accept="application/json,.json">
+          </div>
+        </div>
+        <p class="note">Entries stay in this browser. Export a copy before clearing site data. Times use UTC. Import adds new entries and skips existing IDs.</p>
+        <div class="split">
+          <form id="log-form" class="stack">
+            <label>Target or event<input id="log-target" name="target" maxlength="100" placeholder="e.g. Quadrantids" required></label>
+            <label>Date and time in UTC<input id="log-time" type="datetime-local" min="1970-01-01T00:00" max="2099-12-31T23:59" required></label>
+            <label>Outcome<select id="outcome"><option>Planned</option><option>Observed</option><option>Missed</option></select></label>
+            <label>Notes<textarea id="notes" rows="4" maxlength="2500" placeholder="Sky conditions, equipment and what you saw"></textarea></label>
+            <div class="strip"><button id="record" class="action">Save entry</button><button id="blank" type="button">New entry</button></div>
+            <p class="note" id="feedback" role="status"></p>
+          </form>
+          <div class="stack">
+            <div class="strip"><input type="search" aria-label="Find journal entries" id="filter-text" placeholder="Search journal">
+              <select id="filter-result" aria-label="Filter by outcome"><option value="">All outcomes</option><option>Planned</option><option>Observed</option><option>Missed</option></select></div>
+            <div id="journal-items"></div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

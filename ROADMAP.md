@@ -15,16 +15,18 @@ Keep the dashboard unchanged during this series. Each section can ship independe
 - [x] Add the Artemis III profile, connect the Artemis II and III crews and align the history and timeline records.
 - [x] Interactive Moon and Mars atlases with labeled landing sites, terrain sources and links to corresponding missions. Includes sol-by-sol Mars routes.
 - [x] Launch site map, rocket comparisons, launch changes and calendar export.
+- [x] Seven-night viewing planner, private observation journal and direct entry from ISS, pairing, eclipse and meteor events.
+- [x] Near-Earth approach distances, timing uncertainties, filters and links to individual JPL orbit records.
 
 ## Next releases
 
 - [ ] Additional moons and scale controls in the Solar System.
 - [ ] Missions and Starship flight histories, upcoming objectives and source-linked milestones. Extend Artemis coverage as ground tests and flight operations occur.
 - [ ] Astronaut biographies, crew rotations, vehicles and station histories.
-- [ ] Satellite and observing tools with saved sessions, local conditions and observation journal.
+- [ ] Satellite tracking tools and local observing conditions.
 - [ ] Space weather center with storm history, solar imagery, effects and source freshness.
 - [ ] Telescope and spacecraft directory with observation highlights, Voyager estimates and signal travel times.
-- [ ] Asteroid, comet, debris and reentry views with uncertainty and distance context.
+- [ ] Comet, debris and reentry views with uncertainty and distance context.
 - [ ] Historical timeline, agency profiles, news filters, records and archive browsing by date.
 - [ ] Science calculators, simulations, glossary and quiz. Evaluate Earth observation and broadcast coverage.
 - [ ] Separate customizable command center with user-selected monitors.

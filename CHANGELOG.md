@@ -2,6 +2,13 @@
 
 ## 2026-12-30
 
+### Observing Calendar and near-Earth encounters
+
+- Added seven-day elevation and darkness estimates for a saved location or one of five examples. Select a window, ISS pass, planet pairing, eclipse or local meteor prediction to draft a journal entry. Local-only records support editing, search, outcome filters, export and duplicate-safe import. No dashboard UI changes.
+- Added a seven-day JPL distance chart with lunar-distance filters, sorting, uncertainty ranges and individual object links. Show the time scale and account for the current TDB to UTC offset. The published snapshot is limited to 30 objects inside 0.05 AU and can be shorter than a full week between updates.
+- Confirmed production Atlas, rocket and launch interactions. Passed 54 Node tests and compiled Pages Functions. Audited 30 pages at desktop and phone widths with blocked and recorded feeds. Tested all nine observing targets, saved and example locations, opening meteor and eclipse events, journal editing, importing invalid and duplicate backups and reloading selected flybys. Live endpoint checks remain after publication.
+- Use Revert on the merged GitHub pull request and merge the resulting PR to roll back. Journal data stays in browser storage and can be restored from JSON when the feature is available.
+
 ### Moon and Mars Atlas, launch map and vehicle comparison
 
 - Added a globe with Apollo and Mars landing coordinates, a lunar south pole reference, surface distance measurements and dated JPL tracks for Curiosity and Perseverance. Linked rover sols to images, weather and the local route plot. Sol indexing is approximate. The source and regeneration procedure are in atlas/README.md.

@@ -11,8 +11,29 @@
   <script src="/_shared.js?v=20261129-dashboard-feature"></script>
   <script defer src="/feed-content.js"></script>
   <script defer src="/space-data.js"></script>
-  <script defer src="/sky-math.js"></script>
-  <script defer src="/explorer-pages.js"></script>
+  <link rel="stylesheet" href="/labs/labs.css">
+  <script type="module" src="/near-earth-objects/approaches.js"></script>
+  <style>
+    #approach-chart{background:#09121e;border-radius:9px;padding:15px 12px;display:grid;gap:6px}
+    #approach-chart .track-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,5fr) 90px;gap:14px;align-items:center;text-align:left}
+    #approach-chart button.track-row{overflow-wrap:anywhere}
+    #approach-chart button.track-row{font:12px var(--mono);width:100%;padding:9px;background:transparent;border-color:transparent}
+    #approach-chart button[aria-pressed=true],#approach-chart button:hover{border-color:#44779b;background:#142537}
+    #approach-chart .axis{display:flex;justify-content:space-between;font:11px var(--mono);color:#a3b5cf}
+    #approach-chart .rail{position:relative;height:24px;display:block;background:linear-gradient(0deg,transparent 48%,#304155 48% 53%,transparent 53%)}
+    #approach-chart .rail i{position:absolute;top:8px;height:8px;background:#f5b66b;border-radius:6px}
+    #approach-chart .rail b{position:absolute;width:12px;height:12px;top:6px;border-radius:50%;background:#82caff;border:2px solid #132739;transform:translateX(-50%)}
+    #approach-chart .rail:before{position:absolute;content:'';left:var(--moon);height:32px;top:-4px;border-left:1px dashed #abbcd474}
+    #approach-chart .track-row span:last-child{text-align:right}
+    #approach-chart .axis-row{padding:0 10px}
+    #record{scroll-margin-top:65px}
+    @media(max-width:620px){
+      #approach-chart{padding:8px}
+      #approach-chart .track-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+      #approach-chart .rail,#approach-chart .axis{grid-row:2;grid-column:1/-1}
+      #approach-chart .axis-row{padding:0 10px}
+    }
+  </style>
 <link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="near-earth-objects">
@@ -20,16 +41,41 @@
     <header class="explorer-header">
       <h1>Near-Earth Objects</h1>
       <p>Follow predicted close approaches to Earth over the next seven days.</p>
-      
+
     </header>
-    <div>
-      <section class="explorer-card">
-        <h2>Upcoming close approaches</h2>
-        <p id="neos-source" class="explorer-source">Loading the latest JPL orbit solutions…</p>
-        <ul id="neos-entries" class="explorer-entries"></ul>
-      </section>
+    <div class="lab">
+      <div class="stack">
+        <section class="frame stack">
+          <div class="strip spread">
+            <h2>Closest approach distances</h2>
+            <div class="strip">
+              <select id="sort" aria-label="Sort objects">
+                <option value="when">Soonest first</option><option value="distance">Closest first</option><option value="velocity">Fastest first</option>
+              </select>
+              <select id="limit" aria-label="Maximum nominal distance">
+                <option value="Infinity">All distances</option><option value="1">Within 1 lunar distance</option>
+                <option value="5">Within 5 lunar distances</option><option value="10">Within 10 lunar distances</option>
+              </select>
+            </div>
+          </div>
+          <dl id="overview" class="readings"></dl>
+          <div id="approach-chart">Checking NASA’s close approach catalog…</div>
+          <p class="note">The blue dot shows the nominal center-to-center distance. Orange shows JPL’s three-sigma distance range, which can be narrower than a dot. The dashed line marks one mean lunar distance (LD), about 384,400 km.</p>
+          <p id="neos-source" class="note" role="status"></p>
+        </section>
+        <section id="record" class="frame stack" hidden>
+          <div class="strip spread"><h2 id="object"></h2><a id="jpl" target="_blank" rel="noopener">JPL object record ↗</a></div>
+          <div id="when" class="code"></div>
+          <dl id="data" class="readings"></dl>
+          <p class="note" id="timescale"></p>
+        </section>
+        <div class="frame stack">
+          <h3>Understanding a flyby</h3>
+          <p>Each snapshot includes up to 30 objects with a nominal approach inside 0.05 AU. A close pass alone gives no impact probability. The range reflects uncertainty in the calculated orbit. New measurements can narrow or move that range.</p>
+          <p class="note"><a href="https://cneos.jpl.nasa.gov/ca/">NASA close approaches</a> · <a href="https://cneos.jpl.nasa.gov/sentry/">Sentry impact monitoring</a> · <a href="/reentry/">Spacecraft reentries</a></p>
+        </div>
+      </div>
     </div>
-    <p class="explorer-help">A close approach is not an impact prediction. Distance is the nominal center-to-center estimate. The catalog covers passes within 0.05 AU and lists timing uncertainty when available.</p>
   </main>
 </body>
 </html>
