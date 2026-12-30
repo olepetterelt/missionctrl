@@ -30,6 +30,7 @@ const NAV_GROUPS = [
     {id:'moon-planner',label:'Moon Planner',href:'/moon-planner/'},
   ] },
   { label: 'Solar System', pages: [
+    {id:'solar-observatory',label:'Solar Observatory',href:'/solar-observatory/'},
     {id:'solar-system',label:'3D Solar System',href:'/solar-system/'},
     {id:'planets',     label:'Planets',      href:'/planets/'},
     {id:'near-earth-objects',label:'Near-Earth Objects',href:'/near-earth-objects/'},
@@ -487,7 +488,7 @@ function injectNav() {
       document.getElementById('nav-loc-btn').textContent = '📍 ' + (window.SITE_LOC.name || 'Saved location');
       if (window.onLocationReady) setTimeout(() => window.onLocationReady(window.SITE_LOC), 0);
     } catch(e) { localStorage.removeItem('mc_location'); }
-  } else if (page !== 'dashboard') {
+  } else if (!['dashboard','solar-observatory','aurora','sky','satellites'].includes(page)) {
     setTimeout(openLocOverlay, 600);
   }
 }

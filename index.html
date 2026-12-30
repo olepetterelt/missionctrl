@@ -230,7 +230,7 @@ canvas{display:block;}
   .featured-briefing img {height:160px;min-height:0}
 }
 </style>
-<script src="/_shared.js?v=20261129-dashboard-feature"></script>
+<script src="/_shared.js?v=solar-1"></script>
 <script src="/feed-content.js"></script>
 <script src="/space-data.js"></script>
 <script src="/sky-math.js"></script>
@@ -239,9 +239,9 @@ canvas{display:block;}
 <script defer src="/exploration.js"></script>
 <script defer src="/exploration-live.js"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
-<link rel="stylesheet" href="/operations.css?v=20261230-3">
+<link rel="stylesheet" href="/operations.css?v=20261230-4">
 <script defer src="/vendor/satellite-6.0.1.min.js"></script>
-<script type="module" src="/iss-tracker.js?v=20261230-3"></script>
+<script type="module" src="/iss-tracker.js?v=20261230-4"></script>
 <link rel="stylesheet" href="/console.css">
 <script type="module" src="/console.js"></script>
 <script type="module" src="/observations.js"></script>
@@ -274,7 +274,7 @@ canvas{display:block;}
         <p class="stamp" id="iss-updated">Acquiring position…</p>
       </section>
       <section class="card weather-readout">
-        <div class="ops-label"><h2>Space weather</h2><a href="/aurora/">Aurora →</a></div>
+        <div class="ops-label"><h2>Space weather</h2><a href="/solar-observatory/">Solar Observatory →</a><a href="/aurora/">Aurora →</a></div>
         <div class="weather-grid">
           <div><span>Solar wind · 1 h</span><strong id="wind-now">—</strong><canvas id="wind-chart" role="img" aria-label="Solar wind trend"></canvas><div id="wind-updated" class="stamp">Loading…</div></div>
           <div><span>Geomagnetic Kp · 24 min</span><strong id="kp-now">—</strong><div class="kp-bars" id="kp-bars"></div><div id="kp-updated" class="stamp">Loading…</div></div>
@@ -401,7 +401,7 @@ canvas{display:block;}
     <div class="card-hd"><div class="dot" style="background:var(--orange)"></div><span class="card-title">Solar Activity</span></div>
     <div class="row-kv"><span style="color:var(--muted2)">Sunspot count</span><span class="mono" style="color:var(--orange);" id="sunspot">—</span></div>
     <div class="row-kv"><span style="color:var(--muted2)">Solar flux</span><span class="mono" style="color:var(--orange);" id="solar-flux">—</span></div>
-    <div class="row-kv"><span style="color:var(--muted2)">X-ray class</span><span id="xray-badge"><span class="badge b-green">—</span></span></div>
+    <div class="row-kv"><span style="color:var(--muted2)">Latest flare peak</span><span id="xray-badge"><span class="badge b-green">—</span></span></div>
     <div class="row-kv"><span style="color:var(--muted2)">Geomagnetic</span><span id="geo-badge"><span class="badge b-green">—</span></span></div>
   </div>
   <section class="card">
@@ -1186,9 +1186,10 @@ async function fetchSolar() {
       flux.textContent = 'Unavailable';
     }),
     getFeed('https://services.swpc.noaa.gov/json/goes/primary/xray-flares-latest.json').then(data => {
-      const row = data.find(row => typeof row.class === 'string' && row.class.trim());
+      const row = data.find(row => typeof row.max_class === 'string' && row.max_class.trim());
       const time = observationTime(row?.max_time ?? row?.begin_time);
-      flare.textContent = row ? row.class + (Number.isFinite(time) ? ' · ' + new Date(time).toISOString().slice(0,16).replace('T',' ') + ' UTC' : '') : 'No flare reported';
+      if(row && Number.isFinite(time) && time>Date.now()-86400000)missionEvent('NOAA',time,'Solar flare · '+row.max_class+' peak');
+      flare.textContent = row ? row.max_class + (Number.isFinite(time) ? ' · ' + new Date(time).toISOString().slice(0,16).replace('T',' ') + ' UTC' : '') : 'No flare reported';
     }).catch(() => { flare.textContent = 'Unavailable'; })
   ]);
 }

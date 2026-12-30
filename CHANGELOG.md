@@ -2,6 +2,14 @@
 
 ## 2026-12-30
 
+### Earth layers, Solar Observatory and local observing tools
+
+- Added seven independent 3D Earth layers and north/south camera shortcuts on Dashboard and Satellites. Kept the optional location prompt out of the way on these routes so the global views work without setup. Projected the OVATION forecast onto Earth and kept the timestamped solar coronagraph in a separate inset. Allowed image loads only from the additional NOAA host.
+- Added a Solar Observatory page with six image channels, comparison, replay, flare navigation and a GOES X-ray plot. Linked the page from navigation and space weather. Corrected flare reporting to use NOAA’s peak class.
+- Replaced the schematic Aurora oval with northern and southern NOAA replays and corrected the Kp interval and solar wind selection. Added a shared night planner and 24-hour sky preview. Replaced the forced ISS marker with observer-relative SGP4 geometry.
+- Passed 29 Node tests. Checked Chromium at widths from 320 to 1440 pixels using captured feeds, toggled Earth layers and both map modes, and checked the planner, image playback and flare jumps. Loaded live NOAA imagery and measurements locally. Hosted verification remains for the combination of Pages orbital feeds, the image policy and the new routes.
+- To roll back, choose Revert on the merged GitHub pull request and merge the resulting pull request. No configuration or storage migration is required.
+
 ### Globe, deep-space communications and wallboards
 
 - Added a rotatable 3D Earth with six selectable spacecraft from the existing orbital feed. Kept the 2D ISS forecast and optional aurora layer. Added local, attributed day and night textures so the viewer needs no third-party renderer.

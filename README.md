@@ -16,6 +16,14 @@ Use **Layout** to edit one of three browser-local profiles. Choose a view, space
 
 Choose **Wallboard** for a full-screen display and **Pause** to freeze the console. **Exit wallboard** restores the dashboard. Browsers without native fullscreen use the available viewport. The science desk and worldwide observing events work without a saved location.
 
+## Solar and sky tools
+
+Open **Layers** on 3D Earth to toggle the aurora forecast, solar coronagraph inset, day and night, coordinate grid, Deep Space Network locations, orbit path and other spacecraft. The pole shortcuts stop camera tracking. Use **Follow** to return to the selected vehicle.
+
+[Solar Observatory](https://missionctrl.no/solar-observatory/) offers ultraviolet comparisons, outer-corona images, replay and a 24-hour X-ray chart. Select a flare to load the nearest ultraviolet composite. **Latest** resumes automatic updates.
+
+[Aurora](https://missionctrl.no/aurora/) includes northern and southern forecast replays. [Night Sky](https://missionctrl.no/sky/) lets you preview the next 24 hours and jump to a dark observing window. Both pages use a labeled Oslo example until you choose a location.
+
 ## Run locally
 
 From the repository root, serve the files over HTTP. For example, with Python 3 installed, run `python -m http.server 8000` and open `http://localhost:8000/`. The static preview serves the pages, featured exploration stories, and browser-side feeds. The `/nasa`, `/n2yo`, `/space-data`, `/dsn`, and `/exploration-feed` routes require the Cloudflare Pages Functions runtime.
