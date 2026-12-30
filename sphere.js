@@ -21,7 +21,7 @@ export function sample(points,time) {
 
 // Inverse projection into the day and night equirectangular textures.
 // Limit the raster while dragging. The orbit overlay stays at screen resolution.
-export function surface(size,camera,sun,day,night) {
+export function surface(size,camera,sun,day,night,layers) {
   const frame=new ImageData(size,size), pixels=frame.data;
   const tilt=camera.lat*rad, st=Math.sin(tilt), ct=Math.cos(tilt);
   const delta=(sun.lon-camera.lon)*rad, dec=sun.lat*rad;
@@ -38,14 +38,26 @@ export function surface(size,camera,sun,day,night) {
       const row=Math.floor((0.5-Math.asin(Math.min(1,Math.max(-1,north)))/Math.PI)*day.height);
       const p=4*(Math.min(day.height-1,row)*day.width+col);
       const dot=sx*u+sy*north+sz*front;
-      const lit=Math.max(0,Math.min(1,0.55+dot*5));
-      const brightness=lit*(0.63+0.57*Math.max(dot,0));
+      const lit=layers.night?Math.max(0,Math.min(1,0.55+dot*5)):1;
+      const brightness=layers.night?lit*(0.63+0.57*Math.max(dot,0)):0.95;
       const dark=(1-lit)*1.1;
       const rim=(1-z)**3*(0.62+0.38*lit);
       const k=4*(j*size+i);
       pixels[k]=day.data[p]*brightness+night.data[p]*dark+rim*72+3;
       pixels[k+1]=day.data[p+1]*brightness+night.data[p+1]*dark+rim*166+11;
       pixels[k+2]=day.data[p+2]*brightness+night.data[p+2]*dark+rim*255+24;
+      const uLon=lon-Math.floor(lon);
+      const vLat=row/day.height;
+      if(layers.grid && (Math.abs(uLon*12-Math.round(uLon*12))<2/size ||
+          Math.abs(vLat*6-Math.round(vLat*6))<2/size)){
+        pixels[k]+=38;pixels[k+1]+=50;pixels[k+2]+=60;
+      }
+      if(layers.aurora && layers.overlay) {
+        // Same longitude origin as the flat map, on NOAA's one-degree grid.
+        const idx=4*(Math.round(vLat*180)*360+Math.round(uLon*360)%360);
+        const opacity=layers.overlay[idx+3]/255;
+        if (opacity) for(let c=0;c<3;c++)pixels[k+c]+=opacity*(layers.overlay[idx+c]-pixels[k+c]);
+      }
       pixels[k+3]=255;
     }
   }

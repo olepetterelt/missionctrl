@@ -1,5 +1,6 @@
 import {predict} from './iss-orbit.js?v=20261230-3';
-import {project,sample,surface} from './sphere.js';
+import {project,sample,surface} from './sphere.js?v=2';
+import {layerMenu} from './earth-layers.js';
 
 const targets=new Map([[25544,'ISS'],[48274,'Tiangong'],[20580,'Hubble'],[25994,'Terra'],[27424,'Aqua'],[27386,'Envisat']]);
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
@@ -35,6 +36,11 @@ export function createGlobe(panel) {
   for (const [id,name] of targets) craft.add(new Option(name,id));
   let textures,loading=false,active=false,drag,request,frameKey,base=0,frozen,stale;
   let rows=[], paths=new Map(), selected=25544;
+  const layers=layerMenu(panel,latitude=>{
+    if (Number.isFinite(latitude))Object.assign(camera,{lat:latitude,zoom:1,follow:false});
+    frameKey=null;
+    schedule();
+  });
   const stars=Array.from({length:470},()=>[Math.random(),Math.random(),Math.random()]);
   function compute(time) {
     base=time;
@@ -107,7 +113,7 @@ export function createGlobe(panel) {
         const jd=skyMath.jde(new Date(t)), sun=skyMath.sunPos(jd);
         const light={lon:(sun.ra-skyMath.siderealTime(jd,0))*180/Math.PI,lat:sun.dec*180/Math.PI};
         raster.width=raster.height=size;
-        raster.getContext('2d').putImageData(surface(size,camera,light,...textures),0,0);
+        raster.getContext('2d').putImageData(surface(size,camera,light,...textures,layers),0,0);
       }
       ctx.drawImage(raster,cx-r,cy-r,r*2,r*2);
     }
@@ -117,7 +123,7 @@ export function createGlobe(panel) {
       const v=project(point,camera);
       return {x:cx+v.x*r,y:cy+v.y*r,visible:v.visible};
     };
-    if (focus) {
+    if (focus && layers.paths) {
       for (const past of [true,false]) {
         ctx.beginPath();
         ctx.setLineDash(past?[4,5]:[]);
@@ -166,10 +172,15 @@ export function createGlobe(panel) {
     };
     if (focus) {
       pin(focus,name,'#87ecff',true);
-      pin(sample(points,t+5400000),'+90m','#ffcc7e',false);
+      if(layers.paths)pin(sample(points,t+5400000),'+90m','#ffcc7e',false);
     }
     if (Number.isFinite(window.SITE_LOC?.lat) && Number.isFinite(window.SITE_LOC.lon))pin(window.SITE_LOC,'Observer','#61eac9',false);
-    for(const [id,path] of paths) if(id!==selected)pin(sample(path,t),targets.get(id),'#fff0cc',false);
+    if (layers.sites) {
+      for(const [label,lat,lon] of [['Madrid',40.43,-4.25],['Canberra',-35.4,148.98],['Goldstone',35.43,-116.89]]) {
+        pin({lat,lon},label,'#cfacff',false);
+      }
+    }
+    if (layers.fleet) for(const [id,path] of paths) if(id!==selected)pin(sample(path,t),targets.get(id),'#fff0cc',false);
     get('target-name').textContent=name;
     get('orbit-id').textContent='NORAD '+selected;
     const data=focus?[degrees(focus.lat,'NS'),degrees(focus.lon,'EW'),focus.altitude.toFixed(1)+' km',focus.speed.toFixed(2)+' km/s']:[];

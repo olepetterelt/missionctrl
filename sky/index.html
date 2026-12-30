@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Interactive night sky map based on your location. Stars, planets, ISS passes and visibility data.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Night Sky — MissionCtrl.no</title>
-<script src="/_shared.js?v=20261129-dashboard-feature"></script>
+<script src="/_shared.js?v=solar-1"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -79,25 +79,28 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/planner.css">
+<script src="/vendor/satellite-6.0.1.min.js" defer></script>
+<script type="module" src="/planner.js"></script>
 </head>
 <body data-page="sky">
 <div class="page" role="main">
   <header class="page-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
     <div>
       <h1 class="page-title">Night Sky</h1>
-      <div style="font-size:12px;color:var(--muted2);" id="sky-location">Waiting for location...</div>
+      <div style="font-size:12px;color:var(--muted2);" id="sky-location">Oslo · example location</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
       <span class="badge b-blue" id="sky-time"></span>
       <span class="badge b-amber" id="sky-sidereal"></span>
-      <button onclick="resetLocation()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--muted2);cursor:pointer;font-size:11px;">Reset location</button>
     </div>
   </header>
+  <section class="night-plan" aria-label="Local night planner"></section>
   <div class="layout" data-space-data-anchor>
     <div>
       <div class="sky-wrap card" style="padding:10px;">
         <canvas id="sky-canvas" aria-label="Sky chart. North is at the top and the outer ring marks the horizon."></canvas>
-        <p class="sky-chart-note">Outer ring: horizon. Center: directly overhead.</p>
+        <p class="sky-chart-note">The outer ring marks the horizon. Satellite positions are SGP4 estimates. Daylight and shadow can prevent sightings.</p>
         <div class="sky-tooltip" id="sky-tt"></div>
         <div class="legend">
           <div class="legend-item"><div class="legend-dot" style="background:#fff;"></div>Stars</div>
@@ -105,14 +108,13 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
           <div class="legend-item"><div class="legend-dot" style="background:var(--blue);"></div>ISS</div>
           <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div>Moon</div>
           <div class="legend-item"><div class="legend-dot" style="background:var(--orange);"></div>Sun</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--teal);"></div>Comets</div>
           <div class="legend-item"><div class="legend-dot" style="background:var(--purple);"></div>Satellites</div>
         </div>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;">
       <div class="card">
-        <div class="card-hd"><div class="dot" style="background:var(--amber);"></div><span class="card-title">Visible Objects</span></div>
+        <div class="card-hd"><div class="dot" style="background:var(--amber);"></div><span class="card-title">Above 5° elevation</span></div>
         <div id="visible-list"><div style="color:var(--muted2);font-size:11px;">Loading sky...</div></div>
       </div>
       <div class="card">
@@ -121,8 +123,8 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
         <div id="pass-list"><div style="color:var(--muted2);font-size:11px;">Computing...</div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><div class="dot" style="background:var(--green);"></div><span class="card-title">Sky Conditions</span></div>
-        <p class="space-data-detail">Approximate times for the selected location · UTC</p>
+        <div class="card-hd"><div class="dot" style="background:var(--green);"></div><span class="card-title">Upcoming sky events</span></div>
+        <p class="space-data-detail">From now · Approximate UTC times</p>
         <p class="space-data-detail" id="planet-pair"></p>
         <div class="row"><span style="color:var(--muted2);">Moon phase</span><span id="moon-phase" class="badge b-green">—</span></div>
         <div class="row"><span style="color:var(--muted2);">Moonrise</span><span class="mono" id="moonrise" style="font-size:12px;">—</span></div>
@@ -203,17 +205,6 @@ const PLANET_INFO={
   Saturn:{color:'#e8d070',size:5.5,desc:'Famous ring system. Less dense than water.'},
 };
 
-let issLat=51.6,issLon=0;
-async function fetchISS(){
-  try{
-    const r=await fetch('/n2yo?type=positions&id=25544&seconds=1');
-    const d=await r.json();
-    const pos=d.positions?d.positions[0]:d;
-    issLat=parseFloat(pos.satlatitude!=null?pos.satlatitude:pos.latitude);
-    issLon=parseFloat(pos.satlongitude!=null?pos.satlongitude:pos.longitude);
-  }catch(e){}
-}
-
 function drawSky(){
   const canvas=document.getElementById('sky-canvas');
   const W=canvas.offsetWidth||800,H=480;
@@ -221,7 +212,7 @@ function drawSky(){
   const ctx=canvas.getContext('2d');
   const R=Math.min(W,H)/2-20,CX=W/2,CY=H/2;
   const lat=userLat*DEG;
-  const now=new Date(),jd=jde(now),lst=lstNow(jd);
+  const now=new Date(window.chartTime || Date.now()),jd=jde(now),lst=lstNow(jd);
 
   ctx.fillStyle='#030508';ctx.fillRect(0,0,W,H);
 
@@ -244,7 +235,7 @@ function drawSky(){
 
   skyObjects=[];
   function proj(alt,az){
-    if(alt<-8*DEG)return null;
+    if(alt<0)return null;
     const r=R*Math.max(0,1-alt/(Math.PI/2));
     return{x:CX+r*Math.sin(az),y:CY-r*Math.cos(az)};
   }
@@ -303,17 +294,14 @@ function drawSky(){
     skyObjects.push({name:pl,x:p.x,y:p.y,r:12,type:'Planet',color:info.color,altDeg:alt/DEG,azDeg:az/DEG,extra:info.desc});
   });
 
-  // ISS
-  const issRa=((issLon/360)*2*Math.PI+lst)%(2*Math.PI);
-  const issDec=Math.min(51.6*DEG,Math.abs(issLat*DEG))*Math.sign(issLat||1);
-  const {alt:iAlt,az:iAz}=altAz(issRa,issDec,lst,lat);
-  const issP=proj(Math.abs(iAlt)*0.4+0.15,iAz);
-  if(issP){
-    ctx.fillStyle='#4a9eff';ctx.beginPath();ctx.arc(issP.x,issP.y,5,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle='rgba(74,158,255,0.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(issP.x,issP.y,9,0,Math.PI*2);ctx.stroke();
-    ctx.fillStyle='rgba(74,158,255,0.7)';ctx.font='9px monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('ISS',issP.x+9,issP.y);
-    skyObjects.push({name:'ISS',x:issP.x,y:issP.y,r:13,type:'Space station',color:'#4a9eff',altDeg:issLat,azDeg:issLon,
-      extra:`Currently at ${Math.abs(issLat).toFixed(1)}°${issLat>0?'N':'S'} ${Math.abs(issLon).toFixed(1)}°${issLon>0?'E':'W'}. Altitude ~408 km. Speed 27,600 km/h.`});
+  for(const look of window.skySatellites?.(now)||[]){
+    const {azimuth:az,elevation:alt,name}=look;
+    const p=proj(alt,az);
+    const color=name==='ISS'?'#70c4ff':'#bc9bff';
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();
+    ctx.font='11px monospace';ctx.textAlign='left';ctx.fillText(name,p.x+7,p.y);
+    skyObjects.push({name,x:p.x,y:p.y,r:10,type:'Satellite · SGP4 estimate',color,altDeg:alt/DEG,azDeg:az/DEG,
+      extra:'Geometric position from CelesTrak elements. The satellite may be in shadow or too faint to see.'});
   }
 
   // Sidereal time display
@@ -322,9 +310,7 @@ function drawSky(){
   document.getElementById('sky-sidereal').textContent=`LST ${String(lstH).padStart(2,'0')}h${String(lstM).padStart(2,'0')}m`;
 
   // Update time
-  const now2=new Date();
-  document.getElementById('sky-time').textContent=
-    `${String(now2.getHours()).padStart(2,'0')}:${String(now2.getMinutes()).padStart(2,'0')} local`;
+  document.getElementById('sky-time').textContent=(window.chartTime?'Preview · ':'')+now.toISOString().slice(11,16)+' UTC';
 
   // Visible objects list
   renderVisibleList();
@@ -387,6 +373,7 @@ canvas.addEventListener('click',e=>{
 
 async function computePasses(){
   const el=document.getElementById('pass-list');
+  if(!window.SITE_LOC){el.textContent='Set a location for visible ISS passes.';return;}
   el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Fetching passes...</div>';
   try{
     const alt=Math.round((window.SITE_LOC?.alt)||100);
@@ -435,12 +422,12 @@ function computeSunMoon(){
 }
 
 // Initial draw with default location
-fetchISS();
+
 drawSky();
 computePasses();
 computeSunMoon();
 setInterval(computeSunMoon, 60000);
-setInterval(()=>{fetchISS();drawSky();},10000);
+setInterval(()=>{if(!window.chartTime && !document.hidden)drawSky();},10000);
 window.addEventListener('resize',drawSky);
 </script>
 </body>

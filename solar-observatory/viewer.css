@@ -1,0 +1,55 @@
+body[data-page=solar-observatory] {margin:0;color:#e3edfa;background:#0b0d12;font:14px system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace}
+:where(body[data-page=solar-observatory]) * {box-sizing:border-box;margin:0;padding:0}
+.sun-heading,.sun-bar,.sun-meta,.sun-controls,.solar-grid h2,.xray-stats {display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sun-heading {margin-bottom:20px}
+.sun-heading a,.solar-grid a,.solar-view a,body[data-page=solar-observatory] footer a {color:#84c3ff;text-decoration:none;font:13px system-ui}
+.solar-grid {display:grid;grid-template-columns:minmax(0,1.95fr) minmax(324px,1fr);gap:14px}
+.solar-grid aside {display:grid;align-content:start;gap:14px;min-width:0}
+.solar-grid .card,.solar-view {background:#11151d;border-radius:10px;padding:16px;border:1px solid #28303c;min-width:0}
+.solar-view {display:flex;flex-direction:column;gap:12px;min-width:0;color:#e2ebfa}
+.sun-images {position:relative;flex:1;min-height:clamp(340px,42vw,610px);background:#000;overflow:hidden;border-radius:6px;border:1px solid #233145}
+.sun-images figure {position:absolute;inset:0;margin:0;display:flex;flex-direction:column}
+.sun-images.split figure {right:50%}
+.sun-images.split figure+figure {right:0;left:50%}
+.sun-images img {object-fit:contain;min-height:0;flex:1;width:100%;height:100%}
+.sun-images figcaption {display:none}
+.sun-images.split figcaption {display:block;text-align:center;padding:9px;font:11px var(--mono);color:#b4c8df}
+.sun-note,.sun-meta,.solar-grid p,body[data-page=solar-observatory] footer {font:12px/1.5 system-ui;color:#a8b7cd}
+.sun-meta {font:12px var(--mono);gap:5px}
+.sun-bar select:first-child {margin-right:auto}
+.solar-view :is(button,select),.solar-grid #flare-list button,.night-plan button {border:1px solid #32445a;color:#d5e8fc;background:#182435;font:500 13px system-ui;padding:7px 11px;border-radius:6px;cursor:pointer;color-scheme:dark;max-width:100%}
+.solar-view button:not(:disabled):hover,.solar-view button[aria-pressed=true],.solar-grid #flare-list button:hover,.night-plan button:hover {background:#203f5e;color:#9ed2ff}
+.solar-view [data-action=play] {min-width:65px;background:#1a3756;color:#96ccff}
+.solar-view button:disabled {opacity:.55;cursor:default}
+.sun-controls input,#xray-index {min-width:60px;flex:1;height:28px;accent-color:#76baff;cursor:ew-resize;color-scheme:dark}
+.viewing-sun {overflow:hidden}
+body .page .solar-view.expanded {position:fixed;inset:0;z-index:4000;background:#080d15;padding:14px;border-radius:0;overflow:auto}
+.expanded .sun-images {min-height:160px}
+.solar-grid h2 {font-size:16px;font-weight:600;letter-spacing:-.015em;margin:0 0 9px}
+.solar-grid small {color:#9cafc6;font:11px var(--mono)}
+.xray-stats {justify-content:start;gap:16%;margin:16px 0;font:12px system-ui;color:#acc0d7}
+.xray-stats strong {display:block;color:#ffcb86;font:26px var(--mono);padding-top:4px}
+#current-x {color:#89dcff}
+#xray-plot {display:block;width:100%;height:166px;cursor:crosshair}
+#xray-index {width:100%}
+#flare-list {max-height:238px;overflow:auto;margin-top:10px;scrollbar-width:thin;font-size:12px;color:#aebed2}
+.solar-grid #flare-list button {display:grid;grid-template-columns:52px 1fr auto;width:100%;gap:6px;text-align:left;font:12px var(--mono);background:#101720;color:#86c5ff;border:0;border-bottom:1px solid #263243;border-radius:0;padding:12px 8px}
+#flare-list span {color:#bfccdb}
+#flare-list b {color:#ffcc85}
+body[data-page=solar-observatory] footer {margin-top:14px}
+@media(max-width:900px){
+  .solar-grid {grid-template-columns:100%}
+  .sun-images {min-height:clamp(265px,75vw,560px)}
+  .solar-grid .card,.solar-view {padding:11px}
+}
+@media(max-width:550px){
+  .sun-bar,.sun-controls {gap:5px}
+  .solar-view :is(button,select) {padding:6px;font-size:11px}
+  .solar-view [data-action=play] {min-width:46px}
+  .sun-images.split {min-height:500px}
+  .sun-images.split figure {inset:0 0 50%}
+  .sun-images.split figure+figure {inset:50% 0 0}
+  .sun-images.split figcaption {font-size:10px;padding:4px}
+  .solar-view.expanded .sun-images.split {min-height:360px}
+  .sun-meta {font-size:11px}
+}

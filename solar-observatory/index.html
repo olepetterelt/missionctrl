@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Observatory — MissionCtrl.no</title>
+<meta name="description" content="Compare solar images, replay the Sun and northern or southern aurora forecasts, and explore 24 hours of NOAA X-ray measurements and solar flares.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="./viewer.css">
+<script src="/_shared.js?v=solar-1"></script>
+<script type="module" src="./main.js"></script>
+</head>
+<body data-page="solar-observatory">
+<main class="page">
+  <header class="sun-heading">
+    <h1 class="page-title">Solar Observatory</h1>
+    <a href="/aurora/">Aurora forecast →</a>
+  </header>
+  <div class="solar-grid">
+    <section class="card solar-view" aria-label="Solar image viewer"></section>
+    <aside>
+      <section class="card">
+        <h2>Solar X-rays <small>GOES · 0.1–0.8 nm</small></h2>
+        <div class="xray-stats"><div>Latest flux class<strong id="current-x">—</strong></div><div>24 h maximum<strong id="peak-x">—</strong></div></div>
+        <canvas id="xray-plot" role="img" aria-label="24-hour X-ray flux by class. Choose a time on the chart or use the slider below."></canvas>
+        <input id="xray-index" type="range" min="0" max="1440" value="1440" aria-label="X-ray measurement time" disabled>
+        <p id="xray-sample">Loading measurements…</p>
+      </section>
+      <section class="card">
+        <h2>Flare peaks <small>Past 24 h · UTC</small></h2>
+        <p>Select a peak to see the nearest ultraviolet image.</p>
+        <div id="flare-list">Reading NOAA reports…</div>
+      </section>
+    </aside>
+  </div>
+  <footer>Solar imagery from NOAA GOES SUVI and SOHO LASCO (ESA/NASA). Aurora frames show NOAA OVATION forecasts. Times are UTC. <a href="https://www.swpc.noaa.gov/" rel="noopener" target="_blank">NOAA SWPC ↗</a></footer>
+</main>
+</body>
+</html>

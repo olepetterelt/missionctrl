@@ -1,6 +1,6 @@
 import { report, isCurrent, forecast, segments, nightBoundary } from './iss-orbit.js?v=20261230-3';
 
-import {createGlobe} from './globe.js';
+import {createGlobe} from './globe.js?v=2';
 
 const panel = document.querySelector('.orbit-panel');
 panel.innerHTML = `
@@ -324,10 +324,18 @@ async function fetchPosition() {
   rebuild();
 }
 
-let ovalBusy = false;
+let ovalBusy = false, ovalPixels;
+function syncOval() {
+  const enabled=on(layers);
+  const current=enabled && aurora && issueTime>=Date.now()-5400000 && auroraTime>Date.now()-900000;
+  const text=current?'NOAA OVATION · '+dateStamp(auroraTime)+' · Green to pink indicates increasing activity':
+    ovalBusy?'Loading NOAA forecast…':'Current aurora forecast unavailable';
+  panel.dispatchEvent(new CustomEvent('ovalchange',{detail:{enabled,text,pixels:current?ovalPixels:null}}));
+}
 async function fetchOval() {
   if (!on(layers) || ovalBusy || document.hidden || paused()) return;
   ovalBusy = true;
+  syncOval();
   render();
   try {
     const response = await fetch('https://services.swpc.noaa.gov/json/ovation_aurora_latest.json',{signal:AbortSignal.timeout(12000)});
@@ -348,18 +356,23 @@ async function fetchOval() {
       brush.fillRect((lon+180)%360,90-lat,1,1);
     }
     if (valid<60000) throw new Error();
+    ovalPixels=brush.getImageData(0,0,360,181).data;
     aurora = grid; auroraTime = time; issueTime = issue;
   } catch {
     aurora = null;
   } finally {
     ovalBusy = false;
+    if(!paused())syncOval();
     if (!paused()) render();
   }
 }
 
 for (const button of panel.querySelectorAll('.orbit-head .layers button')) button.onclick = () => {
   button.setAttribute('aria-pressed',String(!on(button)));
-  if (button === layers && on(layers)) fetchOval();
+  if (button === layers) {
+    if (on(layers)) fetchOval();
+    else syncOval();
+  }
   render();
 };
 slider.oninput = () => { render(); animate(); };
@@ -378,6 +391,7 @@ spaceData.watch('stations',180,payload => {
   rebuild();
 });
 function resume() {
+  panel.querySelector('[name=aurora]').disabled=paused();
   slider.disabled = paused();
   byId('now').disabled = paused() || !Number(slider.value);
   for (const button of panel.querySelectorAll('.orbit-head .layers button')) button.disabled = paused();
@@ -386,6 +400,13 @@ function resume() {
 document.addEventListener('visibilitychange',resume);
 document.addEventListener('consolechange',resume);
 panel.addEventListener('modechange',rebuild);
+const params=new URLSearchParams(location.search);
+if(params.get('layers')==='aurora'){
+  byId('sphere').click();
+  panel.querySelector('[name=aurora]').click();
+  const pole=params.get('pole')==='south'?'-68':'68';
+  panel.querySelector('[data-pole="'+pole+'"]').click();
+}
 fetchPosition();
 setInterval(fetchPosition,30000);
 setInterval(fetchOval,300000);
