@@ -58,6 +58,21 @@
   <script defer src="/exploration.js"></script>
   <script defer src="/exploration-live.js"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+#gallery .frame{background:linear-gradient(130deg,#211c1b,#11161e 55%)}
+#slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px}
+#slides img{display:block;width:100%;height:clamp(240px,40vh,520px);object-fit:contain;background:#07090c;border-radius:8px;cursor:zoom-in}
+#slides figcaption{font:12px/1.7 var(--mono);margin-top:7px}
+#thumbs{flex-wrap:nowrap;overflow:auto;padding:4px 0;scrollbar-width:thin}
+#thumbs button{padding:2px;flex:none}
+#thumbs img{display:block;width:74px;height:56px;object-fit:cover;border-radius:4px}
+#lightbox{margin:auto;width:98vw;height:96dvh;max-width:none;max-height:none;border:1px solid var(--line);background:#090d12;color:white;padding:12px}
+#lightbox::backdrop{background:#000c}
+#zoom-area{height:calc(100% - 54px);overflow:auto;margin-top:10px}
+#zoom-area img{width:100%;height:100%;object-fit:contain}
+#zoom-area.enlarged img{width:200%;height:auto}
+</style>
 </head>
 <body data-page="mars-rovers">
   <main class="page">
@@ -69,6 +84,46 @@
         <a href="/missions/#watchlist">Mission Watchlist</a>
       </div>
     </header>
+    <section id="gallery" class="lab" aria-label="Raw image archive">
+      <div class="mars-tone frame stack">
+        <div class="strip spread">
+          <h2>Rover cameras</h2>
+          <div class="strip"><button id="curiosity">Curiosity</button><button id="perseverance">Perseverance</button></div>
+        </div>
+        <form class="strip" id="lookup">
+          <input type="number" min="0" max="9999" required placeholder="Sol" id="sol" aria-label="Rover sol" style="width:100px">
+          <button>Find sol</button><button id="latest" type="button">Latest</button>
+          <select id="camera" aria-label="Camera"><option value="">All cameras</option></select>
+        </form>
+        <p id="notice" role="status" class="note">Fetching NASA images…</p>
+        <div id="slides"></div>
+        <div class="strip spread" id="controls" hidden>
+          <div class="strip">
+            <button id="prev" aria-label="Previous image">←</button><span id="count" class="code"></span>
+            <button id="next" aria-label="Next image">→</button>
+            <button id="play">Play sequence</button>
+          </div>
+          <div class="strip">
+            <button id="pin">Pin for comparison</button>
+            <button id="zoom">Enlarge</button>
+            <a id="weather" href="/mars/">Check weather</a>
+          </div>
+        </div>
+        <div id="thumbs" class="strip" aria-label="Photo thumbnails"></div>
+        <div class="strip spread">
+          <p class="note">Filter cameras within the loaded images. A sol is a rover’s local day on Mars. · <a id="archive" href="https://mars.nasa.gov/msl/multimedia/raw-images/">NASA raw archive ↗</a></p>
+          <button id="more" hidden>Load more</button>
+        </div>
+      </div>
+      <dialog id="lightbox" aria-label="Image viewer">
+        <div class="strip">
+          <button id="magnify">Zoom in</button><a href="#" id="full" target="_blank" rel="noopener">Original ↗</a>
+          <button id="close" style="margin-left:auto">Close</button>
+        </div>
+        <div id="zoom-area"><img id="large" alt=""></div>
+      </dialog>
+    </section>
+    <script type="module" src="/labs/rovers.js"></script>
     <section class="rover-section" aria-labelledby="featured-rovers-heading">
       <h2 class="section-title" id="featured-rovers-heading">Featured rover stories</h2>
       <div class="exploration-grid rover-grid rover-grid--featured" id="rover-stories">
@@ -82,17 +137,6 @@
     <section class="rover-section" aria-labelledby="live-rover-photos-heading">
       <h2 class="section-title" id="live-rover-photos-heading">Recent NASA Photojournal releases</h2>
       <div class="exploration-grid rover-grid" id="live-rover-photojournal"><p><a href="https://science.nasa.gov/photojournal/">Browse NASA Photojournal</a>.</p></div>
-    </section>
-    <section class="rover-section" aria-labelledby="live-rover-raw-heading">
-      <h2 class="section-title" id="live-rover-raw-heading">Latest raw images</h2>
-      <div class="rover-group">
-        <h3 class="rover-group-title">Curiosity</h3>
-        <div class="exploration-grid rover-grid" id="live-curiosity"><p><a href="https://mars.nasa.gov/msl/multimedia/raw-images/">Open the Curiosity raw gallery</a>.</p></div>
-      </div>
-      <div class="rover-group">
-        <h3 class="rover-group-title">Perseverance</h3>
-        <div class="exploration-grid rover-grid" id="live-perseverance"><p><a href="https://mars.nasa.gov/mars2020/multimedia/raw-images/">Open the Perseverance raw gallery</a>.</p></div>
-      </div>
     </section>
   </main>
 </body>

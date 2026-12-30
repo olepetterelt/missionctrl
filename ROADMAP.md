@@ -1,0 +1,33 @@
+# MissionCtrl site roadmap
+
+Keep the dashboard unchanged during this series. Each section can ship independently through a tested pull request. Use public sources, include measurement dates and uncertainty, and keep core content usable without a location, account or new paid service.
+
+## Completed
+
+- [x] Audit all 28 existing pages at desktop and mobile widths with external data both available and blocked. Fix the Eclipses overflow, unneeded location prompt, Solar System dependency failure and stale sitemap entry.
+- [x] Artemis I–V mission walkthrough with flight records, dated plans, crew, primary sources and recent NASA dispatches. Recheck published objectives and dates when NASA revises the campaign.
+- [x] Mars rover image archive, playback, camera filtering, comparison, zoom and links between Curiosity photos and Gale Crater weather.
+- [x] Mars pressure and temperature history with selectable sols and source dates.
+- [x] NASA composite exoplanet catalog, orbital schematics, comparison, transit simulator and saved data fallback.
+
+## Next releases
+
+- [ ] Search and navigation across the specialist pages. Include local favorites, recent views and preferences.
+- [ ] Solar System time controls, tracking camera, planet distances and communication delays. Explore additional moons, textures and scale controls.
+- [ ] Dedicated Deep Space Network view with actual station contacts and signal delay estimates.
+- [ ] Interactive Moon and Mars atlases with labeled landing sites, terrain sources and links to corresponding missions.
+- [ ] Launch site map, rocket comparisons, launch changes and calendar export.
+- [ ] Missions and Starship flight histories, upcoming objectives and source-linked milestones. Extend Artemis coverage as ground tests and flight operations occur.
+- [ ] Astronaut biographies, crew rotations, vehicles and station histories.
+- [ ] Satellite and observing tools with saved sessions, local conditions and observation journal.
+- [ ] Space weather center with storm history, solar imagery, effects and source freshness.
+- [ ] Telescope and spacecraft directory with observation highlights, Voyager estimates and signal travel times.
+- [ ] Asteroid, comet, debris and reentry views with uncertainty and distance context.
+- [ ] Historical timeline, agency profiles, news filters, records and archive browsing by date.
+- [ ] Science calculators, simulations, glossary and quiz. Evaluate Earth observation and broadcast coverage.
+- [ ] Separate customizable command center with user-selected monitors.
+- [ ] Repeat accessibility, performance, stale-data, offline and phone checks after each release.
+
+## Release checks
+
+Run Node tests and compile Pages Functions. Check affected interactions in Chromium on mobile and desktop, then exercise the Cloudflare build and production endpoints. Keep updates reversible through GitHub and record remaining verification in CHANGELOG.md.

@@ -135,7 +135,7 @@ input[type=range]{width:100px;accent-color:var(--blue);}
   <div id="time-mode" style="font-size:10px;margin-top:2px;">Approximate JPL positions</div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/vendor/three-r128.min.js"></script>
 <script>
 const PLANET_DATA = [
   {name:'Mercury', type:'Terrestrial planet', color:0xb0afae, radius:0.4, distance:8, speed:4.15, tilt:0.034,
@@ -158,7 +158,22 @@ const PLANET_DATA = [
 
 // Three.js setup
 const canvas = document.getElementById('three-canvas');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+} catch {
+  document.querySelectorAll('.ui').forEach(n=>n.remove());
+  const view=document.getElementById('canvas-wrap');
+  view.style.cssText='padding:24px;overflow:auto;line-height:1.7';
+  view.innerHTML='<h1>Solar System</h1><p>3D rendering is unavailable on this device. <a style="color:#8ccaff" href="/planets/">Explore the planet guide</a> or browse orbital periods here.</p>';
+  for(const planet of PLANET_DATA){
+    const heading=document.createElement('h2');
+    heading.style.marginTop='16px';
+    heading.textContent=planet.name;
+    view.append(heading,planet.type+' · Year length '+planet.yearLen);
+  }
+}
+if(renderer) {
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight - 48);
 renderer.shadowMap.enabled = true;
@@ -501,6 +516,7 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / (window.innerHeight-48);
   camera.updateProjectionMatrix();
 });
+}
 </script>
 </body>
 </html>

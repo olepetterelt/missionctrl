@@ -3,184 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Current weather on Mars from NASA rovers. Temperature, pressure, wind and sol data from Jezero Crater.">
+<meta name="description" content="Explore Curiosity’s temperature and pressure records by sol at Gale Crater on Mars.">
 <meta name="theme-color" content="#0b0d12">
 <meta property="og:title" content="Mars Weather — MissionCtrl.no">
-<meta property="og:description" content="Current weather on Mars from NASA rovers. Temperature, pressure, wind and sol data from Jezero Crater.">
+<meta property="og:description" content="Explore Curiosity’s temperature and pressure records by sol at Gale Crater on Mars.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://missionctrl.no/mars/">
 <meta property="og:site_name" content="MissionCtrl.no">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Mars Weather — MissionCtrl.no">
-<meta name="twitter:description" content="Current weather on Mars from NASA rovers. Temperature, pressure, wind and sol data from Jezero Crater.">
+<meta name="twitter:description" content="Explore Curiosity’s temperature and pressure records by sol at Gale Crater on Mars.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Mars Weather — MissionCtrl.no</title>
 <script src="/_shared.js?v=20261129-dashboard-feature"></script>
 <link rel="stylesheet" href="/mars-layout.css">
-<script src="/feed-content.js"></script>
-<script src="/space-data.js"></script>
-<link rel="stylesheet" href="/space-data.css">
-<style>
-.metric-big{font-size:36px;font-weight:500;font-family:var(--mono);line-height:1;}
-.metric-sub{font-size:11px;color:var(--muted2);margin-top:4px;}
-.metric-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;}
-.sol-item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
-.sol-item:last-child{border-bottom:none;}
-.sol-num{font-family:var(--mono);font-size:11px;color:var(--muted2);min-width:60px;}
-.sol-temp{font-family:var(--mono);font-size:13px;}
-.temp-bar{height:4px;border-radius:2px;background:var(--bg4);overflow:hidden;margin-top:3px;width:120px;}
-.temp-fill{height:100%;border-radius:2px;}
-.fact-item{padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted2);line-height:1.5;}
-.fact-item:last-child{border-bottom:none;}
-.comparison-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:12px;}
-.comparison-row:last-child{border-bottom:none;}
-.comparison-label{font-size:12px;color:var(--muted2);min-width:120px;}
-.bar-wrap{flex:1;display:flex;gap:6px;align-items:center;}
-.bar{height:6px;border-radius:3px;}
-.bar-label{font-size:11px;font-family:var(--mono);min-width:60px;text-align:right;}
-.mono{font-family:var(--mono);}
-
-@media(max-width:700px){
-  .layout,.grid2,.grid3{grid-template-columns:1fr!important;}
-  .mission-grid,.planet-grid,.comet-grid,.astro-grid,.sat-grid,.rocket-grid,.agency-grid{grid-template-columns:1fr!important;}
-  .detail-grid,.modal-grid,.sg{grid-template-columns:1fr 1fr!important;}
-  .stat-grid{grid-template-columns:1fr 1fr!important;}
-  .modal{padding:16px!important;}
-  .next-launch{grid-template-columns:1fr!important;}
-  .countdown{text-align:left!important;}
-  .cd-units{justify-content:flex-start!important;}
-  .compare-table{font-size:10px!important;}
-  .compare-table th,.compare-table td{padding:5px!important;}
-}
-</style>
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+.fact-item{padding:9px 0;border-bottom:1px solid #242e38;font-size:13px;color:#aeb9c9;line-height:1.6}
+.fact-item a{color:#8bcaff}
+#plot{display:block;width:100%;height:260px;cursor:crosshair;touch-action:pan-y}
+</style>
 </head>
 <body data-page="mars">
 <div class="page" role="main">
   <h1 class="page-title">Mars Weather</h1>
-  <p><a href="/mars-rovers/" style="color:var(--blue);">Explore Mars rover photos and research</a></p>
-  <div class="page-sub">Published Curiosity observations from Gale Crater · <span id="sol-display" class="badge b-red">Loading Sol...</span></div>
-
-  <div class="section-title">Latest published Gale Crater observations</div>
-  <p class="space-data-detail" id="mars-source"></p>
-  <div class="grid3">
-    <div class="card">
-      <div class="metric-label">Daily maximum temperature</div>
-      <div class="metric-big" id="temp-now" style="color:var(--red);">—°C</div>
-      <div class="metric-sub" id="temp-range">Loading daily minimum…</div>
+  <p class="page-sub">Curiosity’s weather station at Gale Crater · One sol is one Martian solar day.</p>
+  <section class="lab" aria-label="Weather archive">
+    <div class="frame stack">
+      <div class="strip spread">
+        <h2 id="report">Gale Crater</h2>
+        <form class="strip" id="lookup">
+          <input id="sol" type="number" aria-label="Martian sol" min="0" max="9999" required placeholder="Sol" style="width:95px">
+          <button>Go to sol</button><button type="button" id="recent">Latest report</button>
+        </form>
+      </div>
+      <p role="status" id="missing" style="color:#ffca94" hidden></p>
+      <dl class="readings" id="readings"></dl>
+      <div class="strip spread">
+        <div class="strip">
+          <button id="temperature" aria-pressed="true">Temperature</button>
+          <button id="pressure" aria-pressed="false">Pressure</button>
+          <select id="period" aria-label="Chart range">
+            <option value="30">30 sols</option><option value="180" selected>180 sols</option>
+            <option value="669">1 Mars year</option><option value="5000">All records</option>
+          </select>
+        </div>
+        <span id="legend" class="code"></span>
+      </div>
+      <div>
+        <canvas id="plot" role="img" aria-label="Weather history" height="260"></canvas>
+        <input id="cursor" type="range" aria-label="Selected weather report" min="0" value="0" max="0">
+      </div>
+      <div class="strip spread">
+        <div>
+          <p id="range" class="note"></p>
+          <p class="note"><a href="https://science.nasa.gov/mission/msl-curiosity/mars-weather/">NASA · REMS</a> · <span role="status" id="source">Loading reports…</span></p>
+        </div>
+        <a class="action" id="photos" href="/mars-rovers/?rover=curiosity">Browse Curiosity photos</a>
+      </div>
+      <details><summary>How to read this chart</summary>
+        <p>Tap the chart or use the slider to inspect a report. Gaps mark missing observations. Each date comes from the station archive, which can lag behind the image gallery. Solar longitude (Ls) measures Mars’s position in its year. Northern spring begins at 0°, summer at 90°, autumn at 180° and winter at 270°.</p>
+      </details>
     </div>
-    <div class="card">
-      <div class="metric-label">Atmospheric Pressure</div>
-      <div class="metric-big" id="pressure" style="color:var(--blue);">— Pa</div>
-      <div class="metric-sub">Mars avg: ~700 Pa · Earth avg: 101,325 Pa</div>
-    </div>
-    <div class="card">
-      <div class="metric-label">Wind Speed</div>
-      <div class="metric-big" id="wind" style="color:var(--amber);">— m/s</div>
-      <div class="metric-sub" id="wind-dir">Loading wind direction…</div>
-    </div>
+  </section>
+  <div class="lab frame stack">
+    <h2>Mars and Earth</h2>
+    <div class="scroll"><table>
+    <thead><tr><th>Measure</th><th>Mars</th><th>Earth</th></tr></thead>
+    <tbody>
+      <tr><td>Mean solar day</td><td>24 h 39 m 35 s</td><td>24 h</td></tr>
+      <tr><td>Year</td><td>687 days</td><td>365.25 days</td></tr>
+      <tr><td>Surface gravity</td><td>3.71 m/s²</td><td>9.81 m/s²</td></tr>
+      <tr><td>Reference pressure</td><td>~610 Pa</td><td>101,325 Pa</td></tr>
+      <tr><td>Main atmospheric gas</td><td>Carbon dioxide · 95%</td><td>Nitrogen · 78%</td></tr>
+    </tbody></table></div>
   </div>
-
-  <div class="grid2">
-    <div class="card">
-      <div class="section-title">Recent measured sols</div>
-      <div id="sol-history"></div>
-    </div>
-    <div class="card">
-      <div class="section-title">Mars vs Earth Comparison</div>
-      <div class="comparison-row">
-        <span class="comparison-label">Day length</span>
-        <div class="bar-wrap">
-          <div class="bar" style="width:100%;background:rgba(74,158,255,.3);"></div>
-          <span class="bar-label" style="color:var(--blue);">24h 37m</span>
-        </div>
-      </div>
-      <div class="comparison-row">
-        <span class="comparison-label">Year length</span>
-        <div class="bar-wrap">
-          <div class="bar" style="width:55%;background:rgba(232,64,64,.3);"></div>
-          <span class="bar-label" style="color:var(--red);">687 days</span>
-        </div>
-      </div>
-      <div class="comparison-row">
-        <span class="comparison-label">Gravity</span>
-        <div class="bar-wrap">
-          <div class="bar" style="width:38%;background:rgba(240,165,0,.3);"></div>
-          <span class="bar-label" style="color:var(--amber);">3.72 m/s²</span>
-        </div>
-      </div>
-      <div class="comparison-row">
-        <span class="comparison-label">Atmosphere</span>
-        <div class="bar-wrap">
-          <div class="bar" style="width:1%;background:rgba(139,92,246,.3);min-width:3px;"></div>
-          <span class="bar-label" style="color:var(--purple);">0.7% of Earth</span>
-        </div>
-      </div>
-      <div class="comparison-row">
-        <span class="comparison-label">O₂ content</span>
-        <div class="bar-wrap">
-          <div class="bar" style="width:0.13%;background:rgba(0,201,167,.3);min-width:3px;"></div>
-          <span class="bar-label" style="color:var(--teal);">0.13% (CO₂ 95%)</span>
-        </div>
-      </div>
-      <div class="comparison-row">
-        <span class="comparison-label">Surface temp</span>
-        <div class="bar-wrap">
-          <div class="bar" style="width:60%;background:rgba(232,64,64,.3);"></div>
-          <span class="bar-label" style="color:var(--red);">-80 to +20°C</span>
-        </div>
-      </div>
-      <div class="comparison-row">
-        <span class="comparison-label">Dust storms</span>
-        <div class="bar-wrap">
-          <div class="bar" style="width:100%;background:rgba(240,165,0,.3);"></div>
-          <span class="bar-label" style="color:var(--amber);">Global scale</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="grid2">
     <div class="card">
       <div class="section-title">Selected Mars mission profiles</div>
       <div class="fact-item"><strong style="color:var(--text);">Perseverance (NASA)</strong> — Jezero Crater, active since Feb 2021. Studies Martian rocks and has collected samples. Its <a href="https://www.jpl.nasa.gov/news/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/">Ingenuity helicopter</a> completed 72 flights before its mission ended in January 2024.</div>
       <div class="fact-item"><strong style="color:var(--text);">Curiosity (NASA)</strong> — Gale Crater, active since Aug 2012. Climbing Mount Sharp. RTG-powered, no end date planned.</div>
       <div class="fact-item"><strong style="color:var(--text);">Mars Reconnaissance Orbiter (NASA)</strong> — Orbiting since 2006. High-res imaging, weather data. 500TB+ data returned.</div>
-      <div class="fact-item"><strong style="color:var(--text);">MAVEN (NASA)</strong> — Studying atmospheric escape. Key for understanding how Mars lost its atmosphere.</div>
-      <div class="fact-item"><strong style="color:var(--text);">Mars Express (ESA)</strong> — Orbiting since 2003. Radar confirmed subsurface liquid water in 2018.</div>
+      <div class="fact-item"><strong style="color:var(--text);">MAVEN (NASA)</strong> — Studied atmospheric escape. Key for understanding how Mars lost its atmosphere.</div>
+      <div class="fact-item"><strong style="color:var(--text);">Mars Express (ESA)</strong> — Orbiting since 2003. The cause of bright radar reflections beneath the south polar ice remains debated.</div>
       <div class="fact-item"><strong style="color:var(--text);">Tianwen-1 / Zhurong (CNSA)</strong> — Orbiter active. Zhurong rover went silent May 2022.</div>
     </div>
     <div class="card">
       <div class="section-title">Mars Weather Facts</div>
-      <div class="fact-item">Mars dust storms can grow to cover the entire planet. They last months and reduce solar power to rovers by 90%.</div>
+      <div class="fact-item">Mars dust storms can grow to cover the entire planet. They can last for months and reduce the sunlight reaching solar panels.</div>
       <div class="fact-item">Temperatures can swing 100°C between day and night at the equator.</div>
-      <div class="fact-item">The thin atmosphere provides little insulation — bare skin would instantly freeze then boil (pressure too low for liquid water).</div>
-      <div class="fact-item">Dust devils are common and can reach 8 km high — taller than any storm on Earth.</div>
+      <div class="fact-item">Low surface pressure makes liquid water unstable across much of Mars.</div>
+      <div class="fact-item">Dust devils are common and can reach 8 km high.</div>
       <div class="fact-item">Mars has seasons like Earth, but they last nearly twice as long due to its 687-day year.</div>
       <div class="fact-item">MOXIE aboard Perseverance has successfully produced oxygen from CO₂ — a key technology for future human missions.</div>
     </div>
   </div>
 </div>
 
-<script>
-const showValue = (value, unit) => value == null ? 'Unavailable' : value + unit;
-spaceData.watch('weather', 360, payload => {
-  spaceData.status(document.getElementById('mars-source'), payload);
-  const [latest, ...older] = payload?.data ?? [];
-  const publish = (id, text) => { document.getElementById(id).textContent = text; };
-  publish('sol-display', latest ? 'Sol ' + latest.sol + ' · ' + latest.date : 'No observations');
-  publish('temp-now', showValue(latest?.maximum, '°C'));
-  publish('temp-range', latest ? 'Daily minimum: ' + showValue(latest.minimum, '°C') : 'Daily minimum unavailable');
-  publish('pressure', showValue(latest?.pressure, ' Pa'));
-  publish('wind', showValue(latest?.wind, ' m/s'));
-  publish('wind-dir', latest?.direction == null ? 'Direction unavailable' : 'Direction: ' + latest.direction + '°');
-  const history = document.getElementById('sol-history');
-  history.replaceChildren(...(latest ? [latest, ...older] : []).map(row => {
-    return feedElement('div', 'sol-item', 'Sol ' + row.sol + ' · ' + row.date + ' · ' +
-      showValue(row.minimum, '°C') + ' / ' + showValue(row.maximum, '°C') + ' · ' + showValue(row.pressure, ' Pa'));
-  }));
-  if (!latest) history.textContent = 'No measured sols available.';
-});
-</script>
+<script type="module" src="/labs/weather.js"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
 const sources = {
+  artemis: ['https://www.nasa.gov/blogs/artemis/feed/', 'application/rss+xml', 900],
+  lunar: ['https://www.nasa.gov/missions/artemis/feed/', 'application/rss+xml', 1800],
   nasa: ['https://www.nasa.gov/feed/', 'application/rss+xml', 3600],
   science: ['https://science.nasa.gov/feed/', 'application/rss+xml', 3600],
   esa: ['https://www.esa.int/rssfeed/TopNews', 'application/rss+xml', 3600],

@@ -34,11 +34,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .next-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
 .next-title{font-size:24px;font-weight:500;margin-bottom:6px;}
 .next-sub{font-size:13px;color:var(--muted2);margin-bottom:16px;}
-.cd-row{display:flex;gap:16px;margin-bottom:16px;}
-.cd-unit{text-align:center;background:var(--bg4);border-radius:8px;padding:10px 16px;min-width:70px;}
+.cd-row{display:flex;flex-wrap:wrap;gap:clamp(4px,2vw,16px);margin-bottom:16px;}
+.cd-unit{text-align:center;background:var(--bg4);border-radius:8px;padding:10px clamp(4px,2vw,16px);min-width:48px;}
 .cd-num{font-size:24px;font-weight:500;font-family:var(--mono);color:var(--blue);}
 .cd-lbl{font-size:9px;color:var(--muted2);letter-spacing:.06em;margin-top:2px;}
-.eclipse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-bottom:28px;}
+.eclipse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;margin-bottom:28px;}
 .eclipse-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;}
 .eclipse-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
 .eclipse-card.solar::before{background:linear-gradient(90deg,var(--amber),var(--orange));}

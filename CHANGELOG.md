@@ -2,6 +2,14 @@
 
 ## 2026-12-30
 
+### Artemis and planetary science
+
+- Added Artemis I–V walkthroughs, NASA reports, crew and hardware references. Applied NASA’s corrected total distance for Artemis II. Marked future operations as targets.
+- Connected the rover gallery and weather charts by Curiosity sol. Added search, playback, zoom and comparison to the imagery. Replaced the sample exoplanets with the NASA composite catalog, comparison tools, system schematics and a transit simulator. Bundled dated fallback tables for interrupted feeds.
+- Removed the automatic location prompt outside the dashboard, corrected the sitemap and mobile eclipse layout, and served Three.js locally with a no-WebGL fallback. Added the site roadmap and source notes.
+- Passed 38 Node tests and compiled the Cloudflare worker. Checked all 28 routes at 1280 and 360 pixels with blocked and replayed feeds. Exercised the four upgraded pages in Chromium and checked the Solar System with WebGL both enabled and disabled. Deployment checks and ongoing upstream availability remain to be verified.
+- To roll back, use Revert on the merged pull request and merge the resulting PR. No settings, database or credential changes are needed.
+
 ### Earth layers, Solar Observatory and local observing tools
 
 - Added seven independent 3D Earth layers and north/south camera shortcuts on Dashboard and Satellites. Kept the optional location prompt out of the way on these routes so the global views work without setup. Projected the OVATION forecast onto Earth and kept the timestamped solar coronagraph in a separate inset. Allowed image loads only from the additional NOAA host.
