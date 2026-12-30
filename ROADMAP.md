@@ -9,17 +9,16 @@ Keep the dashboard unchanged during this series. Each section can ship independe
 - [x] Mars rover image archive, playback, camera filtering, comparison, zoom and links between Curiosity photos and Gale Crater weather.
 - [x] Mars pressure and temperature history with selectable sols and source dates.
 - [x] NASA composite exoplanet catalog, orbital schematics, comparison, transit simulator and saved data fallback.
-
 - [x] Search and navigation across the specialist pages. Include local favorites, recent views and preferences.
 - [x] Solar System time controls, tracking camera, planet distances and communication delays. Added planet textures.
 - [x] Dedicated Deep Space Network view with actual station contacts and signal delay estimates.
 - [x] Add the Artemis III profile, connect the Artemis II and III crews and align the history and timeline records.
+- [x] Interactive Moon and Mars atlases with labeled landing sites, terrain sources and links to corresponding missions. Includes sol-by-sol Mars routes.
+- [x] Launch site map, rocket comparisons, launch changes and calendar export.
 
 ## Next releases
 
 - [ ] Additional moons and scale controls in the Solar System.
-- [ ] Interactive Moon and Mars atlases with labeled landing sites, terrain sources and links to corresponding missions.
-- [ ] Launch site map, rocket comparisons, launch changes and calendar export.
 - [ ] Missions and Starship flight histories, upcoming objectives and source-linked milestones. Extend Artemis coverage as ground tests and flight operations occur.
 - [ ] Astronaut biographies, crew rotations, vehicles and station histories.
 - [ ] Satellite and observing tools with saved sessions, local conditions and observation journal.

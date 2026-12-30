@@ -30,6 +30,7 @@ function init() {
       ['Pressure',pa==null?'—':pa+' Pa'],['Solar longitude',ls==null?'—':ls+'°'],
       ['North season',ls==null?'—':['Spring','Summer','Autumn','Winter'][Math.floor(ls/90)%4]]
     ]);
+    $('track').href='/atlas/?body=mars&site=curiosity&sol='+sol+'#traverse';
     $('photos').href = '/mars-rovers/?rover=curiosity&sol='+sol;
     $('photos').textContent = 'Sol '+sol+' photos →';
     draw();

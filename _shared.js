@@ -425,6 +425,9 @@ function injectNav() {
   const page = document.body.dataset.page || '';
 
   if(page&&page!=='dashboard'){
+    NAV_GROUPS.find(group=>group.label==='Solar System').pages.push(
+      {id:'atlas',label:'Moon & Mars Atlas',href:'/atlas/'}
+    );
     NAV_GROUPS.find(group=>group.label==='Missions & Programs').pages.push(
       {id:'deep-space',label:'Deep Space Network',href:'/deep-space/'}
     );
