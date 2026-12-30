@@ -55,6 +55,7 @@ function show(i) {
   $('pin').textContent=pinned?'Unpin':'Pin for comparison';
   $('count').textContent=(current+1)+' / '+visible.length;
   $('weather').hidden=rover!=='curiosity';
+  $('atlas-link').href='/atlas/?body=mars&site='+rover+'&sol='+row.sol+'#traverse';
   $('weather').href='/mars/?sol='+row.sol;
   $('weather').textContent='Check sol '+row.sol+' weather →';
   $('play').disabled=all.filter(r=>r.camera===row.camera&&r.sol===row.sol).length<2;

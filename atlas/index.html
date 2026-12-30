@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon &amp; Mars Atlas — MissionCtrl.no</title>
+<meta name="description" content="Explore Apollo landing sites and Mars missions on rotating globes. Follow Curiosity and Perseverance by sol using NASA’s reconstructed rover locations.">
+<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://missionctrl.no/atlas/">
+<script src="/_shared.js?v=atlas"></script>
+<link rel="stylesheet" href="/mars-layout.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+#terrain{background:radial-gradient(ellipse at center,#172737,#05080d 68%);display:grid;align-content:center;min-width:0}
+#terrain canvas{width:min(100%,520px);aspect-ratio:1;cursor:grab;touch-action:none;justify-self:center}
+#terrain canvas:active{cursor:grabbing}
+#surface .split{grid-template-columns:minmax(0,1.22fr) minmax(310px,1fr)}
+#route{width:100%;height:clamp(275px,37vh,480px);border-radius:8px;background:#09121b;cursor:crosshair}
+#surface .body-toggle button{font-size:16px;padding:8px 24px}
+#surface #sites{gap:6px}
+#globe-output{color:#b9cee2;text-align:center;font:12px/1.6 var(--mono)}
+#surface .note{line-height:1.7}
+#surface label{color:#a9bace;font-size:13px}
+#surface .route-info{align-self:center}
+#surface p{line-height:1.7}
+#traverse{scroll-margin-top:64px}
+@media(max-width:830px){#surface .split{grid-template-columns:minmax(0,1fr)}#terrain canvas{width:min(100%,360px)}}
+</style>
+</head>
+<body data-page="atlas">
+<main class="page">
+<h1 class="page-title">Moon &amp; Mars Atlas</h1>
+<p class="page-sub">Explore landing sites, measure surface distances and follow two Mars rovers.</p>
+<div class="lab" id="surface">
+  <div class="stack">
+    <div class="strip spread">
+      <div class="strip body-toggle"><button id="moon">Moon</button><button id="mars">Mars</button></div>
+      <div class="strip"><button id="grid" aria-pressed="false">Grid</button><button id="markers" aria-pressed="true">Sites</button><button id="center">Recenter</button></div>
+    </div>
+    <div class="split">
+      <div class="frame stack" id="terrain">
+        <canvas id="globe" tabindex="0" role="img" aria-label="Rotate the globe with arrow keys or drag"></canvas>
+        <div id="globe-output">Loading terrain…</div>
+      </div>
+      <section class="frame stack">
+        <div class="code" id="group">Landing sites</div>
+        <div class="strip" id="sites"></div>
+        <div><p id="landed" class="code"></p><h2 id="region"></h2></div>
+        <p id="story"></p>
+        <dl id="position" class="readings"></dl>
+        <div id="related" class="strip"></div>
+        <label for="other">Measure from the selected site</label>
+        <select id="other"></select>
+        <p id="measurement" role="status"></p>
+        <p class="note">Drag or use the arrow keys to rotate. Select a marker to visit that site or tap the surface to measure to a point. Distances follow the shortest path on a sphere.</p>
+      </section>
+    </div>
+    <section class="frame stack" id="traverse" hidden>
+      <div class="strip spread"><h2 id="route-title">Rover traverse</h2><span class="code" id="coverage"></span></div>
+      <div class="split">
+        <div class="stack">
+          <canvas id="route" role="img" aria-label="Rover track in local kilometers"></canvas>
+          <input type="range" id="day" min="0" max="0" value="0" aria-label="Rover sol">
+          <div class="strip spread">
+            <button id="start">Landing</button>
+            <button id="play">Play route</button>
+            <button id="end">Last fix</button>
+          </div>
+        </div>
+        <div class="stack route-info">
+          <p class="note" role="status" id="traverse-state"></p>
+          <dl id="sample" class="readings"></dl>
+          <div id="sol-links" class="strip"></div>
+          <p class="note">Tap the route or drag the slider. Blue traces the path up to the selected sol, gray shows later travel. North is up. Displacement measures separation from the landing site. The actual driving distance can be much longer.</p>
+          <p class="note">JPL reconstructed positions sampled about once per Martian day. Sol assignment is approximate. Photos and weather follow separate publication schedules. <a id="kernel">Source file · SPK</a></p>
+        </div>
+      </div>
+    </section>
+    <p class="note">Sources · <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html">NASA Apollo landing coordinates</a> · <a href="https://naif.jpl.nasa.gov/pub/naif/">JPL NAIF surface kernels</a> · <a href="https://www.solarsystemscope.com/textures/">Solar System Scope textures</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Surface lighting is illustrative. Coordinates use planetocentric latitude and east-positive longitude. Landing dates are UTC.</p>
+  </div>
+</div>
+</main>
+<script type="module" src="/atlas/map.js"></script>
+</body>
+</html>

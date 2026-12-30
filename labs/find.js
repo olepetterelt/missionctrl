@@ -63,6 +63,8 @@ export function install(nav,pages,page) {
   let memory=false,savedOnly=false,loaded=false,objects=[],cursor=-1;
   const labels=Object.fromEntries(pages.map(p=>[p.id,p.label]));
   const list=pages.map(p=>({href:p.href,label:p.label,group:'Page',keys:keywords[p.id]||''}));
+  for(const id of ['11','12','14','15','16','17'])list.push({href:'/atlas/?body=moon&site=apollo'+id,label:'Apollo '+id,group:'Moon atlas',keys:'landing site'});
+  for(const label of ['Perseverance','Curiosity','Spirit','Opportunity','InSight'])list.push({href:'/atlas/?body=mars&site='+label.toLowerCase(),label,group:'Mars atlas',keys:'landing site route'});
   for(const id of ['I','II','III','IV','V'])list.push({href:'/artemis/?flight='+id,label:'Artemis '+id,group:'Flight tour',keys:'moon orion lunar artemis '+['','I','II','III','IV','V'].indexOf(id)});
   for(const [craft,label] of [[-31,'Voyager 1'],[-32,'Voyager 2'],[-170,'JWST'],[-98,'New Horizons'],[-159,'Europa Clipper']]){
     list.push({href:'/deep-space/?craft='+craft+'#delay-tool',label,group:'Signal delay',keys:'light travel time'});
@@ -83,11 +85,11 @@ export function install(nav,pages,page) {
   function current(){
     const url=new URL(location.href);
     const params=new URLSearchParams();
-    for(const k of ['item','flight','step','planet','compare','rover','sol','site','craft','track','at','from','to']){
+    for(const k of ['body','site','item','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch']){
       if(url.searchParams.has(k))params.set(k,url.searchParams.get(k).slice(0,180));
     }
     url.search=params.toString();
-    const context=['item','flight','planet','rover','track','site'].map(k=>params.get(k)).filter(Boolean);
+    const context=['item','flight','planet','rover','track','site','a','b'].map(k=>params.get(k)).filter(Boolean);
     if(params.has('sol'))context.push('Sol '+params.get('sol'));
     if(params.has('step'))context.push('Step '+params.get('step'));
     if(page==='deep-space'&&params.has('craft'))context.push(document.querySelector('#destination option:checked')?.textContent);

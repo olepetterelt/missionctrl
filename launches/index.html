@@ -93,6 +93,34 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script src="/space-data.js"></script>
 <link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+#site-map{position:relative;width:100%;aspect-ratio:2;background:url(/assets/land.svg) center/100% 100% no-repeat,linear-gradient(160deg,#0e2132,#07101c);border:1px solid #2c4258;border-radius:9px}
+#site-map button{position:absolute;transform:translate(-50%,-50%);border:1px solid #aae1ff;border-radius:50%;background:#114877;width:25px;height:25px;min-height:0;padding:0;font:600 12px var(--mono);box-shadow:0 0 12px #65b9ff80;color:white}
+#site-map button:hover,#site-map button[aria-pressed=true]{background:#ffcf86;color:#152637;z-index:2}
+#site-map button:focus-visible{z-index:3}
+#launch-tools .split{grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr)}
+#launch-tools select,#launch-tools input{width:100%}
+#launch-tools label{color:#9fb4cb;font-size:12px}
+#launch-tools .site-filters{gap:10px}
+#launch-tools .site-filters select{margin-top:4px}
+#watchlist a{font-size:13px}
+#launch-list .launch-row{grid-template-columns:150px minmax(0,1fr) minmax(0,165px) 140px;overflow-wrap:anywhere}
+#launch-list .launch-row .badge{white-space:normal;justify-self:end}
+#launch-list .launch-date{color:#bed2e6}
+#launch-list .launch-vehicle{color:#a2b1c5}
+#launch-list{scroll-margin-top:68px}
+#launch-tools .lab,#modal .lab{margin:12px 0}
+#updates{max-height:180px;overflow:auto;display:grid;gap:5px}
+@media(max-width:850px){
+ #launch-tools .split{grid-template-columns:minmax(0,1fr)}
+ #launch-list .launch-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #launch-list .launch-row>div:nth-child(2){grid-column:1/-1;grid-row:1}
+ #launch-list .launch-row .badge{justify-self:start;grid-column:1/-1}
+ #launch-list .launch-cd{grid-column:2;grid-row:2;min-width:0;font-size:11px}
+ .next-launch{padding:16px;overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body data-page="launches">
 <div class="page" role="main">
@@ -118,30 +146,45 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
     </div>
   </div>
 
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterLaunches('all',this)">All</button>
-    <button class="filter-btn" onclick="filterLaunches('nasa',this)">NASA</button>
-    <button class="filter-btn" onclick="filterLaunches('spacex',this)">SpaceX</button>
-    <button class="filter-btn" onclick="filterLaunches('cnsa',this)">CNSA</button>
-    <button class="filter-btn" onclick="filterLaunches('esa',this)">ESA</button>
-    <button class="filter-btn" onclick="filterLaunches('commercial',this)">Commercial</button>
-  </div>
+  <section class="lab" id="launch-tools" aria-label="Launch filters">
+    <div class="frame stack">
+      <div class="strip spread"><h2>Launch sites</h2><span id="match" class="code" role="status"></span></div>
+      <div class="split">
+        <div>
+          <div id="site-map" aria-label="Map of scheduled launch sites"></div>
+          <p class="note" id="map-key"></p>
+        </div>
+        <div class="stack site-filters">
+          <input id="find-launch" type="search" aria-label="Search launches" placeholder="Mission, payload or rocket">
+          <label>Launch provider<select id="provider"><option value="">All providers</option></select></label>
+          <label>Launch site<select id="pad"><option value="">All sites</option></select></label>
+          <label>Time display<select id="zone"><option value="utc">UTC</option><option value="local">My time</option><option value="site">Launch site time</option></select></label>
+          <div class="strip"><button id="saved-only" aria-pressed="false">Saved</button><button id="reset">Reset filters</button><a href="#launch-list">Schedule ↓</a></div>
+          <div class="strip"><button id="export" disabled>Export timed launches</button><a href="/rockets/#compare">Compare rockets →</a></div>
+          <p class="note">Calendar downloads include only future targets with minute or second precision. Recheck the schedule for changes.</p>
+        </div>
+      </div>
+      <div id="watchlist" class="stack" hidden><h3>Saved on this device</h3><div id="saved-items" class="strip"></div><div id="updates" class="note"></div></div>
+      <p class="note">Site coordinates · <a href="https://thespacedevs.com/llapi">The Space Devs</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
+    </div>
+  </section>
 
   <div class="section-title">Upcoming Launches</div>
   <p class="space-data-detail" id="launch-source"></p>
   <div class="launch-list" id="launch-list"><div style="color:var(--muted2);">Loading...</div></div>
 
-  <div class="section-title">Active Rocket Fleet</div>
+  <div class="section-title">Selected launch vehicle specifications</div>
   <div class="rocket-cards" id="rocket-cards"></div>
 </div>
 
-<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <button class="modal-close" aria-label="Close launch details">✕</button>
     <div style="font-size:18px;font-weight:500;margin-bottom:4px;" id="m-name"></div>
     <div style="font-size:12px;color:var(--muted2);margin-bottom:12px;" id="m-provider"></div>
     <div id="m-badges" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;"></div>
     <div class="stat-grid" id="m-stats"></div>
+    <div class="lab"><div class="strip"><button id="save">Save launch</button><button id="ics">Download .ics</button><a id="share" href="/launches/">Permalink</a></div><p id="save-note" role="status" class="note"></p></div>
     <div class="divider"></div>
     <div style="font-size:13px;font-weight:500;margin-bottom:8px;">Mission</div>
     <div style="font-size:12px;color:var(--muted2);line-height:1.7;" id="m-desc"></div>
@@ -151,8 +194,9 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   </div>
 </div>
 
-<script>
-const PAD = n => String(n).padStart(2,'0');
+<script type="module">
+import { install } from '/launches/schedule.js';
+
 
 const ROCKETS = [
   {name:'Falcon 9', agency:'SpaceX', height:'70 m', liftoff:'7,607 kN', leoPayload:'22,800 kg', status:'Active', color:'var(--blue)', flights:'550+'},
@@ -165,96 +209,6 @@ const ROCKETS = [
   {name:'Neutron', agency:'Rocket Lab', height:'40 m', liftoff:'6,700 kN', leoPayload:'13,000 kg', status:'Development', color:'var(--purple)', flights:'Planned 2026+'},
 ];
 
-let allLaunches = [];
-let activeTag = 'all';
-let countdownRows = [];
-
-function renderSchedule(payload) {
-  allLaunches = payload?.data.filter(row => !['Success','Deployed','Failure','Partial Failure','In Flight'].includes(row.status?.abbrev) &&
-    spaceData.eventUpcoming({date: row.net, end: row.window_end, precision: row.net_precision?.name})).map(row => {
-    const provider = row.launch_service_provider?.name || '';
-    const tag = /spacex/i.test(provider) ? 'spacex'
-      : /nasa/i.test(provider) ? 'nasa' : 'commercial';
-    return {
-      name: row.name, provider, tag, vehicle: row.rocket?.configuration?.name || '',
-      net: row.net, precision: row.net_precision?.name, status: row.status?.name || 'Date to be confirmed',
-      site: row.pad?.location?.name || '', webcast: feedLink(row.vid_urls?.[0]?.url),
-      payload: row.mission?.name, desc: row.mission?.description, rocket: row.rocket?.configuration?.description,
-    };
-  }) ?? [];
-  spaceData.status(document.getElementById('launch-source'), payload);
-  renderLaunches();
-}
-
-function launchRemaining(launch) {
-  if (!['Second', 'Minute', 'Hour'].includes(launch.precision)) return '';
-  const diff = Date.parse(launch.net) - Date.now();
-  if (diff <= 0) return 'Awaiting confirmation';
-  return 'T-' + Math.floor(diff / 86400000) + 'd ' + PAD(Math.floor(diff / 3600000) % 24) + 'h';
-}
-
-function updateNextLaunch() {
-  const next = allLaunches.find(row => Date.parse(row.net) > Date.now() &&
-    ['Second', 'Minute'].includes(row.precision) && !/determined|hold|delayed/i.test(row.status));
-  document.getElementById('nl-name').textContent = next?.name || 'No timed launch confirmed';
-  document.getElementById('nl-detail').textContent = next ? [next.vehicle, next.site].filter(Boolean).join(' · ') : '';
-  const seconds = next ? Math.max(0, Math.ceil((Date.parse(next.net) - Date.now()) / 1000)) : 0;
-  [['d',86400], ['h',3600], ['m',60], ['s',1]].forEach(([id, unit], i) => {
-    const value = Math.floor(seconds / unit);
-    document.getElementById('cd-' + id).textContent = next ? PAD(i === 0 ? value : value % (i === 1 ? 24 : 60)) : '—';
-  });
-  for (const [label, launch] of countdownRows) label.textContent = launchRemaining(launch);
-}
-
-function filterLaunches(tag, button) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  button.classList.add('active');
-  activeTag = tag;
-  renderLaunches();
-}
-
-function renderLaunches() {
-  const list = document.getElementById('launch-list');
-  const shown = allLaunches.filter(row => activeTag === 'all' || row.tag === activeTag);
-  countdownRows = [];
-  list.replaceChildren(...shown.map(launch => {
-    const row = feedElement('button', 'launch-row', '');
-    row.type = 'button';
-    row.style.cssText = 'width:100%;text-align:left;color:inherit;font:inherit';
-    const content = feedElement('div', '', '');
-    content.append(feedElement('div', 'launch-name', launch.name),
-      feedElement('div', 'launch-vehicle', [launch.provider, launch.vehicle, launch.site].filter(Boolean).join(' · ')));
-    const countdown = feedElement('div', 'launch-cd', '');
-    countdownRows.push([countdown, launch]);
-    row.append(feedElement('div', 'launch-date', spaceData.eventDate(launch.net, launch.precision)), content,
-      feedElement('span', 'badge b-blue', launch.status), countdown);
-    row.addEventListener('click', () => openLaunch(launch));
-    return row;
-  }));
-  if (!shown.length) list.textContent = 'No launch listings available for this filter.';
-  updateNextLaunch();
-}
-
-function openLaunch(launch) {
-  document.getElementById('m-name').textContent = launch.name;
-  document.getElementById('m-provider').textContent = launch.provider;
-  document.getElementById('m-badges').replaceChildren(...[launch.status, launch.vehicle, launch.site]
-    .filter(Boolean).map(value => feedElement('span', 'badge b-blue', value)));
-  document.getElementById('m-stats').replaceChildren(...[
-    ['Launch date', spaceData.eventDate(launch.net, launch.precision)], ['Payload', launch.payload || '—'],
-  ].map(([label, value]) => {
-    const stat = feedElement('div', 'stat', '');
-    stat.append(feedElement('div', 'stat-label', label), feedElement('div', 'stat-val', value));
-    return stat;
-  }));
-  const description = document.getElementById('m-desc');
-  description.textContent = launch.desc || 'No mission description published.';
-  if (launch.webcast) description.append(' ', externalFeedLink(launch.webcast, 'Watch webcast →'));
-  document.getElementById('m-rocket').textContent = launch.rocket || '—';
-  document.getElementById('modal').classList.add('open');
-}
-function closeModal() { document.getElementById('modal').classList.remove('open'); }
-
 function renderRockets() {
   const el = document.getElementById('rocket-cards');
   ROCKETS.forEach(r => {
@@ -263,7 +217,7 @@ function renderRockets() {
     card.style.borderTop = `2px solid ${r.color}33`;
     card.innerHTML = `
       <div class="rocket-name">${r.name}</div>
-      <div class="rocket-agency">${r.agency} · ${r.flights} flights</div>
+      <div class="rocket-agency">${r.agency}</div>
       <div class="rocket-stats">
         <div class="stat"><div class="stat-label">Height</div><div class="stat-val">${r.height}</div></div>
         <div class="stat"><div class="stat-label">LEO payload</div><div class="stat-val">${r.leoPayload}</div></div>
@@ -274,8 +228,7 @@ function renderRockets() {
   });
 }
 
-spaceData.watch('launches', 15, renderSchedule);
-setInterval(updateNextLaunch, 1000);
+install();
 renderRockets();
 </script>
 </body>

@@ -73,6 +73,19 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+#compare{scroll-margin-top:65px}
+#compare .bar-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#compare .bar-pair label{color:#c4cede;font-weight:600}
+#compare select{display:block;width:100%;margin-top:5px}
+#compare .value{width:100%;height:8px;border-radius:2px;background:#263240;margin:7px 0 0;overflow:hidden}
+#compare .value i{display:block;background:#83c7ff;height:100%;border-radius:2px}
+#compare td:nth-child(3) .value i{background:#ffb57c}
+#compare table{table-layout:fixed;white-space:normal}
+#compare td:first-child{color:#a5b8cd}
+@media(max-width:480px){#compare td,#compare th{padding:7px 3px;font-size:11px}#compare select{padding:6px;font-size:14px}}
+</style>
 </head>
 <body data-page="rockets">
 <div class="page" role="main">
@@ -80,6 +93,16 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
     <h1 class="page-title">Rocket Database</h1>
     <p class="page-sub">Compare launch vehicles and see what’s flying next.</p>
   </header>
+  <section class="lab frame stack" id="compare">
+    <div class="strip spread"><h2>Vehicle comparison</h2><a href="/launches/">Upcoming launches →</a></div>
+    <div class="bar-pair">
+      <label>Vehicle A<select id="vehicle-a"></select></label>
+      <label>Vehicle B<select id="vehicle-b"></select></label>
+    </div>
+    <table><thead><tr><th>Specification</th><th id="label-a"></th><th id="label-b"></th></tr></thead><tbody id="comparison"></tbody></table>
+    <div class="strip"><button id="details-a">Vehicle A details</button><button id="details-b">Vehicle B details</button><button id="swap">Swap vehicles</button><a id="campaign" href="/artemis/">Artemis program →</a></div>
+    <p class="note">Each pair of bars uses its own scale. Payloads are approximate reference capacities. Configuration, trajectory and booster recovery change actual performance. Development figures are design targets.</p>
+  </section>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filter('all',this)">All</button>
     <button class="filter-btn" onclick="filter('active',this)">Active</button>
@@ -88,6 +111,9 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
     <button class="filter-btn" onclick="filter('spacex',this)">SpaceX</button>
     <button class="filter-btn" onclick="filter('nasa',this)">NASA</button>
     <button class="filter-btn" onclick="filter('esa',this)">ESA</button>
+    <button class="filter-btn" onclick="filter('blueorigin',this)">Blue Origin</button>
+    <button class="filter-btn" onclick="filter('cnsa',this)">CNSA</button>
+    <button class="filter-btn" onclick="filter('roscosmos',this)">Roscosmos</button>
   </div>
 
   <section class="card rocket-comparison" data-space-data-anchor>
@@ -119,40 +145,40 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 const ROCKETS=[
   {name:'Starship',operator:'SpaceX',tag:'spacex',status:'development',color:'var(--amber)',sc:'b-amber',
    height:'121 m',leo:'150,000 kg',gto:'21,000+ kg',thrust:'74,360 kN',stages:2,reusable:true,firstFlight:'2023 (test)',flights:'Test flights',
-   desc:'The largest and most powerful rocket ever built. Fully reusable two-stage vehicle — Super Heavy booster and Starship upper stage. Designed for Mars missions, lunar landings (Artemis HLS) and point-to-point Earth travel. Still in test flight phase with several high-altitude flights.',
-   features:['Full stack reusability — both booster and ship','150,000 kg LEO payload (expendable)','Designed for human Mars missions','Selected as NASA Artemis lunar lander (HLS)','Methane/LOX propellant — producible on Mars','Ambitious mechazilla catch system for booster']},
+   desc:'SpaceX designed Starship around two reusable stages, the Super Heavy booster and the Starship spacecraft. Designed for Mars missions, lunar landings (Artemis HLS) and point-to-point Earth travel. Still in test flight phase with several high-altitude flights.',
+   features:['Designed to recover both stages','150,000 kg LEO payload target','Designed for human Mars missions','Selected as NASA Artemis lunar lander (HLS)','Methane/LOX propellant — producible on Mars','Ambitious mechazilla catch system for booster']},
   {name:'Falcon 9',operator:'SpaceX',tag:'spacex',status:'active',color:'var(--blue)',sc:'b-blue',
    height:'70 m',leo:'22,800 kg',gto:'8,300 kg',thrust:'7,607 kN',stages:2,reusable:true,firstFlight:'2010',flights:'350+',
    desc:'The world\'s most frequently flown orbital rocket. Partially reusable — the first stage booster lands propulsively and is reflown. Some boosters have flown 20+ times. Cornerstone of SpaceX commercial dominance and NASA crew/cargo operations.',
    features:['Partially reusable — first stage lands and relaunches','Single booster flown 20+ times','Merlin 1D engine cluster (9 engines)','Used for ISS crew and cargo missions','Starlink constellation launches','Competitive $/kg to orbit']},
   {name:'Falcon Heavy',operator:'SpaceX',tag:'spacex',status:'active',color:'var(--blue)',sc:'b-blue',
    height:'70 m',leo:'63,800 kg',gto:'26,700 kg',thrust:'22,819 kN',stages:2,reusable:true,firstFlight:'2018',flights:'12+',
-   desc:'Three Falcon 9 cores strapped together. Second most powerful operational rocket after SLS. All three cores potentially reusable. Launched Europa Clipper, JWST secondary payloads, and DoD missions.',
-   features:['Triple-core configuration','Most powerful operational rocket (until SLS)','Side boosters land and reuse','Centre core landing attempted (lower success rate)','Launched Europa Clipper','Used for DoD heavy payloads']},
+   desc:'Falcon Heavy combines a center core with two side boosters. NASA used it to launch Psyche in 2023 and Europa Clipper in 2024.',
+   features:['Triple-core configuration','27 first-stage Merlin engines','Side boosters land and reuse','Centre core landing attempted (lower success rate)','Launched Europa Clipper','Used for DoD heavy payloads']},
   {name:'SLS Block 1',operator:'NASA',tag:'nasa',status:'active',color:'var(--orange)',sc:'b-amber',
    height:'98 m',leo:'95,000 kg',gto:'N/A',thrust:'39,144 kN',stages:2,reusable:false,firstFlight:'2022',flights:'2',
-   desc:'NASA\'s Space Launch System — the most powerful rocket ever flown. Expendable. Uses heritage Space Shuttle main engines (RS-25) and solid rocket boosters. $4 billion per launch. Designed for Artemis crewed lunar missions. Critics note extreme cost; supporters cite unique capability for sending crew directly to the Moon.',
-   features:['Most powerful rocket ever flown (95t LEO)','Uses 4 heritage Space Shuttle RS-25 engines','Solid rocket boosters from Shuttle era','Designed specifically for crewed lunar missions','Expendable — no recovery','$4B+ cost per launch']},
-  {name:'New Glenn',operator:'Blue Origin',tag:'spacex',status:'active',color:'var(--blue)',sc:'b-blue',
+   desc:'NASA uses the Space Launch System to send Orion beyond low Earth orbit. Block 1 combines four RS-25 engines with two solid boosters. Artemis I flew without crew in 2022 and Artemis II carried four astronauts around the Moon in 2026.',
+   features:['95 t reference capacity to low Earth orbit','Uses 4 heritage Space Shuttle RS-25 engines','Solid rocket boosters from Shuttle era','Designed specifically for crewed lunar missions','Expendable — no recovery','Orion crew spacecraft']},
+  {name:'New Glenn',operator:'Blue Origin',tag:'blueorigin',status:'active',color:'var(--blue)',sc:'b-blue',
    height:'98 m',leo:'45,000 kg',gto:'13,600 kg',thrust:'17,100 kN',stages:2,reusable:true,firstFlight:'2025',flights:'2+',
    desc:'Blue Origin\'s first orbital rocket. Reusable first stage. Methane/LOX propellant. Competing with Falcon 9 for commercial launch contracts. BE-4 engine also used in ULA\'s Vulcan rocket. Selected for some NASA commercial cargo missions.',
-   features:['Reusable first stage','7-metre payload fairing — industry largest','BE-4 methane engine (also used in Vulcan)','Competing for commercial GEO market','Blue Moon lunar lander launched by New Glenn variant','Long-duration cryogenic upper stage']},
+   features:['Reusable first stage','7-metre payload fairing','BE-4 methane engine (also used in Vulcan)','Competing for commercial GEO market','Blue Moon lunar lander launched by New Glenn variant','Long-duration cryogenic upper stage']},
   {name:'Ariane 6',operator:'ESA / Arianespace',tag:'esa',status:'active',color:'var(--teal)',sc:'b-teal',
    height:'62 m',leo:'21,650 kg',gto:'11,500 kg',thrust:'13,350 kN',stages:2,reusable:false,firstFlight:'2024',flights:'3+',
    desc:'Europe\'s new flagship launcher, replacing Ariane 5. Two configurations: A62 (twin solid boosters) and A64 (quad). Designed to provide European autonomous access to space. Competes with Falcon 9 for commercial GEO deployments.',
    features:['Two configurations: A62 and A64','Vinci engine enables multi-ignition in vacuum','Designed for reusable-era commercial competition','Provides European launch independence','Replaced Ariane 5 after 40+ year legacy','Avio-produced P120C boosters']},
-  {name:'Long March 5',operator:'CNSA',tag:'nasa',status:'active',color:'var(--red)',sc:'b-red',
+  {name:'Long March 5',operator:'CNSA',tag:'cnsa',status:'active',color:'var(--red)',sc:'b-red',
    height:'57 m',leo:'25,000 kg',gto:'14,000 kg',thrust:'10,560 kN',stages:2,reusable:false,firstFlight:'2016',flights:'8+',
    desc:"China's heaviest operational rocket. Workhorse for China's most ambitious missions: Tianwen-1 to Mars, Chang'e lunar missions, Tianhe space station core module. Uses liquid hydrogen/oxygen upper stage for high efficiency.",
    features:["Used for China's most ambitious missions","Launched Tianwen-1 Mars orbiter/rover","Launched Tianhe — Tiangong core module","Will launch Chang'e-7 lunar mission","No planned reusability","Hydrogen/oxygen upper stage for efficiency"]},
-  {name:'Soyuz',operator:'Roscosmos',tag:'nasa',status:'active',color:'var(--red)',sc:'b-red',
+  {name:'Soyuz',operator:'Roscosmos',tag:'roscosmos',status:'active',color:'var(--red)',sc:'b-red',
    height:'46 m',leo:'7,080 kg',gto:'N/A',thrust:'4,144 kN',stages:3,reusable:false,firstFlight:'1966',flights:'1,900+',
    desc:'The most flown rocket in history with 1,900+ launches since 1966. Crewed variant delivers cosmonauts to ISS. Exceptionally reliable — one of the best safety records in spaceflight history. Currently sole Russian crewed launch vehicle.',
    features:['Most flown rocket in history: 1,900+ launches','Crewed Soyuz MS delivers ISS crew','Operating since 1966 — 58+ years','Exceptionally reliable crewed launch record','Three-stage design with strap-on boosters','Parachute/retrorocket soft landing for crew capsule']},
   {name:'Saturn V',operator:'NASA',tag:'nasa',status:'retired',color:'var(--muted2)',sc:'b-purple',
    height:'111 m',leo:'130,000 kg',gto:'48,600 kg',thrust:'35,100 kN',stages:3,reusable:false,firstFlight:'1967',flights:'13',
-   desc:'The rocket that took humans to the Moon. Still the tallest, heaviest, and most powerful rocket ever brought to operational status. 13 flights with a perfect operational record — zero crew losses. Retired 1973. Exceeded in thrust only by the SLS.',
-   features:['Tallest rocket ever operated: 111 m','Took all Apollo Moon missions','13 flights with zero mission failures','F-1 engine — most powerful single-combustion-chamber engine ever built','Five F-1 engines on first stage alone','Retired 1973 — would not be exceeded in scale for 50 years']},
+   desc:'Saturn V carried the Apollo lunar expeditions and launched Skylab. Its first stage used five F-1 engines. The last Saturn V flew in May 1973.',
+   features:['111 m tall in Apollo configuration','Took all Apollo Moon missions','13 launches, including Skylab','F-1 engine — most powerful single-combustion-chamber engine ever built','Five F-1 engines on first stage alone','Retired 1973 — would not be exceeded in scale for 50 years']},
 ];
 
 let displayed=[...ROCKETS];
@@ -161,7 +187,7 @@ function filter(tag,btn){
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   if(tag==='all')displayed=[...ROCKETS];
-  else if(['spacex','nasa','esa'].includes(tag))displayed=ROCKETS.filter(r=>r.tag===tag||r.operator.toLowerCase().includes(tag));
+  else if(ROCKETS.some(r=>r.tag===tag))displayed=ROCKETS.filter(r=>r.tag===tag);
   else displayed=ROCKETS.filter(r=>r.status===tag);
   renderRockets();
 }
@@ -213,7 +239,15 @@ function openRocket(r){
   document.getElementById('m-operator').textContent=r.operator;
   document.getElementById('m-badges').innerHTML=`<span class="badge ${r.sc}">${r.status}</span>${r.reusable?'<span class="badge b-green">Reusable</span>':'<span class="badge b-red">Expendable</span>'}<span class="badge b-blue">${r.flights} flights</span>`;
   document.getElementById('m-stats').innerHTML=[['Height',r.height],['LEO payload',r.leo],['GTO payload',r.gto],['Thrust',r.thrust],['Stages',r.stages],['First flight',r.firstFlight]].map(s=>`<div class="st"><div class="sl">${s[0]}</div><div class="sv">${s[1]}</div></div>`).join('');
-  document.getElementById('m-desc').textContent=r.desc;
+  const desc=document.getElementById('m-desc');
+  desc.textContent=r.desc;
+  if(['SLS Block 1','Starship','New Glenn'].includes(r.name)){
+    const link=document.createElement('a');
+    link.href='/artemis/?flight=III';
+    link.style.color='#85c6ff';
+    link.textContent='Explore the Artemis III mission plan →';
+    desc.append(' ',link);
+  }
   document.getElementById('m-features').innerHTML=r.features.map(f=>`<div style="display:flex;gap:8px;margin-bottom:6px;font-size:12px;color:var(--muted2);"><span style="color:${r.color};flex-shrink:0;">›</span><span>${f}</span></div>`).join('');
   document.getElementById('modal').classList.add('open');
 }
@@ -221,6 +255,7 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
 
 renderCompareBars();
 renderRockets();
+import('/rockets/compare.js').then(module=>module.compare(ROCKETS,openRocket));
 
 // Only open a matching local profile.
 const requestedProfile = new URLSearchParams(location.search).get('item');
