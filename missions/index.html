@@ -108,15 +108,15 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   </div>
 
   <div class="filter-bar" id="filter-bar">
-    <button class="filter-btn active" onclick="filterMissions('all')">All</button>
-    <button class="filter-btn" onclick="filterMissions('active')">Active</button>
-    <button class="filter-btn" onclick="filterMissions('upcoming')">Upcoming</button>
-    <button class="filter-btn" onclick="filterMissions('lunar')">Lunar</button>
-    <button class="filter-btn" onclick="filterMissions('mars')">Mars</button>
-    <button class="filter-btn" onclick="filterMissions('deep')">Deep Space</button>
-    <button class="filter-btn" onclick="filterMissions('nasa')">NASA</button>
-    <button class="filter-btn" onclick="filterMissions('cnsa')">CNSA</button>
-    <button class="filter-btn" onclick="filterMissions('esa')">ESA</button>
+    <button class="filter-btn active" onclick="filterMissions('all',this)">All</button>
+    <button class="filter-btn" onclick="filterMissions('active',this)">Active</button>
+    <button class="filter-btn" onclick="filterMissions('upcoming',this)">Upcoming</button>
+    <button class="filter-btn" onclick="filterMissions('lunar',this)">Lunar</button>
+    <button class="filter-btn" onclick="filterMissions('mars',this)">Mars</button>
+    <button class="filter-btn" onclick="filterMissions('deep',this)">Deep Space</button>
+    <button class="filter-btn" onclick="filterMissions('nasa',this)">NASA</button>
+    <button class="filter-btn" onclick="filterMissions('cnsa',this)">CNSA</button>
+    <button class="filter-btn" onclick="filterMissions('esa',this)">ESA</button>
   </div>
 
   <div class="section-title">Selected mission profiles</div>
@@ -166,9 +166,9 @@ const MISSIONS = [
     completedDate: new Date('2026-04-10'),
     completedSummary: 'First crewed deep space mission since Apollo 17 splashed down off San Diego on April 10, 2026. All mission objectives met — new human distance record set, heat shield validated, crew systems confirmed for future lunar landings.',
     tags:['lunar','nasa'],
-    launch:'Apr 1, 2026', target:'Moon (flyby)', duration:'10 days', vehicle:'SLS Block 1 + Orion',
+    launch:'Apr 1, 2026', target:'Moon (flyby)', duration:'9 d 1 h 32 min', vehicle:'SLS Block 1 + Orion',
     progress:100,
-    desc:'First crewed mission of the Artemis program and the first time humans have traveled beyond low Earth orbit since Apollo 17 in 1972. Four astronauts aboard the Orion spacecraft named "Integrity" are performing a free-return trajectory around the Moon. The mission is a critical systems test before the first lunar landing attempt.',
+    desc:'Four astronauts flew around the Moon aboard Orion Integrity. The crew observed the lunar far side, photographed an eclipse and returned to the Pacific after traveling 695,081 miles.',
     objectives:[
       'Verify Orion life support and crew systems in deep space',
       'Test propulsion, power, thermal and navigation systems',
@@ -182,11 +182,11 @@ const MISSIONS = [
       {date:'Apr 6 2026', event:'Lunar flyby — new distance record set', done:true},
       {date:'Apr 10 2026', event:'Splashdown off San Diego — mission complete', done:true},
     ],
-    stats:[['Crew','4 astronauts'],['Distance','252,760 mi max'],['Speed','24,500 mph reentry'],['Orbit','Free-return trajectory']],
+    stats:[['Crew','4 astronauts'],['Distance','252,756 mi max'],['Speed','24,500 mph reentry'],['Orbit','Free-return trajectory']],
     crew:['Reid Wiseman (CDR)','Victor Glover (PLT)','Christina Koch (MS)','Jeremy Hansen (MS)'],
   },
   {
-    id:'iss', title:'ISS — Expedition 74', agency:'NASA/Roscosmos/ESA/JAXA/CSA', icon:'🛰', color:'var(--green)', accentClass:'b-green',
+    id:'iss', title:'International Space Station', agency:'NASA/Roscosmos/ESA/JAXA/CSA', icon:'🛰', color:'var(--green)', accentClass:'b-green',
     status:'Active', statusClass:'b-green', tags:['active','nasa','esa'],
     launch:'Continuous since Nov 2000', target:'Low Earth Orbit (408 km)', duration:'Ongoing', vehicle:'Various',
     progress:100,
@@ -204,7 +204,7 @@ const MISSIONS = [
       {date:'Apr 2026', event:'Expedition 74 ongoing', done:true},
       {date:'2030', event:'ISS deorbit planning begins', done:false},
     ],
-    stats:[['Altitude','408 km'],['Speed','27,600 km/h'],['Crew','7 people'],['Orbits/day','15.5']],
+    stats:[['Altitude','408 km'],['Speed','27,600 km/h'],['Crew','Varies'],['Orbits/day','15.5']],
   },
   {
     id:'jwst', title:'James Webb Space Telescope', agency:'NASA/ESA/CSA', icon:'🔭', color:'var(--amber)', accentClass:'b-amber',
@@ -252,23 +252,23 @@ const MISSIONS = [
   {
     id:'voyager1', title:'Voyager 1', agency:'NASA/JPL', icon:'🛸', color:'var(--purple)', accentClass:'b-purple',
     status:'Interstellar space', statusClass:'b-purple', tags:['active','deep','nasa'],
-    launch:'Sep 5, 1977', target:'Interstellar space', duration:'46+ years', vehicle:'Titan IIIE',
+    launch:'Sep 5, 1977', target:'Interstellar space', duration:'Since 1977', vehicle:'Titan IIIE',
     progress:100,
-    desc:'The most distant human-made object ever built. Voyager 1 crossed into interstellar space in August 2012, becoming the first spacecraft to exit the heliosphere. Despite being launched 46 years ago, it still transmits scientific data back to Earth. Engineers recently resolved a complex computer glitch using creative memory management to keep it operational.',
+    desc:'The most distant human-made object ever built. Voyager 1 crossed into interstellar space in August 2012, becoming the first spacecraft to exit the heliosphere. Its radio signals travel for many hours to reach NASA’s ground antennas. The Deep Space Network page estimates that delay from the current JPL ephemeris.',
     objectives:[
       'Explore outer solar system planets (completed — Jupiter 1979, Saturn 1980)',
       'Cross heliopause into interstellar space (completed 2012)',
       'Measure plasma, magnetic fields and cosmic rays in interstellar medium',
-      'Continue transmitting until power fails (~2025–2030)',
+      'Continue returning science as available electrical power decreases',
     ],
     timeline:[
       {date:'Sep 5 1977', event:'Launch', done:true},
       {date:'Mar 5 1979', event:'Jupiter flyby', done:true},
       {date:'Nov 12 1980', event:'Saturn flyby', done:true},
       {date:'Aug 2012', event:'Crosses heliopause — enters interstellar space', done:true},
-      {date:'2025–2030', event:'RTG power exhaustion expected', done:false},
+
     ],
-    stats:[['Distance','~24.3B km'],['Speed','17 km/s'],['Signal delay','~22.5 hours'],['Power','~4W remaining']],
+    stats:[['Launch','1977'],['Speed','~17 km/s'],['Heliopause crossing','2012'],['Power','Radioisotope generators']],
   },
   {
     id:'europaClipper', title:'Europa Clipper', agency:'NASA/JPL', icon:'💧', color:'var(--green)', accentClass:'b-green',
@@ -336,9 +336,23 @@ const MISSIONS = [
     stats:[['Launch','Aug 2026'],['Target','South pole'],['Key payload','Water molecule analyzer'],['Hopper range','10+ km per hop']],
   },
   {
+    id:'artemis3', title:'Artemis III', agency:'NASA', icon:'🚀', color:'var(--blue)', accentClass:'b-blue',
+    status:'Planned', statusClass:'b-purple', tags:['upcoming','lunar','nasa'],
+    launch:'2027 target', target:'Low Earth orbit', duration:'14 days planned', vehicle:'SLS and Orion',
+    progress:0,
+    desc:'Four astronauts will rehearse operations for lunar landings in Earth orbit. NASA plans separate docking tests with Blue Moon and Starship.',
+    objectives:['Check the upgraded hydrogen connections during ground testing','Test crew transfer, life support and cabin systems aboard Blue Moon','Verify docking, control and communications with Starship'],
+    timeline:[
+      {date:'Dec 28 2026', event:'SLS short stack arrives at Pad 39B', done:true},
+      {date:'2027 target', event:'Tanking test and launch preparations', done:false},
+      {date:'Planned', event:'Orion rendezvous with two lander test vehicles', done:false}
+    ],
+    stats:[['Crew','4 assigned'],['Duration','14 days planned'],['Target','Low Earth orbit'],['Dockings','2 planned']],
+  },
+  {
     id:'artemis4', title:'Artemis IV', agency:'NASA', icon:'🧑‍🚀', color:'var(--green)', accentClass:'b-green',
     status:'Upcoming', statusClass:'b-purple', tags:['upcoming','lunar','nasa'],
-    launch:'Early 2028 (planned)', target:'Lunar surface — south pole', duration:'~30 days', vehicle:'SLS Block 1B',
+    launch:'Early 2028 (planned)', target:'Lunar surface — south pole', duration:'Pending', vehicle:'SLS and Orion',
     progress:0,
     desc:'The first crewed lunar landing since Apollo 17 in December 1972. Astronauts will launch aboard Orion, transfer to a commercial lunar lander (SpaceX Starship HLS or Blue Origin Blue Moon) in lunar orbit, and descend to the surface near the south pole. Marks the beginning of sustained human presence on the Moon.',
     objectives:[
@@ -354,7 +368,7 @@ const MISSIONS = [
       {date:'2028', event:'First humans on Moon since 1972', done:false},
       {date:'Late 2028', event:'Artemis V — second south pole landing', done:false},
     ],
-    stats:[['Launch','Early 2028'],['Lander','Starship HLS / Blue Moon'],['Surface stay','~7 days'],['EVAs','4 planned']],
+    stats:[['Launch','Early 2028'],['Lander','Starship HLS / Blue Moon'],['Surface stay','~7 days'],['Region','South pole']],
   },
 ];
 
@@ -363,7 +377,7 @@ const TIMELINE = [
   {date:'Apr 2026', title:'Cygnus NG-24 ISS docking', color:'var(--green)', desc:'Northrop Grumman Cygnus cargo resupply arrives at ISS with ~3,700 kg of supplies.'},
   {date:'Aug 2026', title:"Chang'e 7 launch", color:'var(--amber)', desc:"China launches its south pole mission to search for water ice."},
   {date:'Late 2026', title:"Chang'e 7 landing", color:'var(--amber)', desc:'First landing at lunar south pole by China. Hopper begins water ice search.'},
-  {date:'Mid 2027', title:'Artemis III (LEO test)', color:'var(--blue)', desc:'Crewed test of commercial landers in low Earth orbit.'},
+  {date:'2027 target', title:'Artemis III (LEO test)', color:'var(--blue)', desc:'Crewed test of commercial landers in low Earth orbit.'},
   {date:'Early 2028', title:'Artemis IV — lunar landing', color:'var(--blue)', desc:'First humans on Moon since 1972. South pole landing.'},
   {date:'Mid 2028', title:"Chang'e 8 launch", color:'var(--amber)', desc:'ISRU technology test at south pole. 3D printing with lunar regolith.'},
   {date:'Late 2028', title:'Artemis V — second landing', color:'var(--blue)', desc:'Second crewed lunar landing, different south pole site.'},
@@ -382,10 +396,10 @@ function resolveStatus(m) {
   return {status:'Reference profile', statusClass:'b-blue'};
 }
 
-function filterMissions(tag) {
+function filterMissions(tag,button) {
   currentFilter = tag;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
+  button.classList.add('active');
   renderMissions();
 }
 
@@ -438,16 +452,33 @@ function renderMissions() {
 }
 
 function openMission(m) {
+  const {status,statusClass}=resolveStatus(m);
   document.getElementById('m-title').textContent = m.title;
   document.getElementById('m-agency').textContent = m.agency;
   document.getElementById('m-badges').innerHTML = `
-    <span class="badge ${m.statusClass}">${m.status}</span>
+    <span class="badge ${statusClass}">${status}</span>
     <span class="badge b-blue">${m.target}</span>
     ${m.tags.map(t=>`<span class="badge b-purple">${t}</span>`).join('')}`;
   document.getElementById('m-stats').innerHTML = m.stats.map(s =>
     `<div class="stat"><div class="stat-label">${s[0]}</div><div class="stat-val">${s[1]}</div></div>`
   ).join('');
-  document.getElementById('m-desc').textContent = m.desc;
+  const desc=document.getElementById('m-desc');
+  desc.textContent=m.desc;
+  const targetId={voyager1:-31,europaClipper:-159,jwst:-170}[m.id];
+  if(targetId){
+    const a=document.createElement('a');
+    a.href='/deep-space/?craft='+targetId+'#delay-tool';
+    a.textContent='Check light travel time →';
+    a.style.color='#8bcaff';
+    desc.append(' ',a);
+  }
+  if(m.id.startsWith('artemis')){
+    const a=document.createElement('a');
+    a.href='/artemis/?flight='+m.title.split(' ')[1];
+    a.textContent='Explore flight milestones →';
+    a.style.color='#8bcaff';
+    desc.append(' ',a);
+  }
   document.getElementById('m-objectives').innerHTML = m.objectives ? m.objectives.map(o =>
     `<div style="display:flex;gap:8px;margin-bottom:6px;font-size:12px;color:var(--muted2);">
       <span style="color:${m.color};flex-shrink:0;">›</span><span>${o}</span></div>`
@@ -494,6 +525,14 @@ function renderTimeline() {
 
 renderMissions();
 renderTimeline();
+
+// Only open a matching local profile.
+const requestedProfile = new URLSearchParams(location.search).get('item');
+if (requestedProfile) {
+  const profile = MISSIONS.find(row => row.title === requestedProfile);
+  if (profile) openMission(profile);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeModal();});
 </script>
 </body>
 </html>

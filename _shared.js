@@ -424,6 +424,12 @@ function injectNav() {
 
   const page = document.body.dataset.page || '';
 
+  if(page&&page!=='dashboard'){
+    NAV_GROUPS.find(group=>group.label==='Missions & Programs').pages.push(
+      {id:'deep-space',label:'Deep Space Network',href:'/deep-space/'}
+    );
+  }
+
   // Alert banner
   const alert = document.createElement('div');
   alert.id = 'sw-alert';
@@ -451,6 +457,10 @@ function injectNav() {
   alert.after(nav);
   installNavDrawer(nav, page);
   wireTopNav(nav);
+  if(page&&page!=='dashboard') {
+    const pages=[...NAV_QUICK_LINKS,...NAV_GROUPS.flatMap(group=>group.pages)];
+    import('/labs/find.js').then(module=>module.install(nav,pages,page)).catch(()=>{});
+  }
 
   // Location overlay
   const overlay = document.createElement('div');

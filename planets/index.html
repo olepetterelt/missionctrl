@@ -100,7 +100,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <div class="page" role="main">
   <div class="page-header">
     <h1 class="page-title">The Solar System</h1>
-    <div class="page-sub">Planets, moons, and bodies — specifications, exploration history and current missions</div>
+    <div class="page-sub">Planetary data and exploration history · <a style="color:#8bcaff" href="https://ssd.jpl.nasa.gov/sats/discovery.html">JPL moon counts, December 2026</a></div>
   </div>
 
   <div class="section-title">Solar System — to scale (size only, not distance)</div>
@@ -205,7 +205,7 @@ const PLANETS = [
     distSun:'227.9M km', orbitalSpeed:'24.1 km/s',
     desc:'The Red Planet — named for its iron-oxide (rust) covered surface. Mars has the largest volcano in the solar system (Olympus Mons, 22 km high) and the longest canyon system (Valles Marineris, 4,000 km long). Evidence strongly suggests Mars once had liquid water, river systems and possibly an ocean. Today it is cold and dry with a thin CO₂ atmosphere.',
     moonList:['Phobos','Deimos'],
-    missions:['Perseverance rover (NASA, active)','Curiosity rover (NASA, active)','Mars Reconnaissance Orbiter (NASA, active)','MAVEN (NASA, active)','Mars Express (ESA, active)','Tianwen-1 / Zhurong (China, 2021)'],
+    missions:['Perseverance rover (NASA, active)','Curiosity rover (NASA, active)','Mars Reconnaissance Orbiter (NASA, active)','MAVEN (NASA)','Mars Express (ESA, active)','Tianwen-1 / Zhurong (China, 2021)'],
     facts:[
       'Olympus Mons is 3× the height of Everest and the largest volcano in the solar system',
       'Valles Marineris is long enough to span the entire United States',
@@ -218,7 +218,7 @@ const PLANETS = [
     ssSize:40, dist:'628M km avg',
     diameter:'139,820 km', mass:'1.9 × 10²⁷ kg', gravity:'24.8 m/s²',
     dayLength:'9h 56m', yearLength:'11.9 Earth years',
-    tempMin:'-145°C', tempMax:'Unknown (core)', moons:95,
+    tempMin:'-145°C', tempMax:'Unknown (core)', moons:115,
     distSun:'778.5M km', orbitalSpeed:'13.1 km/s',
     desc:'The largest planet — so massive that 1,300 Earths could fit inside it. Jupiter is a gas giant with no solid surface. Its iconic Great Red Spot is a storm larger than Earth that has been raging for at least 350 years. Jupiter\'s powerful gravity acts as a shield for the inner solar system, deflecting many comets and asteroids. Its moon Europa has a subsurface ocean and is one of the best candidates for extraterrestrial life.',
     moonList:['Io','Europa','Ganymede','Callisto','Amalthea','Himalia','and 89 more...'],
@@ -235,7 +235,7 @@ const PLANETS = [
     ssSize:34, dist:'1.2B km avg',
     diameter:'116,460 km', mass:'5.68 × 10²⁶ kg', gravity:'10.4 m/s²',
     dayLength:'10h 42m', yearLength:'29.5 Earth years',
-    tempMin:'-178°C', tempMax:'Unknown (core)', moons:146,
+    tempMin:'-178°C', tempMax:'Unknown (core)', moons:293,
     distSun:'1.43B km', orbitalSpeed:'9.7 km/s',
     desc:'Famous for its spectacular ring system — the most extensive in the solar system. The rings span 282,000 km but are only about 10 metres thick on average. Saturn is the least dense planet, less dense than water — it would float if placed in a large enough ocean. Its moon Titan is the only moon in the solar system with a dense atmosphere and surface lakes of liquid methane.',
     moonList:['Titan','Enceladus','Mimas','Rhea','Dione','Tethys','Iapetus','and 139 more...'],
@@ -252,7 +252,7 @@ const PLANETS = [
     ssSize:22, dist:'2.7B km avg',
     diameter:'50,724 km', mass:'8.68 × 10²⁵ kg', gravity:'8.69 m/s²',
     dayLength:'17h 14m', yearLength:'84 Earth years',
-    tempMin:'-224°C', tempMax:'-195°C', moons:28,
+    tempMin:'-224°C', tempMax:'-195°C', moons:29,
     distSun:'2.87B km', orbitalSpeed:'6.8 km/s',
     desc:'The coldest planetary atmosphere in the solar system despite not being the furthest from the Sun. Uranus is an ice giant — a category distinct from gas giants — with a mantle of water, ammonia and methane ices. It rotates on its side (98° axial tilt), likely the result of a massive ancient collision. This causes each pole to experience 42 years of continuous sunlight followed by 42 years of darkness.',
     moonList:['Miranda','Ariel','Umbriel','Titania','Oberon','and 23 more...'],
@@ -326,7 +326,13 @@ function openDetail(p) {
     <span class="badge b-blue">${p.type}</span>
     <span class="badge b-amber">${p.distSun} from Sun</span>
     <span class="badge b-purple">${p.moons} moons</span>`;
-  document.getElementById('detail-desc').textContent = p.desc;
+  const desc=document.getElementById('detail-desc');
+  desc.textContent=p.desc;
+  const track=document.createElement('a');
+  track.href='/solar-system/?track='+encodeURIComponent(p.name);
+  track.textContent='Track '+p.name+' in 3D →';
+  track.style.color='#89caff';
+  desc.append(' ',track);
   document.getElementById('detail-stats').innerHTML = [
     ['Diameter', p.diameter], ['Mass', p.mass], ['Gravity', p.gravity],
     ['Day length', p.dayLength], ['Year length', p.yearLength], ['Min temp', p.tempMin],
@@ -398,6 +404,13 @@ function renderCompareTable() {
 renderSolarSystem();
 renderPlanetGrid();
 renderCompareTable();
+
+// Only open a matching local profile.
+const requestedProfile = new URLSearchParams(location.search).get('item');
+if (requestedProfile) {
+  const profile = PLANETS.find(row => row.name === requestedProfile);
+  if (profile) openDetail(profile);
+}
 </script>
 </body>
 </html>

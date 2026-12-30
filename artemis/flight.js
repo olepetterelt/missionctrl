@@ -83,7 +83,12 @@ function openFlight(f,i=0,user=true) {
   $('dossier').href='#'+id;
   const names=Array.from($(id).querySelectorAll('tbody tr'),row=>row.cells[0].textContent+' ('+row.cells[1].textContent.toLowerCase()+')');
   $('crew').hidden=!names.length;
-  $('crew').textContent=names.join('  ·  ');
+  $('crew').replaceChildren();
+  names.forEach((name,i)=>{
+    const link=el('a',name);
+    link.href='/astronauts/?item='+encodeURIComponent(name.split(' (')[0]);
+    $('crew').append(i?' · ':'',link);
+  });
   stats($('mission-data'),f.facts);
   Array.from($('mission-list').children).forEach((b,j)=>b.setAttribute('aria-pressed',flights[j]===f));
   $('steps').replaceChildren(...f.steps.map(([name],j)=>{
