@@ -4,6 +4,8 @@
 
 ## Science operations
 
+The dashed line shows the estimated ISS path over the past 15 minutes. Follow the blue arrows to the gold ring for the predicted position in 90 minutes. Earth turns beneath the station, so the ground track stays open.
+
 Use **Aurora** to overlay the latest NOAA forecast on the ISS ground track. Drag the time slider or use the arrow keys to inspect the next 90 minutes. **Now** returns to the moving estimate. The telemetry card shows the last provider report separately.
 
 Choose **Wallboard** for a full-screen display and **Pause** to freeze the console. **Exit wallboard** restores the dashboard. Browsers without native fullscreen use the available viewport. The science desk and worldwide observing events work without a saved location.

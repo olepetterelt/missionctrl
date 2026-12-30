@@ -144,3 +144,28 @@ body.wallboard > .dash {max-width:none;padding:1.6vw}
   .wallboard .ops-label {margin-bottom:6px}
   .wallboard .ops-metrics {gap:6px}
 }
+
+/* Ground-track key stays below the southern limit of the ISS orbit. */
+.track-key {
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  display:flex;gap:16px;align-items:center;white-space:nowrap;
+  padding:5px 10px;border-radius:5px;background:#081522de;color:#d0e2f4;
+  font:11px system-ui;pointer-events:none;
+}
+.track-key[hidden] {display:none}
+.track-key span {display:flex;gap:7px;align-items:center;position:relative}
+.track-key span::before {content:"";width:25px;border-top:2px dashed #a3b8cd}
+.track-key .ahead::before {border-top:2px solid #74c4ff}
+.track-key .ahead::after {
+  content:"";position:absolute;left:18px;top:50%;width:5px;height:5px;
+  transform:translateY(-50%) rotate(45deg);border:solid #bce6ff;border-width:2px 2px 0 0
+}
+.track-key .end::before {
+  width:8px;height:8px;border:2px solid #ffcf84;border-radius:50%;
+  background:radial-gradient(circle,#ffcf84 1.5px,transparent 2px)
+}
+.station-marker b {white-space:nowrap}
+@media(max-width:640px) {
+  .track-key {font-size:10px;bottom:3px;padding:3px 7px;gap:12px}
+  .station-marker b {font-size:10px}
+}

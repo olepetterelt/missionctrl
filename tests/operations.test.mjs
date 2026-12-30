@@ -49,6 +49,20 @@ test('SGP4 agrees with Where the ISS at? on 30 December 2026 at 18:59:03 UTC',()
   assert.ok(Math.abs(points[0].altitude-426.016)<.1);
 });
 
+test('the past trail preserves the 90-minute prediction and its date-line crossing',()=>{
+  const now=Date.parse('2026-12-30T19:17:02Z');
+  const samples=forecast(station,now,satellite,now,15);
+  assert.equal(samples.length,106);
+  assert.equal(samples[0].time,now-15*60000);
+  const future=samples.slice(15);
+  assert.deepEqual(future,forecast(station,now,satellite,now));
+  const [east,west]=segments(future);
+  assert.equal(east.at(-1).lon,180);
+  assert.equal(west[0].lon,-180);
+  assert.equal(east.at(-1).lat,west[0].lat);
+  assert.ok(Math.abs(future.at(-1).lon-future[0].lon)>30);
+});
+
 test('no forecast for missing, malformed, future or expired orbital data',()=>{
   for (const row of [null,{}, {...station,epoch:'bad'}, {...station,elements:{NORAD_CAT_ID:25544}},
     {...station,epoch:'2027-01-01T00:00Z'}, {...station,epoch:'2026-12-20T00:00Z'}]) {

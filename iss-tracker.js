@@ -11,6 +11,9 @@ panel.innerHTML = `
   </div>
   <div class="earth">
     <canvas id="map-canvas" role="img" aria-label="World map with the International Space Station ground track"></canvas>
+    <div class="track-key" hidden>
+      <span>Past 15 min</span><span class="ahead">Next 90 min</span><span class="end">End</span>
+    </div>
     <div class="station-marker" hidden aria-hidden="true">
       <svg viewBox="0 0 40 32"><g transform="rotate(-28 20 16)" stroke="#082034" stroke-width="1.4" fill="#cceaff">
         <path d="M3 14h34v4H3z"/><rect x="16" y="8" width="8" height="16" rx="2" fill="white"/>
@@ -43,7 +46,8 @@ const dateStamp = ms => new Date(ms).toISOString().slice(0,16).replace('T',' ') 
 const coord = (n, signs) => Math.abs(n).toFixed(2) + '°' + signs[Number(n < 0)];
 const coords = p => coord(p.lat,'NS') + '  ' + coord(p.lon,'EW');
 const km = p => Number.isFinite(p?.altitude) ? p.altitude.toFixed(1) + ' km' : '—';
-let latest, station, snapshot, track, aurora, auroraTime, issueTime;
+const lookback = 15;
+let latest, station, snapshot, track, trail, aurora, auroraTime, issueTime;
 let base = Date.now(), failed = false, busy = false, checking = true;
 let width, height;
 const x = lon => (lon + 180) * width / 360;
@@ -52,6 +56,93 @@ const y = lat => (90 - lat) * height / 180;
 function path(points) {
   ctx.beginPath();
   for (const p of points) ctx.lineTo(x(p.lon), y(p.lat));
+}
+
+function drawTrack(offset) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 1.8;
+  ctx.setLineDash([5,6]);
+  ctx.strokeStyle = '#b4cde2ac';
+  const past = segments(trail);
+  for (const line of past) { path(line); ctx.stroke(); }
+
+  const future = segments(track);
+  ctx.setLineDash([]);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#74c4ff';
+  ctx.shadowBlur = 5;
+  ctx.shadowColor = '#218bff';
+  for (const line of future) { path(line); ctx.stroke(); }
+  ctx.shadowBlur = 0;
+
+  // Orient each arrow along the projected path, including when it crosses ±180°.
+  for (const i of [15,45,75]) {
+    const a = track[i-1], b = track[i+1];
+    const dx = ((b.lon-a.lon+540)%360-180)*width/360;
+    ctx.save();
+    ctx.translate(x(track[i].lon),y(track[i].lat));
+    ctx.rotate(Math.atan2(y(b.lat)-y(a.lat),dx));
+    ctx.beginPath();
+    ctx.moveTo(-4,-4); ctx.lineTo(2,0); ctx.lineTo(-4,4);
+    ctx.strokeStyle = '#deefff';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Reserve space for the marker, observer and each short section of the route.
+  // Split at the date line first to avoid reserving a box across the entire map.
+  const selected = track[offset];
+  const avoid = [];
+  function reserve(cx,cy,w,h) { avoid.push([cx-w,cy-h,cx+w,cy+h]); }
+  const labelSide = westLabel(selected) ? -1 : 1;
+  reserve(x(selected.lon)+labelSide*32,y(selected.lat),54,18);
+  reserve(width/2,height,146,34);
+  const loc = window.SITE_LOC;
+  if (loc) reserve(x(loc.lon),y(loc.lat),7,7);
+  for (const line of [...past,...future]) {
+    for (let i=1;i<line.length;i++) {
+      const ax=x(line[i-1].lon), ay=y(line[i-1].lat);
+      const bx=x(line[i].lon), by=y(line[i].lat);
+      reserve((ax+bx)/2,(ay+by)/2,Math.abs(ax-bx)/2+3,Math.abs(ay-by)/2+3);
+    }
+  }
+
+  function tag(px,py,label,accent) {
+    ctx.font = '600 11px monospace';
+    ctx.textAlign = 'center';
+    const w = Math.ceil(ctx.measureText(label).width/2)+6;
+    const cx = Math.max(w+3,Math.min(width-w-3,px));
+    for (const cy of [py+23,py-23,py+32,py-32]) {
+      if (cy<11 || cy>height-11) continue;
+      if (avoid.some(([l,t,r,b])=>cx+w>=l && cx-w<=r && cy+9>=t && cy-9<=b)) continue;
+      ctx.fillStyle = '#091625ed';
+      ctx.beginPath();
+      ctx.roundRect(cx-w,cy-9,2*w,18,4);
+      ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.fillText(label,cx,cy+4);
+      reserve(cx,cy,w+2,11);
+      break;
+    }
+  }
+
+  for (const i of [90,0,30,60]) {
+    if (offset===i) continue;
+    const px=x(track[i].lon), py=y(track[i].lat);
+    const boundary = i===90 || i===0;
+    if (boundary) {
+      ctx.fillStyle = '#0a1b2b';
+      ctx.strokeStyle = i===90 ? '#ffcf84' : '#bce6ff';
+      ctx.beginPath(); ctx.arc(px,py,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+    const color = i===90 ? '#ffcf84' : '#d7edff';
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(px,py,boundary?1.8:2.6,0,Math.PI*2); ctx.fill();
+    if (boundary || width>490) tag(px,py,i===0?'Now':i===90?'End +90m':'+'+i+'m',color);
+  }
+  ctx.restore();
 }
 
 function drawSurface(time) {
@@ -98,25 +189,7 @@ function drawSurface(time) {
     ctx.stroke();
     if (width>500) ctx.fillText(Math.abs(lat)+'°'+(lat<0?'S':lat?'N':''), 6, y(lat)-4);
   }
-  if (track) {
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#74c4ff';
-    ctx.shadowBlur = 5;
-    ctx.shadowColor = '#218bff';
-    for (const line of segments(track)) { path(line); ctx.stroke(); }
-    ctx.shadowBlur = 0;
-    for (let i=15; i<=90; i+=15) {
-      const px=x(track[i].lon), py=y(track[i].lat);
-      ctx.fillStyle = '#d7edff';
-      ctx.beginPath(); ctx.arc(px,py,2.6,0,Math.PI*2); ctx.fill();
-      if (width>490 && i%30===0) {
-        ctx.fillStyle = '#091625dd';
-        ctx.fillRect(Math.max(0,Math.min(px-17,width-34)),py+7,34,16);
-        ctx.fillStyle = '#cce8ff';
-        ctx.fillText('+'+i+'m',Math.max(5,Math.min(px-12,width-29)),py+18);
-      }
-    }
-  }
+  if (track) drawTrack(Number(slider.value));
   const loc = window.SITE_LOC;
   byId('observer').textContent = loc ? '◆ ' + (loc.name || 'Your location') : '';
   if (loc) {
@@ -126,11 +199,16 @@ function drawSurface(time) {
   }
 }
 
+// Leave room for the time on the ISS badge, even on a narrow map.
+function westLabel(point) {
+  return x(point.lon) > width - 88;
+}
+
 function showMarker(point) {
   marker.hidden = !point;
   if (!point) return;
   marker.style.transform = 'translate('+x(point.lon)+'px,'+y(point.lat)+'px) translate(-50%,-50%)';
-  marker.classList.toggle('west-label', point.lon > 120);
+  marker.classList.toggle('west-label', westLabel(point));
 }
 
 function render() {
@@ -138,6 +216,7 @@ function render() {
   const current = isCurrent(latest,base) && !failed;
   const point = track?.[offset] || latest;
   drawSurface(track?.[offset]?.time ?? base);
+  marker.querySelector('b').textContent = !track ? 'ISS' : offset ? 'ISS +'+offset+'m' : 'ISS now';
   showMarker(point);
   byId('position-type').textContent = track ? (offset ? '+'+offset+' min · Predicted' : 'Estimated now')
     : current ? 'Reported' : latest ? 'Last known' : busy ? 'Locating ISS…' : 'Position unavailable';
@@ -169,7 +248,11 @@ function rebuild() {
     return;
   }
   base = Date.now();
-  track = forecast(station,base,window.satellite,base);
+  const points = forecast(station,base,window.satellite,base,lookback);
+  // Both paths share the same sample at t=0. Slider indices stay in minutes from now.
+  trail = points?.slice(0,lookback+1);
+  track = points?.slice(lookback);
+  panel.querySelector('.track-key').hidden = !track;
   if (!track) slider.value = 0;
   lastSecond=undefined;
   render();

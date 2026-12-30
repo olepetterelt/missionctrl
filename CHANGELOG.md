@@ -2,6 +2,12 @@
 
 ## 2026-12-30
 
+### ISS ground track
+
+- Marked the past 15 minutes with a dashed trail and the next 90 minutes with arrows and a gold endpoint. The map now distinguishes the current position from a slider prediction. Earth rotates beneath the orbit, so the forecast ends away from the starting point.
+- Moved time labels clear of the route. At 19:17:02 UTC the +30m label obscured the line at the right edge. Replayed that timestamp and verified visible track pixels on both edges.
+- Passed 16 Node tests including a regression for the forecast and date-line crossing. Checked the dashboard and Satellites in Chromium with captured and unavailable feeds, mobile through wallboard sizes, the slider, pause and reduced motion. Production assets remain to be checked after deployment. To roll back, revert the merged pull request through GitHub.
+
 ### Visible ISS passes
 
 - Production verification of #27 confirmed the dashboard deployment and the initial meteor calendar publication. The N2YO response for Stavanger reported zero visible passes and omitted its list, which the dashboard interpreted as an outage.
