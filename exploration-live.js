@@ -90,7 +90,9 @@
         row.url || row.image_url || row.full_res_url || row.image_url_medium, nasa);
       if (!image || seen.has(image)) return [];
       seen.add(image);
-      const date = row.date_taken_utc || row.earth_date || row.date_taken || row.date_received;
+      const utc = row.date_taken_utc;
+      const date = (utc && utc.includes('T') && !/(Z|[+-]\d\d:?\d\d)$/i.test(utc) ? utc+'Z' : utc) ||
+        row.earth_date || row.date_taken || row.date_received;
       const captured = !row.date_taken_utc && !row.earth_date && !row.date_taken ? '' : dateLabel(date);
       const sol = String(row.sol ?? '');
       const camera = summary(row.camera?.instrument || row.camera?.name || row.instrument || row.instrument_name ||
@@ -139,7 +141,48 @@
   const spotlight = document.querySelector('#live-milestone');
   const research = document.querySelector('#live-rover-research');
   const photos = document.querySelector('#live-rover-photojournal');
-  const dashboardPhoto = document.querySelector('#live-mars-photo');
+  const desk = document.querySelector('#rover-gallery');
+  let slides = [], selected;
+  const archive = {
+    image: '/assets/curiosity-twilight-pia26805.jpg', name: 'Curiosity · Twilight clouds',
+    meta: 'Archive · Gale Crater · NASA/JPL-Caltech', href: '/mars-rovers/',
+  };
+  function showPhoto(index) {
+    selected = slides[(index + slides.length) % slides.length];
+    const image = desk.querySelector('img');
+    image.onerror = () => {
+      if (selected === archive) return;
+      slides = slides.filter(item => item !== selected);
+      showPhoto(slides.indexOf(archive));
+    };
+    image.alt = selected.name;
+    image.src = selected.image;
+    desk.querySelector('a').href = selected.href || selected.image;
+    desk.querySelector('#rover-name').textContent = selected.name;
+    desk.querySelector('#rover-meta').textContent = selected.meta;
+    desk.querySelector('#photo-index').textContent = (slides.indexOf(selected)+1)+' / '+slides.length;
+    for (const button of desk.querySelectorAll('button')) button.disabled = slides.length < 2;
+  }
+  if (desk) {
+    desk.querySelector('#prev-photo').onclick = () => showPhoto(slides.indexOf(selected)-1);
+    desk.querySelector('#next-photo').onclick = () => showPhoto(slides.indexOf(selected)+1);
+  }
+  async function refreshDesk() {
+    const groups = await Promise.allSettled(Object.keys(gallery).map(async id =>
+      rawImages(await load(id,'json')).map(row => ({...row,
+        name: id === 'curiosity' ? 'Curiosity · Gale Crater' : 'Perseverance · Jezero Crater',
+        meta: row.meta + (row.meta.includes('NASA')?'':' · NASA/JPL-Caltech'),
+      }))));
+    const photos = groups.flatMap(group => group.value || []).sort((a,b)=>b.stamp-a.stamp);
+    if (!photos.length) return;
+    slides = [...photos,archive];
+    if (selected) {
+      const i = slides.findIndex(item=>item.image===selected.image);
+      if (i<0) slides.push(selected);
+      else slides[i] = selected;
+    }
+    showPhoto(selected ? slides.indexOf(selected) : 0);
+  }
   const raw = Object.keys(gallery).map(id => [id, document.querySelector('#live-' + id)]);
 
   function renderEvent(event, dashboard = false) {
@@ -170,20 +213,12 @@
       if (stories.length) replace(research, stories.map(story =>
         article(story.title, dateLabel(story.published) + ' · NASA Science', story.description, [['Read NASA’s update', story.source]])));
     })());
-    if (photos || dashboardPhoto) tasks.push((async () => {
+    if (desk) tasks.push(refreshDesk());
+    if (photos) tasks.push((async () => {
       const stories = rssItems(await load('photos', 'text')).filter(roverItem).slice(0, 6);
-      const render = (story, dashboard = false) => article(story.title,
+      if (stories.length) replace(photos, stories.map(story => article(story.title,
         dateLabel(story.published) + ' · NASA Photojournal', story.description,
-        [['Image details and credit', story.source], ['Explore the rover stories', dashboard && '/mars-rovers/']], story.image);
-      if (stories.length) replace(photos, stories.map(story => render(story)));
-      const featured = stories.find(story => story.image);
-      const fallback = document.querySelector('#rover-spotlight');
-      const curatedDate = Date.parse(fallback?.dataset.published);
-      if (featured && Math.floor(featured.published / 86400000) * 86400000 > curatedDate) {
-        const item = render(featured, true);
-        item.querySelector('img').addEventListener('error', () => updateSpotlight(dashboardPhoto, fallback, null), { once: true });
-        updateSpotlight(dashboardPhoto, fallback, item);
-      }
+        [['Image details and credit', story.source]], story.image)));
     })());
     for (const [id, target] of raw) {
       if (!target) continue;

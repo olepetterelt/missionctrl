@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-30
+
+### Science operations dashboard
+
+- Put the Earth map, UTC clock, ISS report, space-weather charts and launch countdown at the top so the dashboard can double as a wallboard. Added pause, reduced motion, a 90-minute ISS forecast, day/night shading and an optional timestamped NOAA aurora layer. Reused the map on Satellites and distinguished SGP4 estimates from provider reports.
+- Added rover image browsing, exoplanet discoveries and NASA Science and ESA headlines. Handled the adjacent namespace declarations in NASA Science RSS and corrected the ordering of NOAA wind observations.
+- Replaced the fixed meteor guide with nine annual IMO forecasts and local observing windows on the dashboard and Observing Calendar. Added a twice-monthly data workflow, bundled 2026 and 2027 tables, and worldwide eclipse listings for observers without a location.
+- Ran 14 Node tests, compiled the Pages Functions worker with Wrangler and regenerated both tables from the IMO PDFs. Checked Chromium from 320 to 1440 pixels wide and wallboards through 1920 × 1080 with captured feeds, delayed and blocked requests, location changes, photo controls, pause, reduced motion, layer toggles, the orbit slider and launch window rollover. Also checked Satellites, Observing Calendar, Mars Rovers and Agencies.
+- Production checks remain for Cloudflare routes, the N2YO binding and GitHub Actions publication to `data/meteors`. To roll back, revert the merged feature pull request through GitHub. The standalone data branch can remain in place.
+
 ## 2026-12-01
 
 ### Page layout refresh

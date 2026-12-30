@@ -1,0 +1,132 @@
+{
+  "2026": [
+    {
+      "name": "Quadrantids",
+      "date": "2026-01-03",
+      "ra": 230,
+      "dec": 49,
+      "zhr": "80"
+    },
+    {
+      "name": "April Lyrids",
+      "date": "2026-04-22",
+      "ra": 271,
+      "dec": 34,
+      "zhr": "18"
+    },
+    {
+      "name": "Eta Aquariids",
+      "date": "2026-05-06",
+      "ra": 338,
+      "dec": -1,
+      "zhr": "50"
+    },
+    {
+      "name": "Perseids",
+      "date": "2026-08-13",
+      "ra": 48,
+      "dec": 58,
+      "zhr": "100"
+    },
+    {
+      "name": "Draconids",
+      "date": "2026-10-09",
+      "ra": 262,
+      "dec": 54,
+      "zhr": "5"
+    },
+    {
+      "name": "Orionids",
+      "date": "2026-10-21",
+      "ra": 95,
+      "dec": 16,
+      "zhr": "20"
+    },
+    {
+      "name": "Leonids",
+      "date": "2026-11-17",
+      "ra": 152,
+      "dec": 22,
+      "zhr": "15"
+    },
+    {
+      "name": "Geminids",
+      "date": "2026-12-14",
+      "ra": 112,
+      "dec": 33,
+      "zhr": "150"
+    },
+    {
+      "name": "Ursids",
+      "date": "2026-12-22",
+      "ra": 217,
+      "dec": 76,
+      "zhr": "10"
+    }
+  ],
+  "2027": [
+    {
+      "name": "Quadrantids",
+      "date": "2027-01-04",
+      "ra": 230,
+      "dec": 49,
+      "zhr": "80+"
+    },
+    {
+      "name": "April Lyrids",
+      "date": "2027-04-23",
+      "ra": 271,
+      "dec": 34,
+      "zhr": "18"
+    },
+    {
+      "name": "Eta Aquariids",
+      "date": "2027-05-06",
+      "ra": 338,
+      "dec": -1,
+      "zhr": "50"
+    },
+    {
+      "name": "Perseids",
+      "date": "2027-08-13",
+      "ra": 48,
+      "dec": 58,
+      "zhr": "110+"
+    },
+    {
+      "name": "Draconids",
+      "date": "2027-10-09",
+      "ra": 263,
+      "dec": 56,
+      "zhr": "5"
+    },
+    {
+      "name": "Orionids",
+      "date": "2027-10-22",
+      "ra": 95,
+      "dec": 16,
+      "zhr": "20"
+    },
+    {
+      "name": "Leonids",
+      "date": "2027-11-18",
+      "ra": 152,
+      "dec": 22,
+      "zhr": "15+"
+    },
+    {
+      "name": "Geminids",
+      "date": "2027-12-14",
+      "ra": 112,
+      "dec": 33,
+      "zhr": "150"
+    },
+    {
+      "name": "Ursids",
+      "date": "2027-12-23",
+      "ra": 217,
+      "dec": 76,
+      "zhr": "10"
+    }
+  ]
+}

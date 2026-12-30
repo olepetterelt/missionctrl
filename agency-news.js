@@ -1,18 +1,20 @@
 (() => {
   const anchor = document.querySelector('.page-sub');
-  if (!anchor) return;
+  const desk = document.querySelector('#science-news');
+  if (!anchor && !desk) return;
   const panel = feedElement('section', 'space-data-panel', '');
   panel.append(feedElement('h2', '', 'Official agency updates'));
-  anchor.after(panel);
+  if (!desk) anchor.after(panel);
 
   for (const [key, name, home] of [
     ['nasa', 'NASA', 'https://www.nasa.gov/'],
     ['science', 'NASA Science', 'https://science.nasa.gov/'],
     ['esa', 'European Space Agency', 'https://www.esa.int/'],
   ]) {
+    if (desk && key === 'nasa') continue;
     const source = feedElement('div', 'space-data-detail', '');
     const list = feedElement('ul', '', '');
-    panel.append(source, list);
+    (desk || panel).append(source, list);
     let previous;
     try {
       const saved = JSON.parse(localStorage.getItem('agency-rss-' + key));
@@ -20,13 +22,25 @@
     } catch {}
 
     function render(payload, stale) {
-      spaceData.status(source, payload && { ...payload, stale, source: name, url: home });
+      if (desk && list.childElementCount && payload) {
+        // Keep the headlines in place while reading. Offer incoming items explicitly.
+        if (stale) source.textContent = name + ' · Last available';
+        else if (list.dataset.first !== payload.entries[0]?.url) {
+          const show = feedElement('button', '', 'Show new stories');
+          show.onclick = () => {list.replaceChildren();render(payload,false);};
+          source.replaceChildren(name+' ',show);
+        } else source.textContent = name;
+        return;
+      }
+      if (desk) source.textContent = name + (stale?' · Last available':'');
+      else spaceData.status(source, payload && { ...payload, stale, source: name, url: home });
       if (!payload) {
         source.textContent = name + ' feed unavailable.';
         list.replaceChildren();
         return;
       }
-      list.replaceChildren(...payload.entries.map(entry => spaceData.item(entry.title,
+      list.dataset.first = payload.entries[0]?.url;
+      list.replaceChildren(...payload.entries.slice(0,desk?2:3).map(entry => spaceData.item(entry.title,
         new Date(entry.date).toISOString().slice(0,10), entry.url)));
     }
 
@@ -37,7 +51,11 @@
       try {
         const response = await fetch('/exploration-feed?feed=' + key, { signal: AbortSignal.timeout(12000) });
         if (!response.ok) throw new Error('Feed unavailable');
-        const feed = new DOMParser().parseFromString(await response.text(), 'application/xml');
+        // NASA Science sometimes omits the separator between two RSS namespace declarations.
+        const xml = await response.text();
+        const rss = key === 'science' ? xml.replace(/<rss\b[^>]*>/i,
+          tag => tag.replace(/"(?=xmlns:)/g, '" ')) : xml;
+        const feed = new DOMParser().parseFromString(rss, 'application/xml');
         if (feed.querySelector('parsererror')) throw new Error('Invalid RSS');
         const entries = [...feed.querySelectorAll('channel > item')].flatMap(row => {
           const title = row.querySelector('title')?.textContent.trim();
@@ -58,5 +76,8 @@
     render(previous, true);
     refresh();
     setInterval(refresh, 60 * 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!previous || Date.now()-previous.updatedAt>=3600000) refresh();
+    });
   }
 })();

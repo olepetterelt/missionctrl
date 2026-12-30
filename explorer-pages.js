@@ -61,23 +61,6 @@
         dateTime.format(row.peak) + ' · Approximate global maximum', [['Check the visibility map', row.url]]);
     }), 'No upcoming eclipses in this catalog.');
 
-    listing('meteors', 'meteorCalendar', 1440, rows => {
-      const recurring = [
-        ['Lyrids', 3, 22], ['Eta Aquariids', 4, 6], ['Perseids', 7, 12], ['Draconids', 9, 8],
-        ['Orionids', 9, 21], ['Leonids', 10, 17], ['Geminids', 11, 14], ['Ursids', 11, 22], ['Quadrantids', 0, 3],
-      ];
-      const now = Date.now();
-      const year = new Date(now).getUTCFullYear();
-      const upcoming = recurring.map(([name, month, date]) => {
-        const thisYear = Date.UTC(year, month, date);
-        return { name, date: thisYear + day > now ? thisYear : Date.UTC(year + 1, month, date) };
-      }).sort((a, b) => a.date - b.date).slice(0, 3);
-      return [
-        ...upcoming.map(row => entry(row.name, 'Typical annual peak around ' + dayLabel.format(row.date) + ' · Check the yearly forecast')),
-        ...rows.map(row => entry(row.edition + ' meteor shower calendar', 'Published by the International Meteor Organization', [['Open PDF', row.url]])),
-      ];
-    }, 'The provider has not listed a calendar.');
-
     let activeRequest;
     const passCache = new Map();
     async function showPasses(location) {

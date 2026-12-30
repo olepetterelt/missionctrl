@@ -106,6 +106,14 @@ const feeds = {
   },
   launches: launches(),
   launchHistory: launches('', 'previous'),
+  showers: {
+    ttl: day, source: 'International Meteor Organization', url: 'https://www.imo.net/',
+    async load(ttl) {
+      const years = await read('https://raw.githubusercontent.com/olepetterelt/missionctrl/data/meteors/showers.json', ttl);
+      if (!Object.values(years).some(rows => Array.isArray(rows) && rows.length)) throw new Error('No meteor data');
+      return years;
+    },
+  },
   meteorCalendar: {
     ttl: day, source: 'International Meteor Organization', url: 'https://www.imo.net/',
     async load() {

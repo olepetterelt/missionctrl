@@ -121,8 +121,6 @@ canvas{display:block;}
 .close-btn{float:right;background:none;border:none;color:var(--muted2);cursor:pointer;font-size:16px;}
 .close-btn:hover{color:var(--text);}
 
-/* map */
-#map-canvas{width:100%;height:140px;border-radius:6px;background:#040a14;}
 
 /* kp bars */
 .kp-bars{display:flex;gap:2px;align-items:flex-end;height:36px;margin:6px 0;}
@@ -241,12 +239,116 @@ canvas{display:block;}
 <script defer src="/exploration.js"></script>
 <script defer src="/exploration-live.js"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/operations.css">
+<script defer src="/vendor/satellite-6.0.1.min.js"></script>
+<script type="module" src="/iss-tracker.js"></script>
+<script type="module" src="/observations.js"></script>
+<script defer src="/agency-news.js"></script>
 </head>
 <body data-page="dashboard">
 <main class="dash">
 
+<section id="operations" aria-labelledby="ops-title">
+  <header class="ops-head">
+    <h1 id="ops-title">Science operations</h1>
+    <div class="ops-clock"><time id="utc">--:--:--</time> <span id="utc-date">UTC</span></div>
+    <div class="ops-actions">
+      <button id="pause" type="button" aria-pressed="false" title="Pause console updates"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></svg><span>Pause</span></button>
+      <button id="wall" type="button" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg><span>Wallboard</span></button>
+    </div>
+  </header>
+  <div class="console-grid">
+    <section class="card orbit-panel" aria-label="ISS ground track"></section>
+    <div class="readouts">
+      <section class="card iss-readout">
+        <div class="ops-label"><h2>ISS telemetry</h2><a href="/satellites/">Satellites →</a></div>
+        <dl class="ops-metrics">
+          <div><dt>Latitude</dt><dd id="iss-lat">—</dd></div>
+          <div><dt>Longitude</dt><dd id="iss-lon">—</dd></div>
+          <div><dt>Altitude</dt><dd id="iss-alt">—</dd></div>
+          <div><dt>Speed</dt><dd id="iss-speed">—</dd></div>
+        </dl>
+        <p class="stamp" id="iss-updated">Acquiring position…</p>
+      </section>
+      <section class="card weather-readout">
+        <div class="ops-label"><h2>Space weather</h2><a href="/aurora/">Aurora →</a></div>
+        <div class="weather-grid">
+          <div><span>Solar wind · 1 h</span><strong id="wind-now">—</strong><canvas id="wind-chart" role="img" aria-label="Solar wind trend"></canvas><div id="wind-updated" class="stamp">Loading…</div></div>
+          <div><span>Geomagnetic Kp · 24 min</span><strong id="kp-now">—</strong><div class="kp-bars" id="kp-bars"></div><div id="kp-updated" class="stamp">Loading…</div></div>
+        </div>
+      </section>
+  <div class="card briefing-launch">
+    <div class="card-hd"><div class="dot" style="background:var(--amber)"></div><span class="card-title">Next launch</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/launches/" style="color:var(--blue);text-decoration:none;">All launches →</a></span></div>
+    <div class="lbl" id="launch-updated"></div><div id="launch-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
+    <div class="imodal" id="launch-modal">
+      <button class="close-btn" aria-label="Close launch details" onclick="closeLaunchModal()">✕</button>
+      <div style="font-size:14px;font-weight:500;margin-bottom:3px;" id="lm-name"></div>
+      <div style="font-size:11px;color:var(--muted2);margin-bottom:10px;" id="lm-sub"></div>
+      <div class="modal-grid" id="lm-stats"></div>
+      <div class="modal-body" id="lm-desc"></div>
+      <div id="lm-btn" style="margin-top:8px;"></div>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="desk-title" class="briefing-section">
+  <h2 class="ops-heading" id="desk-title">Science desk</h2>
+  <div class="row science-grid">
+    <section class="card rover-card">
+      <div class="ops-label"><h3>Mars imagery</h3><a href="/mars-rovers/">Rovers →</a></div>
+      <div id="rover-gallery">
+        <a id="rover-full" href="/mars-rovers/"><img id="rover-image" src="/assets/curiosity-twilight-pia26805.jpg" alt="Twilight clouds above Gale Crater"></a>
+        <div class="rover-controls">
+          <strong id="rover-name">Curiosity · Twilight clouds</strong>
+          <button type="button" id="prev-photo" aria-label="Previous rover image" disabled>←</button>
+          <span id="photo-index">1 / 1</span>
+          <button type="button" id="next-photo" aria-label="Next rover image" disabled>→</button>
+        </div>
+        <p id="rover-meta" class="stamp">Archive · Gale Crater · NASA/JPL-Caltech</p>
+      </div>
+    </section>
+    <section class="card discoveries">
+      <div class="ops-label"><h3>Exoplanets</h3><a href="/exoplanets/">Explore →</a></div>
+      <strong id="planet-total">—</strong> <span>confirmed</span>
+      <p class="stamp">Recent discoveries by year</p>
+      <ul id="planet-discoveries"></ul>
+      <p id="planet-updated" class="stamp">Checking NASA archive…</p>
+    </section>
+    <section class="card"><div class="ops-label"><h3>Research updates</h3><a href="/news/">News →</a></div><div id="science-news"></div></section>
+  </div>
+</section>
+
+<section aria-labelledby="queue-title">
+  <div class="ops-label"><h2 class="ops-heading" id="queue-title">Observation queue</h2><a href="/observing-calendar/">Calendar →</a></div>
+  <div class="row r3 queue">
+    <section class="card"><h3 class="card-title">Upcoming meteor showers</h3><div id="meteor-list">Checking IMO calendars…</div><p id="meteor-note" class="stamp"></p></section>
+  <section class="card" aria-labelledby="tonight-title">
+    <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><h2 class="card-title" id="tonight-title" style="margin:0;">Tonight near you</h2><a href="/sky/" style="margin-left:auto;color:var(--blue);">Night Sky →</a></div>
+    <p class="lbl" id="tonight-location">Set your location for visible ISS passes, dark hours, planets, and aurora conditions.</p>
+    <button type="button" id="tonight-location-button" onclick="openLocOverlay()">Set location</button>
+    <p id="dark-window" class="stamp"></p><dl class="stat-grid" id="tonight-results" style="display:none;">
+      <div class="stat-cell"><dt class="lbl">Planets during darkness</dt><dd class="val" id="tonight-planets" style="margin:0;"></dd></div>
+      <div class="stat-cell"><dt class="lbl">Next moonrise</dt><dd class="val" id="tonight-moon" style="margin:0;"></dd></div>
+      <div class="stat-cell"><dt class="lbl">Next visible ISS pass</dt><dd class="val" id="tonight-iss" style="margin:0;">Loading…</dd></div>
+      <div class="stat-cell"><dt class="lbl">Aurora conditions now</dt><dd class="val" id="tonight-aurora" style="margin:0;"></dd></div>
+    </dl>
+  </section>
+  <section class="card" id="worldwide">
+    <h3 class="card-title">Worldwide eclipses</h3>
+    <ul id="eclipse-list"></ul>
+    <p class="stamp" id="eclipse-source">Checking NASA catalogs…</p>
+  </section>
+  <div class="card" id="passes" hidden>
+    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">ISS Passes — <span class="loc-label">—</span></span></div>
+    <div style="font-size:10px;color:var(--muted2);margin-bottom:8px;">Predicted passes · UTC</div>
+    <div id="pass-list"><div style="color:var(--muted2);font-size:11px;">Set a location for visible passes.</div></div>
+  </div>
+  </div>
+</section>
 <section class="briefing-section" aria-labelledby="briefing-title">
-<h1 id="briefing-title">Today in Space</h1>
+<h2 class="ops-heading" id="briefing-title">Mission briefing</h2>
 <section id="featured-briefing" class="featured-briefing" aria-labelledby="featured-title" data-kind="story">
   <div class="featured-copy">
     <p id="featured-kicker" class="featured-kicker">From the Mars archive</p>
@@ -257,107 +359,15 @@ canvas{display:block;}
   </div>
   <img src="/assets/curiosity-twilight-pia26805.jpg" alt="Wispy clouds glow above a dark Martian horizon." width="1536" height="498">
 </section>
-<div class="row briefing-grid" id="briefing-grid">
-  <div class="card briefing-launch">
-    <div class="card-hd"><div class="dot" style="background:var(--amber)"></div><span class="card-title">Next launch</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/launches/" style="color:var(--blue);text-decoration:none;">All launches →</a></span></div>
-    <div class="lbl" id="launch-updated"></div><div id="launch-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
-    <div class="imodal" id="launch-modal">
-      <button class="close-btn" onclick="closeLaunchModal()">✕</button>
-      <div style="font-size:14px;font-weight:500;margin-bottom:3px;" id="lm-name"></div>
-      <div style="font-size:11px;color:var(--muted2);margin-bottom:10px;" id="lm-sub"></div>
-      <div class="modal-grid" id="lm-stats"></div>
-      <div class="modal-body" id="lm-desc"></div>
-      <div id="lm-btn" style="margin-top:8px;"></div>
-    </div>
-  </div>
-  <section class="card" aria-labelledby="tonight-title">
-    <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><h2 class="card-title" id="tonight-title" style="margin:0;">Tonight near you</h2><a href="/sky/" style="margin-left:auto;color:var(--blue);">Night Sky →</a></div>
-    <p class="lbl" id="tonight-location">Set a location to see local observing conditions.</p>
-    <button type="button" id="tonight-location-button" onclick="openLocOverlay()">Set location</button>
-    <dl class="stat-grid" id="tonight-results" style="display:none;">
-      <div class="stat-cell"><dt class="lbl">Planets during darkness</dt><dd class="val" id="tonight-planets" style="margin:0;"></dd></div>
-      <div class="stat-cell"><dt class="lbl">Next moonrise</dt><dd class="val" id="tonight-moon" style="margin:0;"></dd></div>
-      <div class="stat-cell"><dt class="lbl">Next visible ISS pass</dt><dd class="val" id="tonight-iss" style="margin:0;">Loading…</dd></div>
-      <div class="stat-cell"><dt class="lbl">Aurora conditions now</dt><dd class="val" id="tonight-aurora" style="margin:0;"></dd></div>
-    </dl>
-  </section>
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Top stories</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/news/" style="color:var(--blue);text-decoration:none;">More →</a></span></div>
-    <div class="lbl" id="news-updated"></div><div id="news-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
-  </div>
-</div>
-<div class="exploration-grid">
+<div class="row r3" id="briefing-grid">
   <section class="card" aria-labelledby="milestone-heading">
     <h2 class="card-title" id="milestone-heading">Next mission milestone</h2>
     <div id="milestone-spotlight"><p><a href="/missions/#watchlist">See the Mission Watchlist</a> for the latest published schedules.</p></div>
     <div id="live-milestone"></div>
   </section>
-  <section class="card" aria-labelledby="rover-heading">
-    <h2 class="card-title" id="rover-heading">From Mars</h2>
-    <div id="rover-spotlight"><p><a href="/mars-rovers/">Browse rover photos and science</a>.</p></div>
-    <div id="live-mars-photo"></div>
-  </section>
-</div>
-</section>
-
-<h2 class="dashboard-section-title">Mission telemetry</h2>
-<!-- Row 1: Clock · ISS stats · Solar · Aurora quick stats -->
-<div class="row r4">
   <div class="card">
-    <div class="card-hd"><div class="live-dot"></div><span class="card-title">Mission Time</span></div>
-    <div class="clock-big" id="utc">--:--:--</div>
-    <div style="font-size:10px;color:var(--muted2);margin-top:2px;" id="utc-date">UTC</div>
-    <div class="divider"></div>
-    <div class="lbl">Local — <span class="loc-label">—</span></div>
-    <div class="val" id="local-t" style="color:var(--teal);">--:--:--</div>
-    <div class="divider"></div>
-    <div class="row-kv"><span style="color:var(--muted2)">Humans in space</span><span class="mono" style="font-size:15px;font-weight:500;" id="human-n">—</span></div>
-    <div class="row-kv"><span style="color:var(--muted2)">Day of year</span><span class="mono" id="day-of-year">—</span></div>
-  </div>
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">ISS Status</span><span id="iss-updated" class="lbl" style="margin-left:auto;">Loading…</span></div>
-    <div class="stat-grid">
-      <div class="stat-cell"><div class="lbl">Latitude</div><div class="val" id="iss-lat" style="color:var(--blue);">—</div></div>
-      <div class="stat-cell"><div class="lbl">Longitude</div><div class="val" id="iss-lon" style="color:var(--blue);">—</div></div>
-      <div class="stat-cell"><div class="lbl">Altitude</div><div class="val" style="color:var(--green);" id="iss-alt">—</div></div>
-      <div class="stat-cell"><div class="lbl">Speed</div><div class="val" style="color:var(--green);" id="iss-speed">—</div></div>
-    </div>
-    <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
-      <span class="badge b-blue">92.7 min orbit</span>
-      <span class="badge b-amber">51.6° inc</span>
-      <span class="badge b-green">15.5 orbits/day</span>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--orange)"></div><span class="card-title">Solar Activity</span></div>
-    <div class="row-kv"><span style="color:var(--muted2)">Sunspot count</span><span class="mono" style="color:var(--orange);" id="sunspot">—</span></div>
-    <div class="row-kv"><span style="color:var(--muted2)">Solar flux</span><span class="mono" style="color:var(--orange);" id="solar-flux">—</span></div>
-    <div class="row-kv"><span style="color:var(--muted2)">X-ray class</span><span id="xray-badge"><span class="badge b-green">—</span></span></div>
-    <div class="row-kv"><span style="color:var(--muted2)">Geomagnetic</span><span id="geo-badge"><span class="badge b-green">—</span></span></div>
-    <div class="lbl" style="margin-top:8px;">Solar cycle 25</div>
-    <div class="sol-bar"><div class="sol-fill" id="solar-prog" style="background:var(--orange);width:0%;"></div></div>
-    <div style="font-size:10px;color:var(--muted2);margin-top:2px;" id="solar-cycle-label">Solar cycle 25</div>
-  </div>
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--green)"></div><span class="card-title">Aurora — <span class="loc-label">—</span></span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-      <div><div class="lbl">Kp Index</div><div class="val" style="color:var(--green);font-size:20px;" id="kp-now">—</div></div>
-      <div><div class="lbl">Visibility</div><div id="aurora-vis" style="margin-top:4px;"><span class="badge b-amber">Loading…</span></div></div>
-    </div>
-    <div class="lbl" id="kp-updated">Recent Kp observations</div>
-    <div class="kp-bars" id="kp-bars"></div>
-    <div style="font-size:10px;color:var(--muted2);" id="solar-wind">Solar wind loading…</div>
-    <div class="divider"></div>
-    <div style="font-size:10px;color:var(--muted2);"><span id="aurora-hint">Kp≥5 visible ~60°N</span></div>
-  </div>
-</div>
-
-<!-- Row 2: ISS world map (wide) + Crew -->
-<div class="row r21">
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">ISS Ground Track</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;" id="iss-region"></span></div>
-    <canvas id="map-canvas"></canvas>
-    <div style="font-size:10px;color:var(--muted2);margin-top:6px;">Dot = latest ISS position · Teal dot = selected location</div>
+    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Top stories</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/news/" style="color:var(--blue);text-decoration:none;">More →</a></span></div>
+    <div class="lbl" id="news-updated"></div><div id="news-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
   </div>
   <div class="card">
     <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><span class="card-title">Crew in Space</span>
@@ -367,8 +377,25 @@ canvas{display:block;}
     <div id="crew-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
   </div>
 </div>
+</section>
+<div class="row r2">
+  <div class="card">
+    <div class="card-hd"><div class="dot" style="background:var(--orange)"></div><span class="card-title">Solar Activity</span></div>
+    <div class="row-kv"><span style="color:var(--muted2)">Sunspot count</span><span class="mono" style="color:var(--orange);" id="sunspot">—</span></div>
+    <div class="row-kv"><span style="color:var(--muted2)">Solar flux</span><span class="mono" style="color:var(--orange);" id="solar-flux">—</span></div>
+    <div class="row-kv"><span style="color:var(--muted2)">X-ray class</span><span id="xray-badge"><span class="badge b-green">—</span></span></div>
+    <div class="row-kv"><span style="color:var(--muted2)">Geomagnetic</span><span id="geo-badge"><span class="badge b-green">—</span></span></div>
+  </div>
+  <section class="card">
+    <div class="card-hd"><h2 class="card-title">Aurora · <span class="loc-label">Local outlook</span></h2></div>
+    <div id="aurora-vis"></div><div id="aurora-hint" class="stamp"></div><div id="solar-wind" class="stamp"></div>
+    <div class="divider"></div>
+    <div class="row-kv"><span>Humans in space</span><span id="human-n">—</span></div>
+    <div class="row-kv"><span>Device time</span><span class="mono" id="local-t"></span><span id="day-of-year"></span></div>
+  </section>
+</div>
 
-<section class="card sky-panel" aria-labelledby="sky-title">
+<section class="card sky-panel" hidden aria-labelledby="sky-title">
   <header class="sky-head">
     <div>
       <h2 id="sky-title">Night Sky</h2>
@@ -421,8 +448,7 @@ canvas{display:block;}
   </div>
 </div>
 
-<!-- Row 5: Active missions · ISS passes · APOD -->
-<div class="row r3">
+<div class="row r2">
   <div class="card">
     <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Active Missions</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/missions/" style="color:var(--blue);text-decoration:none;">All →</a></span></div>
     <div id="mission-list"></div>
@@ -433,11 +459,6 @@ canvas{display:block;}
       <div class="modal-grid" id="mm-stats"></div>
       <div class="modal-body" id="mm-desc"></div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">ISS Passes — <span class="loc-label">—</span></span></div>
-    <div style="font-size:10px;color:var(--muted2);margin-bottom:8px;">Next visible passes from your location</div>
-    <div id="pass-list"><div style="color:var(--muted2);font-size:11px;">Set your location to see passes</div></div>
   </div>
   <div class="card">
     <div class="card-hd"><div class="dot" style="background:var(--purple)"></div><span class="card-title">NASA — Picture of the Day</span></div>
@@ -462,7 +483,7 @@ canvas{display:block;}
   </div>
   <div style="position:relative;width:100%;padding-bottom:42%;border-radius:8px;overflow:hidden;background:#040a14;">
     <iframe
-      src="https://www.youtube.com/embed/ROboUHfPUrU?autoplay=1&amp;mute=1"
+      loading="lazy" src="https://www.youtube.com/embed/ROboUHfPUrU?autoplay=1&amp;mute=1"
       style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:8px;"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen
@@ -472,26 +493,6 @@ canvas{display:block;}
   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
     <a href="https://www.youtube.com/playlist?list=PL2aBZuCeDwlQMf6xMgQAUAY_nbHAgW5jz" style="font-size:11px;color:var(--blue);">NASA station views playlist ↗</a>
     <span style="font-size:10px;color:var(--muted2);margin-left:auto;">The camera can go dark during orbital night or briefly lose signal.</span>
-  </div>
-</div>
-
-<!-- Row 8: Meteor showers · Upcoming missions -->
-<div class="row r2">
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--pink)"></div><span class="card-title">Meteor Showers — <span class="loc-label">—</span></span></div>
-    <div id="meteor-list"></div>
-  </div>
-  <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--amber)"></div><span class="card-title">Upcoming Missions</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/missions/" style="color:var(--blue);text-decoration:none;">All →</a></span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Chang'e-7 (south pole)</span><span class="badge b-amber">Aug 2026</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Blue Ghost Mission 2</span><span class="badge b-blue">Oct 2026</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Artemis III (LEO demo)</span><span class="badge b-purple">Mid 2027</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">VIPER ice rover</span><span class="badge b-teal">2027</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Artemis IV (lunar landing)</span><span class="badge b-green">Early 2028</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Chang'e-8 (ISRU test)</span><span class="badge b-amber">Mid 2028</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Artemis V (2nd landing)</span><span class="badge b-blue">Late 2028</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Europa Clipper arrives</span><span class="badge b-blue">Apr 2030</span></div>
-    <div class="upc-row"><span style="color:var(--muted2)">Mars Sample Return</span><span class="badge b-red">2030s</span></div>
   </div>
 </div>
 
@@ -509,17 +510,55 @@ window.onLocationReady=function(loc){
   document.querySelectorAll('.loc-label').forEach(el=>el.textContent=name);
   const hint=document.getElementById('aurora-hint');
   if(hint){const al=Math.abs(loc.lat);const t=al>=67?1:al>=63?2:al>=60?4:al>=55?5:al>=50?6:7;
-    hint.textContent=`Kp≥${t} = possible from ${name} · Kp≥${Math.min(9,t+2)} = high chance`;}
-  drawMap();drawSky();renderTonight();renderAurora();computeISSPasses();renderMeteors();
+    hint.textContent=`Kp≥${t} = possible from ${name} · Kp≥${Math.min(9,t+1)} = high chance`;}
+  document.getElementById('worldwide').hidden=true;
+  document.getElementById('passes').hidden=false;
+  document.querySelector('.sky-panel').hidden=false;
+  drawSky();renderTonight();renderAurora();computeISSPasses();
 };
 
 // ── Clock ──────────────────────────────────────────
+const consolePaused=()=>document.body.classList.contains('paused');
+const pauseButton=document.getElementById('pause');
+const wallButton=document.getElementById('wall');
+pauseButton.onclick=()=>{
+  const paused=document.body.classList.toggle('paused');
+  pauseButton.setAttribute('aria-pressed',String(paused));
+  pauseButton.querySelector('span').textContent=paused?'Resume':'Pause';
+  pauseButton.title=paused?'Resume console updates':'Pause console updates';
+  pauseButton.querySelector('path').setAttribute('d',paused?'M5 3l11 7-11 7Z':'M6 4v12M14 4v12');
+  document.dispatchEvent(new Event('consolechange'));
+  if(!paused){
+    tick();
+    if(pendingLaunch){renderLaunches(pendingLaunch.payload);pendingLaunch=null;}
+  }
+};
+function wallboard(active){
+  document.body.classList.toggle('wallboard',active);
+  wallButton.setAttribute('aria-pressed',String(active));
+  wallButton.querySelector('span').textContent=active?'Exit wallboard':'Wallboard';
+  if(active) window.scrollTo(0,0);
+  else drawSky();
+}
+wallButton.onclick=async()=>{
+  const active=!document.body.classList.contains('wallboard');
+  wallboard(active);
+  try{
+    if(active)await document.documentElement.requestFullscreen();
+    else if(document.fullscreenElement)await document.exitFullscreen();
+  }catch{} // Keep a viewport-sized wallboard where native fullscreen isn't available.
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)wallboard(false);});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!document.fullscreenElement&&document.body.classList.contains('wallboard'))wallboard(false);
+});
 function tick(){
+  if(consolePaused())return;
   const n=new Date();
   document.getElementById('utc').textContent=`${PAD(n.getUTCHours())}:${PAD(n.getUTCMinutes())}:${PAD(n.getUTCSeconds())}`;
   document.getElementById('utc-date').textContent=`${n.getUTCDate()} ${MONTHS[n.getUTCMonth()]} ${n.getUTCFullYear()} UTC`;
   document.getElementById('local-t').textContent=`${PAD(n.getHours())}:${PAD(n.getMinutes())}:${PAD(n.getSeconds())}`;
-  const start=new Date(n.getFullYear(),0,0);
+  const start=Date.UTC(n.getUTCFullYear(),0,0);
   document.getElementById('day-of-year').textContent='Day '+Math.floor((n-start)/86400000);
 }
 setInterval(tick,1000);tick();
@@ -534,7 +573,7 @@ async function getFeed(url) {
 function pollFeed(refresh, interval) {
   let pending = false;
   async function update() {
-    if (document.hidden || pending) return;
+    if (document.hidden || pending || consolePaused()) return;
     pending = true;
     try { await refresh(); }
     finally { pending = false; }
@@ -542,6 +581,7 @@ function pollFeed(refresh, interval) {
   update();
   setInterval(update, interval);
   document.addEventListener('visibilitychange', update);
+  document.addEventListener('consolechange', update);
 }
 
 function feedStatus(time, stale) {
@@ -551,78 +591,8 @@ function feedStatus(time, stale) {
 }
 
 function feedNumber(value) {
-  return value == null || value === '' ? NaN : Number(value);
+  return value == null || typeof value === 'boolean' || String(value).trim() === '' ? NaN : Number(value);
 }
-
-function validISSPosition(lat, lon) {
-  return Math.abs(feedNumber(lat)) <= 90 && Math.abs(feedNumber(lon)) <= 180;
-}
-
-let issLat, issLon, issTime, issStale = true;
-async function fetchISS() {
-  try {
-    const pos = await getFeed('https://api.wheretheiss.at/v1/satellites/25544').then(data => {
-      if (!validISSPosition(data?.latitude, data?.longitude)) throw new Error('Invalid ISS position');
-      return data;
-    }).catch(async () => {
-      const data = await getFeed('/n2yo?type=positions&id=25544&seconds=1');
-      const row = data.positions?.[0];
-      return {latitude:row?.satlatitude, longitude:row?.satlongitude, altitude:row?.sataltitude, timestamp:row?.timestamp};
-    });
-    const lat = feedNumber(pos.latitude), lon = feedNumber(pos.longitude);
-    if (!validISSPosition(lat, lon)) throw new Error('Invalid ISS position');
-    issLat = lat;
-    issLon = lon;
-    const timestamp = feedNumber(pos.timestamp) * 1000;
-    issTime = Number.isFinite(timestamp) && timestamp > 0 && timestamp <= Date.now() + 60000 ? timestamp : Date.now();
-    issStale = Date.now() - issTime > 90000;
-    const altitude = feedNumber(pos.altitude), speed = feedNumber(pos.velocity);
-    document.getElementById('iss-lat').textContent = Math.abs(lat).toFixed(2) + '°' + (lat < 0 ? 'S' : 'N');
-    document.getElementById('iss-lon').textContent = Math.abs(lon).toFixed(2) + '°' + (lon < 0 ? 'W' : 'E');
-    document.getElementById('iss-alt').textContent = Number.isFinite(altitude) ? altitude.toFixed(1) + ' km' : '—';
-    document.getElementById('iss-speed').textContent = Number.isFinite(speed) ? Math.round(speed).toLocaleString() + ' km/h' : '—';
-  } catch {
-    issStale = true;
-  }
-  const status = feedStatus(issTime, issStale);
-  document.getElementById('iss-updated').textContent = status;
-  document.getElementById('iss-region').textContent = status;
-  drawMap();
-}
-function drawMap(){
-  const c=document.getElementById('map-canvas');
-  const W=c.offsetWidth||800,H=140;
-  c.width=W;c.height=H;
-  const ctx=c.getContext('2d');
-  ctx.fillStyle='#040a14';ctx.fillRect(0,0,W,H);
-  // Grid
-  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=0.5;
-  for(let x=0;x<W;x+=W/12){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-  for(let y=0;y<H;y+=H/4){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-  // Equator
-  ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
-if (issTime) {
-    const x = (issLon + 180) / 360 * W, y = (90 - issLat) / 180 * H;
-    ctx.fillStyle = issStale ? '#8890a4' : '#4a9eff';
-    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
-    ctx.font='9px monospace';ctx.fillText('ISS',x+6,y-8);
-  }
-  if (window.SITE_LOC) {
-    const x = (LON_DEG + 180) / 360 * W, y = (90 - LAT_DEG) / 180 * H;
-    ctx.fillStyle='#00c9a7';ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
-  }
-  // ISS orbital limit lines (51.6°N and 51.6°S)
-  const limN=((90-51.6)/180)*H,limS=((90+51.6)/180)*H;
-  ctx.strokeStyle='rgba(74,158,255,0.07)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
-  ctx.beginPath();ctx.moveTo(0,limN);ctx.lineTo(W,limN);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(0,limS);ctx.lineTo(W,limS);ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle='rgba(74,158,255,0.12)';ctx.font='8px monospace';ctx.textAlign='right';
-  ctx.fillText('51.6°N max',W-4,limN-3);ctx.fillText('51.6°S max',W-4,limS+10);
-}
-drawMap();
-pollFeed(fetchISS, 30000);
 
 // ── Crew ───────────────────────────────────────────
 spaceData.watch('crew', 30, payload => {
@@ -692,7 +662,6 @@ function renderFeaturedBriefing() {
   const launchIsFeatured = feature.kind === 'launch' && Boolean(feature.launchId) &&
     feature.launchId === document.getElementById('launch-list').dataset.launchId;
   card.hidden = launchIsFeatured;
-  document.getElementById('briefing-grid').classList.toggle('briefing-grid--launch-lead', launchIsFeatured);
   if (launchIsFeatured) return;
   card.dataset.kind = feature.kind;
   document.getElementById('featured-kicker').textContent = feature.kicker;
@@ -713,7 +682,7 @@ function renderTonight(){
   const now=Date.now(), step=10*60000;
   const planets=['Mercury','Venus','Mars','Jupiter','Saturn'];
   const visible=new Set();
-  let darkStarted=false;
+  let darkStarted=false, start, end;
   for(let elapsed=0;elapsed<=24*3600000;elapsed+=step){
     const time=now+elapsed, jd=jde(new Date(time)), lst=lstNow(jd);
     const altitude=({ra,dec})=>altAz(ra,dec,lst,LAT).alt/DEG;
@@ -721,11 +690,14 @@ function renderTonight(){
       if(darkStarted)break;
       continue;
     }
-    darkStarted=true;
+    darkStarted=true; start ??= time; end=time;
     planets.forEach(planet=>{
       if(altitude(planetRaDec(jd,planet))>=10)visible.add(planet);
     });
   }
+  document.getElementById('dark-window').textContent=darkStarted
+    ? 'Sun below −6° · '+(start===now?'Now':observingTime(start))+' – '+observingTime(end)
+    : 'No civil darkness within 24 hours';
   document.getElementById('tonight-planets').textContent=visible.size ? planets.filter(planet=>visible.has(planet)).join(', ')
     : darkStarted ? 'None reach 10° above the horizon' : 'No civil darkness in the next 24 hours';
   const moonrise=nextMoonrise(now);
@@ -956,7 +928,7 @@ function renderSkyTargets(){
   });
   list.replaceChildren(...(items.length?items:[feedElement('li','sky-empty','No other charted objects are above the horizon.')]));
 }
-drawSky();setInterval(drawSky,5000);
+drawSky();setInterval(()=>{if(!document.hidden&&!consolePaused())drawSky()},5000);
 
 const skyCvs=document.getElementById('sky-canvas');
 const skyTT=document.getElementById('sky-tt');
@@ -1016,7 +988,7 @@ async function computeISSPasses(){
   const el=document.getElementById('pass-list');
   const summary=document.getElementById('tonight-iss');
   const location=window.SITE_LOC;
-  if(!location){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Set your location to see passes</div>';return;}
+  if(!location){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Set a location for visible passes.</div>';return;}
   featuredCandidates.sky = null;
   renderFeaturedBriefing();
   summary.textContent='Loading…';
@@ -1044,10 +1016,9 @@ async function computeISSPasses(){
     el.innerHTML='';
     passes.slice(0,5).forEach(p=>{
       const start=new Date(p.startUTC*1000);
-      const dayStr=start.toDateString()===new Date().toDateString()?'Today':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][start.getDay()];
       const dur=Math.round((p.endUTC-p.startUTC)/60);
       const item=document.createElement('div');item.className='pass-item';
-      item.innerHTML=`<div><div style="font-size:12px;font-weight:500;">${dayStr} ${PAD(start.getHours())}:${PAD(start.getMinutes())}</div>
+      item.innerHTML=`<div><div style="font-size:12px;font-weight:500;">${observingTime(+start)}</div>
         <div style="font-size:10px;color:var(--muted2)">Max ${p.maxEl}° · ${dur} min</div></div>
         <span class="badge ${p.maxEl>40?'b-green':'b-blue'}">Visible</span>`;
       el.appendChild(item);
@@ -1059,6 +1030,7 @@ async function computeISSPasses(){
   }
 }
 computeISSPasses();
+setInterval(()=>{if(!document.hidden)computeISSPasses()},1800000);
 setInterval(renderTonight,60000);
 setInterval(renderFeaturedBriefing,60000);
 
@@ -1088,45 +1060,85 @@ function renderAurora() {
 async function fetchAurora() {
   try {
     const data = await getFeed('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json');
-    const readings = data.map(row => ({value:feedNumber(row.kp_index), time:observationTime(row.time_tag)}))
-      .filter(row => row.value >= 0 && row.value <= 9 && Number.isFinite(row.time))
+    const readings = data.map(row => ({value:feedNumber(row.estimated_kp ?? row.kp_index), time:observationTime(row.time_tag)}))
+      .filter(row => row.value >= 0 && row.value <= 9 && Number.isFinite(row.time) && row.time <= Date.now()+60000)
       .sort((a,b) => a.time - b.time).slice(-24);
     if (!readings.length) throw new Error('No valid Kp readings');
+    if(consolePaused())return;
     kpReading = readings.at(-1);
     kpStale = Date.now() - kpReading.time > 15 * 60000;
-    const bars = readings.map(({value}) => {
+    const bars = readings.map(({value,time}) => {
       const bar = document.createElement('div');
       bar.className = 'kp-bar';
       bar.style.height = Math.max(5,value / 9 * 100) + '%';
       bar.style.background = value >= 7 ? 'var(--red)' : value >= 5 ? 'var(--amber)' : 'var(--blue)';
-      bar.title = 'Kp ' + value.toFixed(1);
+      bar.title = 'Kp ' + value.toFixed(1)+' · '+new Date(time).toISOString().slice(11,16)+' UTC';
       return bar;
     });
     document.getElementById('kp-bars').replaceChildren(...bars);
   } catch {
+    if(consolePaused())return;
     kpStale = true;
   }
   const status = feedStatus(kpReading?.time, kpStale);
-  document.getElementById('kp-updated').textContent = 'Recent Kp observations · ' + status;
+  document.getElementById('kp-updated').textContent = weatherStamp(kpReading?.time,kpStale);
   document.getElementById('kp-now').textContent = kpReading?.value.toFixed(1) ?? '—';
   const kp = kpReading?.value;
   const conditions = kp >= 7 ? 'Strong storm' : kp >= 5 ? 'Storm' : kp >= 3 ? 'Active' : 'Quiet';
+  if(kpReading)document.getElementById('kp-now').append(feedElement('small','',conditions));
   document.getElementById('geo-badge').textContent = kpReading ? conditions + ' · ' + status : status;
   renderAurora();
 }
 
+function weatherStamp(time,stale){
+  if(!time)return 'NOAA unavailable';
+  return (stale?'Last · '+new Date(time).toISOString().slice(5,11).replace('T',' '):'NOAA · ')+new Date(time).toISOString().slice(11,16)+' UTC';
+}
+let windSamples=[];
+function plotWind(){
+  const canvas=document.getElementById('wind-chart');
+  if(!windSamples.length || !canvas.clientWidth)return;
+  const scale=Math.min(devicePixelRatio||1,2);
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  canvas.width=w*scale;canvas.height=h*scale;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(scale,scale);
+  const speeds=windSamples.map(row=>row.speed);
+  const min=Math.min(...speeds),max=Math.max(...speeds);
+  const end=windSamples.at(-1).time;
+  canvas.title='Solar wind · Past hour ending '+new Date(end).toISOString().slice(11,16)+' UTC · '+Math.round(min)+'–'+Math.round(max)+' km/s';
+  canvas.setAttribute('aria-label',canvas.title);
+  ctx.strokeStyle='#64deca';ctx.lineWidth=1.7;ctx.beginPath();
+  let previous;
+  for(const row of windSamples){
+    const x=1+(w-2)*(1-(end-row.time)/3600000);
+    const y=h/2-(h-6)*(row.speed-(max+min)/2)/Math.max(1,max-min);
+    if(!previous||row.time-previous>120000)ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+    previous=row.time;
+  }
+  ctx.stroke();
+}
+new ResizeObserver(plotWind).observe(document.getElementById('wind-chart'));
 async function fetchSolarWind() {
   let stale = true;
   try {
     const data = await getFeed('https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json');
-    const row = data.findLast(row => feedNumber(row.proton_speed) > 0 &&
-      feedNumber(row.proton_density) >= 0 && Number.isFinite(observationTime(row.time_tag)));
-    if (!row) throw new Error('No valid solar wind readings');
-    windReading = {speed:Number(row.proton_speed), density:Number(row.proton_density), time:observationTime(row.time_tag)};
+    if(consolePaused())return;
+    const rows=data.filter(row=>row.active!==false).map(row=>({
+      speed:feedNumber(row.proton_speed),density:feedNumber(row.proton_density),time:observationTime(row.time_tag)
+    })).filter(r=>r.speed>0 && Number.isFinite(r.time) && r.time<=Date.now()+60000).sort((a,b)=>a.time-b.time);
+    if(!rows.length)throw new Error('No active measurements');
+    windReading=rows.at(-1);
+    windSamples=rows.filter(r=>windReading.time-r.time<=3600000);
+    plotWind();
     stale = Date.now() - windReading.time > 15 * 60000;
   } catch {}
+  if(consolePaused())return;
+  document.getElementById('wind-updated').textContent=weatherStamp(windReading?.time,stale);
+  document.getElementById('wind-now').textContent=windReading?Math.round(windReading.speed)+' km/s':'—';
   document.getElementById('solar-wind').textContent = windReading
-    ? 'Wind: ' + Math.round(windReading.speed) + ' km/s · Density: ' + windReading.density.toFixed(1) + ' p/cm³ · ' + feedStatus(windReading.time, stale)
+    ? 'Wind: ' + Math.round(windReading.speed) + ' km/s · Density: ' + (windReading.density>=0?windReading.density.toFixed(1):'—') + ' p/cm³ · ' + feedStatus(windReading.time, stale)
     : 'Solar wind unavailable';
 }
 pollFeed(fetchAurora, 60000);
@@ -1262,22 +1274,27 @@ function launchCountdown(launch) {
   if (launch.precision === 'Month') return date.toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
   if (launch.precision === 'Day') return date.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
   if (launch.precision !== 'Hour' && launch.precision !== 'Minute' && launch.precision !== 'Second') return 'Time TBD';
-  const diff = launch.net - Date.now();
+  const diff = Math.ceil((launch.net - Date.now()) / 1000) * 1000;
   if (diff <= 0) return 'Awaiting update';
   const days = Math.floor(diff / 86400000), hours = Math.floor(diff / 3600000) % 24;
   const mins = Math.floor(diff / 60000) % 60, secs = Math.floor(diff / 1000) % 60;
-  return days ? 'T-' + days + 'd ' + PAD2(hours) + 'h' : 'T-' + [hours,mins,secs].map(PAD2).join(':');
+  return 'T-' + (days ? days + 'd ' : '') + [hours,mins,secs].map(PAD2).join(':');
 }
 
-let openLaunch;
+let openLaunch, pendingLaunch, launchSnapshot;
 let countdowns = [];
 
 function renderLaunches(payload) {
+  if(consolePaused()){pendingLaunch={payload};return;}
+  launchSnapshot = payload;
   featuredCandidates.launch = null;
   const list = document.getElementById('launch-list');
   const status = document.getElementById('launch-updated');
   spaceData.status(status, payload);
+  if (payload) status.lastChild.textContent=' · '+(payload.stale?'Last available ':'Checked ')+
+    new Date(payload.updatedAt).toISOString().slice(0,16).replace('T',' ')+' UTC';
   if (!payload) {
+    if(openLaunch)closeLaunchModal();
     countdowns = [];
     delete list.dataset.launchId;
     list.textContent = 'Launch schedule unavailable.';
@@ -1370,7 +1387,12 @@ function closeLaunchModal() {
   document.getElementById('launch-modal').classList.remove('open');
 }
 setInterval(() => {
-  if (document.hidden) return;
+  if (document.hidden || consolePaused()) return;
+  const launch = countdowns[0]?.launch;
+  if (launch && !spaceData.eventUpcoming({date:launch.net, end:launch.windowEnd ? new Date(launch.windowEnd).toISOString() : null, precision:launch.precision})) {
+    // A wallboard can stay open beyond a launch window without receiving a new snapshot.
+    renderLaunches(launchSnapshot);
+  }
   countdowns.forEach(({countdown,launch}) => { countdown.textContent = launchCountdown(launch); });
   if (openLaunch) document.getElementById('lm-countdown').textContent = launchCountdown(openLaunch);
 },1000);
@@ -1396,7 +1418,7 @@ async function fetchNews() {
       articles.push(item);
     }
     if (data.results.length && !articles.length) throw new Error('No valid articles');
-    list.replaceChildren(...articles.slice(0,3));
+    if (!list.contains(document.activeElement)) list.replaceChildren(...articles.slice(0,3));
     if (!articles.length) list.textContent = 'No recent articles reported.';
     newsTime = Date.now();
     status.textContent = feedStatus(newsTime, false);
@@ -1433,63 +1455,7 @@ spaceData.watch('events', 30, payload => {
   if (!events.length) container.textContent = payload ? 'No upcoming station events in the source window.' : 'Schedule unavailable.';
 });
 
-// ── Meteor Showers ─────────────────────────────────
-const METEORS=[
-  {name:'Lyrids',peak:'Apr 22–23',peakMonth:4,rate:18,radiantDec:34,speed:'49 km/s',active:'Apr 14–30',vis:'good',maxAlt:'65°',
-   note:'Radiant reaches 65° altitude. Good dark window midnight–3am. Good from Norway.'},
-  {name:'Eta Aquariids',peak:'May 5–6',peakMonth:5,rate:50,radiantDec:-1,speed:'66 km/s',active:'Apr 19–May 28',vis:'poor',maxAlt:'~30°',
-   note:'Radiant only ~30° from Norway and barely dark in May. Southern hemisphere shower — expect <10/hr.'},
-  {name:'Perseids',peak:'Aug 11–13',peakMonth:8,rate:100,radiantDec:58,speed:'59 km/s',active:'Jul 17–Aug 24',vis:'fair',maxAlt:'~90°',
-   note:'Radiant nearly overhead from Norway — perfect geometry. But August nights are short. Still Norway\'s best most years.'},
-  {name:'Draconids',peak:'Oct 7–8',peakMonth:10,rate:10,radiantDec:54,speed:'20 km/s',active:'Oct 6–10',vis:'good',maxAlt:'85°',
-   note:'Radiant almost overhead. Slow slow meteors, easy to spot. Occasional outbursts of hundreds/hr.'},
-  {name:'Orionids',peak:'Oct 21–22',peakMonth:10,rate:25,radiantDec:16,speed:'66 km/s',active:'Oct 2–Nov 7',vis:'good',maxAlt:'47°',
-   note:'Long dark October nights make this one of the better autumn showers from Norway.'},
-  {name:'Leonids',peak:'Nov 17–18',peakMonth:11,rate:15,radiantDec:22,speed:'71 km/s',active:'Nov 6–30',vis:'good',maxAlt:'53°',
-   note:'Fast meteors, often bright fireballs. Early morning hours are best. Long dark nights.'},
-  {name:'Geminids',peak:'Dec 13–14',peakMonth:12,rate:120,radiantDec:33,speed:'35 km/s',active:'Dec 4–20',vis:'good',maxAlt:'64°',
-   note:'Best shower of the year worldwide. Very long dark nights in December. Slower = easier to see. 100+/hr possible.'},
-  {name:'Ursids',peak:'Dec 22–23',peakMonth:12,rate:10,radiantDec:76,speed:'33 km/s',active:'Dec 17–26',vis:'good',maxAlt:'Circumpolar',
-   note:'Circumpolar from Norway — radiant never sets. All-night visibility guaranteed.'},
-];
-function renderMeteors(){
-  const el=document.getElementById('meteor-list');el.innerHTML='';
-  const now=new Date(),curM=now.getMonth()+1,curD=now.getDate();
-  // Adjust visibility based on user latitude
-  const adjVis=(m)=>{
-    if(!window.SITE_LOC)return m.vis;
-    const lat=Math.abs(window.SITE_LOC.lat);
-    const radAlt=90-(lat-m.radiantDec);
-    if(radAlt<0)return'poor';
-    if(radAlt<20)return'poor';
-    if(radAlt<40)return'fair';
-    return m.vis;
-  };
-  METEORS.forEach(m=>{
-    const vis=adjVis(m);
-    const pp=m.peak.split(' ')[0].split('–'),pd=parseInt(pp[0]),pd2=parseInt(pp[pp.length-1]);
-    let timing='upcoming',tcls='b-amber';
-    if(m.peakMonth===curM&&pd<=curD+2&&pd2>=curD-1){timing='PEAK NOW';tcls='b-green';}
-    else if(m.peakMonth<curM||(m.peakMonth===curM&&pd2<curD)){timing='past';tcls='b-purple';}
-    const visCol=vis==='good'?'b-green':vis==='fair'?'b-amber':'b-red';
-    const item=document.createElement('div');item.className='met-item';
-    item.innerHTML=`<div style="display:flex;align-items:flex-start;gap:6px;margin-bottom:3px;">
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:12px;font-weight:500;">${m.name}</div>
-        <div style="font-size:10px;color:var(--muted2);">Peak ${m.peak} · ${m.rate}/hr max · ${m.speed}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;">
-        <span class="badge ${tcls}">${timing}</span>
-        <span class="badge ${visCol}" style="font-size:9px;">${vis==='good'?'✓ Good':vis==='fair'?'~ Fair':'✗ Poor'} · ${m.maxAlt}</span>
-      </div>
-    </div>
-    <div style="font-size:10px;color:var(--muted2);line-height:1.5;">${m.note}</div>`;
-    el.appendChild(item);
-  });
-}
-renderMeteors();
-
-window.addEventListener('resize',()=>{drawMap();drawSky();});
+window.addEventListener('resize',drawSky);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeSkyModal();
