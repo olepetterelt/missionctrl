@@ -2,6 +2,11 @@
 
 ## 2026-12-30
 
+### ISS map cache compatibility
+
+- Verified the three map assets from #29 in production. During propagation the new tracker briefly loaded alongside the old orbit module. Its shorter sample array could break drawing, and browsers can cache the files for four hours.
+- Versioned both module URLs and the shared map stylesheet together on the dashboard and Satellites. Ran 16 Node tests and checked both pages in Chromium. Verify the versioned assets on the live routes after deployment. Revert this pull request through GitHub to restore the original URLs.
+
 ### ISS ground track
 
 - Marked the past 15 minutes with a dashed trail and the next 90 minutes with arrows and a gold endpoint. The map now distinguishes the current position from a slider prediction. Earth rotates beneath the orbit, so the forecast ends away from the starting point.
