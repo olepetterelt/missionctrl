@@ -2,6 +2,11 @@
 
 ## 2026-12-30
 
+### Visible ISS passes
+
+- Production verification of #27 confirmed the dashboard deployment and the initial meteor calendar publication. The N2YO response for Stavanger reported zero visible passes and omitted its list, which the dashboard interpreted as an outage.
+- Added an empty list at the Pages Function only for an explicit zero count. Preserved actual errors and nonempty predictions. Ran the 15 Node tests and compiled the worker. Recheck the zero-pass response after deployment. Revert this pull request through GitHub to roll back.
+
 ### Science operations dashboard
 
 - Put the Earth map, UTC clock, ISS report, space-weather charts and launch countdown at the top so the dashboard can double as a wallboard. Added pause, reduced motion, a 90-minute ISS forecast, day/night shading and an optional timestamped NOAA aurora layer. Reused the map on Satellites and distinguished SGP4 estimates from provider reports.

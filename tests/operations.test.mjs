@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import satellite from '../vendor/satellite-6.0.1.min.js';
 import {report,isCurrent,forecast,segments,nightBoundary} from '../iss-orbit.js';
 import {viewingWindow} from '../meteor-window.js';
+import {onRequest} from '../functions/n2yo.js';
 import {parseCalendar} from '../scripts/update-showers.mjs';
 
 const context = {window:{}};
@@ -110,5 +111,16 @@ test('local meteor windows respect polar darkness, radiant altitude and elapsed 
     const sun=sky.sunPos(jd);
     assert.ok(sky.altAz(sun.ra,sun.dec,lst,north.lat*deg).alt<=-12*deg);
     assert.ok(sky.altAz(shower.ra*deg,shower.dec*deg,lst,north.lat*deg).alt>=20*deg);
+  }
+});
+
+test('N2YO only treats an explicitly empty prediction as zero visible passes',async ({mock})=>{
+  const context={request:new Request('https://missionctrl.test/n2yo?type=passes'),env:{N2YO_API_KEY:'fixture'}};
+  let response;
+  mock.method(globalThis,'fetch',async()=>Response.json(response));
+  for (const payload of [{info:{passescount:0}}, {info:{}}, {error:'Unavailable'}, {info:{passescount:1},passes:[{startUTC:42}]}]) {
+    response=payload;
+    const data=await (await onRequest(context)).json();
+    assert.deepEqual(data.passes,payload.info?.passescount===0?[]:payload.passes);
   }
 });

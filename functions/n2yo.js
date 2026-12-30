@@ -36,7 +36,14 @@ export async function onRequest(context) {
 
   try {
     const res = await fetch(routes[type]);
-    const data = await res.text();
+    let data = await res.text();
+    // N2YO omits the passes array when it explicitly reports zero visible passes.
+    if (type === 'passes' && res.ok) {
+      const result = JSON.parse(data);
+      if (result?.info?.passescount === 0 && result.passes == null && !result.error) {
+        data = JSON.stringify({ ...result, passes: [] });
+      }
+    }
     return new Response(data, {
       status: res.status,
       headers: {
