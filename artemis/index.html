@@ -7,7 +7,7 @@
 <meta name="description" content="Artemis I–V mission statistics, flight records, crew assignments, lunar landing plans, and spacecraft specifications.">
 <link rel="canonical" href="https://missionctrl.no/artemis/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Artemis mission stats — MissionCtrl.no</title>
+<title>Artemis mission control — MissionCtrl.no</title>
 <script src="/_shared.js?v=20261129-dashboard-feature"></script>
 <style>
   :root{color-scheme:dark;--bg:#0b0d12;--panel:#111318;--cell:#181b22;--line:#292d38;--text:#dde1ed;--muted:#a0a9bd;--blue:#75b7ff;--green:#55dc92;--amber:#f0bd57;--mono:'Courier New',monospace}
@@ -54,15 +54,74 @@
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+#flight{margin:18px 0 0}
+#flight .split{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
+#flight .frame{background:linear-gradient(120deg,#152333,#11151d 52%)}
+#mission-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#mission-list button{padding:11px 4px;font-size:16px;font-weight:650}
+#mission-list small{display:block;font:11px/1.8 var(--mono)}
+#mission-list button[aria-pressed=true]{box-shadow:inset 0 -3px #67bbff}
+#flight figure{margin:0;min-width:0}
+#flight-photo{display:block;width:100%;aspect-ratio:1.94;object-fit:contain;background:#030509;border-radius:8px}
+#flight figcaption{margin-top:6px}
+#flight .stage{display:flex;align-items:center;gap:9px;width:100%;text-align:left}
+#flight .stage span{font-family:var(--mono);color:#83c0fa}
+#steps{gap:6px}
+#brief{font-size:15px;line-height:1.65}
+#reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+#reports a{display:block;padding:10px 0;border-top:1px solid #35475e;text-decoration:none}
+#reports time{display:block;margin-bottom:6px}
+#reports a:hover{text-decoration:underline}
+@media(max-width:850px){#flight .split{grid-template-columns:minmax(0,1fr)}#mission-list .prefix{display:none}#mission-list small{font-size:10px}}
+</style>
 </head>
 <body data-page="artemis">
 <main class="content-page">
-  <header data-space-data-anchor>
+  <header>
     <h1 class="page-heading">Artemis</h1>
-    <p>NASA’s lunar campaign by mission, crew, flight record, and vehicle.</p>
-    <p><small>Sources checked <time datetime="2026-11-25">25 Nov 2026</time>. Completed flights show reported results. Future flights show NASA targets.</small></p>
+
+    <p><small>Sources checked <time datetime="2026-12-30">30 Dec 2026</time>. Completed flights show reported results. Future flights show NASA targets.</small></p>
   </header>
-  <nav class="jump" aria-label="Artemis mission sections">
+  <section class="lab" id="flight" aria-label="Explore the Artemis campaign">
+    <div class="stack">
+      <div id="mission-list" aria-label="Select mission"></div>
+      <div class="frame stack" id="flight-deck" hidden>
+        <div class="strip spread">
+          <div><div id="phase" class="code"></div><h2 id="mission"></h2></div>
+          <a id="dossier" class="action" href="#artemis-iii">Mission details ↓</a>
+        </div>
+        <div class="split">
+          <figure>
+            <a id="media" target="_blank" rel="noopener"><img id="flight-photo" alt=""></a>
+            <figcaption class="note" id="caption"></figcaption>
+          </figure>
+          <div class="stack">
+            <div class="strip spread">
+              <span id="counter" class="code"></span>
+              <div class="strip"><button id="back" aria-label="Previous milestone">←</button><button id="tour">Play tour</button><button id="forward" aria-label="Next milestone">→</button></div>
+            </div>
+            <div id="steps" class="stack"></div>
+            <div aria-live="polite">
+              <h3 id="step-title"></h3>
+              <p id="brief"></p>
+              <a id="ref" class="note" href="https://www.nasa.gov/humans-in-space/artemis/">Read NASA’s report ↗</a>
+            </div>
+          </div>
+        </div>
+        <dl id="mission-data" class="readings"></dl>
+        <p class="note" id="crew"></p>
+      </div>
+      <div class="frame stack">
+        <div class="strip spread"><h3>Artemis dispatches</h3><a href="https://www.nasa.gov/blogs/artemis/">NASA mission log ↗</a></div>
+        <div id="reports"><a href="https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/">NASA’s guide to the Artemis III tanking test</a><a href="https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/">SLS arrives at Pad 39B</a></div>
+        <p class="note" id="report-source" role="status">Checking NASA’s mission log and news releases…</p>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="/artemis/flight.js"></script>
+  <nav data-space-data-anchor class="jump" aria-label="Artemis mission sections">
     <a href="#artemis-i">Artemis I</a><a href="#artemis-ii">Artemis II</a><a href="#artemis-iii">Artemis III</a>
     <a href="#artemis-iv">Artemis IV</a><a href="#artemis-v">Artemis V</a><a href="#hardware">Hardware</a><a href="#references">References</a>
   </nav>
@@ -117,7 +176,7 @@
       <div><dt>Launch · LC-39B</dt><dd>1 Apr 2026<br><small>22:35 UTC</small></dd></div>
       <div><dt>Pacific splashdown</dt><dd>11 Apr 2026 UTC<br><small>00:07 UTC · 10 Apr locally</small></dd></div>
       <div><dt>Elapsed time from published times</dt><dd>~9 d 1 h 32 min</dd></div>
-      <div><dt>Total distance traveled</dt><dd>694,481 mi<br><small>~1.12 million km</small></dd></div>
+      <div><dt>Total distance traveled</dt><dd>695,081 mi<br><small>~1.12 million km</small></dd></div>
       <div><dt>Maximum distance from Earth</dt><dd>252,756 mi<br><small>~406,770 km · crewed record</small></dd></div>
       <div><dt>Closest lunar approach</dt><dd>4,067 mi<br><small>~6,545 km above surface</small></dd></div>
       <div><dt>Lunar flyby images</dt><dd>7,000+</dd></div>

@@ -1,0 +1,31 @@
+.lab{--line:#2a3442;--accent:#85c6ff;--faint:#a6b4c7;--mono:ui-monospace,Consolas,monospace;color:#e3ecf6;font:14px/1.55 system-ui,sans-serif;color-scheme:dark;min-width:0;margin-bottom:24px;overflow-wrap:anywhere}
+.lab *{box-sizing:border-box}
+.lab [hidden]{display:none!important}
+.lab :is(p,dl,dd,h2,h3,figure,fieldset){margin:0}
+.lab h2{font-size:clamp(20px,2vw,26px);letter-spacing:-.025em;line-height:1.22}
+.lab h3{font-size:16px;letter-spacing:-.01em}
+.lab :is(small,.note){font-size:12px;color:var(--faint)}
+.lab a{color:var(--accent);text-underline-offset:3px}
+.lab .strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lab .spread{justify-content:space-between}
+.lab .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.lab .frame{background:#12161d;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,1.6vw,22px);min-width:0}
+.lab .split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(275px,1fr);gap:16px}
+.lab :is(button,input:not([type=range]),select,.action){background:#19212c;border:1px solid #354457;border-radius:6px;font:inherit;font-size:13px;color:#dbeafd;padding:7px 11px;min-width:0;max-width:100%;min-height:36px;text-decoration:none}
+.lab :is(button,select,.action,input[type=range]){cursor:pointer}
+.lab :is(button,.action,select):hover:not(:disabled),.lab button[aria-pressed=true],.lab .action{color:var(--accent);border-color:#4676a0;background:#182f47}
+.lab input[type=range]{accent-color:var(--accent);width:100%;min-height:24px}
+.lab :disabled{opacity:.5;cursor:default}
+.lab dt,.lab .code{font:600 11px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--faint)}
+.lab .code{color:var(--accent)}
+.lab .readings{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));border:1px solid var(--line);border-radius:8px;background:var(--line);overflow:hidden}
+.lab .readings div{padding:12px;background:#101720}
+.lab dd{font:500 clamp(15px,1.2vw,19px)/1.4 var(--mono);margin-top:4px}
+.lab .scroll{overflow:auto}
+.lab table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}
+.lab :is(th,td){padding:9px;border-bottom:1px solid var(--line);font:13px var(--mono)}
+.lab th{color:var(--faint);font-size:12px}
+.lab tr:hover,.lab tr.current{background:#192531}
+.lab .link{background:transparent;border:0;color:var(--accent);padding:0 5px;font:600 14px system-ui}
+.lab .mars-tone{--accent:#ffc090}
+@media(max-width:800px){.lab .split{grid-template-columns:minmax(0,1fr)}.lab :is(input:not([type=range]),select){font-size:16px}.lab button{min-height:40px}}
