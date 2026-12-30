@@ -81,25 +81,10 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617475453
+    "updatedAt": 1798647147366
   },
   "events": {
     "data": [
-      {
-        "name": "US EVA-104",
-        "type": "EVA",
-        "date": "2026-12-29T12:30:00Z",
-        "precision": "Minute",
-        "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 3rd of 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will continue installing the spare pump module, including connecting the fluid connectors to the new pump module. The crew also will store the failed pump in its permanent storage location on the space station.",
-        "stations": [
-          "International Space Station"
-        ],
-        "programs": [
-          "International Space Station"
-        ],
-        "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/",
-        "webcast": "https://www.youtube.com/watch?v=3af5fzL9pCg"
-      },
       {
         "name": "Artemis III Wet Dress Rehearsal",
         "type": "Wet Dress Rehearsal",
@@ -110,7 +95,8 @@
         "programs": [
           "Artemis"
         ],
-        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
+        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+        "webcast": "https://www.youtube.com/watch?v=esHTyXXkwJI"
       },
       {
         "name": "Artemis III Wet Dress Rehearsal Press Conference",
@@ -373,7 +359,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617475966
+    "updatedAt": 1798647147822
   },
   "launches": {
     "data": [
@@ -412,6 +398,82 @@
         "mission": {
           "name": "USSF-494",
           "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+        "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+        "net": "2027-01-07T23:49:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2027-01-07T23:49:00Z",
+        "window_end": "2027-01-08T03:06:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Cape Canaveral SFS, FL, USA"
+          }
+        },
+        "mission": {
+          "name": "Amazon Leo (LF-05)",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+        },
+        "vid_urls": []
+      },
+      {
+        "id": "5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb",
+        "name": "Falcon 9 Block 5 | USSF-xxx (\"R-10\")",
+        "net": "2027-01-10T02:45:00Z",
+        "net_precision": {
+          "id": 1,
+          "name": "Minute",
+          "abbrev": "MIN",
+          "description": "The T-0 is accurate to the minute."
+        },
+        "status": {
+          "id": 8,
+          "name": "To Be Confirmed",
+          "abbrev": "TBC",
+          "description": "Awaiting official confirmation - current date is known with some certainty."
+        },
+        "window_start": "2027-01-10T02:45:00Z",
+        "window_end": "2027-01-10T06:45:00Z",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb/",
+        "launch_service_provider": {
+          "name": "SpaceX"
+        },
+        "rocket": {
+          "configuration": {
+            "name": "Falcon 9"
+          }
+        },
+        "pad": {
+          "location": {
+            "name": "Vandenberg SFB, CA, USA"
+          }
+        },
+        "mission": {
+          "name": "USSF-xxx (\"R-10\")",
+          "description": "Note: USSF designation TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
         },
         "vid_urls": []
       },
@@ -661,7 +723,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/22e117bf-041c-49d5-9d09-7b180036e143/",
         "launch_service_provider": {
           "name": "Arianespace"
         },
@@ -678,44 +740,6 @@
         "mission": {
           "name": "Metop-SG B1",
           "description": "Second of EUMETSAT's second generation of Metop weather satellites."
-        },
-        "vid_urls": []
-      },
-      {
-        "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
-        "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
-        "net": "2027-01-31T00:00:00Z",
-        "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2027-01-31T00:00:00Z",
-        "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Cape Canaveral SFS, FL, USA"
-          }
-        },
-        "mission": {
-          "name": "Amazon Leo (LF-05)",
-          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
         },
         "vid_urls": []
       },
@@ -775,7 +799,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -813,7 +837,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -889,7 +913,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1098,49 +1122,11 @@
           "description": "Payload consists of two satellites for Europe's Galileo navigation system."
         },
         "vid_urls": []
-      },
-      {
-        "id": "8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2",
-        "name": "Falcon 9 Block 5 | SICRAL 3A",
-        "net": "2027-02-28T00:00:00Z",
-        "net_precision": {
-          "id": 7,
-          "name": "Month",
-          "abbrev": "M",
-          "description": "The T-0 is expected in the given month."
-        },
-        "status": {
-          "id": 2,
-          "name": "To Be Determined",
-          "abbrev": "TBD",
-          "description": "Current date is a placeholder or rough estimation based on unreliable or interpreted sources."
-        },
-        "window_start": "2027-02-28T00:00:00Z",
-        "window_end": "2027-02-28T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2/",
-        "launch_service_provider": {
-          "name": "SpaceX"
-        },
-        "rocket": {
-          "configuration": {
-            "name": "Falcon 9"
-          }
-        },
-        "pad": {
-          "location": {
-            "name": "Cape Canaveral SFS, FL, USA"
-          }
-        },
-        "mission": {
-          "name": "SICRAL 3A",
-          "description": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defense communications and interoperability requirements."
-        },
-        "vid_urls": []
       }
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617476072
+    "updatedAt": 1798647147956
   },
   "launchHistory": {
     "data": [
@@ -1290,7 +1276,7 @@
         },
         "window_start": "2026-12-26T19:18:00Z",
         "window_end": "2026-12-26T23:18:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1417,7 +1403,7 @@
         },
         "window_start": "2026-12-24T14:21:00Z",
         "window_end": "2026-12-24T14:46:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/113d7d42-1e9d-4431-87a7-ccdf61580f4e/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1456,7 +1442,7 @@
         },
         "window_start": "2026-12-23T05:16:00Z",
         "window_end": "2026-12-23T05:16:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
         "launch_service_provider": {
           "name": "Rocket Lab"
         },
@@ -1499,7 +1485,7 @@
         },
         "window_start": "2026-12-21T21:00:00Z",
         "window_end": "2026-12-21T22:15:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1551,7 +1537,7 @@
         },
         "window_start": "2026-12-21T18:28:00Z",
         "window_end": "2026-12-21T18:50:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
         "launch_service_provider": {
           "name": "ExPace"
         },
@@ -1590,7 +1576,7 @@
         },
         "window_start": "2026-12-21T00:35:00Z",
         "window_end": "2026-12-21T01:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1633,7 +1619,7 @@
         },
         "window_start": "2026-12-19T08:54:00Z",
         "window_end": "2026-12-19T11:18:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1682,7 +1668,7 @@
         },
         "window_start": "2026-12-18T17:04:00Z",
         "window_end": "2026-12-18T17:25:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/",
         "launch_service_provider": {
           "name": "China Aerospace Science and Technology Corporation"
         },
@@ -1721,7 +1707,7 @@
         },
         "window_start": "2026-12-17T02:21:00Z",
         "window_end": "2026-12-17T06:21:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -1937,7 +1923,7 @@
         },
         "window_start": "2026-12-14T00:11:00Z",
         "window_end": "2026-12-14T04:11:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2023,7 +2009,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617476270
+    "updatedAt": 1798647148271
   },
   "starship": {
     "data": [
@@ -2045,7 +2031,7 @@
         },
         "window_start": "2027-01-31T00:00:00Z",
         "window_end": "2027-01-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2121,7 +2107,7 @@
         },
         "window_start": "2028-12-31T00:00:00Z",
         "window_end": "2028-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/78775018-e720-4a50-a72c-e448a644c7a0/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/78775018-e720-4a50-a72c-e448a644c7a0/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2159,7 +2145,7 @@
         },
         "window_start": "2029-12-31T00:00:00Z",
         "window_end": "2029-12-31T00:00:00Z",
-        "url": "https://ll.thespacedevs.com/2.3.0/launches/17b75859-1630-481b-9985-6eef21dcc9a8/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/launches/17b75859-1630-481b-9985-6eef21dcc9a8/",
         "launch_service_provider": {
           "name": "SpaceX"
         },
@@ -2182,7 +2168,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617476388
+    "updatedAt": 1798647148467
   },
   "artemis": {
     "data": [
@@ -2363,7 +2349,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617476569
+    "updatedAt": 1798647148695
   },
   "reentry": {
     "data": [
@@ -2377,7 +2363,7 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617476796
+    "updatedAt": 1798647149005
   },
   "stationStatus": {
     "data": [
@@ -2454,6 +2440,6 @@
     ],
     "source": "Launch Library 2",
     "url": "https://thespacedevs.com/llapi",
-    "updatedAt": 1798617479061
+    "updatedAt": 1798647151625
   }
 }
