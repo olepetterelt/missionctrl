@@ -4,7 +4,7 @@ import { contacts, signalChanges, record } from '../mission-events.js';
 import { pointing, duration, delayAt, bitrate } from './metrics.js';
 
 const zones={Goldstone:'America/Los_Angeles',Madrid:'Europe/Madrid',Canberra:'Australia/Sydney'};
-const names={MSL:'Curiosity',M20:'Perseverance',MRO:'Mars Reconnaissance Orbiter',ODY:'Mars Odyssey',
+const names={ESCB:'ESCAPADE Blue',SOHO:'Solar and Heliospheric Observatory',STA:'STEREO A',SWFO:'Space Weather Follow On',MSL:'Curiosity',M20:'Perseverance',MRO:'Mars Reconnaissance Orbiter',ODY:'Mars Odyssey',
   JWST:'James Webb Space Telescope',ORX:'OSIRIS-APEX',EURC:'Europa Clipper',PSYC:'Psyche',VGR1:'Voyager 1',
   VGR2:'Voyager 2',JNO:'Juno',NHPC:'New Horizons',LRO:'Lunar Reconnaissance Orbiter',MVN:'MAVEN',
   CHDR:'Chandra',SPP:'Parker Solar Probe',IMAP:'IMAP',RST:'Nancy Grace Roman Space Telescope'};
