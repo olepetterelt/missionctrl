@@ -1,0 +1,281 @@
+import { report, isCurrent, forecast, segments, nightBoundary } from './iss-orbit.js';
+
+const panel = document.querySelector('.orbit-panel');
+panel.innerHTML = `
+  <div class="orbit-head">
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ISS ground track</h2>
+    <div class="layers">
+      <button id="night" type="button" aria-pressed="true">Day / night</button>
+      <button id="oval" type="button" aria-pressed="false">Aurora</button>
+    </div>
+  </div>
+  <div class="earth">
+    <canvas id="map-canvas" role="img" aria-label="World map with the International Space Station ground track"></canvas>
+    <div class="station-marker" hidden aria-hidden="true">
+      <svg viewBox="0 0 40 32"><g transform="rotate(-28 20 16)" stroke="#082034" stroke-width="1.4" fill="#cceaff">
+        <path d="M3 14h34v4H3z"/><rect x="16" y="8" width="8" height="16" rx="2" fill="white"/>
+        <path d="M4 6h9v20H4zM27 6h9v20h-9z" fill="#71c0ff"/>
+        <path d="M4 12h9M4 19h9M27 12h9M27 19h9" stroke-width="1"/>
+      </g></svg><b>ISS</b>
+    </div>
+  </div>
+  <div id="oval-info" class="stamp" role="status" hidden></div>
+  <div class="orbit-readout">
+    <span id="position-type">Locating ISS…</span><span id="position-text"></span>
+  </div>
+  <div class="timeline-controls" hidden>
+    <button type="button" id="now">Now</button>
+    <input type="range" min="0" max="90" value="0" aria-label="Minutes ahead of now" id="minutes">
+    <span>+90 min</span>
+  </div>
+  <div class="orbit-caption stamp"><span id="track-state">Checking orbital data…</span><span id="observer"></span></div>`;
+
+const byId = id => document.getElementById(id);
+const canvas = byId('map-canvas'), ctx = canvas.getContext('2d');
+const marker = panel.querySelector('.station-marker');
+const slider = byId('minutes'), layers = byId('oval');
+const land = new Image();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const paused = () => document.body.classList.contains('paused');
+const on = button => button.getAttribute('aria-pressed') === 'true';
+const stamp = ms => new Date(ms).toISOString().slice(11,19) + ' UTC';
+const dateStamp = ms => new Date(ms).toISOString().slice(0,16).replace('T',' ') + ' UTC';
+const coord = (n, signs) => Math.abs(n).toFixed(2) + '°' + signs[Number(n < 0)];
+const coords = p => coord(p.lat,'NS') + '  ' + coord(p.lon,'EW');
+const km = p => Number.isFinite(p?.altitude) ? p.altitude.toFixed(1) + ' km' : '—';
+let latest, station, snapshot, track, aurora, auroraTime, issueTime;
+let base = Date.now(), failed = false, busy = false, checking = true;
+let width, height;
+const x = lon => (lon + 180) * width / 360;
+const y = lat => (90 - lat) * height / 180;
+
+function path(points) {
+  ctx.beginPath();
+  for (const p of points) ctx.lineTo(x(p.lon), y(p.lat));
+}
+
+function drawSurface(time) {
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  if (!width || !height) return;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#122b41';
+  ctx.fillRect(0,0,width,height);
+  if (land.naturalWidth) ctx.drawImage(land,0,0,width,height);
+  if (on(byId('night'))) {
+    path(nightBoundary(time, skyMath));
+    ctx.fillStyle = 'rgba(2,8,21,.61)';
+    ctx.fill();
+    ctx.strokeStyle = '#98bded55';
+    ctx.stroke();
+  }
+
+  const info = byId('oval-info');
+  info.hidden = !on(layers);
+  if (!info.hidden) {
+    if (aurora && issueTime >= Date.now() - 5400000 && auroraTime > Date.now() - 900000) {
+      ctx.drawImage(aurora,0,0,width,height);
+      info.textContent = 'NOAA OVATION · ' + dateStamp(auroraTime) + ' · Green to pink indicates increasing activity. Forecast time stays fixed.';
+    } else {
+      info.textContent = ovalBusy ? 'Loading NOAA forecast…' : 'Current NOAA aurora forecast unavailable.';
+    }
+  }
+
+  ctx.font = '10px monospace';
+  ctx.fillStyle = '#9db4ca';
+  for (let lon=-150; lon<=150; lon+=30) {
+    ctx.strokeStyle = '#c4ddff20';
+    path([{lon,lat:90},{lon,lat:-90}]);
+    ctx.stroke();
+    if (width>500 && lon%60===0) ctx.fillText(Math.abs(lon)+'°'+(lon<0?'W':lon?'E':''), x(lon)+4, 15);
+  }
+  for (const lat of [-60,-30,0,30,60]) {
+    ctx.strokeStyle = lat===0 ? '#aac5de55' : '#c4ddff20';
+    path([{lon:-180,lat},{lon:180,lat}]);
+    ctx.stroke();
+    if (width>500) ctx.fillText(Math.abs(lat)+'°'+(lat<0?'S':lat?'N':''), 6, y(lat)-4);
+  }
+  if (track) {
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#74c4ff';
+    ctx.shadowBlur = 5;
+    ctx.shadowColor = '#218bff';
+    for (const line of segments(track)) { path(line); ctx.stroke(); }
+    ctx.shadowBlur = 0;
+    for (let i=15; i<=90; i+=15) {
+      const px=x(track[i].lon), py=y(track[i].lat);
+      ctx.fillStyle = '#d7edff';
+      ctx.beginPath(); ctx.arc(px,py,2.6,0,Math.PI*2); ctx.fill();
+      if (width>490 && i%30===0) {
+        ctx.fillStyle = '#091625dd';
+        ctx.fillRect(Math.max(0,Math.min(px-17,width-34)),py+7,34,16);
+        ctx.fillStyle = '#cce8ff';
+        ctx.fillText('+'+i+'m',Math.max(5,Math.min(px-12,width-29)),py+18);
+      }
+    }
+  }
+  const loc = window.SITE_LOC;
+  byId('observer').textContent = loc ? '◆ ' + (loc.name || 'Your location') : '';
+  if (loc) {
+    ctx.translate(x(loc.lon),y(loc.lat)); ctx.rotate(Math.PI/4);
+    ctx.fillStyle='#48f2cb'; ctx.strokeStyle='#07131f'; ctx.lineWidth=1.5;
+    ctx.fillRect(-4,-4,8,8); ctx.strokeRect(-4,-4,8,8);
+  }
+}
+
+function showMarker(point) {
+  marker.hidden = !point;
+  if (!point) return;
+  marker.style.transform = 'translate('+x(point.lon)+'px,'+y(point.lat)+'px) translate(-50%,-50%)';
+  marker.classList.toggle('west-label', point.lon > 120);
+}
+
+function render() {
+  const offset = Number(slider.value);
+  const current = isCurrent(latest,base) && !failed;
+  const point = track?.[offset] || latest;
+  drawSurface(track?.[offset]?.time ?? base);
+  showMarker(point);
+  byId('position-type').textContent = track ? (offset ? '+'+offset+' min · Predicted' : 'Estimated now')
+    : current ? 'Reported' : latest ? 'Last known' : busy ? 'Locating ISS…' : 'Position unavailable';
+  const dated = point && (Math.floor(point.time/86400000)!==Math.floor(base/86400000) || (!track && !current));
+  byId('position-text').textContent = point ? [dated?dateStamp(point.time):stamp(point.time),coords(point),km(point)].join(' · ') : '';
+  byId('track-state').textContent = track ?
+    'SGP4 · CelesTrak ' + (snapshot.stale ? 'last available ' : '') + 'epoch ' + dateStamp(Date.parse(station.epoch))
+    : checking ? 'Checking orbital data…' : 'Track unavailable · No recent orbital elements';
+  panel.querySelector('.timeline-controls').hidden = !track;
+  byId('now').disabled = paused() || !offset;
+  slider.disabled = paused();
+  slider.setAttribute('aria-valuetext', offset ? offset+' minutes ahead' : 'Now');
+  const status = latest ? (current ? 'Report' : 'Last known') + ' · ' + latest.source + ' · ' +
+    (current ? stamp(latest.time) : dateStamp(latest.time)) : busy ? 'Checking position…' : 'Position feed unavailable';
+  if (byId('iss-updated')) {
+    byId('iss-updated').textContent = status;
+    byId('iss-lat').textContent = latest ? coord(latest.lat,'NS') : '—';
+    byId('iss-lon').textContent = latest ? coord(latest.lon,'EW') : '—';
+    byId('iss-alt').textContent = km(latest);
+    byId('iss-speed').textContent = Number.isFinite(latest?.speed) ? Math.round(latest.speed).toLocaleString()+' km/h' : '—';
+  } else if (latest) {
+    byId('track-state').textContent += ' · ' + status + (track ? ' · ' + coords(latest) : '');
+  }
+}
+
+function rebuild() {
+  if (paused() || document.hidden) {
+    cancelAnimationFrame(frame);
+    return;
+  }
+  base = Date.now();
+  track = forecast(station,base,window.satellite,base);
+  if (!track) slider.value = 0;
+  lastSecond=undefined;
+  render();
+  animate();
+}
+
+// Short interpolation between adjacent SGP4 samples. Never extrapolate during a suspended tab.
+let frame, lastSecond;
+function animate() {
+  cancelAnimationFrame(frame);
+  if (!track || paused() || reduced.matches || document.hidden || +slider.value) return;
+  const now = Date.now();
+  const fraction = (now-base)/60000;
+  if (fraction < 0 || fraction >= 1) return;
+  const [a,b] = track;
+  const delta = ((b.lon-a.lon+540)%360)-180;
+  const point = {lat:a.lat+(b.lat-a.lat)*fraction, lon:(a.lon+delta*fraction+540)%360-180,
+    altitude:a.altitude+(b.altitude-a.altitude)*fraction};
+  showMarker(point);
+  const second = Math.floor(now/1000);
+  if (lastSecond!==second) {
+    lastSecond = second;
+    byId('position-text').textContent = [stamp(now),coords(point),km(point)].join(' · ');
+  }
+  frame = requestAnimationFrame(animate);
+}
+
+async function fetchPosition() {
+  if (busy || document.hidden || paused()) return;
+  busy = true;
+  let candidate;
+  for (const url of ['https://api.wheretheiss.at/v1/satellites/25544','/n2yo?type=positions&id=25544&seconds=1']) {
+    try {
+      const response = await fetch(url,{signal:AbortSignal.timeout(7500)});
+      if (!response.ok) continue;
+      const next = report(await response.json(), Date.now());
+      if (next && (!candidate || next.time > candidate.time)) candidate = next;
+      if (isCurrent(candidate,Date.now())) break;
+    } catch {}
+  }
+  busy = false;
+  failed = !candidate || !!(latest && candidate.time < latest.time);
+  if (!failed && !paused()) latest = candidate;
+  rebuild();
+}
+
+let ovalBusy = false;
+async function fetchOval() {
+  if (!on(layers) || ovalBusy || document.hidden || paused()) return;
+  ovalBusy = true;
+  render();
+  try {
+    const response = await fetch('https://services.swpc.noaa.gov/json/ovation_aurora_latest.json',{signal:AbortSignal.timeout(12000)});
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    const issue = Date.parse(data['Observation Time']), time = Date.parse(data['Forecast Time']);
+    if (!(issue <= Date.now()+60000 && time >= issue && time <= issue+7200000)) throw new Error();
+    const grid = document.createElement('canvas');
+    grid.width=360; grid.height=181;
+    const brush = grid.getContext('2d');
+    let valid = 0;
+    for (const [lon,lat,value] of data.coordinates) {
+      if (!(Number.isFinite(value) && value >= 0 && value <= 100 && lon>=0 && lon<360 && Math.abs(lat)<=90)) continue;
+      valid++;
+      if (value<6) continue;
+      brush.globalAlpha = Math.min(.94, value/32);
+      brush.fillStyle = value<25?'#23fa9c':value<50?'#c5fc54':value<75?'#ffae47':'#ff5684';
+      brush.fillRect((lon+180)%360,90-lat,1,1);
+    }
+    if (valid<60000) throw new Error();
+    aurora = grid; auroraTime = time; issueTime = issue;
+  } catch {
+    aurora = null;
+  } finally {
+    ovalBusy = false;
+    if (!paused()) render();
+  }
+}
+
+for (const button of panel.querySelectorAll('.layers button')) button.onclick = () => {
+  button.setAttribute('aria-pressed',String(!on(button)));
+  if (button === layers && on(layers)) fetchOval();
+  render();
+};
+slider.oninput = () => { render(); animate(); };
+byId('now').onclick = () => { slider.value=0; slider.oninput(); slider.focus(); };
+land.onload = render;
+land.src = '/assets/land.svg';
+new ResizeObserver(render).observe(canvas);
+reduced.addEventListener('change',rebuild);
+const locationHandler = window.onLocationReady;
+window.onLocationReady = loc => { locationHandler?.(loc); render(); };
+spaceData.watch('stations',180,payload => {
+  checking = false;
+  snapshot = payload;
+  station = payload?.data.find(row => Number(row.id) === 25544);
+  rebuild();
+});
+function resume() {
+  slider.disabled = paused();
+  byId('now').disabled = paused() || !Number(slider.value);
+  for (const button of panel.querySelectorAll('.layers button')) button.disabled = paused();
+  rebuild(); fetchPosition(); fetchOval();
+}
+document.addEventListener('visibilitychange',resume);
+document.addEventListener('consolechange',resume);
+fetchPosition();
+setInterval(fetchPosition,30000);
+setInterval(fetchOval,300000);

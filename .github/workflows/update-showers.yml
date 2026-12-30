@@ -1,0 +1,42 @@
+name: Refresh IMO meteor shower calendars
+on:
+  schedule:
+    - cron: '33 5 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: meteor-calendars
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF text extractor
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Validate calendars and publish data only
+        shell: bash
+        run: |
+          set -euo pipefail
+          remote=refs/heads/data/meteors
+          cp scripts/update-showers.mjs "$RUNNER_TEMP/update-showers.mjs"
+          cp data/showers.json "$RUNNER_TEMP/seed.json"
+          existing=$(git ls-remote origin "$remote")
+          if [ -n "$existing" ]; then
+            git fetch origin "$remote"
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan meteor-snapshots
+            cp "$RUNNER_TEMP/seed.json" showers.json
+          fi
+          node "$RUNNER_TEMP/update-showers.mjs" showers.json
+          git add showers.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m 'Refresh annual IMO maxima and radiants'
+          git push origin "HEAD:$remote"

@@ -1,5 +1,5 @@
 (() => {
-  const anchor = document.querySelector('.page-sub') || document.querySelector('.page-title');
+  const anchor = document.querySelector('[data-space-data-anchor]') || document.querySelector('.page-sub') || document.querySelector('.page-title');
   if (!anchor) return;
 
   const section = feedElement('section', 'space-data-panel', '');
