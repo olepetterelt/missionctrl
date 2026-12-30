@@ -2,6 +2,14 @@
 
 ## 2026-12-30
 
+### Globe, deep-space communications and wallboards
+
+- Added a rotatable 3D Earth with six selectable spacecraft from the existing orbital feed. Kept the 2D ISS forecast and optional aurora layer. Added local, attributed day and night textures so the viewer needs no third-party renderer.
+- Connected NASA DSN active signals and supported JPL one-way light-time estimates through a keyless Pages Function. Added a timestamped event log with source filters, freshness checks and bounded session storage in memory.
+- Added three editable, browser-local wallboard profiles so independent tabs can show different spacecraft and side panels without accounts or configuration.
+- Passed 23 Node tests and compiled the Cloudflare worker. Used Chromium with captured feeds to check all targets, map switching, rotation, zoom, pause, antenna selection, filters, outage behavior and saved layouts in a second tab. Checked 320–1440 px dashboards and all three default wallboards through 1920 × 1080.
+- Verify live NASA and JPL requests and deployed assets after deployment. To roll back, use GitHub Revert on the merged PR. The unused local profiles can remain in the browser.
+
 ### ISS map cache compatibility
 
 - Verified the three map assets from #29 in production. During propagation the new tracker briefly loaded alongside the old orbit module. Its shorter sample array could break drawing, and browsers can cache the files for four hours.

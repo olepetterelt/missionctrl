@@ -4,15 +4,21 @@
 
 ## Science operations
 
-The dashed line shows the estimated ISS path over the past 15 minutes. Follow the blue arrows to the gold ring for the predicted position in 90 minutes. Earth turns beneath the station, so the ground track stays open.
+Drag **3D Earth** or use the arrow keys to rotate it. Choose a spacecraft to follow. Use + and − to zoom and **Follow** to return to the selected vehicle. The dashboard starts on the globe, while Satellites opens on the ISS ground track.
+
+Choose **Ground track** for the flat map. The dashed line shows the estimated ISS path over the past 15 minutes. Follow the blue arrows to the gold ring for the predicted position in 90 minutes. Earth turns beneath the station, so the ground track stays open.
 
 Use **Aurora** to overlay the latest NOAA forecast on the ISS ground track. Drag the time slider or use the arrow keys to inspect the next 90 minutes. **Now** returns to the moving estimate. The telemetry card shows the last provider report separately.
+
+Select a complex and antenna in **Deep Space Network** to inspect its target, radio bands, downlink rate and estimated one-way light time when available. Filter the **Mission event log** by source. All times in the log are UTC.
+
+Use **Layout** to edit one of three browser-local profiles. Choose a view, spacecraft and up to three side panels in order. **Show here** applies the layout and **Open in new tab** creates a separate display for another screen. The initial profiles are [Flight](/?board=1), [Network](/?board=2) and [Ground](/?board=3).
 
 Choose **Wallboard** for a full-screen display and **Pause** to freeze the console. **Exit wallboard** restores the dashboard. Browsers without native fullscreen use the available viewport. The science desk and worldwide observing events work without a saved location.
 
 ## Run locally
 
-From the repository root, serve the files over HTTP. For example, with Python 3 installed, run `python -m http.server 8000` and open `http://localhost:8000/`. The static preview serves the pages, featured exploration stories, and browser-side feeds. The `/nasa`, `/n2yo`, `/space-data`, and `/exploration-feed` routes require the Cloudflare Pages Functions runtime.
+From the repository root, serve the files over HTTP. For example, with Python 3 installed, run `python -m http.server 8000` and open `http://localhost:8000/`. The static preview serves the pages, featured exploration stories, and browser-side feeds. The `/nasa`, `/n2yo`, `/space-data`, `/dsn`, and `/exploration-feed` routes require the Cloudflare Pages Functions runtime.
 
 ## Data sources
 

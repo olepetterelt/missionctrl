@@ -169,3 +169,45 @@ body.wallboard > .dash {max-width:none;padding:1.6vw}
   .track-key {font-size:10px;bottom:3px;padding:3px 7px;gap:12px}
   .station-marker b {font-size:10px}
 }
+
+/* The sphere and the original two-dimensional ISS forecast share a single display. */
+.orbit-modes,.globe-caption,.globe-tools,.flight-data,#globe-legend {display:flex;align-items:center;gap:8px}
+.orbit-modes {justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.orbit-panel select,#operations select {
+  background:#121e2e;color:#d5eaff;border:1px solid #334b65;border-radius:6px;
+  font:500 12px system-ui;padding:5px 8px;min-height:30px;max-width:100%;cursor:pointer;color-scheme:dark
+}
+.show-globe > :not(.globe-view,.orbit-modes),.globe-view[hidden],#craft[hidden] {display:none!important}
+.globe-view {display:flex;flex:1;flex-direction:column;min-height:0}
+.globe-stage {position:relative;flex:1;overflow:hidden;border:1px solid #283d56;border-radius:8px;min-height:clamp(300px,32vw,540px);background:#040b16}
+#globe {position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none}
+#globe:active {cursor:grabbing}
+#globe:focus-visible {outline:2px solid #86dbff;outline-offset:-3px}
+.globe-caption {position:absolute;top:16px;left:16px;flex-direction:column;align-items:flex-start;gap:3px;pointer-events:none;color:white;text-shadow:0 1px 5px #000}
+.globe-caption strong {font:600 19px system-ui}
+.globe-caption span {font:11px var(--mono);color:#9ebad6;letter-spacing:.07em}
+.globe-tools {position:absolute;bottom:12px;right:12px;gap:4px}
+.globe-tools button {background:#0b1726de;min-width:31px}
+.globe-tools button:disabled {opacity:.5}
+.globe-tools button:not(#follow) {font-size:17px;padding:1px 6px}
+#globe-legend {position:absolute;left:16px;bottom:18px;gap:16px;font-size:11px;color:#cedeef;pointer-events:none}
+#globe-legend span:before {content:"";display:inline-block;width:22px;border-top:2px solid #60dbff;vertical-align:middle;margin-right:6px}
+#globe-legend span:first-child:before {border-top:2px dashed #afc3df}
+.flight-data {padding:14px 0 6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.flight-data dt {font:12px system-ui;color:#9dacc2;margin-bottom:4px}
+.flight-data dd {font:500 clamp(15px,1.3vw,22px) var(--mono);color:#d6edff;white-space:nowrap}
+.globe-view .orbit-caption {font-size:10px}
+@media(max-width:900px) {
+  .globe-stage {min-height:clamp(300px,58vw,430px)}
+}
+@media(max-width:570px) {
+  .globe-stage {min-height:clamp(315px,90vw,410px)}
+  .globe-caption {top:10px;left:10px}
+  .globe-caption strong {font-size:15px}
+  .globe-caption span {font-size:10px}
+  .globe-tools {bottom:8px;right:8px}
+  #globe-legend {display:none}
+  .flight-data {grid-template-columns:1fr 1fr}
+  .orbit-modes {gap:6px}
+  #craft {font-size:11px!important;padding:4px!important}
+}
