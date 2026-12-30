@@ -488,7 +488,7 @@ function injectNav() {
       document.getElementById('nav-loc-btn').textContent = '📍 ' + (window.SITE_LOC.name || 'Saved location');
       if (window.onLocationReady) setTimeout(() => window.onLocationReady(window.SITE_LOC), 0);
     } catch(e) { localStorage.removeItem('mc_location'); }
-  } else if (!['dashboard','solar-observatory','aurora','sky'].includes(page)) {
+  } else if (!['dashboard','solar-observatory','aurora','sky','satellites'].includes(page)) {
     setTimeout(openLocOverlay, 600);
   }
 }
