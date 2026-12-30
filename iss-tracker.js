@@ -1,4 +1,4 @@
-import { report, isCurrent, forecast, segments, nightBoundary } from './iss-orbit.js';
+import { report, isCurrent, forecast, segments, nightBoundary } from './iss-orbit.js?v=20261230-2';
 
 const panel = document.querySelector('.orbit-panel');
 panel.innerHTML = `
