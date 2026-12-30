@@ -1,7 +1,28 @@
-import { report, isCurrent, forecast, segments, nightBoundary } from './iss-orbit.js?v=20261230-2';
+import { report, isCurrent, forecast, segments, nightBoundary } from './iss-orbit.js?v=20261230-3';
+
+import {createGlobe} from './globe.js';
 
 const panel = document.querySelector('.orbit-panel');
 panel.innerHTML = `
+  <div class="orbit-modes">
+    <div class="layers"><button id="sphere" type="button">3D Earth</button><button id="flat" type="button">Ground track</button></div>
+    <select aria-label="Follow spacecraft" id="craft"></select>
+  </div>
+  <div class="globe-view" hidden>
+    <div class="globe-stage">
+      <canvas id="globe" tabindex="0" role="img" aria-label="3D Earth. Drag or use arrow keys to rotate. Plus and minus change zoom."></canvas>
+      <div class="globe-caption"><strong id="target-name"></strong><span id="orbit-id"></span></div>
+      <div class="globe-tools layers">
+        <button type="button" id="follow">Follow</button>
+        <button type="button" aria-label="Zoom in" id="closer">+</button>
+        <button type="button" aria-label="Zoom out" id="farther">−</button>
+        <button type="button" aria-label="Reset camera" title="Reset camera" id="recenter">⟲</button>
+      </div>
+      <div id="globe-legend"><span>Past 15 min</span><span>Next 90 min</span></div>
+    </div>
+    <dl class="flight-data"></dl>
+    <div class="orbit-caption stamp"><span id="orbit-time"></span><a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Textures · Solar System Scope</a></div>
+  </div>
   <div class="orbit-head">
     <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ISS ground track</h2>
     <div class="layers">
@@ -35,6 +56,7 @@ panel.innerHTML = `
 
 const byId = id => document.getElementById(id);
 const canvas = byId('map-canvas'), ctx = canvas.getContext('2d');
+const globe = createGlobe(panel);
 const marker = panel.querySelector('.station-marker');
 const slider = byId('minutes'), layers = byId('oval');
 const land = new Image();
@@ -263,7 +285,7 @@ function rebuild() {
 let frame, lastSecond;
 function animate() {
   cancelAnimationFrame(frame);
-  if (!track || paused() || reduced.matches || document.hidden || +slider.value) return;
+  if (panel.classList.contains("show-globe") || !track || paused() || reduced.matches || document.hidden || +slider.value) return;
   const now = Date.now();
   const fraction = (now-base)/60000;
   if (fraction < 0 || fraction >= 1) return;
@@ -295,7 +317,10 @@ async function fetchPosition() {
   }
   busy = false;
   failed = !candidate || !!(latest && candidate.time < latest.time);
-  if (!failed && !paused()) latest = candidate;
+  if (!failed && !paused()) {
+    latest = candidate;
+    if (isCurrent(latest,Date.now())) window.missionEvent?.('Orbit',latest.time,'ISS report · '+coords(latest)+' · '+km(latest));
+  }
   rebuild();
 }
 
@@ -332,7 +357,7 @@ async function fetchOval() {
   }
 }
 
-for (const button of panel.querySelectorAll('.layers button')) button.onclick = () => {
+for (const button of panel.querySelectorAll('.orbit-head .layers button')) button.onclick = () => {
   button.setAttribute('aria-pressed',String(!on(button)));
   if (button === layers && on(layers)) fetchOval();
   render();
@@ -348,17 +373,19 @@ window.onLocationReady = loc => { locationHandler?.(loc); render(); };
 spaceData.watch('stations',180,payload => {
   checking = false;
   snapshot = payload;
+  globe.update(payload);
   station = payload?.data.find(row => Number(row.id) === 25544);
   rebuild();
 });
 function resume() {
   slider.disabled = paused();
   byId('now').disabled = paused() || !Number(slider.value);
-  for (const button of panel.querySelectorAll('.layers button')) button.disabled = paused();
+  for (const button of panel.querySelectorAll('.orbit-head .layers button')) button.disabled = paused();
   rebuild(); fetchPosition(); fetchOval();
 }
 document.addEventListener('visibilitychange',resume);
 document.addEventListener('consolechange',resume);
+panel.addEventListener('modechange',rebuild);
 fetchPosition();
 setInterval(fetchPosition,30000);
 setInterval(fetchOval,300000);

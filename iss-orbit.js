@@ -26,21 +26,25 @@ export function isCurrent(point, now) {
 }
 
 export function forecast(row, start, satellite, now, lookback = 0) {
+  return predict(row, start, satellite, now, 25544, lookback);
+}
+
+export function predict(row, start, satellite, now, id, lookback=0, ahead=90) {
   const epoch = Date.parse(row?.epoch);
-  if (Number(row?.elements?.NORAD_CAT_ID) !== 25544 || !satellite ||
+  if (Number(row?.elements?.NORAD_CAT_ID) !== id || !satellite ||
       !(epoch <= now + minute && now - epoch <= 3 * 86400000)) return null;
   try {
     const orbit = satellite.json2satrec(row.elements);
     const track = [];
-    for (let i = -lookback; i <= 90; i++) {
+    for (let i = -lookback; i <= ahead; i++) {
       const time = start + i * minute;
       const date = new Date(time);
-      const position = satellite.propagate(orbit, date)?.position;
+      const {position,velocity} = satellite.propagate(orbit, date) || {};
       if (!position) return null;
       const geo = satellite.eciToGeodetic(position, satellite.gstime(date));
       const lat = geo.latitude * degrees, lon = geo.longitude * degrees;
       if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && geo.height > 0)) return null;
-      track.push({ time, lat, lon, altitude: geo.height });
+      track.push({ time, lat, lon, altitude: geo.height, speed: Math.hypot(velocity.x,velocity.y,velocity.z) });
     }
     return track;
   } catch {
