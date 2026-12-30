@@ -33,13 +33,13 @@ const elements = {
   Neptune: [[30.06992276, 0.00859048, 1.77004347, -55.12002969, 44.96476227, 131.78422574], [0.00026291, 0.00005105, 0.00035372, 218.45945325, -0.32241464, -0.00508664]],
 };
 
-function heliocentric(jd, planet) {
+function heliocentric(jd, planet, meanAnomalyRadians) {
   const pair=elements[planet];
   if (!pair) return null;
   const [base,rates]=pair;
   const centuries=(jd-2451545)/36525;
   const [a,e,inclination,longitude,perihelion,node]=base.map((value,index)=>value+rates[index]*centuries);
-  const mean=((longitude-perihelion)%360)*DEG;
+  const mean=meanAnomalyRadians ?? ((longitude-perihelion)%360)*DEG;
   let eccentric=mean;
   for (let i=0;i<8;i++) eccentric-=(eccentric-e*Math.sin(eccentric)-mean)/(1-e*Math.cos(eccentric));
   const x=a*(Math.cos(eccentric)-e);

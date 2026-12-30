@@ -190,6 +190,14 @@ function openAgency(a){
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 renderBudgetBars();
 renderAgencies();
+
+// Only open a matching local profile.
+const requestedProfile = new URLSearchParams(location.search).get('item');
+if (requestedProfile) {
+  const profile = AGENCIES.find(row => row.name === requestedProfile);
+  if (profile) openAgency(profile);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeModal();});
 </script>
 </body>
 </html>

@@ -84,8 +84,8 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
     <button class="filter-btn" onclick="filter('nasa',this)">NASA</button>
     <button class="filter-btn" onclick="filter('roscosmos',this)">Roscosmos</button>
     <button class="filter-btn" onclick="filter('esa',this)">ESA</button>
-    <button class="filter-btn" onclick="filter('cnsa',this)">CNSA</button>
-    <button class="filter-btn" onclick="filter('jaxa',this)">JAXA</button>
+    <button class="filter-btn" onclick="filter('csa',this)">CSA</button>
+    <button class="filter-btn" onclick="filter('artemis',this)">Artemis crews</button>
   </div>
   <div class="section-title">Selected astronaut biographies</div>
   <div class="astro-grid" id="astro-grid"></div>
@@ -116,30 +116,46 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 
 <script>
 const ASTRONAUTS=[
-  // Selected flight biographies
+  // Flight histories count completed missions only.
+  {name:'Randy Bresnik',agency:'NASA',tag:'nasa',craft:'Artemis III',role:'Commander',color:'#4a9eff',init:'RB',
+   born:'1967',country:'USA',flightCount:2,totalDays:'~150',evas:5,source:'https://www.nasa.gov/people/randolph-komrade-bresnik/',
+   bio:'Assigned to command Artemis III. A former Marine Corps test pilot, Bresnik flew on Atlantis and commanded the International Space Station during Expedition 53.',
+   flights:[{mission:'STS-129',vehicle:'Atlantis',year:2009,days:11},{mission:'Expedition 52/53',vehicle:'Soyuz MS-05',year:2017,days:139}]},
+  {name:'Luca Parmitano',agency:'ESA',tag:'esa',craft:'Artemis III',role:'Pilot',color:'#00c9a7',init:'LP',
+   born:'1976',country:'Italy',flightCount:2,totalDays:'~367',evas:6,source:'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Luca_Parmitano',
+   bio:'The assigned Artemis III pilot commanded the International Space Station on his second flight. Four of his spacewalks helped repair the Alpha Magnetic Spectrometer.',
+   flights:[{mission:'Volare',vehicle:'Soyuz TMA-09M',year:2013,days:166},{mission:'Beyond',vehicle:'Soyuz MS-13',year:2019,days:201}]},
+  {name:'Andre Douglas',agency:'NASA',tag:'nasa',craft:'Artemis III',role:'Mission specialist',color:'#4a9eff',init:'AD',
+   born:'1985',country:'USA',flightCount:0,totalDays:0,evas:0,source:'https://www.nasa.gov/people/nasa-astronaut-andre-douglas/',
+   bio:'A Coast Guard veteran and systems engineer, Douglas joined NASA’s 2021 astronaut class. He trained as a backup crew member for Artemis II. Artemis III would be his first spaceflight.',
+   flights:[]},
+  {name:'Frank Rubio',agency:'NASA',tag:'nasa',craft:'Artemis III',role:'Mission specialist',color:'#4a9eff',init:'FR',
+   born:'1975',country:'USA',flightCount:1,totalDays:371,evas:3,source:'https://www.nasa.gov/people/frank-rubio/',
+   bio:'Rubio is an Army physician and helicopter pilot. His 371-day stay aboard the International Space Station set a US single-flight duration record. He is assigned to Artemis III.',
+   flights:[{mission:'Expedition 68/69',vehicle:'Soyuz MS-22 / MS-23',year:2022,days:371}]},
   {name:'Michael Fincke',agency:'NASA',tag:'nasa',inSpace:true,craft:'ISS',role:'Commander',color:'#4a9eff',init:'MF',
    born:'1967',country:'USA',flightCount:4,totalDays:381,evas:9,
    bio:'Veteran NASA astronaut and former test pilot. Fincke held the US record for most time spent in space (381 days over 3 missions) until surpassed. Commander of Expedition 74. Has conducted 9 spacewalks — a record among NASA astronauts.',
    flights:[{mission:'Expedition 9',vehicle:'Soyuz',year:2004,days:187},{mission:'STS-134 / Expedition 23-24',vehicle:'Shuttle/Soyuz',year:2008,days:184},{mission:'STS-134',vehicle:'Space Shuttle Endeavour',year:2011,days:16},{mission:'Expedition 74 (current)',vehicle:'Dragon Crew-12',year:2026,days:'ongoing'}],
    records:['Former US record holder for most time in space','9 EVAs — tied for most by a NASA astronaut','4th spaceflight at age 58']},
-  {name:'Reid Wiseman',agency:'NASA',tag:'nasa',inSpace:true,craft:'Artemis II',role:'Commander',color:'#4a9eff',init:'RW',
-   born:'1975',country:'USA',flightCount:2,totalDays:216,evas:2,
-   bio:'Commander of Artemis II — the first crewed mission to travel to the Moon since Apollo 17 in 1972. Former Navy test pilot and fighter pilot. Previously commanded ISS Expedition 41. Wiseman commanded the first crewed lunar mission of the 21st century, setting a new human distance record of 252,760 miles from Earth.',
+  {name:'Reid Wiseman',agency:'NASA',tag:'nasa',inSpace:false,craft:'Artemis II',role:'Commander',color:'#4a9eff',init:'RW',
+   born:'1975',country:'USA',flightCount:2,totalDays:175,evas:2,
+   bio:'Commander of Artemis II — the first crewed mission to travel to the Moon since Apollo 17 in 1972. Former Navy test pilot and fighter pilot. Served as a flight engineer on Expeditions 40 and 41. Wiseman commanded the first crewed lunar mission of the 21st century, setting a new human distance record of 252,756 miles from Earth.',
    flights:[{mission:'Expedition 40/41',vehicle:'Soyuz TMA-13M',year:2014,days:165},{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
-   records:['Commander of first crewed lunar mission since Apollo 17','Set human distance record: 252,760 miles from Earth (2026)']},
-  {name:'Victor Glover',agency:'NASA',tag:'nasa',inSpace:true,craft:'Artemis II',role:'Pilot',color:'#4a9eff',init:'VG',
-   born:'1976',country:'USA',flightCount:2,totalDays:184,evas:4,
+   records:['Commander of first crewed lunar mission since Apollo 17','Set human distance record: 252,756 miles from Earth (2026)']},
+  {name:'Victor Glover',agency:'NASA',tag:'nasa',inSpace:false,craft:'Artemis II',role:'Pilot',color:'#4a9eff',init:'VG',
+   born:'1976',country:'USA',flightCount:2,totalDays:178,evas:4,
    bio:'First Black astronaut on a lunar mission. Former Navy test pilot. Previously served as pilot on SpaceX Crew-1 (the first operational crewed Dragon flight). On Artemis II, became the first Black astronaut to travel to the Moon\'s vicinity.',
    flights:[{mission:'SpaceX Crew-1',vehicle:'Dragon Resilience',year:2020,days:167},{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
    records:['First Black astronaut to fly a lunar mission','Flew on first operational SpaceX Crew Dragon mission']},
-  {name:'Christina Koch',agency:'NASA',tag:'nasa',inSpace:true,craft:'Artemis II',role:'Mission Specialist',color:'#4a9eff',init:'CK',
+  {name:'Christina Koch',agency:'NASA',tag:'nasa',inSpace:false,craft:'Artemis II',role:'Mission Specialist',color:'#4a9eff',init:'CK',
    born:'1979',country:'USA',flightCount:2,totalDays:338,evas:6,
-   bio:'First woman to fly on a lunar mission. Holds the record for the longest single spaceflight by a woman (328 days during Expedition 59-62). Participated in the first all-female spacewalk. Electrical engineer who worked at South Pole Station before joining NASA.',
-   flights:[{mission:'Expedition 59/60/61/62',vehicle:'Soyuz MS-12',year:2019,days:328},{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
+   bio:'First woman to fly on a lunar mission. Holds the record for the longest single spaceflight by a woman (328 days during Expedition 59–61). Participated in the first all-female spacewalk. Electrical engineer who worked at South Pole Station before joining NASA.',
+   flights:[{mission:'Expedition 59/60/61',vehicle:'Soyuz MS-12',year:2019,days:328},{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
    records:['First woman to fly on a lunar mission (2026)','Record for longest single spaceflight by a woman: 328 days','First all-female spacewalk with Jessica Meir']},
-  {name:'Jeremy Hansen',agency:'CSA',tag:'esa',inSpace:true,craft:'Artemis II',role:'Mission Specialist',color:'#00c9a7',init:'JH',
+  {name:'Jeremy Hansen',agency:'CSA',tag:'csa',inSpace:false,craft:'Artemis II',role:'Mission Specialist',color:'#00c9a7',init:'JH',
    born:'1975',country:'Canada',flightCount:1,totalDays:10,evas:0,
-   bio:'First Canadian to fly on a lunar mission and the first non-American to fly beyond Earth orbit. Former Royal Canadian Air Force fighter pilot. Selected as a Canadian Space Agency astronaut in 2009. Artemis II is his first spaceflight.',
+   bio:'First Canadian to fly on a lunar mission and the first non-American to fly beyond Earth orbit. Former Royal Canadian Air Force fighter pilot. Selected as a Canadian Space Agency astronaut in 2009. Artemis II was his first spaceflight.',
    flights:[{mission:'Artemis II',vehicle:'SLS / Orion Integrity',year:2026,days:10}],
    records:['First Canadian to fly a lunar mission','First non-American to fly beyond Earth orbit since Apollo era']},
   {name:'Oleg Kononenko',agency:'Roscosmos',tag:'roscosmos',inSpace:true,craft:'ISS',role:'Flight Engineer',color:'#e84040',init:'OK',
@@ -182,6 +198,7 @@ function filter(tag,btn){
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   if(tag==='all')displayed=[...ASTRONAUTS];
+  else if(tag==='artemis')displayed=ASTRONAUTS.filter(a=>a.craft.startsWith('Artemis'));
   else displayed=ASTRONAUTS.filter(a=>a.tag===tag);
   render();
 }
@@ -197,6 +214,15 @@ function render(){
     <div class="astro-stat-row"><span class="astro-stat-label">Flights</span><span class="astro-stat-val">${a.flightCount}</span></div>
     <div class="astro-stat-row"><span class="astro-stat-label">Days in space</span><span class="astro-stat-val">${a.totalDays}</span></div>
     <div class="astro-stat-row"><span class="astro-stat-label">EVAs</span><span class="astro-stat-val">${a.evas}</span></div>`;
+    if(a.craft.startsWith('Artemis')){
+      const role=document.createElement('p');
+      role.textContent=a.craft+' · '+a.role+(a.craft==='Artemis III'?' (assigned)':'');
+      role.style.cssText='color:#95caff;margin-top:10px;font-size:12px';
+      card.append(role);
+    }
+    card.tabIndex=0;
+    card.setAttribute('role','button');
+    card.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openAstro(a);}};
     card.onclick=()=>openAstro(a);
     g.appendChild(card);
   });
@@ -212,6 +238,22 @@ function openAstro(a){
   document.getElementById('m-stats').innerHTML=[['Born',a.born],['Country',a.country],['Agency',a.agency],['Flights',a.flightCount],['Days in space',a.totalDays],['EVAs',a.evas]].map(s=>`<div class="st"><div class="sl">${s[0]}</div><div class="sv">${s[1]}</div></div>`).join('');
   document.getElementById('m-bio').textContent=a.bio;
   document.getElementById('m-flights').innerHTML=a.flights.map(f=>`<div class="mission-hist-item"><span style="color:var(--muted2);font-family:var(--mono);font-size:11px;min-width:40px;">${f.year}</span><div style="flex:1;"><div style="font-size:12px;font-weight:500;">${f.mission}</div><div style="font-size:11px;color:var(--muted2);">${f.vehicle} · ${f.days} days</div></div></div>`).join('');
+  if(!a.flights.length)document.getElementById('m-flights').textContent='No completed flights.';
+  if(a.craft.startsWith('Artemis')){
+    const bio=document.getElementById('m-bio');
+    const tour=document.createElement('a');
+    tour.href='/artemis/?flight='+a.craft.split(' ')[1];
+    tour.textContent=a.craft+' · '+a.role+' →';
+    tour.style.color='#95caff';
+    bio.append(' ',tour);
+    if(a.source){
+      const profile=document.createElement('a');
+      profile.href=a.source;
+      profile.textContent=a.agency+' profile ↗';
+      profile.style.color='#95caff';
+      bio.append(' · ',profile);
+    }
+  }
   const rw=document.getElementById('m-records-wrap');
   if(a.records&&a.records.length){
     rw.style.display='block';
@@ -221,6 +263,14 @@ function openAstro(a){
 }
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 render();
+
+// Only open a matching local profile.
+const requestedProfile = new URLSearchParams(location.search).get('item');
+if (requestedProfile) {
+  const profile = ASTRONAUTS.find(row => row.name === requestedProfile);
+  if (profile) openAstro(profile);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeModal();});
 </script>
 </body>
 </html>

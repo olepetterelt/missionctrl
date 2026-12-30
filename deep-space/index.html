@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Space Network — MissionCtrl.no</title>
+<meta name="description" content="See which spacecraft are communicating with NASA’s Deep Space Network. Explore dishes, data rates, pointing angles and light travel times.">
+<link rel="canonical" href="https://missionctrl.no/deep-space/">
+<link rel="icon" href="/favicon.svg">
+<script src="/_shared.js?v=network"></script>
+<link rel="stylesheet" href="/mars-layout.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<style>
+#complexes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+#complexes button{text-align:left;padding:15px;display:grid;gap:5px;background:linear-gradient(115deg,#112237,#121923);font-size:14px}
+#complexes button[aria-pressed=true]{box-shadow:inset 0 -3px #78bbff;border-color:#6094c9}
+#complexes strong{font-size:18px;color:#eef6ff}
+#complexes time{font:13px var(--mono);color:#89c8ff}
+#complexes small{color:#bccddd}
+#radio .split{grid-template-columns:minmax(300px,1fr) minmax(0,1.65fr)}
+#skyplot{width:min(100%,360px);aspect-ratio:1;justify-self:center}
+#dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:8px}
+#dishes button{text-align:left;padding:12px}
+#dishes :is(small,strong){display:block}
+#dishes strong{font-size:14px;margin:4px 0}
+#dishes .signal{color:#78e9c9}
+#network-log{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto}
+#network-log li{border-top:1px solid #2a3542;padding:8px 0;font:12px/1.65 var(--mono)}
+#network-log time{color:#86c5ff;margin-right:10px}
+#feed-state{color:#fbc885}
+#feed-state.fresh{color:#72d9b7}
+#radio summary{cursor:pointer}#delay-tool{scroll-margin-top:60px}#complexes button>strong{color:#83c8ff;font:13px var(--mono)}
+@media(max-width:800px){#radio .split{grid-template-columns:minmax(0,1fr)}#complexes{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#complexes button{padding:9px 6px}#complexes strong{font-size:13px}#complexes :is(time,small){font-size:11px}}
+</style>
+</head>
+<body data-page="deep-space">
+<main class="page">
+<h1 class="page-title">Deep Space Network</h1>
+<p class="page-sub">Follow spacecraft signals through NASA’s three tracking complexes.</p>
+<div class="lab" id="radio">
+ <div class="stack">
+  <div class="strip spread">
+    <p role="status" id="feed-state">Requesting NASA station report…</p>
+    <div class="strip"><button id="all">All stations</button><button id="pause">Pause updates</button><button id="refresh">Refresh</button></div>
+  </div>
+  <div id="complexes" aria-label="Filter by complex"></div>
+  <dl id="totals" class="readings"></dl>
+  <div class="split">
+    <section class="frame stack">
+      <span class="code" id="complex">Choose an antenna</span>
+      <h2 id="target">Antenna pointing</h2>
+      <canvas id="skyplot" role="img" aria-label="Antenna direction"></canvas>
+      <p class="note">The center is directly overhead. The outer ring is the local horizon. Azimuth runs clockwise from north.</p>
+      <dl class="readings" id="telemetry"></dl>
+      <p id="latency" class="note"></p>
+    </section>
+    <section class="frame stack">
+      <div class="strip spread"><h2>Dish activity</h2>
+        <select id="filter" aria-label="Contact filter"><option value="active">Active links</option><option value="rx">Receiving</option><option value="tx">Transmitting</option><option value="all">All antennas</option></select>
+      </div>
+      <div id="dishes"></div>
+      <p class="note">↓ Earth receiving · ↑ Earth transmitting · Select a dish for pointing angles and estimated signal delay. A single antenna can handle several spacecraft.</p>
+    </section>
+  </div>
+  <section id="delay-tool" class="frame stack">
+    <div class="strip spread"><h2>Light travel time</h2>
+      <select id="destination" aria-label="Signal destination">
+        <option value="-31">Voyager 1</option><option value="-32">Voyager 2</option>
+        <option value="-170">James Webb Space Telescope</option><option value="-98">New Horizons</option>
+        <option value="-159">Europa Clipper</option><option value="-76">Curiosity</option><option value="499">Mars center</option>
+      </select>
+    </div>
+    <dl class="readings" id="light"></dl>
+    <p class="note" id="basis"></p>
+    <p class="note">These estimates use JPL Horizons hourly downlink times to Earth’s center. The two-way estimate doubles the one-way time and excludes processing. Selecting a mission here does not establish an active radio link.</p>
+  </section>
+  <section class="frame stack">
+    <div class="strip spread"><h2>Contact log</h2><span class="code">This tab · UTC</span></div>
+    <ul id="network-log"><li>Waiting for station reports…</li></ul>
+    <details><summary>Sources and timing</summary>
+      <p class="note">Checks <a href="https://eyes.nasa.gov/dsn/dsn.html">DSN Now</a> every 30 seconds while visible. A change means a signal appeared or disappeared between samples. The network may be tracking a vehicle without reporting a data rate. Rates add the active downlink channels in each report. After a long gap the log starts with a fresh station summary. Signal time estimates come from <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>.</p>
+    </details>
+  </section>
+ </div>
+</div>
+</main>
+<script type="module" src="/deep-space/network.js"></script>
+</body>
+</html>
