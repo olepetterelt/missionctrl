@@ -25,14 +25,14 @@ export function isCurrent(point, now) {
   return !!point && now - point.time <= 90000 && point.time <= now + minute;
 }
 
-export function forecast(row, start, satellite, now) {
+export function forecast(row, start, satellite, now, lookback = 0) {
   const epoch = Date.parse(row?.epoch);
   if (Number(row?.elements?.NORAD_CAT_ID) !== 25544 || !satellite ||
       !(epoch <= now + minute && now - epoch <= 3 * 86400000)) return null;
   try {
     const orbit = satellite.json2satrec(row.elements);
     const track = [];
-    for (let i = 0; i <= 90; i++) {
+    for (let i = -lookback; i <= 90; i++) {
       const time = start + i * minute;
       const date = new Date(time);
       const position = satellite.propagate(orbit, date)?.position;
