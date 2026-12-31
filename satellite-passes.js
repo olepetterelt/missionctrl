@@ -36,9 +36,12 @@ function inspect(index){
 slider.oninput=()=>{stop();inspect(Number(slider.value));};
 play.onclick=()=>{
   if(animation)return stop();
-  const start=performance.now(),from=slider.value===slider.max?0:Number(slider.value);
+  let start;
+  const from=slider.value===slider.max?0:Number(slider.value);
   play.textContent='Pause';
   function tick(now){
+    // Frame timestamps can predate the click handler on a busy display.
+    start??=now;
     const i=Math.min(Number(slider.max),from+Math.floor((now-start)/50));
     if(Number(slider.value)!==i)inspect(i);
     if(i>=Number(slider.max))return stop();
