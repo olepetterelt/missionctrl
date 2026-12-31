@@ -138,3 +138,77 @@ test('N2YO only treats an explicitly empty prediction as zero visible passes',as
     assert.deepEqual(data.passes,payload.info?.passescount===0?[]:payload.passes);
   }
 });
+
+import {sunlit,sampleOrbit,passes,freshOrbit,included,bearing} from '../satellites/prediction.js';
+import {calendar as passCalendar,passEvent} from '../satellites/events.js';
+import {visualPasses} from '../satellites/visible.js';
+import {craft} from '../satellites/craft.js';
+
+test('cylindrical shadow distinguishes the night side from high limb and sunward positions',()=>{
+  const sun={ra:0,dec:0};
+  assert.equal(sunlit({x:6800,y:0,z:0},sun),true);
+  assert.equal(sunlit({x:-6800,y:0,z:0},sun),false);
+  assert.equal(sunlit({x:-1200,y:6600,z:0},sun),true);
+  assert.equal(sunlit({x:0,y:0,z:-6800},{ra:1,dec:Math.PI/2}),false);
+  assert.deepEqual([0,90,180,270,359].map(bearing),['N','E','S','W','N']);
+});
+test('SGP4 pass boundaries, true peaks and light windows agree with one-second samples',()=>{
+  const sample=sampleOrbit(station.elements,{lat:40.71,lon:-74.01},satellite,sky);
+  const now=Date.UTC(2026,11,31,1);
+  const rows=passes(sample,now,48);
+  assert.equal(rows.length,12);
+  assert.equal(included(rows,now,10,true).length,3);
+  for(const p of rows){
+    assert.ok(p.start>=now&&p.end>p.start&&p.peak.km>300);
+    assert.ok(sample(p.start-1000).el<10&&sample(p.end+1000).el<10);
+    assert.ok(p.points.every(point=>point.el>=10&&point.el<=p.peak.el));
+    for(const w of p.windows){
+      assert.ok(w.end-w.start>=10000);
+      for(let t=w.start;t<=w.end;t+=1000){
+        const point=sample(t,true);
+        assert.ok(point.light&&point.altitude<=-6);
+      }
+    }
+  }
+  assert.equal(passes(sample,rows[0].peak.time,1)[0].start,rows[0].start);
+  assert.equal(passes(sample,rows[0].start-60000,1)[0].end,rows[0].end);
+  assert.ok(included(rows,now,60,false).every(p=>p.peak.el>=60));
+  assert.equal(included(rows,rows.at(-1).end,10,false).length,0);
+});
+test('no false passes for low inclination or expired elements',()=>{
+  const sample=sampleOrbit(station.elements,{lat:85,lon:0},satellite,sky);
+  assert.deepEqual(passes(sample,reference,24),[]);
+  assert.ok(freshOrbit(station.epoch,reference));
+  assert.ok(!freshOrbit(station.epoch,reference+72*3600000));
+  assert.ok(!freshOrbit(station.epoch,reference-86400000));
+  assert.ok(!freshOrbit('invalid',reference));
+});
+test('pass calendar escapes text, folds UTF-8 and identifies a tentative UTC event',()=>{
+  const sample=sampleOrbit(station.elements,{lat:40.71,lon:-74.01},satellite,sky);
+  const pass=passes(sample,reference,24)[0];
+  const event=passEvent(station,pass,'Tromsø, Norway;\nOther');
+  const text=passCalendar(event,25544,reference);
+  assert.ok(text.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
+  assert.ok(text.includes('Tromsø\\, Norway\\;\\nOther'));
+  assert.match(text,/DTSTART:\d{8}T\d{6}Z\r\nDTEND:\d{8}T\d{6}Z/);
+  assert.match(text,/STATUS:TENTATIVE/);
+  assert.equal(passCalendar(event,25544,pass.end),null);
+  assert.equal(passCalendar(event,'invalid',reference),null);
+});
+test('visible pass reports retain ongoing sightings and reject malformed and expired predictions',()=>{
+  const list=[{startUTC:180,endUTC:260,maxEl:30,startVisibility:190},{startUTC:90,endUTC:120,maxEl:12,startVisibility:1},
+    {startUTC:50,endUTC:95,maxEl:40},null,{startUTC:220,endUTC:110,maxEl:100}];
+  assert.deepEqual(visualPasses(list,100000).map(r=>[r.startUTC,r.ongoing,r.length]),[[90,true,'30 s'],[190,false,'1 min']]);
+  assert.throws(()=>visualPasses([{}]));
+  assert.throws(()=>visualPasses(null));
+  assert.deepEqual(visualPasses([]),[]);
+});
+test('spacecraft profiles have sources and valid internal links and signal destinations',()=>{
+  assert.equal(craft.length,new Set(craft.map(r=>r.name)).size);
+  const menu=readFileSync(new URL('../deep-space/index.html',import.meta.url),'utf8');
+  for(const c of craft){
+    assert.equal(new URL(c.source).protocol,'https:');
+    if(c.route)assert.ok(readFileSync(new URL('..'+c.route+'index.html',import.meta.url)).length);
+    if(c.signal)assert.ok(menu.includes('value="'+c.signal+'"'));
+  }
+});

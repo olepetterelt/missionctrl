@@ -277,7 +277,7 @@ canvas{display:block;}
     <section class="card orbit-panel" aria-label="ISS ground track"></section>
     <div class="readouts">
       <section class="card iss-readout">
-        <div class="ops-label"><h2>ISS telemetry</h2><a href="/satellites/">Satellites →</a></div>
+        <div class="ops-label"><h2>ISS telemetry</h2><a href="/satellites/#planner">Pass planner →</a></div>
         <dl class="ops-metrics">
           <div><dt>Latitude</dt><dd id="iss-lat">—</dd></div>
           <div><dt>Longitude</dt><dd id="iss-lon">—</dd></div>
@@ -373,7 +373,7 @@ canvas{display:block;}
   </section>
   <div class="card" id="passes" hidden>
     <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">ISS Passes — <span class="loc-label">—</span></span></div>
-    <div style="font-size:10px;color:var(--muted2);margin-bottom:8px;">Predicted passes · UTC</div>
+    <div style="font-size:10px;color:var(--muted2);margin-bottom:8px;">Predicted passes · UTC · <a href="/satellites/#planner" style="color:var(--blue)">Sky chart →</a></div>
     <div id="pass-list"><div style="color:var(--muted2);font-size:11px;">Set a location for visible passes.</div></div>
   </div>
   </div>
@@ -1033,15 +1033,14 @@ async function computeISSPasses(){
   summary.textContent='Loading…';
   el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Loading passes…</div>';
   try{
-    const d=await getFeed(`/n2yo?type=passes&id=25544&lat=${location.lat}&lon=${location.lon}&alt=100&days=7&minEl=10`);
+    const d=await getFeed(`/n2yo?type=passes&id=25544&lat=${location.lat}&lon=${location.lon}&alt=100&days=7&minVisibility=10`);
     if(window.SITE_LOC!==location)return;
-    if(!Array.isArray(d.passes))throw new Error('Pass data unavailable');
-    const passes=d.passes.filter(p=>Number.isFinite(p.startUTC) && p.startUTC*1000>Date.now() &&
-      Number.isFinite(p.endUTC) && p.endUTC>p.startUTC && Number.isFinite(p.maxEl))
-      .sort((a,b)=>a.startUTC-b.startUTC);
+    const {visualPasses}=await import('/satellites/visible.js');
+    if(window.SITE_LOC!==location)return;
+    const passes=visualPasses(d.passes);
     const highlight = passes.find(pass => pass.startUTC * 1000 <= Date.now()+2*86400000 &&
       pass.maxEl>=20 && Number.isFinite(pass.maxAz) && Number.isFinite(pass.maxUTC) &&
-      pass.maxUTC>=pass.startUTC && pass.maxUTC<=pass.endUTC);
+      pass.maxUTC*1000>Date.now() && pass.maxUTC>=pass.startUTC && pass.maxUTC<=pass.endUTC);
     if(highlight)featuredCandidates.sky = {
       kind:'sky', kicker:'Local observing forecast', title:'ISS over '+(location.name || 'your location'),
       detail:observingTime(highlight.maxUTC*1000)+' · Face '+skyBearing(highlight.maxAz)+
@@ -1050,15 +1049,14 @@ async function computeISSPasses(){
       location,until:highlight.endUTC*1000,
     };
     renderFeaturedBriefing();
-    summary.textContent=passes.length ? observingTime(passes[0].startUTC*1000)+' · max '+passes[0].maxEl+'°' : 'None in the next 7 days';
+    summary.textContent=passes.length ? (passes[0].ongoing?'In progress':observingTime(passes[0].startUTC*1000))+' · max '+passes[0].maxEl+'°' : 'None in the next 7 days';
     if(!passes.length){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">No visible passes in next 7 days.</div>';return;}
     el.innerHTML='';
     passes.slice(0,5).forEach(p=>{
       const start=new Date(p.startUTC*1000);
-      const dur=Math.round((p.endUTC-p.startUTC)/60);
       const item=document.createElement('div');item.className='pass-item';
-      item.innerHTML=`<div><div style="font-size:12px;font-weight:500;">${observingTime(+start)}</div>
-        <div style="font-size:10px;color:var(--muted2)">Max ${p.maxEl}° · ${dur} min</div></div>
+      item.innerHTML=`<div><div style="font-size:12px;font-weight:500;">${p.ongoing?'In progress':observingTime(+start)}</div>
+        <div style="font-size:10px;color:var(--muted2)">Max ${p.maxEl}° · ${p.length}</div></div>
         <span class="badge ${p.maxEl>40?'b-green':'b-blue'}">Visible</span>`;
       el.appendChild(item);
     });

@@ -17,12 +17,14 @@ export async function onRequest(context) {
   const alt     = url.searchParams.get('alt') || '100';
   const seconds = url.searchParams.get('seconds') || '1';
   const days    = url.searchParams.get('days') || '10';
-  const minEl   = url.searchParams.get('minEl') || '10';
+  // Visual passes use minimum visibility in seconds. Accept the old parameter
+  // name so cached pages continue to work during rollout.
+  const minVisibility = url.searchParams.get('minVisibility') || url.searchParams.get('minEl') || '10';
 
   const BASE = 'https://api.n2yo.com/rest/v1/satellite';
   const routes = {
     positions: `${BASE}/positions/${id}/${lat}/${lon}/${alt}/${seconds}/&apiKey=${apiKey}`,
-    passes:    `${BASE}/visualpasses/${id}/${lat}/${lon}/${alt}/${days}/${minEl}/&apiKey=${apiKey}`,
+    passes:    `${BASE}/visualpasses/${id}/${lat}/${lon}/${alt}/${days}/${minVisibility}/&apiKey=${apiKey}`,
     above:     `${BASE}/above/${lat}/${lon}/${alt}/70/18/&apiKey=${apiKey}`,
     tle:       `${BASE}/tle/${id}&apiKey=${apiKey}`,
   };

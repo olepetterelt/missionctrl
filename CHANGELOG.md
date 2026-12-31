@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### Satellite pass planner, spacecraft profiles and observing fixes
+
+- Replaced the short pass list with a sky chart, time scrubber, replay, peak and lighting filters, seven example cities, calendar export and an optional journal draft. Added links from the dashboard, Night Sky and Observing Calendar. Unified those three visible-pass lists on UTC, including ongoing passes and short durations. Corrected the N2YO minimum-visibility parameter name while accepting older links.
+- Rebuilt the spacecraft directory with 17 searchable mission profiles, sources and JPL signal estimates on demand. Removed static operational counts and obsolete Voyager figures. Separated the Mars camera controls from the story anchors and fixed the Perseverance outage fallback showing Curiosity.
+- Verified the preceding dashboard release on all 32 production pages and exercised the live monitors, charts and CSV. All 75 Node tests and the Pages worker build passed. Chromium checked pass filters, playback, dated downloads, unsaved and saved journal entries, a high-latitude gap, a stale orbit, saved and example locations, Voyager details, responsive widths and rover links. A Hawaii browser with a Norwegian observer showed consistent UTC passes. Checked mission source links and replaced the retired Galileo URL.
+- Remaining checks cover Cloudflare deployment. Pass windows use a cylindrical shadow and geometric elevations. Clouds, terrain and object brightness can prevent sightings. Revert the merged GitHub PR and merge the revert to roll back. No new keys, migrations or setup.
+
 ### Dashboard monitors and Space Weather
 
 - Added four optional monitors with nine choices, including NASA Artemis III updates, JPL signal travel times and user-selected journal or launch reminders. Enabled site search on the dashboard. Fixed inconsistent flyby times, unknown launch dates, missing ISS telemetry during feed failures and stale mission descriptions.

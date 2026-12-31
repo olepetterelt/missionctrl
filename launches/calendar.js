@@ -1,7 +1,7 @@
 const exact = row => ['Minute','Second'].includes(row.precision);
-const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-const escape = s => String(s||'').replaceAll('\\','\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,c=>'\\'+c);
-function fold(line) {
+export const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+export const escape = s => String(s||'').replaceAll('\\','\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,c=>'\\'+c);
+export function fold(line) {
   const encoder=new TextEncoder();
   let size=0,out='';
   for(const c of line){

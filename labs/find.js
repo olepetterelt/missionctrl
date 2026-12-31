@@ -8,7 +8,7 @@ const keywords={
   'solar-observatory':'sun corona space weather flares solar wind', 'solar-system':'orbits distance light time',
   sky:'stargazing meteor showers planets',aurora:'northern lights kp solar wind', 'near-earth-objects':'asteroids close approaches',
   exoplanets:'transits alien worlds comparison discovery', 'moon-planner':'lunar phases moonrise moonset',
-  satellites:'iss passes orbital tracks', 'observing-calendar':'events tonight stargazing journal observations dark sky seven nights', launches:'schedule countdown rockets'
+  satellites:'iss pass planner sightings sky chart orbital tracks spacecraft directory hubble webb voyager gps', 'observing-calendar':'events tonight stargazing journal observations dark sky seven nights', launches:'schedule countdown rockets'
 };
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const style=`

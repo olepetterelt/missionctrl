@@ -22,14 +22,15 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [x] Orbit Lab with animated two-body motion, speed and gravity, shareable examples and Artemis III staging orbits. Added true diameter scaling and surface comparisons on Planets.
 - [x] Optional dashboard monitors for Artemis III, deep space signals, space weather, close approaches, crew, launches and observations.
 - [x] Space weather center with NOAA storm scales, outlook, activity history, synchronized solar wind charts, CSV, bulletins and links to solar imagery.
+- [x] Satellite sky paths, illumination windows, playback, calendar export and journal drafts. Unified UTC lists for visible passes.
+- [x] Searchable spacecraft directory with mission highlights, station tracks and JPL light time estimates.
 
 ## Next releases
 
 - [ ] Additional moons and scale controls in the Solar System.
 - [ ] Additional mission histories and source-linked milestones. Update the Starship archive as new flights occur. Extend Artemis coverage as ground tests and flight operations occur.
 - [ ] Astronaut biographies, crew rotations, vehicles and station histories.
-- [ ] Satellite tracking tools and local observing conditions.
-- [ ] Telescope and spacecraft directory with observation highlights, Voyager estimates and signal travel times.
+- [ ] Local observing conditions including cloud cover when available.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
 - [ ] Agency profiles, news filters, records and archive browsing by date.
 - [ ] More science calculators, a glossary and a quiz. Evaluate Earth observation and broadcast coverage.
