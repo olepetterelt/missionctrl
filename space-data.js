@@ -1,5 +1,6 @@
 (() => {
   const storedFor = 7 * 86400000;
+  const launchFeeds = new Set(['crew','events','launches','launchHistory','starship','artemis','reentry','stationStatus']);
   const snapshots = new Map();
   const inFlight = new Map();
 
@@ -7,7 +8,7 @@
     if (!snapshots.has(name)) {
       try {
         const value = JSON.parse(localStorage.getItem('missionctrl-data-v1-' + name));
-        if (value && Date.now() - value.updatedAt < storedFor) snapshots.set(name, value);
+        if (value && Number.isFinite(value.updatedAt) && value.data != null && value.updatedAt <= Date.now() + 60000 && Date.now() - value.updatedAt < storedFor) snapshots.set(name, value);
       } catch {}
     }
     const previous = snapshots.get(name);
@@ -23,7 +24,9 @@
         });
         if (!response.ok) throw new Error('Feed unavailable');
         const value = await response.json();
-        if (!Number.isFinite(value.updatedAt) || value.data == null) throw new Error('Invalid feed');
+        const age = Date.now() - value.updatedAt;
+        if (!Number.isFinite(value.updatedAt) || age < -60000 || age >= storedFor || value.data == null) throw new Error('Invalid feed');
+        if (launchFeeds.has(name) && age > 7200000) value.stale = true;
         const payload = saved(name)?.updatedAt > value.updatedAt ? { ...saved(name), stale: true } : value;
         snapshots.set(name, payload);
         try { localStorage.setItem('missionctrl-data-v1-' + name, JSON.stringify(payload)); } catch {}
@@ -31,36 +34,49 @@
       } catch {
         const previous = saved(name);
         return previous ? { ...previous, stale: true } : null;
-      } finally {
-        inFlight.delete(name);
       }
     })();
     inFlight.set(name, request);
-    return request;
+    try { return await request; }
+    finally { inFlight.delete(name); }
   }
 
   function watch(name, minutes, render) {
-    let busy = false;
-    let checkedAt = 0;
-    let last = saved(name);
-    if (last) render({ ...last, stale: true });
+    let busy = false, due = 0, timer, last;
+    const interval = minutes * 60000;
+    function publish(payload) {
+      window.dashboardFeeds?.set(name,{time:payload?.updatedAt,stale:payload?.stale});
+      if (last === undefined || payload?.updatedAt !== last?.updatedAt || payload?.stale !== last?.stale) {
+        last = payload;
+        render(payload);
+      }
+    }
+    const cached = saved(name);
+    if (cached) publish({ ...cached, stale: true });
+    function schedule(){
+      clearTimeout(timer);
+      if (!document.hidden && !busy) timer = setTimeout(refresh, Math.max(0,due-Date.now()));
+    }
     async function refresh() {
-      if (document.hidden || busy || Date.now() - checkedAt < minutes * 60000) return;
+      if (document.hidden || busy) return;
+      if (Date.now() < due) return schedule();
       busy = true;
       try {
         const payload = await load(name);
-        if (payload?.updatedAt !== last?.updatedAt || payload?.stale !== last?.stale || !checkedAt) {
-          render(payload);
-          last = payload;
+        // A transient outage should not leave a long-interval panel blank for hours.
+        const retry = !payload || payload.stale;
+        due = Date.now() + (retry ? Math.min(interval, 15 * 60000) : interval);
+        if (!retry && launchFeeds.has(name)) {
+          due = Math.min(due,payload.updatedAt + 7200001);
         }
+        publish(payload);
       } finally {
-        checkedAt = Date.now();
         busy = false;
+        schedule();
       }
     }
     refresh();
-    setInterval(refresh, minutes * 60000);
-    document.addEventListener('visibilitychange', refresh);
+    document.addEventListener('visibilitychange', schedule);
   }
 
   function status(target, payload) {
@@ -74,7 +90,7 @@
     link.href = payload.url;
     link.textContent = payload.source;
     target.append(link, ' · ' + (payload.stale ? 'Last available ' : 'Checked ') +
-      new Date(payload.updatedAt).toLocaleString());
+      new Date(payload.updatedAt).toISOString().slice(0,16).replace('T',' ') + ' UTC');
   }
 
   function eventDate(value, precision) {

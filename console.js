@@ -115,7 +115,10 @@ async function refresh() {
     failed=false;
   } catch {failed=true;}
   finally {busy=false;}
-  if(!stopped())renderNetwork();
+  if(!stopped()){
+    window.dashboardFeeds?.set('dsn',{time:data?.time,stale:failed});
+    renderNetwork();
+  }
 }
 setInterval(refresh,45000);
 for (const type of ['visibilitychange','consolechange'])document.addEventListener(type,()=>{
