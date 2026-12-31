@@ -4,6 +4,8 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 
 ## Completed
 
+- [x] Artemis III launch room with full-screen coverage, launch and ground-test schedules, NASA diagrams, rehearsal controls, crew, nearby observations, pad forecast and an optional Artemis II instrument replay.
+
 - [x] Audit all 28 existing pages at desktop and mobile widths with external data both available and blocked. Fix the Eclipses overflow, unneeded location prompt, Solar System dependency failure and stale sitemap entry.
 - [x] Artemis I–V mission walkthrough with flight records, dated plans, crew, primary sources and recent NASA dispatches. Recheck published objectives and dates when NASA revises the campaign.
 - [x] Mars rover image archive, playback, camera filtering, comparison, zoom and links between Curiosity photos and Gale Crater weather.

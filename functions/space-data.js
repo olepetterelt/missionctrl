@@ -31,12 +31,14 @@ function launches(search = '', period = 'upcoming') {
     ttl: search || period === 'previous' ? 3 * hour : hour, source: 'Launch Library 2', url: 'https://thespacedevs.com/llapi',
     async load(ttl) {
       const query = library + 'launches/' + period + '/?limit=20&mode=';
+      // Artemis needs the detailed video list even before launch.
+      const detailed = period === 'previous' || search === 'Artemis';
       const suffix = search ? '&search=' + encodeURIComponent(search) : '';
       let data;
       try {
-        data = await read(query + (period === 'previous' ? 'detailed' : 'normal') + suffix, ttl);
+        data = await read(query + (detailed ? 'detailed' : 'normal') + suffix, ttl);
       } catch (error) {
-        if (period !== 'previous' || error.retryIn) throw error;
+        if (!detailed || error.retryIn) throw error;
         data = await read(query + 'normal' + suffix, ttl);
       }
       return results(data).filter(row => row.name && Number.isFinite(Date.parse(row.net))).map(row => ({

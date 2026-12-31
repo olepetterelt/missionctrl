@@ -41,9 +41,9 @@
   th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
   thead th{color:var(--muted)}
   .comparison{min-width:640px}
-  details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
-  summary{cursor:pointer;color:var(--blue)}
-  li+li{margin-top:5px}
+  .panel details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
+  .panel summary{cursor:pointer;color:var(--blue)}
+  .panel li+li{margin-top:5px}
   .sources{margin-top:12px;font-size:12px;display:flex;flex-wrap:wrap;gap:6px 14px}
   .hardware{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin-top:10px}
   .hardware article{background:var(--cell);border-radius:6px;padding:12px}
@@ -90,7 +90,7 @@
       <div class="frame stack" id="flight-deck" hidden>
         <div class="strip spread">
           <div><div id="phase" class="code"></div><h2 id="mission"></h2></div>
-          <div class="strip"><a class="action" id="replay" href="/artemis-replay/">Replay Artemis II →</a>
+          <div class="strip"><a class="action" href="/artemis-live/">Artemis III launch room →</a><a class="action" id="replay" href="/artemis-replay/">Replay Artemis II →</a>
           <a id="dossier" class="action" href="#artemis-iii">Mission details ↓</a></div>
         </div>
         <div class="split">

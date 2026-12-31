@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artemis III Launch Room — MissionCtrl.no</title>
+  <meta name="description" content="Watch Artemis III coverage alongside Kennedy Space Center weather, a flight timeline, NASA diagrams, crew and mission updates.">
+  <link rel="canonical" href="https://missionctrl.no/artemis-live/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <link rel="stylesheet" href="/artemis-live/room.css">
+  <script src="/_shared.js?v=room1"></script>
+  <script src="/space-data.js"></script>
+  <script type="module" src="/artemis-live/room.js"></script>
+</head>
+<body data-page="artemis-live">
+<main id="room">
+  <div class="console">
+    <header class="line">
+      <svg class="patch" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#0c2037" stroke="#487aa9"/>
+        <path d="M14 51 31 10 47 51 32 24Z" fill="#dceeff"/>
+        <path d="M4 46Q42 45 60 13Q48 44 4 46" fill="#61caff"/>
+        <path d="M43 18v9m-4-4.5h8" stroke="#ffbb78" stroke-width="2"/>
+      </svg>
+      <div><h1>Artemis III</h1><div class="tag">Launch room</div></div>
+      <div class="clocks line"><div><small id="today">UTC</small><time id="utc">--:--:--</time></div>
+        <div><small>Kennedy · ET</small><time id="eastern">--:--:--</time></div></div>
+      <button id="full" class="line" aria-pressed="false" aria-keyshortcuts="f" title="Toggle full screen (F)">
+        <svg viewBox="0 0 20 20" width="17" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg>
+        <span>Full screen</span>
+      </button>
+    </header>
+    <div class="primary">
+      <section class="panel screen" aria-label="Mission broadcast">
+        <div class="video">
+          <div id="poster">
+            <div class="badge">KSC &nbsp; / &nbsp; LC-39B</div>
+            <div class="caption">
+              <div class="tag" id="source">Mission coverage</div>
+              <h2 id="channel">Awaiting webcast</h2>
+              <button id="play" hidden><svg width="11" height="11" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg> &nbsp;Watch webcast</button>
+              <a class="action" id="backup" href="https://www.nasa.gov/live/" target="_blank" rel="noopener">NASA Live</a>
+            </div>
+            <small>NASA · SLS rollout, Dec 2026</small>
+          </div>
+          <div id="player"></div>
+        </div>
+        <div class="line toolbar">
+          <select id="channels" aria-label="Webcast source" hidden></select>
+          <button id="stop" hidden>Close feed</button>
+          <button id="add">+ YouTube link</button>
+          <a id="external" target="_blank" rel="noopener" hidden>YouTube</a>
+          <a href="https://www.nasa.gov/live/" target="_blank" rel="noopener">NASA Live</a>
+          <a href="https://plus.nasa.gov/" target="_blank" rel="noopener">NASA+</a>
+        </div>
+        <dialog id="input">
+          <form id="custom">
+            <h2>Watch a YouTube feed</h2>
+            <label for="address">Paste a video or livestream link. It stays in this tab.</label>
+            <input id="address" type="url" placeholder="https://www.youtube.com/live/…" required>
+            <p id="invalid" role="alert"></p>
+            <div class="line"><button type="button" id="cancel">Cancel</button><button class="action">Watch feed</button></div>
+          </form>
+        </dialog>
+      </section>
+      <aside class="rail">
+        <section class="panel timing">
+          <div class="line spread"><span class="tag" id="kind">Mission schedule</span><span id="status">Checking</span></div>
+          <div id="count">--:--:--</div>
+          <div id="target">Waiting for schedule</div>
+          <small id="checked"></small>
+        </section>
+        <section class="panel guide">
+          <div class="line tabs"><button id="plan" aria-pressed="true">Flight plan</button><button id="test" aria-pressed="false">Tanking test</button></div>
+          <div id="steps"></div>
+          <div id="practice" hidden>
+            <div class="line"><strong id="sim"></strong><button id="run">Start</button><button id="reset">Reset</button>
+            <select id="speed" aria-label="Practice speed"><option value="1">1×</option><option value="10">10×</option></select></div>
+            <input id="scrub" type="range" aria-label="Seconds into practice" min="0" max="571" value="0">
+            <small>Practice only · Stops at T−29s. Match the webcast manually and pause for holds.</small>
+            <select id="milestones" aria-label="Jump to tanking milestone"></select>
+          </div>
+          <p id="explain"></p>
+          <a id="reference" target="_blank" rel="noopener">NASA sequence</a>
+        </section>
+      </aside>
+    </div>
+    <section class="panel pad">
+      <div class="line spread"><h2>Ground conditions</h2><span id="field" class="tag">Kennedy Space Center</span></div>
+      <dl id="instruments"></dl>
+      <div class="line spread"><small id="observed">Checking NOAA reports…</small>
+        <details id="metar" hidden><summary>Raw METAR</summary><code id="raw"></code></details></div>
+    </section>
+    <div class="lower">
+      <section class="panel drawings">
+        <div class="line spread"><h2>Mission diagrams</h2><select id="figure" aria-label="Select diagram"></select></div>
+        <button id="enlarge" aria-label="Enlarge NASA diagram"><img id="diagram" alt=""></button>
+        <small id="legend"></small>
+        <dialog id="lightbox"><div class="line spread"><h2 id="figTitle"></h2><button id="closeFigure">Close</button></div><div class="zoom"><img id="large" alt=""></div></dialog>
+      </section>
+      <div class="side">
+        <section class="panel forecast">
+          <div class="line spread"><h2>Pad forecast</h2><select id="metric" aria-label="Forecast chart"><option value="cloud">Cloud cover</option><option value="wind">Wind speed</option><option value="rain">Rainfall</option><option value="temp">Temperature</option></select></div>
+          <div id="bars"></div><div class="line spread" id="axis"></div>
+          <p id="sample">Checking forecast…</p>
+          <small id="model"></small>
+          <small>Adapted from <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+        </section>
+        <section class="panel"><div class="line spread"><h2>Orion crew</h2><span class="tag">Assigned</span></div><div id="crew"></div></section>
+      </div>
+    </div>
+    <section class="panel archive">
+      <div class="line spread"><h2>Flight data <span> / Artemis II archive</span></h2><a href="/artemis-replay/?flight=II">Full replay →</a></div>
+      <p>No live Orion III telemetry feed is connected. Explore the previous crew’s flight using interpolated NASA JPL Horizons positions.</p>
+      <button id="load">Open archived instruments</button>
+      <div id="history" hidden>
+        <div class="lower">
+          <canvas id="track" aria-label="Artemis II path in a rotating Earth–Moon frame"></canvas>
+          <div>
+            <div class="tag" id="epoch"></div><dl id="numbers"></dl>
+            <small>Distance from Earth’s center over time</small><canvas id="plot"></canvas>
+          </div>
+        </div>
+        <div class="line"><button id="replay">Play</button><input type="range" id="minute" min="0" step="1" aria-label="Minutes into archive"><button id="flyby">Lunar flyby</button></div>
+        <small>Archive playback · 3 flight hours per second · Distances use body centers except for altitude. Body sizes exaggerated.</small>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="line spread"><h2>NASA dispatches</h2><a href="https://www.nasa.gov/artemis-iii-news-and-updates/" target="_blank" rel="noopener">Mission blog</a></div>
+      <div id="reports"><a href="https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/">NASA tanking test coverage announcement</a></div>
+    </section>
+    <footer class="line spread"><a href="/artemis/?flight=III">← Artemis program</a><a href="https://aviationweather.gov/data/metar/?id=KTTS,KXMR" target="_blank" rel="noopener">NOAA Aviation Weather</a><a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2</a></footer>
+  </div>
+</main>
+</body>
+</html>
