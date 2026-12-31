@@ -1,6 +1,7 @@
 import { el, button } from './common.js';
 
 const keywords={
+  'artemis-live':'Artemis III 3 NASA launch room live stream webcast countdown pad weather tanking telemetry SLS Orion',
   'artemis-replay':'Orion Integrity trajectory NASA JPL playback lunar flyby',
   'space-stations':'iss tiangong station modules docking ports spacewalks expedition 75',
   astronauts:'astronauts biographies cosmonauts crews missions spacesuits EVA comparison',

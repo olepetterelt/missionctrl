@@ -1,3 +1,4 @@
+import {news} from './news.js';
 import { $, button, el, stats, setQuery } from '../labs/common.js';
 
 const records = 'https://www.nasa.gov/reference/artemis-i-mission-timeline/';
@@ -122,16 +123,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 const params=new URLSearchParams(location.search);
 openFlight(flights.find(f=>f.id===params.get('flight'))||flights[2],Number(params.get('step'))-1,false);
 
-async function news(feed) {
-  const res=await fetch('/exploration-feed?feed='+feed,{signal:AbortSignal.timeout(9000)});
-  if(!res.ok)throw Error();
-  const doc=new DOMParser().parseFromString(await res.text(),'application/xml');
-  return Array.from(doc.querySelectorAll('item'),item=>({
-    title:item.querySelector('title')?.textContent.trim(),
-    href:item.querySelector('link')?.textContent.trim(),
-    date:Date.parse(item.querySelector('pubDate')?.textContent)
-  })).filter(r=>r.title && /^https:\/\/www\.nasa\.gov\//.test(r.href) && Number.isFinite(r.date));
-}
 const feeds=await Promise.allSettled(['artemis','lunar'].map(news));
 const posts=feeds.flatMap(f=>f.value||[]).sort((a,b)=>b.date-a.date);
 if(posts.length) {

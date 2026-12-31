@@ -2,6 +2,14 @@
 
 ## 2026-12-31
 
+### Artemis III launch room and navigation repair
+
+- Added a full-screen launch room linked from Artemis, the dashboard, site search and navigation. Flight milestones, practice controls, NASA diagrams, crew profiles, dispatches and a separately labeled Artemis II instrument replay stay available alongside the player.
+- Source video links from Launch Library 2 and open YouTube only on request. Request detailed Artemis listings, retain recent ground-test links for 24 hours and keep an active player through refreshes. Distinguish test coverage and tentative dates from a precise launch target. Only count to a fresh, precise Go target. NASA controls holds.
+- Added a fixed NOAA weather endpoint for Kennedy and Cape Canaveral with validation and caching. Pair eight airfield readings with 24 hours of MET Norway forecasts. These data cannot determine launch clearance.
+- Scoped the Artemis flight note rules to the content panels. They previously added a border and vertical spacing to the shared desktop dropdowns and mobile drawer.
+- Verified the preceding observing release on all 34 production pages and confirmed refreshed public schedule feeds. All 117 Node tests and the Cloudflare worker build passed. Tested the Artemis header at 1874 px, mobile navigation, 320–1920 px layouts, full screen and fallback, timeline, replay, diagrams and the video frame with a stubbed player in Chromium. Production checks remain. The launch webcast and live Artemis III spacecraft telemetry are unconfirmed. Actual YouTube playback depends on the publisher. Revert the merged PR to roll back. No new credentials or migrations.
+
 ### Observing conditions
 
 - Added an optional 48-hour forecast to the observing calendar, with dashboard and search links. Compare hourly cloud cover, temperature, wind and precipitation with ten-minute viewing criteria. The longest matching run can open a journal draft.

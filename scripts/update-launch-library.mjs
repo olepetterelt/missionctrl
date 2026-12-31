@@ -2,6 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { collectLaunchLibraryFeed, launchLibraryFeeds } from '../functions/space-data.js';
 
+import {retainWebcasts} from '../artemis-live/schedule.js';
+
 const directory = process.argv[2] ?? '.';
 const destination = path.join(directory, 'launch-library.json');
 let previous = {};
@@ -13,7 +15,9 @@ try {
 let successes = 0;
 for (const name of launchLibraryFeeds) {
   try {
-    previous[name] = await collectLaunchLibraryFeed(name);
+    const next = await collectLaunchLibraryFeed(name);
+    if (name === 'events') next.recent = retainWebcasts(previous[name], next);
+    previous[name] = next;
     successes++;
     console.log(name, previous[name].data.length, 'records');
   } catch (error) {
