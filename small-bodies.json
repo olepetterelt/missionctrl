@@ -2,15 +2,6 @@
   "approaches": {
     "data": [
       {
-        "name": "2026 YA3",
-        "julianDate": 2461404.796185254,
-        "distance": 0.00453185491431042,
-        "minimumDistance": 0.00451982482833795,
-        "maximumDistance": 0.00454388406063208,
-        "velocity": 9.64830240923447,
-        "uncertainty": "< 00:01"
-      },
-      {
         "name": "2026 XP5",
         "julianDate": 2461409.151820992,
         "distance": 0.00563522936006206,
@@ -18,24 +9,6 @@
         "maximumDistance": 0.00565975624039092,
         "velocity": 7.21655257158706,
         "uncertainty": "00:09"
-      },
-      {
-        "name": "2017 YL5",
-        "julianDate": 2461404.866383248,
-        "distance": 0.00979202192044949,
-        "minimumDistance": 0.00979139088654815,
-        "maximumDistance": 0.00979265295489074,
-        "velocity": 20.7436469296676,
-        "uncertainty": "< 00:01"
-      },
-      {
-        "name": "2026 XO9",
-        "julianDate": 2461404.735069464,
-        "distance": 0.0192732448711856,
-        "minimumDistance": 0.0190615526928593,
-        "maximumDistance": 0.0194849254784731,
-        "velocity": 10.4537792319529,
-        "uncertainty": "< 00:01"
       },
       {
         "name": "2026 YX2",
@@ -76,7 +49,7 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/ca/",
-    "updatedAt": 1798659464920
+    "updatedAt": 1798677177228
   },
   "comets": {
     "data": [
@@ -643,7 +616,7 @@
     ],
     "source": "NASA/JPL Small-Body Database",
     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
-    "updatedAt": 1798659465162
+    "updatedAt": 1798677177476
   },
   "fireballs": {
     "data": [
@@ -710,6 +683,6 @@
     ],
     "source": "NASA/JPL CNEOS",
     "url": "https://cneos.jpl.nasa.gov/fireballs/",
-    "updatedAt": 1798659465231
+    "updatedAt": 1798677177542
   }
 }
