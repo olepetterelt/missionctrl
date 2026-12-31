@@ -1,0 +1,29 @@
+#plot{gap:10px}
+#map{display:block;width:100%;height:clamp(320px,34vw,490px);border-radius:9px;border:1px solid #293848;cursor:grab;touch-action:none}
+#map:active{cursor:grabbing}
+#angles label{display:flex;gap:9px;align-items:center;flex:1 1 145px;font-size:12px;color:#b3c8dd}
+#angles input{width:0;flex:1}
+#choices button{padding-inline:10px}
+#choices button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tone);margin-right:7px}
+#about{font-size:14px;color:#c7d5e6}
+#links a{font-size:13px}
+#motion-data{grid-template-columns:repeat(2,minmax(0,1fr))}
+#motion-data div{padding:12px 9px;min-width:0}
+#motion-data dd{font-size:clamp(14px,1.2vw,17px)}
+.comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+#spheres{display:flex;align-items:center;justify-content:center;gap:4%;min-height:150px;padding:18px;border-radius:10px;background:radial-gradient(ellipse at center,#182939,#080e19)}
+#spheres figure{flex:1;min-width:0;display:flex;align-items:center;justify-content:end;flex-direction:column}
+#spheres .slot{display:grid;place-items:center;width:min(100%,170px);aspect-ratio:1}
+#spheres .body{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 31%,#ffffff70,transparent 28%,#02071477 57%,#040914e8 70%),var(--tone)}
+#spheres figcaption{margin-top:12px;color:#bdd5ed;font-size:13px}
+#compare th:first-child,#compare td:first-child{color:#a8bfd4}
+.lab summary{cursor:pointer;color:var(--accent)}
+.lab details p{margin-top:12px;color:#b4c5dc;font-size:13px;max-width:95ch}
+@media(max-width:840px){
+  .lab .split,.comparison{grid-template-columns:minmax(0,1fr)}
+  #map{height:clamp(260px,65vw,390px)}
+  #motion-data{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+  #angles label{flex-basis:100px}
+  #compare :is(th,td){white-space:normal;padding:7px 4px;font-size:12px}
+}
+.lab.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}

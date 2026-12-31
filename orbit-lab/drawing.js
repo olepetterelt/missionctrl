@@ -7,7 +7,7 @@ function surface(width,height){
   return canvas;
 }
 const textures=new Map();
-function texture(name){
+export function texture(name){
   if(!textures.has(name)){
     const source=new Image();
     const file=name==='Venus'?'venus_atmosphere':name.toLowerCase();
@@ -17,7 +17,7 @@ function texture(name){
   return textures.get(name);
 }
 
-function globe(source,size){
+export function globe(source,size,elevation=0){
   const sample=surface(1024,512).getContext('2d');
   sample.drawImage(source,0,0,1024,512);
   const pixels=sample.getImageData(0,0,1024,512).data;
@@ -25,12 +25,14 @@ function globe(source,size){
   const img=ctx.createImageData(size,size);
   for(let j=0;j<size;j++){
     const y=1-2*(j+.5)/size;
-    const row=Math.floor(512*(.5-Math.asin(y)/Math.PI));
+
     for(let i=0;i<size;i++){
       const x=2*(i+.5)/size-1;
       if(x*x+y*y>1)continue;
       const z=Math.sqrt(1-x*x-y*y);
-      const column=Math.floor(1024*(.55+Math.atan2(x,z)/tau));
+      const up=Math.max(-1,Math.min(1,y*Math.cos(elevation)+z*Math.sin(elevation)));
+      const row=Math.min(511,Math.floor(512*(.5-Math.asin(up)/Math.PI)));
+      const column=Math.floor(1024*(.55+Math.atan2(x,z*Math.cos(elevation)-y*Math.sin(elevation))/tau))%1024;
       const from=4*(row*1024+column),to=4*(j*size+i);
       const light=.12+1.09*Math.sqrt(Math.max(0,-.66*x+.44*y+.61*z));
       const rim=(1-z)**3;

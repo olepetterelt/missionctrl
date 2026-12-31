@@ -368,6 +368,12 @@ function openDetail(p) {
   lab.textContent='Simulate an orbit →';
   lab.style.color='#89caff';
   desc.append(document.createElement('br'),track,lab);
+  if(p.moons){
+    const moons=document.createElement('a');
+    moons.href='/moons/?planet='+p.name;
+    moons.textContent='Explore moon orbits →';moons.style.color='#89caff';
+    desc.append(moons);
+  }
   document.getElementById('detail-stats').innerHTML = [
     ['Diameter', p.diameter], ['Mass', p.mass], ['Gravity', p.gravity],
     ['Rotation period', p.dayLength], ['Year length', p.yearLength], ['Min temp', p.tempMin],

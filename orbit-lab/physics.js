@@ -28,6 +28,11 @@ export function orbit(name,low,high){
   const [radius,mu,color]=worlds[name];
   const near=low+radius,far=high+radius;
   const a=(near+far)/2,e=(far-near)/(far+near),b=Math.sqrt(near*far);
+  return {name,radius,mu,color,a,b,e,low,high,...kepler(a,b,e,mu,radius)};
+}
+
+// Distances in km, gravitational parameter in km³/s² and period in seconds.
+export function kepler(a,b,e,mu,radius){
   const period=turn*Math.sqrt(a**3/mu);
   function state(fraction){
     const mean=turn*(fraction-Math.floor(fraction));
@@ -43,7 +48,7 @@ export function orbit(name,low,high){
     const vx=-a*sin*rate,vy=b*cos*rate;
     return {x:a*(cos-e),y:b*sin,vx,vy,speed:Math.hypot(vx,vy),altitude:r-radius,gravity:mu*1000/r**2};
   }
-  return {name,radius,mu,color,a,b,e,period,low,high,state};
+  return {period,state};
 }
 
 export function fromQuery(params){

@@ -1,0 +1,23 @@
+export const notes={
+  Moon:'The same hemisphere usually faces Earth. A slight apparent wobble called libration lets observers see beyond the average edge of the lunar disk over time.',
+  Phobos:'Phobos circles Mars faster than the planet rotates. Seen from the surface it rises in the west and sets in the east.',
+  Deimos:'Deimos takes a little longer to orbit than Mars takes to rotate. From the surface it drifts slowly across the sky.',
+  Io:'Tidal flexing supplies heat for intense volcanic activity. During one Ganymede orbit, Io makes roughly four trips around Jupiter.',
+  Europa:'Fractures crisscross the ice above a likely saltwater ocean. Europa Clipper will study the ice shell, composition and geology during close flybys.',
+  Ganymede:'Ganymede is larger in diameter than Mercury and generates its own magnetic field. ESA’s Juice mission is designed to orbit it.',
+  Callisto:'An ancient, heavily cratered landscape preserves the record of impacts. Callisto orbits outside the resonance of the inner three Galilean moons.',
+  Mimas:'The giant Herschel impact crater spans about a third of this icy moon’s diameter.',
+  Enceladus:'Jets from fractures near the south pole eject water vapor and icy grains. Cassini flew through this material and sampled the plume.',
+  Tethys:'Ithaca Chasma is a giant canyon system that stretches across much of this ice-rich moon.',
+  Dione:'The pale streaks across Dione’s surface include bright ice cliffs revealed by Cassini images.',
+  Rhea:'Saturn’s second largest moon has a heavily cratered surface. Cassini detected a thin exosphere of oxygen and carbon dioxide.',
+  Titan:'Titan has a dense nitrogen atmosphere and lakes of liquid hydrocarbons. The Huygens probe reached the surface in January 2005.',
+  Iapetus:'A sharp contrast divides dark and bright terrain. A high ridge follows part of the equator.',
+  Miranda:'Voyager 2 revealed large oval regions of ridges and grooves, known as coronae, on this small moon.',
+  Ariel:'Fault valleys and relatively smooth plains suggest past resurfacing on this icy world.',
+  Umbriel:'Umbriel is unusually dark among the large moons of Uranus. A bright ring marks the floor of the crater Wunda.',
+  Titania:'The largest moon of Uranus has a network of long fault valleys and scarps.',
+  Oberon:'Voyager 2 photographed dark material on the floors of some of Oberon’s impact craters.',
+  Proteus:'Voyager 2 discovered Proteus in 1989. Its irregular shape is represented here by a sphere of the same mean radius.',
+  Triton:'Triton orbits against Neptune’s rotation, a clue to its likely capture. Watch it move in the opposite direction to Proteus.'
+};
