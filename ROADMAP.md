@@ -1,6 +1,6 @@
 # MissionCtrl site roadmap
 
-Keep the dashboard unchanged during this series. Each section can ship independently through a tested pull request. Use public sources, include measurement dates and uncertainty, and keep core content usable without a location, account or new paid service.
+Keep dashboard tools optional and connect them to detailed views. Each section can ship independently through a tested pull request. Use public sources, include measurement dates and uncertainty, and keep core content usable without a location, account or new paid service.
 
 ## Completed
 
@@ -20,6 +20,8 @@ Keep the dashboard unchanged during this series. Each section can ship independe
 - [x] Starship flight archive through Flight 16, individual stage outcomes, reflights, comparisons and an Artemis lander guide.
 - [x] Historical timeline with exact date selection, shareable events, linked flight records and keyboard navigation.
 - [x] Orbit Lab with animated two-body motion, speed and gravity, shareable examples and Artemis III staging orbits. Added true diameter scaling and surface comparisons on Planets.
+- [x] Optional dashboard monitors for Artemis III, deep space signals, space weather, close approaches, crew, launches and observations.
+- [x] Space weather center with NOAA storm scales, outlook, activity history, synchronized solar wind charts, CSV, bulletins and links to solar imagery.
 
 ## Next releases
 
@@ -27,12 +29,10 @@ Keep the dashboard unchanged during this series. Each section can ship independe
 - [ ] Additional mission histories and source-linked milestones. Update the Starship archive as new flights occur. Extend Artemis coverage as ground tests and flight operations occur.
 - [ ] Astronaut biographies, crew rotations, vehicles and station histories.
 - [ ] Satellite tracking tools and local observing conditions.
-- [ ] Space weather center with storm history, solar imagery, effects and source freshness.
 - [ ] Telescope and spacecraft directory with observation highlights, Voyager estimates and signal travel times.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
 - [ ] Agency profiles, news filters, records and archive browsing by date.
 - [ ] More science calculators, a glossary and a quiz. Evaluate Earth observation and broadcast coverage.
-- [ ] Separate customizable command center with user-selected monitors.
 - [ ] Repeat accessibility, performance, stale-data, offline and phone checks after each release.
 
 ## Release checks

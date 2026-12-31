@@ -73,7 +73,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <body data-page="aurora">
 <div class="page" role="main">
   <h1 class="page-title">Aurora Forecast</h1>
-  <div class="page-sub">Replay NOAA aurora forecasts. The latitude guide uses Kp and excludes weather, daylight and local magnetic effects.</div>
+  <div class="page-sub">Replay NOAA aurora forecasts. The latitude guide uses Kp and excludes weather, daylight and local magnetic effects. <a href="/space-weather/" style="color:#8bcaff">Storm history →</a></div>
 
   <div class="layout" data-space-data-anchor>
     <div>
@@ -158,7 +158,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
         <div class="tips-item">Let your eyes dark-adapt for 20 minutes before judging what you can see.</div>
         <div class="tips-item">Look north (in the northern hemisphere). Aurora typically starts as a faint green glow on the northern horizon.</div>
         <div class="tips-item">Camera phones can often see aurora that eyes can't — use night mode with a long exposure.</div>
-        <div class="tips-item">Kp index updates every 15 minutes. Check around midnight local time for best chances.</div>
+        <div class="tips-item">This page checks NOAA’s Kp estimate every five minutes. Check around midnight local time for best chances.</div>
         <div class="tips-item">Solar flares and CMEs can cause sudden storm onset with little warning — subscribe to NOAA space weather alerts.</div>
       </div>
     </div>
@@ -281,19 +281,20 @@ async function fetchAllData() {
   // Kp current
   try {
     const d = await read('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json');
-    const recent = d.filter(row => row.kp_index != null && Number(row.kp_index) >= 0 && Number(row.kp_index) <= 9)
-      .sort((a, b) => toTime(a.time_tag) - toTime(b.time_tag)).slice(-24);
-    if (!isCurrent(recent.at(-1)?.time_tag)) throw new Error('Kp is unavailable or stale');
-    kpNow = Number(recent.at(-1).kp_index);
-    const observed=recent.at(-1).time_tag.slice(11,16)+' UTC';
+    const {kpSamples}=await import('/space-weather/data.js');
+    const recent=kpSamples(d).slice(-24);
+    const last=recent.at(-1);
+    if (!last||Date.now()-last.time>900000) throw new Error('Kp is unavailable or stale');
+    kpNow=last.value;
+    const observed=new Date(last.time).toISOString().slice(11,16)+' UTC';
 
     // Big Kp display
     const kpBig = document.getElementById('kp-big');
     kpBig.textContent = kpNow.toFixed(1);
     kpBig.style.color = kpNow>=7?'var(--red)':kpNow>=5?'var(--amber)':kpNow>=3?'var(--teal)':'var(--blue)';
 
-    const activities = ['','','Quiet','Unsettled','Active','G1 Storm','G2 Storm','G3 Storm','G4 Storm','G5 Storm'];
-    document.getElementById('kp-activity').textContent = (activities[Math.round(kpNow)] || 'Quiet')+' · '+observed;
+    const activities = ['Quiet','Quiet','Quiet','Unsettled','Active','Storm','Storm','Strong storm','Severe storm','Extreme storm'];
+    document.getElementById('kp-activity').textContent = (activities[Math.floor(kpNow)] || 'Quiet')+' · '+observed;
     document.getElementById('kp-now-big').textContent = kpNow.toFixed(1);
     document.getElementById('kp-now-big').style.color = kpNow>=5?'var(--amber)':'var(--green)';
 
@@ -301,13 +302,13 @@ async function fetchAllData() {
     const barsEl = document.getElementById('kp-bars-main');
     barsEl.innerHTML = '';
     recent.forEach(pt => {
-      const kp = parseFloat(pt.kp_index || 0);
+      const kp = pt.value;
       const pct = Math.max(4, (kp/9)*100);
       const col = kp>=7?'var(--red)':kp>=5?'var(--amber)':kp>=3?'var(--teal)':'var(--blue)';
       const bar = document.createElement('div');
       bar.className = 'kp-bar';
       bar.style.cssText = `height:${pct}%;background:${col};opacity:0.8;align-self:flex-end;`;
-      bar.title = `Kp ${kp.toFixed(1)} at ${pt.time_tag}`;
+      bar.title = `Kp ${kp.toFixed(1)} at ${new Date(pt.time).toISOString().slice(11,16)} UTC`;
       barsEl.appendChild(bar);
     });
 

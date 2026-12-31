@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### Dashboard monitors and Space Weather
+
+- Added four optional monitors with nine choices, including NASA Artemis III updates, JPL signal travel times and user-selected journal or launch reminders. Enabled site search on the dashboard. Fixed inconsistent flyby times, unknown launch dates, missing ISS telemetry during feed failures and stale mission descriptions.
+- Added a NOAA Space Weather page with scales, effects, outlook, three-hour Kp history, linked solar wind charts, CSV and searchable bulletins. Fixed storm banners that persisted after reports expired, inconsistent Kp rounding and search dismissal.
+- Verified the previous Orbit Lab release in production. All 69 tests and the Pages Functions build passed. Checked all 32 pages at desktop and phone widths in Chromium with feeds blocked and replayed. Exercised monitor persistence, pause, simulated storms, ISS fallback, linked approach times, chart scrubbing, CSV, bulletin filtering and a partial instrument outage.
+- Remaining checks cover Cloudflare deployment and external feed availability. Forecasts and modeled orbits are estimates. Revert the merged pull request via GitHub and merge the revert PR to roll back. No credentials or migration required.
+
 ### Orbit Lab and planet comparisons
 
 - Added an animated two-body orbit model for the eight planets and the Moon. Kepler motion, a speed chart, altitude, gravity, time controls and shareable settings use JPL mean radii and gravitational parameters. The Artemis III examples model parked and staging orbits using NASA’s published altitudes. They omit maneuvers and rendezvous.

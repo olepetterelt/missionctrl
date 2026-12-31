@@ -79,6 +79,8 @@
 
   function eventDate(value, precision) {
     const date = new Date(value);
+    if(!Number.isFinite(+date)||value==null)return 'Date to be confirmed';
+    if(/^Quarter [1-4]$/.test(precision))return precision+' · '+date.getUTCFullYear();
     if (!['Second', 'Minute', 'Hour', 'Day', 'Month', 'Year'].includes(precision)) return 'Date to be confirmed';
     const options = {
       timeZone: 'UTC', year: 'numeric',
@@ -93,7 +95,12 @@
 
   function eventUpcoming(row) {
     const start = new Date(row.date);
+    if(!Number.isFinite(+start)||row.date==null)return false;
+    if(/^Quarter [1-4]$/.test(row.precision)){
+      return Date.UTC(start.getUTCFullYear(),Number(row.precision.at(-1))*3,1)>Date.now();
+    }
     if (['Day', 'Month', 'Year'].includes(row.precision)) {
+      start.setUTCHours(0,0,0,0);
       if (row.precision === 'Year') start.setUTCMonth(0, 1);
       if (row.precision === 'Month') start.setUTCDate(1);
       if (row.precision === 'Year') start.setUTCFullYear(start.getUTCFullYear() + 1);

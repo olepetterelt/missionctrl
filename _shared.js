@@ -25,6 +25,7 @@ const NAV_GROUPS = [
   { label: 'Skywatching', pages: [
     {id:'sky',         label:'Night Sky',    href:'/sky/'},
     {id:'observing-calendar',label:'Observing Calendar',href:'/observing-calendar/'},
+    {id:'space-weather',label:'Space Weather',href:'/space-weather/'},
     {id:'aurora',      label:'Aurora',       href:'/aurora/'},
     {id:'eclipses',    label:'Eclipses',     href:'/eclipses/'},
     {id:'moon-planner',label:'Moon Planner',href:'/moon-planner/'},
@@ -95,7 +96,7 @@ const NAV_CSS = `
   display: none; background: rgba(232,64,64,0.12);
   border-bottom: 1px solid rgba(232,64,64,0.3);
   padding: 6px 16px; text-align: center; font-size: 12px;
-  color: #e84040; cursor: pointer;
+  color: #ffbb98; text-decoration:none; cursor: pointer;
 }
 #sw-alert.visible { display: block; }
 #sw-alert:hover { background: rgba(232,64,64,0.18); }
@@ -264,7 +265,7 @@ function closeLocOverlay() {
 
 function setLocation(lat, lon, name) {
   window.SITE_LOC = { lat, lon, name };
-  localStorage.setItem('mc_location', JSON.stringify(window.SITE_LOC));
+  try {localStorage.setItem('mc_location', JSON.stringify(window.SITE_LOC));} catch {}
   document.getElementById('nav-loc-btn').textContent = '📍 ' + name;
   closeLocOverlay();
   if (window.onLocationReady) window.onLocationReady(window.SITE_LOC);
@@ -322,7 +323,7 @@ function tryGPS() {
   );
 }
 
-function resetLocation() { localStorage.removeItem('mc_location'); window.SITE_LOC = null; location.reload(); }
+function resetLocation() { try{localStorage.removeItem('mc_location');}catch{} window.SITE_LOC = null; location.reload(); }
 
 function navPageLink(item, page, className = '') {
   return `<a class="${className}" href="${item.href}"${item.id === page ? ' aria-current="page"' : ''}>${item.label}</a>`;
@@ -397,24 +398,15 @@ function installNavDrawer(nav, page) {
 
 // Space weather alert check
 async function checkSpaceWeather() {
+  const banner=document.getElementById('sw-alert');
+  if(!banner||document.hidden)return;
+  let text='';
   try {
-    const r = await fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json');
-    const d = await r.json();
-    const kp = parseFloat(d[d.length-1]?.kp_index || 0);
-    const banner = document.getElementById('sw-alert');
-    if (!banner) return;
-    if (kp >= 6) {
-      banner.textContent = `⚠ Space weather alert — Kp ${kp.toFixed(1)} detected. Geomagnetic storm in progress. Aurora may be visible at low latitudes. Click for details.`;
-      banner.classList.add('visible');
-      banner.onclick = () => window.location.href = '/aurora/';
-    } else if (kp >= 5) {
-      banner.textContent = `🌌 Minor geomagnetic storm — Kp ${kp.toFixed(1)}. Aurora possible at high latitudes. Click for aurora forecast.`;
-      banner.classList.add('visible');
-      banner.onclick = () => window.location.href = '/aurora/';
-    } else {
-      banner.classList.remove('visible');
-    }
-  } catch(e) {}
+    const {currentScales,alertText}=await import('/space-weather/data.js');
+    text=alertText((await currentScales())[0]);
+  } catch {}
+  banner.textContent=text;
+  banner.classList.toggle('visible',!!text);
 }
 
 function injectNav() {
@@ -424,7 +416,7 @@ function injectNav() {
 
   const page = document.body.dataset.page || '';
 
-  if(page&&page!=='dashboard'){
+  if(page){
     NAV_GROUPS.find(group=>group.label==='Solar System').pages.push(
       {id:'atlas',label:'Moon & Mars Atlas',href:'/atlas/'},
       {id:'orbit-lab',label:'Orbit Lab',href:'/orbit-lab/'}
@@ -435,7 +427,8 @@ function injectNav() {
   }
 
   // Alert banner
-  const alert = document.createElement('div');
+  const alert = document.createElement('a');
+  alert.href='/space-weather/';
   alert.id = 'sw-alert';
   document.body.insertBefore(alert, document.body.firstChild);
 
@@ -461,7 +454,7 @@ function injectNav() {
   alert.after(nav);
   installNavDrawer(nav, page);
   wireTopNav(nav);
-  if(page&&page!=='dashboard') {
+  if(page) {
     const pages=[...NAV_QUICK_LINKS,...NAV_GROUPS.flatMap(group=>group.pages)];
     import('/labs/find.js').then(module=>module.install(nav,pages,page)).catch(()=>{});
   }
@@ -493,15 +486,19 @@ function injectNav() {
   // Space weather check every 5 min
   checkSpaceWeather();
   setInterval(checkSpaceWeather, 300000);
+  document.addEventListener('visibilitychange',checkSpaceWeather);
 
   // Restore saved location
-  const stored = localStorage.getItem('mc_location');
+  let stored;
+  try{stored=localStorage.getItem('mc_location');}catch{}
   if (stored) {
     try {
-      window.SITE_LOC = JSON.parse(stored);
+      const loc=JSON.parse(stored);
+      if(!Number.isFinite(loc?.lat)||!Number.isFinite(loc?.lon)||Math.abs(loc.lat)>90||Math.abs(loc.lon)>180)throw Error();
+      window.SITE_LOC = loc;
       document.getElementById('nav-loc-btn').textContent = '📍 ' + (window.SITE_LOC.name || 'Saved location');
       if (window.onLocationReady) setTimeout(() => window.onLocationReady(window.SITE_LOC), 0);
-    } catch(e) { localStorage.removeItem('mc_location'); }
+    } catch(e) { window.SITE_LOC=null; }
   }
 }
 
