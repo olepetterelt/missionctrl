@@ -28,11 +28,12 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [x] Moon Explorer with 21 simulated orbits, orbital planes, signal times and physical comparisons. Added proportional orbital distances to the 3D Solar System.
 - [x] Dashboard feed status with UTC timestamps and freshness limits for nine sources, plus faster recovery after outages.
 - [x] Artemis I and II flight replays with archived JPL navigation, three flyby views, timeline bookmarks and linked range measurements.
+- [x] Search and compare 21 astronaut profiles, explore ISS and Tiangong modules and visiting vehicles, and review selected crew rotations and Expedition 75 spacewalks.
 
 ## Next releases
 
 - [ ] Additional mission histories and source-linked milestones. Update the Starship archive as new flights occur. Extend Artemis coverage as ground tests and flight operations occur.
-- [ ] Astronaut biographies, crew rotations, vehicles and station histories.
+- [ ] Extend the station history to earlier expeditions and retired stations. Keep dated biographies and spacewalk records up to date.
 - [ ] Local observing conditions including cloud cover when available.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
 - [ ] Agency profiles and records.

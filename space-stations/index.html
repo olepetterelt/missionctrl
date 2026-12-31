@@ -11,8 +11,9 @@
   <script src="/_shared.js?v=20261129-dashboard-feature"></script>
   <script defer src="/feed-content.js"></script>
   <script defer src="/space-data.js"></script>
-  <script defer src="/sky-math.js"></script>
-  <script defer src="/explorer-pages.js"></script>
+  <link rel="stylesheet" href="/labs/labs.css">
+  <link rel="stylesheet" href="/space-stations/map.css">
+  <script type="module" src="/space-stations/map.js"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
 </head>
 <body data-page="space-stations">
@@ -22,6 +23,28 @@
       <p>See who’s aboard the ISS and Tiangong, which spacecraft are reported docked, and what’s scheduled next.</p>
       
     </header>
+    <section class="lab station-lab" aria-label="Station explorer">
+      <div class="strip spread">
+        <div class="strip"><button id="iss">ISS</button><button id="tiangong">Tiangong</button></div>
+        <div class="strip"><a href="/astronauts/">Crew directory</a> · <a href="/satellites/#planner">Plan a sighting</a></div>
+      </div>
+      <div id="station-map" class="frame stack">
+        <div class="strip spread"><h2 id="station-name">Station modules</h2>
+          <select id="module-select" aria-label="Select station module"></select>
+        </div>
+        <div class="split">
+          <div id="schematic" role="group" aria-label="Select a module to see its role and visiting spacecraft"></div>
+          <div id="station-info">
+            <div class="code" id="launched"></div><h2 id="module-name"></h2>
+            <p id="function"></p><div id="vehicles"></div>
+            <a id="reference" class="note">Module reference</a>
+          </div>
+        </div>
+        <p id="map-date" class="note">Checking dockings…</p>
+        <p class="note" id="map-key">Numbers show vehicles matched to a module by reported port. This diagram simplifies connections and omits some equipment. Module positions and sizes are illustrative.</p>
+      </div>
+      <p id="station-extra" hidden></p>
+    </section>
     <div class="explorer-grid">
       <section class="explorer-card">
         <h2>International Space Station</h2>
@@ -35,6 +58,35 @@
       </section>
     </div>
     <p class="explorer-help">Crew transfers and dockings can take time to appear in the source. Upcoming events are scheduled dates and can change.</p>
+    <section class="lab frame stack" id="rotations">
+      <div class="strip spread"><h2>2026 crew rotations</h2><a href="#walks" id="show-walks">Spacewalk log ↓</a></div>
+      <div class="rotation-grid">
+        <article>
+          <span class="code">14–26 July · ISS</span>
+          <h3>Soyuz handover</h3>
+          <p>MS-29 docked on July 14. Expedition 75 began when MS-28 departed on July 26.</p>
+          <a href="https://www.nasa.gov/mission/expedition-75/">Expedition log</a>
+        </article>
+        <article>
+          <span class="code">1–8 October · ISS</span>
+          <h3>Dragon handover</h3>
+          <p>Crew-13 arrived at Harmony. Crew-12 undocked on October 7 and splashed down a day later.</p>
+          <a href="https://www.nasa.gov/blogs/spacestation/2026/10/01/dragon-docks-bringing-spacex-crew-13-to-station/">Arrival</a> · <a href="https://www.nasa.gov/blogs/spacestation/2026/10/08/nasas-spacex-crew-12-dragon-splashes-down-at-1134-a-m-edt/">Return</a>
+        </article>
+        <article>
+          <span class="code">25 November · Tiangong</span>
+          <h3>Shenzhou 24 arrival</h3>
+          <p>Shenzhou 24 reached Tianhe’s forward port about three and a half hours after liftoff.</p>
+          <a href="https://en.cmse.gov.cn/missions/shenzhou24/">Mission record</a>
+        </article>
+      </div>
+    </section>
+    <details id="walks" class="lab frame">
+      <summary>Expedition 75 · Spacewalk archive</summary>
+      <div class="strip spread"><select id="eva-filter" aria-label="Filter spacewalks by crew member"></select><strong id="time-outside"></strong></div>
+      <table><thead><tr><th>Date</th><th>Crew</th><th>Duration</th></tr></thead><tbody id="eva-log"></tbody></table>
+      <p class="note">Selected spacewalks through December 29, 2026. Each outing counts once, regardless of crew size. <a href="https://www.nasa.gov/mission/expedition-75/">NASA expedition record</a></p>
+    </details>
   </main>
 </body>
 </html>

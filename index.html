@@ -131,6 +131,8 @@ canvas{display:block;}
 .crew-label{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
 .crew-chips{display:flex;flex-wrap:wrap;gap:3px;}
 .crew-chip{background:var(--bg4);border-radius:5px;padding:4px 8px;border-left-width:2px;border-left-style:solid;}
+a.crew-chip:hover,a.crew-chip:focus-visible{box-shadow:inset 0 0 0 1px var(--blue);}
+.crew-label a:hover,a.crew-chip:hover .cn{text-decoration:underline;}
 .crew-chip .cn{font-size:11px;font-weight:500;}
 .crew-chip .cc{font-size:10px;color:var(--muted2);}
 
@@ -252,6 +254,7 @@ canvas{display:block;}
 <script type="module" src="/console.js?v=health1"></script>
 <link rel="stylesheet" href="/labs/watch.css">
 <script type="module" src="/labs/monitors.js"></script>
+<script type="module" src="/astronauts/dashboard.js"></script>
 <script type="module" src="/observations.js"></script>
 <script defer src="/agency-news.js"></script>
 </head>
@@ -424,7 +427,7 @@ canvas{display:block;}
     <div class="lbl" id="news-updated"></div><div id="news-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
   </div>
   <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><span class="card-title">Crew in Space</span>
+    <div class="card-hd"><div class="dot" style="background:var(--teal)"></div><a class="card-title" href="/astronauts/">Crew in space →</a>
       <span class="mono" style="font-size:16px;font-weight:500;margin-left:auto;color:var(--text);" id="human-big">—</span>
     </div>
     <p id="crew-status" class="space-data-detail"></p>
@@ -655,37 +658,6 @@ function feedStatus(time, stale) {
 function feedNumber(value) {
   return value == null || typeof value === 'boolean' || String(value).trim() === '' ? NaN : Number(value);
 }
-
-// ── Crew ───────────────────────────────────────────
-spaceData.watch('crew', 30, payload => {
-  const people = payload?.data;
-  const list = document.getElementById('crew-list');
-  const status = document.getElementById('crew-status');
-  spaceData.status(status, payload);
-  document.getElementById('human-n').textContent = people?.length ?? '—';
-  document.getElementById('human-big').textContent = people?.length ?? '—';
-  const groups = new Map();
-  for (const person of people ?? []) {
-    const key = person.station || 'Other spacecraft / station unlisted';
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(person);
-  }
-  list.replaceChildren(...[...groups].map(([station, members]) => {
-    const group = feedElement('div', 'crew-mission', '');
-    const heading = feedElement('div', 'crew-label', station);
-    const chips = feedElement('div', 'crew-chips', '');
-    members.forEach(person => {
-      const chip = feedElement('div', 'crew-chip', '');
-      chip.style.borderLeftColor = 'var(--blue)';
-      chip.append(feedElement('div', 'cn', person.name),
-        feedElement('div', 'cc', [person.agency, person.role].filter(Boolean).join(' · ')));
-      chips.append(chip);
-    });
-    group.append(heading, chips);
-    return group;
-  }));
-  if (!people?.length) list.textContent = payload ? 'No active crew reported.' : 'Current roster unavailable.';
-});
 
 const {jde, siderealTime, sunPos, moonPos, planetRaDec, altAz, crossings} = skyMath;
 const lstNow = jd => siderealTime(jd, LON_DEG);
