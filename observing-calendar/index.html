@@ -17,6 +17,15 @@
   <script type="module" src="/observations.js"></script>
 <link rel="stylesheet" href="/labs/labs.css">
 <style>
+#conditions{scroll-margin-top:64px;margin-top:16px}
+#forecast-strip{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+#forecast-strip button{height:53px;font:11px var(--mono);padding:0;position:relative;background:linear-gradient(to top,#486589 var(--cloud),#0e1927 var(--cloud));text-shadow:0 1px 2px #000}
+#forecast-strip .gap{background:#13181e;color:#95a1b2;border-style:dashed}
+#forecast-strip .match{border-bottom:4px solid #63e5be}
+#forecast-strip [aria-pressed=true]{outline:2px solid #ffc37b;outline-offset:-2px}
+#weather-data label{font-size:13px}
+#suggestion{color:#abdbff}
+@media(max-width:840px){#forecast-strip{grid-template-columns:repeat(12,minmax(0,1fr))}}
 #plan-week{gap:6px}
 #plan-week .night-row{display:grid;align-items:center;gap:10px;grid-template-columns:112px minmax(0,1fr) 194px}
 #plan-week .night-row button{font:12px var(--mono)}
@@ -47,7 +56,8 @@
  #session-log .split{grid-template-columns:minmax(0,1fr)}
 }
 </style>
-<script type="module" src="/observing-calendar/journal.js"></script>
+<script type="module" src="/observing-calendar/conditions.js"></script>
+<script type="module" src="/observing-calendar/journal.js?v=weather1"></script>
 </head>
 <body data-page="observing-calendar">
   <main class="explorer-page">
@@ -74,6 +84,23 @@
         <div id="plan-week" class="stack"></div>
         <div id="week-legend" class="strip note"></div>
         <p class="note" id="rules"></p>
+      </section>
+      <section id="conditions" class="frame stack">
+        <div class="strip spread"><h2>Cloud forecast · Next 48 hours</h2><a href="#week">Change location or target ↑</a></div>
+        <div class="strip spread"><strong id="weather-place"></strong><button id="check-sky" disabled>Load forecast</button></div>
+        <p class="note">Loading shares coordinates rounded to 0.1° with MissionCtrl and MET Norway. The forecast starts at the next UTC hour, independent of the calendar date above.</p>
+        <p class="note" id="weather-status" role="status">No forecast requested.</p>
+        <div id="weather-data" class="stack" hidden>
+          <div class="strip"><label>Maximum cloud
+            <select id="cloud-limit"><option value="10">10%</option><option value="25" selected>25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">Any</option></select>
+          </label><label><input id="no-rain" type="checkbox" checked> Require 0 mm precipitation</label></div>
+          <div id="forecast-strip" role="group" aria-label="Select a forecast hour in UTC"></div>
+          <p class="note">UTC hours · Fill shows cloud cover. Green marks hours with at least ten matching minutes. Dashed boxes have no forecast.</p>
+          <p id="hour-readout"></p>
+          <div class="strip spread"><strong id="suggestion"></strong><button id="plan-weather">Draft observation</button></div>
+          <p class="note">The longest matching window uses the sky criteria above and hourly weather estimates. Local conditions, terrain and light pollution can change visibility.</p>
+        </div>
+        <p class="note">Forecast adapted from <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
       </section>
     </div>
     <div class="explorer-grid">

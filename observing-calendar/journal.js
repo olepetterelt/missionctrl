@@ -108,13 +108,14 @@ render();
 
 function week(){
   const start=$('week-start').valueAsNumber;
+  const id=$('week-location').value, location=id==='saved'?window.SITE_LOC:examples[id];
+  if(!location){$('week-location').value='oslo';return week();}
+  const target=$('subject').value;
+  window.dispatchEvent(new CustomEvent('week-location',{detail:{place:location,target,example:id!=='saved'}}));
   if(!$('week-start').checkValidity()){
     $('week-summary').textContent='Choose a valid date between January 2000 and December 24, 2049.';
     $('plan-week').replaceChildren();return;
   }
-  const id=$('week-location').value, location=id==='saved'?window.SITE_LOC:examples[id];
-  if(!location){$('week-location').value='oslo';return week();}
-  const target=$('subject').value;
   const place=location.name||'Saved location';
   $('week-summary').textContent=(id==='saved'?place:'Example sky over '+place)+' · Seven 24-hour intervals starting at 12:00 UTC. Select the longest qualifying window to draft a journal entry.';
   $('rules').textContent=(target==='Dark sky'?'Dark sky requires the Sun below −18° and the Moon below the horizon.':target+' must be at least 15° above the horizon with the Sun below −6°. Faint planets may require darker conditions and optical aid.')+
