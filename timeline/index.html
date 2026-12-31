@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Interactive space history timeline from Sputnik 1957 to today — every major milestone, mission and milestone.">
+<meta name="description" content="Explore space history from Sputnik to Artemis with a searchable timeline, date controls and mission records.">
 <meta property="og:title" content="Space History Timeline — MissionCtrl.no">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Space History Timeline — MissionCtrl.no</title>
@@ -49,7 +49,6 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .scrubber-marker{position:absolute;top:0;bottom:0;width:2px;background:var(--blue);pointer-events:none;}
 .scrubber-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);padding:3px 0;}
 .decade-tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.06);pointer-events:none;}
-.decade-label{position:absolute;top:50%;transform:translateY(-50%);font-size:8px;color:var(--muted);font-family:var(--mono);pointer-events:none;}
 .scrubber-event-dot{position:absolute;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;pointer-events:none;}
 
 /* Main layout */
@@ -88,6 +87,22 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .detail-val{font-family:var(--mono);text-align:right;max-width:160px;}
 .significance{background:var(--bg4);border-radius:7px;padding:10px 12px;font-size:11px;color:var(--muted2);line-height:1.65;margin-top:12px;}
 .significance strong{color:var(--text);}
+.event-item{width:100%;border:0;border-bottom:1px solid var(--border);font:inherit;color:inherit;text-align:left;background:transparent}
+.event-item:focus-visible,#scrubber-track:focus-visible{outline:2px solid #78c4fd;outline-offset:-2px}
+.timeline-wrap{min-height:240px;scroll-margin-top:66px}
+.detail-panel{scroll-margin-top:62px;min-width:0;overflow-wrap:anywhere}
+.detail-panel a{display:inline-block;color:#85c6ff;margin:12px 0}
+#event-count{font:12px var(--mono);color:var(--muted2)}
+.detail-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.detail-nav button{background:#172233;color:#b7dafa;border:1px solid #344c64;border-radius:6px;padding:8px;cursor:pointer}
+.detail-nav button:disabled,.era-btn:disabled{opacity:.4;cursor:default}
+.era-header{cursor:default}
+.era-section{scroll-margin-top:72px}
+.scrubber-labels{position:relative;height:12px;color:var(--muted2)}
+.scrubber-labels span{position:absolute;transform:translateX(-50%)}
+.scrubber-labels span:first-child{transform:none}
+.scrubber-labels span:last-child{transform:translateX(-100%)}
+@media(max-width:550px){.events-list,.timeline-wrap{padding-inline:0}.event-item{gap:8px}.event-date{min-width:64px}.event-title{font-size:13px}.main{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="/feed-content.js"></script>
 <script src="/space-data.js"></script>
@@ -100,11 +115,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 
 <div class="page-header">
   <h1 class="page-title">Space History Timeline</h1>
-  <div class="page-sub">From Sputnik to today — every major milestone in human spaceflight and exploration</div>
+  <div class="page-sub">Selected milestones in human spaceflight and exploration since 1957</div>
 </div>
 
 <div class="controls">
-  <input class="search-input" id="search-input" type="text" placeholder="Search events..." oninput="filterEvents()">
+  <input class="search-input" id="search-input" type="text" aria-label="Search events, dates and agencies" placeholder="Search events or dates" oninput="filterEvents()">
   <button class="filter-btn active" onclick="setCategory('all',this)">All</button>
   <button class="filter-btn" onclick="setCategory('human',this)">👨‍🚀 Human</button>
   <button class="filter-btn" onclick="setCategory('robotic',this)">🤖 Robotic</button>
@@ -112,22 +127,23 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
   <button class="filter-btn" onclick="setCategory('disaster',this)">⚠️ Disasters</button>
   <button class="filter-btn" onclick="setCategory('telescope',this)">🔭 Telescopes</button>
   <div class="era-jumper" id="era-jumper"></div>
+  <span id="event-count" role="status"></span>
 </div>
 
 <div class="scrubber-wrap">
-  <div id="scrubber-track" onclick="scrubberClick(event)">
+  <div id="scrubber-track" tabindex="0" role="slider" aria-label="Nearest matching event" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" onclick="scrubberClick(event)">
     <div class="scrubber-fill" id="scrubber-fill"></div>
     <div id="scrubber-dots"></div>
     <div class="scrubber-marker" id="scrubber-marker" style="left:0;"></div>
   </div>
-  <div class="scrubber-labels"><span>1957</span><span>1970</span><span>1980</span><span>1990</span><span>2000</span><span>2010</span><span>2020</span><span>Now</span></div>
+  <div class="scrubber-labels"><span>1957</span><span>1970</span><span>1980</span><span>1990</span><span>2000</span><span>2010</span><span>2020</span><span>2027</span></div>
 </div>
 
 <div class="main">
   <div class="timeline-wrap" id="timeline-wrap">
     <div id="timeline-content"></div>
   </div>
-  <div class="detail-panel" id="detail-panel">
+  <div class="detail-panel" id="detail-panel" tabindex="-1" aria-label="Event details">
     <div class="detail-empty">Select an event to see details</div>
   </div>
 </div>
@@ -305,20 +321,39 @@ const EVENTS = [
   {date:'2022-11-16',title:'NASA Artemis I — first SLS launch',org:'USA',cat:['human'],icon:'🚀',
    desc:'NASA\'s Space Launch System finally flew after years of delays and cost overruns, sending an uncrewed Orion capsule around the Moon. The mission lasted 25 days and successfully returned to Earth. Set the stage for Artemis II\'s crewed Moon flyby.',
    stats:{Launch:'Nov 16, 2022',Mission:'Uncrewed lunar flyby',Duration:'25 days',Splashdown:'Dec 11, 2022'},
-   significance:'<strong>Why it mattered:</strong> Proved SLS and Orion work together. At $4B+ per flight, SLS is extraordinarily expensive — fuelling debate about whether Starship would be a better investment for Moon missions.'},
+   significance:'NASA tested Orion’s navigation, power, communications and heat shield before the first crewed lunar flyby.',link:['Follow Artemis I','/artemis/?flight=I']},
   {date:'2023-08-23',title:'India\'s Chandrayaan-3 — first south polar Moon landing',org:'India',cat:['first','robotic'],icon:'🌕',
    desc:'India became the first country to land a spacecraft at the lunar south pole, where water ice deposits may exist. India joined the US, USSR and China as the only countries to soft-land on the Moon. The mission cost just $75 million.',
    stats:{Date:'Aug 23, 2023',Agency:'ISRO',Location:'Lunar south pole',Cost:'$75 million'},
    significance:'<strong>Why it mattered:</strong> The south pole is the most strategically important location on the Moon for future bases due to water ice. At $75M, it showed India had world-class space capabilities. Russia\'s Luna-25 crashed the same week.'},
   {date:'2024-10-13',title:'SpaceX catches Starship booster with tower arms',org:'SpaceX',cat:['first'],icon:'🚀',
-   desc:'Super Heavy booster returned to the Starbase launch site and was caught mid-air by the "Mechazilla" mechanical arms on the launch tower — the first time a booster of this size had been caught rather than landing on legs. An astonishing engineering feat.',
+   desc:'Super Heavy Booster 12 returned to Starbase. Two arms on the launch tower caught it above the pad. Ship 30 continued to a splashdown in the Indian Ocean.',
    stats:{Date:'Oct 13, 2024',Mission:'IFT-5',Booster:'Super Heavy B12',Method:'Tower arm catch'},
-   significance:'<strong>Why it mattered:</strong> If Starship achieves full booster + ship catch and reuse, launch costs could fall to under $100/kg to LEO — a 300× reduction from the Shuttle era. This single catch demonstration justified Starship\'s entire development.'},
+   significance:'The tower catch tested a way to recover a booster without landing legs. A different booster, B14, flew on two flights in 2025.',link:['Flight 5 record','/starship/?flight=5']},
+  {date:'2025-05-27',title:'First Super Heavy booster reflight',org:'SpaceX',cat:['first'],icon:'🚀',
+   desc:'Booster 14 returned to flight on Starship Flight 9 after its tower catch on Flight 7. It broke up during its second return.',
+   stats:{Booster:'B14',Flights:'7 and 9'},link:['Compare both flights','/starship/?flight=9&compare=7']},
   {date:'2026-04-01',title:'Artemis II — first crewed Moon voyage since Apollo',org:'NASA/CSA',cat:['first','human'],icon:'🌕',
    desc:'Artemis II carried four astronauts — Reid Wiseman, Victor Glover, Christina Koch and Canadian Jeremy Hansen — on a 10-day journey around the Moon. The first humans to leave low Earth orbit since Apollo 17 in December 1972.',
    stats:{Launch:'Apr 1, 2026',Crew:'Wiseman, Glover, Koch, Hansen',Duration:'~10 days',Significance:'First humans beyond LEO since 1972'},
-   significance:'<strong>Why it mattered:</strong> Returned humans to the vicinity of the Moon for the first time in over 50 years. NASA plans a docking rehearsal in Earth orbit on Artemis III before the first Artemis landing on Artemis IV.'},
-];
+   significance:'<strong>Why it mattered:</strong> Returned humans to the vicinity of the Moon for the first time in over 50 years. NASA plans a docking rehearsal in Earth orbit on Artemis III before the first Artemis landing on Artemis IV.',link:['Follow Artemis II','/artemis/?flight=II']},
+  {date:'2026-04-06',title:'Artemis II crew sets a distance record',org:'NASA/CSA',cat:['first','human'],icon:'🌘',
+   desc:'Orion Integrity carried four people farther from Earth than any previous crew. During the lunar flyby they photographed the far side and watched the Moon eclipse the Sun.',
+   stats:{'Earth distance':'252,756 mi','Flyby altitude':'4,067 mi','One-way light time':'~1.36 s'},
+   link:['See the lunar flyby','/artemis/?flight=II&step=3']},
+  {date:'2026-09-28',title:'First Starship delivery to orbit',org:'SpaceX',cat:['first'],icon:'🛰️',
+   desc:'Flight 14 deployed Starlink Group 31-1 into low Earth orbit. The ship later splashed down in the Pacific Ocean.',
+   stats:{Booster:'B21',Ship:'S41'},link:['Flight 14 record','/starship/?flight=14']},
+  {date:'2026-11-13',title:'First Starship upper stage return to Starbase',org:'SpaceX',cat:['first'],icon:'🚀',
+   desc:'Ship 42 launched on November 13 and returned on November 14 after deploying Starlink Group 31-2. The booster diverted to the Gulf of Mexico.',
+   stats:{Booster:'B22',Ship:'S42'},link:['Flight 15 record','/starship/?flight=15']},
+  {date:'2026-12-21',title:'Both Starship stages return to Starbase',org:'SpaceX',cat:['first'],icon:'🚀',
+   desc:'Flight 16 launched from the second orbital pad. Booster 23 returned to Starbase on launch day and Ship 43 followed on December 22.',
+   stats:{Booster:'B23',Ship:'S43'},link:['Compare Flights 15 and 16','/starship/?flight=16&compare=15']},
+  {date:'2026-12-28',title:'Artemis III reaches the pad for ground testing',org:'NASA',cat:['human'],icon:'🌕',
+   desc:'The SLS core stage and boosters reached Pad 39B for a propellant loading rehearsal. Orion stays off the rocket for this test.',
+   stats:{Location:'Kennedy Space Center',Test:'Hydrogen connections'},link:['Artemis III mission plan','/artemis/?flight=III&step=1']},
+].sort((a,b)=>a.date.localeCompare(b.date));
 
 const ERAS = [
   {label:'Space Race',start:1957,end:1970,col:'var(--red)'},
@@ -365,13 +400,20 @@ function filterEvents() {
 function filteredEvents() {
   return EVENTS.filter(e => {
     const catMatch = activeCategory === 'all' || e.cat.includes(activeCategory);
-    const searchMatch = !activeSearch || e.title.toLowerCase().includes(activeSearch) || e.desc.toLowerCase().includes(activeSearch) || e.org.toLowerCase().includes(activeSearch);
+    const searchMatch = !activeSearch || e.date.includes(activeSearch) || e.title.toLowerCase().includes(activeSearch) || e.desc.toLowerCase().includes(activeSearch) || e.org.toLowerCase().includes(activeSearch);
     return catMatch && searchMatch;
   });
 }
 
 function renderTimeline() {
   const events = filteredEvents();
+  for(const b of document.querySelectorAll('.filter-btn'))b.setAttribute('aria-pressed',b.classList.contains('active'));
+  document.getElementById('event-count').textContent=events.length+' of '+EVENTS.length+' events';
+  if(!events.includes(selectedEvent)){
+    if(selectedEvent)saveEvent(null);
+    selectedEvent=null;
+    document.getElementById('detail-panel').innerHTML='<div class="detail-empty">'+(events.length?'Select an event to see details':'No events match. Try another date or filter.')+'</div>';
+  }
   const byEra = {};
   ERAS.forEach(er => byEra[er.label] = []);
   events.forEach(e => {
@@ -393,11 +435,14 @@ function renderTimeline() {
     const list = document.createElement('div');
     list.className = 'events-list';
     eraEvents.forEach(e => {
-      const item = document.createElement('div');
+      const item = document.createElement('button');
+      item.type='button';
+      item.dataset.date=e.date;
+      item.setAttribute('aria-pressed',String(selectedEvent===e));
       item.className = 'event-item' + (selectedEvent === e ? ' selected' : '');
       item.innerHTML = `
         <div class="event-dot" style="background:${catColor(e.cat)};"></div>
-        <div class="event-date">${e.date.split('-')[0]}-${e.date.split('-')[1]}</div>
+        <span class="event-date">${e.date}</span>
         <div class="event-content">
           <div class="event-title">${e.icon} ${e.title}</div>
           <div class="event-sub">${e.org}</div>
@@ -410,13 +455,41 @@ function renderTimeline() {
     wrap.appendChild(sec);
   });
 
+  [...jumper.children].forEach((b,i)=>{b.disabled=!byEra[ERAS[i].label].length;});
   buildScrubber();
+  if(selectedEvent)showDetails(selectedEvent);
 }
 
-function selectEvent(e) {
-  selectedEvent = e;
-  renderTimeline();
+function saveEvent(date){
+  const url=new URL(location.href);
+  if(date)url.searchParams.set('event',date);
+  else url.searchParams.delete('event');
+  history.replaceState(null,'',url);
+}
+function selectEvent(e,source='list') {
+  if(!e)return;
+  selectedEvent=e;
+  saveEvent(e.date);
+  for(const item of document.querySelectorAll('.event-item')){
+    const active=item.dataset.date===e.date;
+    item.classList.toggle('selected',active);
+    item.setAttribute('aria-pressed',active);
+    if(active&&source!=='list'){
+      const wrap=document.getElementById('timeline-wrap');
+      wrap.scrollTop+=item.getBoundingClientRect().top-wrap.getBoundingClientRect().top-wrap.clientHeight/3;
+    }
+  }
+  showDetails(e);
+  const panel=document.getElementById('detail-panel');
+  panel.scrollTop=0;
+  if(source==='nav'||(source!=='keyboard'&&matchMedia('(max-width:900px)').matches)){
+    panel.focus({preventScroll:true});
+    panel.scrollIntoView({block:'nearest'});
+  }
+}
+function showDetails(e){
   const panel = document.getElementById('detail-panel');
+  const events=filteredEvents(),index=events.indexOf(e);
   const statRows = Object.entries(e.stats || {}).map(([k,v]) => `<div class="detail-stat"><span class="detail-key">${k}</span><span class="detail-val">${v}</span></div>`).join('');
   panel.innerHTML = `
     <div class="detail-icon">${e.icon}</div>
@@ -427,9 +500,19 @@ function selectEvent(e) {
     ${statRows ? `<div style="margin-bottom:10px;">${statRows}</div>` : ''}
     ${e.significance ? `<div class="significance">${e.significance}</div>` : ''}`;
 
-  // Scroll to scrubber position
-  const year = parseInt(e.date.split('-')[0]);
-  updateScrubberMarker(year);
+  if(e.link){
+    const a=document.createElement('a');
+    a.href=e.link[1];a.textContent=e.link[0]+' →';panel.append(a);
+  }
+  const nav=document.createElement('div');nav.className='detail-nav';
+  for(const [label,offset] of [['← Previous',-1],['Next →',1],['Back to list',0]]){
+    const b=document.createElement('button');
+    b.textContent=label;b.disabled=!events[index+offset];
+    b.onclick=()=>offset?selectEvent(events[index+offset],'nav'):document.querySelector('.event-item.selected')?.focus();
+    nav.append(b);
+  }
+  panel.prepend(nav);
+  updateScrubberMarker(e);
 }
 
 const MIN_YEAR = 1957, MAX_YEAR = 2027;
@@ -438,7 +521,13 @@ function buildScrubber() {
   const track = document.getElementById('scrubber-track');
   const dots = document.getElementById('scrubber-dots');
   dots.innerHTML = '';
-  const W = track.offsetWidth;
+  const rows=filteredEvents();
+  track.setAttribute('aria-valuemax',Math.max(1,rows.length));
+  track.setAttribute('aria-disabled',!rows.length);
+  updateScrubberMarker(selectedEvent);
+  for(const label of document.querySelectorAll('.scrubber-labels span')){
+    label.style.left=(Number(label.textContent)-MIN_YEAR)/(MAX_YEAR-MIN_YEAR)*100+'%';
+  }
 
   // Decade ticks
   for(let y = 1960; y <= 2020; y += 10) {
@@ -446,18 +535,12 @@ function buildScrubber() {
     const tick = document.createElement('div');
     tick.className = 'decade-tick';
     tick.style.left = (pct*100)+'%';
-    const lbl = document.createElement('div');
-    lbl.className = 'decade-label';
-    lbl.textContent = y;
-    lbl.style.left = (pct*100-2)+'%';
     dots.appendChild(tick);
-    dots.appendChild(lbl);
   }
 
   // Event dots
   filteredEvents().forEach(e => {
-    const year = parseInt(e.date.split('-')[0]) + (parseInt(e.date.split('-')[1])-1)/12;
-    const pct = (year - MIN_YEAR) / (MAX_YEAR - MIN_YEAR);
+    const pct = position(e);
     const dot = document.createElement('div');
     dot.className = 'scrubber-event-dot';
     dot.style.left = (pct*100)+'%';
@@ -467,22 +550,31 @@ function buildScrubber() {
   });
 }
 
-function updateScrubberMarker(year) {
-  const pct = (year - MIN_YEAR) / (MAX_YEAR - MIN_YEAR);
-  document.getElementById('scrubber-marker').style.left = (pct*100)+'%';
+function position(e){
+  const start=Date.UTC(MIN_YEAR,0);
+  return (Date.parse(e.date)-start)/(Date.UTC(MAX_YEAR,0)-start);
 }
-
+function updateScrubberMarker(e) {
+  const track=document.getElementById('scrubber-track');
+  const marker=document.getElementById('scrubber-marker');
+  marker.hidden=!e;
+  if(e)marker.style.left=(position(e)*100)+'%';
+  track.setAttribute('aria-valuenow',e?filteredEvents().indexOf(e)+1:1);
+  track.setAttribute('aria-valuetext',e?e.date+' '+e.title:'Choose an event');
+}
 function scrubberClick(ev) {
-  const track = document.getElementById('scrubber-track');
-  const rect = track.getBoundingClientRect();
-  const pct = (ev.clientX - rect.left) / rect.width;
-  const year = Math.round(MIN_YEAR + pct * (MAX_YEAR - MIN_YEAR));
-  // Scroll to nearest era
-  const era = ERAS.find(e => year >= e.start && year < e.end) || ERAS[ERAS.length-1];
-  const eraEl = document.getElementById('era-'+era.label.replace(/\s/g,'-'));
-  if(eraEl) eraEl.scrollIntoView({behavior:'smooth'});
-  updateScrubberMarker(year);
+  const rect=ev.currentTarget.getBoundingClientRect();
+  const pct=(ev.clientX-rect.left)/rect.width;
+  const diff=e=>Math.abs(position(e)-pct);
+  selectEvent(filteredEvents().sort((a,b)=>diff(a)-diff(b))[0],'track');
 }
+document.getElementById('scrubber-track').onkeydown=e=>{
+  const events=filteredEvents(),index=events.indexOf(selectedEvent);
+  const keys={Home:0,End:events.length-1,ArrowLeft:index-1,ArrowDown:index-1,ArrowRight:index+1,ArrowUp:index+1};
+  if(!Object.hasOwn(keys,e.key))return;
+  e.preventDefault();
+  selectEvent(events[Math.min(events.length-1,Math.max(0,keys[e.key]))],'keyboard');
+};
 
 // Era jump buttons
 const jumper = document.getElementById('era-jumper');
@@ -493,13 +585,14 @@ ERAS.forEach(era => {
   btn.style.borderColor = era.col + '55';
   btn.onclick = () => {
     const el = document.getElementById('era-'+era.label.replace(/\s/g,'-'));
-    if(el) el.scrollIntoView({behavior:'smooth'});
+    if(el) el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   };
   jumper.appendChild(btn);
 });
 
 renderTimeline();
-window.addEventListener('resize', buildScrubber);
+const requested=new URLSearchParams(location.search).get('event');
+if(requested)selectEvent(EVENTS.find(e=>e.date===requested),'link');
 </script>
 </body>
 </html>
