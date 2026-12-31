@@ -282,6 +282,15 @@ function rebuild() {
   // Both paths share the same sample at t=0. Slider indices stay in minutes from now.
   trail = points?.slice(0,lookback+1);
   track = points?.slice(lookback);
+  if(window.dashboardFeeds){
+    const current=isCurrent(latest,base)&&!failed;
+    if(!checking)window.dashboardFeeds.set('orbit',{time:Date.parse(station?.epoch),stale:snapshot?.stale||!track});
+    if(!current&&track){
+      window.dashboardFeeds.set('position',{time:track[0].time,source:'SGP4 model',estimate:true});
+    }else if(latest||failed){
+      window.dashboardFeeds.set('position',{time:latest?.time,source:latest?.source,stale:!current});
+    }
+  }
   panel.querySelector('.track-key').hidden = !track;
   if (!track) slider.value = 0;
   lastSecond=undefined;

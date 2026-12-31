@@ -2,6 +2,14 @@
 
 ## 2026-12-31
 
+### Dashboard feed status and recovery
+
+- Added a Feeds button to the dashboard event log. It follows nine existing sources, separates modeled ISS positions from reports, shows UTC observation or collection times and age limits, filters out current feeds and follows the pause control.
+- Shortened the cache lifetime for delayed launch snapshots. Recheck long-interval feeds within 15 minutes after a failure in a visible tab and resume overdue checks when returning. Reject expired and future records, preserve newer snapshots during outages and show UTC collection times across the site.
+- Confirmed the Moon Explorer release on all 33 production pages and checked the orbital controls. The refreshed launch schedule has reached production. The time of a schedule check does not establish a launch date.
+- Verified 91 Node tests and the Pages Functions build. Tested delayed, estimated and missing records, keyboard dismissal, filtering, pause and resume in Chromium from 320 px to desktop. Checked all 33 pages with recorded feeds and blocked requests on desktop and phone.
+- Remaining checks cover the Cloudflare preview and production. Freshness depends on provider timestamps and the device clock. Revert the merged pull request through GitHub to roll back. No setup or migration required.
+
 ### Moon Explorer and Solar System distance scale
 
 - Added orbital simulations for 21 moons around six planets, with adjustable viewing angles, true-size and marker modes, time controls, physical comparisons, contextual links and shareable settings. Integrated with global search, planets, the 3D Solar System, Artemis and Orbit Lab. Reused the two-body solver and orthographic texture projection.

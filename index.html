@@ -235,7 +235,10 @@ canvas{display:block;}
 </style>
 <script src="/_shared.js?v=solar-1"></script>
 <script src="/feed-content.js?v=20261231"></script>
-<script src="/space-data.js"></script>
+<script>window.dashboardFeeds=new Map();</script>
+<script src="/space-data.js?v=health1"></script>
+<link rel="stylesheet" href="/labs/feed-panel.css">
+<script type="module" src="/labs/feed-panel.js"></script>
 <script src="/sky-math.js"></script>
 <link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/exploration.css">
@@ -244,9 +247,9 @@ canvas{display:block;}
 <link rel="stylesheet" href="/page-layout.css?v=1">
 <link rel="stylesheet" href="/operations.css?v=20261230-4">
 <script defer src="/vendor/satellite-6.0.1.min.js"></script>
-<script type="module" src="/iss-tracker.js?v=20261231-1"></script>
+<script type="module" src="/iss-tracker.js?v=20261231-2"></script>
 <link rel="stylesheet" href="/console.css">
-<script type="module" src="/console.js"></script>
+<script type="module" src="/console.js?v=health1"></script>
 <link rel="stylesheet" href="/labs/watch.css">
 <script type="module" src="/labs/monitors.js"></script>
 <script type="module" src="/observations.js"></script>
@@ -321,9 +324,19 @@ canvas{display:block;}
     <section class="card event-panel">
       <div class="ops-label"><h2>Mission event log</h2><select id="source" aria-label="Filter mission events"><option value="">All sources</option><option>DSN</option><option>Orbit</option><option>NOAA</option><option>Launch</option></select></div>
       <ol id="event-log" aria-label="Recent observations, newest first"></ol>
-      <div class="stamp" id="log-summary"></div>
+      <div class="feed-foot"><div class="stamp" id="log-summary"></div>
+        <button type="button" id="feeds-open" aria-haspopup="dialog">Feeds</button>
+      </div>
     </section>
   </div>
+  <dialog id="feeds-dialog" aria-labelledby="feeds-title">
+    <div class="feed-foot"><h2 id="feeds-title">Feed status</h2><form method="dialog"><button>Close</button></form></div>
+    <div class="feed-foot"><p id="feeds-overview"></p><label><input type="checkbox" id="feeds-filter"> Hide current feeds</label></div>
+    <p>UTC times show when measurements were taken or schedules were collected. Each limit sets how long the dashboard treats a source as current. A failed check marks retained data as last known.</p>
+    <div id="feeds-list"></div>
+    <p id="feeds-empty" hidden>All monitored sources are current.</p>
+    <p>ISS estimates use CelesTrak orbital data. Confirm launch times with the provider before traveling.</p>
+  </dialog>
   <dialog id="layout-editor" aria-labelledby="layout-title"></dialog>
 </section>
 
@@ -1127,6 +1140,7 @@ async function fetchAurora() {
     if(consolePaused())return;
     kpStale = true;
   }
+  window.dashboardFeeds.set('kp',{time:kpReading?.time,stale:kpStale});
   const status = feedStatus(kpReading?.time, kpStale);
   document.getElementById('kp-updated').textContent = weatherStamp(kpReading?.time,kpStale);
   document.getElementById('kp-now').textContent = kpReading?.value.toFixed(1) ?? '—';
@@ -1183,6 +1197,7 @@ async function fetchSolarWind() {
     stale = Date.now() - windReading.time > 15 * 60000;
   } catch {}
   if(consolePaused())return;
+  window.dashboardFeeds.set('wind',{time:windReading?.time,stale});
   document.getElementById('wind-updated').textContent=weatherStamp(windReading?.time,stale);
   if(windReading && !stale)missionEvent('NOAA',windReading.time,'Solar wind · '+Math.round(windReading.speed)+' km/s');
   document.getElementById('wind-now').textContent=windReading?Math.round(windReading.speed)+' km/s':'—';

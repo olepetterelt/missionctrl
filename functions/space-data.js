@@ -283,11 +283,13 @@ export async function collectLaunchLibraryFeed(name) {
 const launchSnapshotUrl = 'https://raw.githubusercontent.com/olepetterelt/missionctrl/data/launch-library/launch-library.json';
 async function launchSnapshot(name) {
   try {
-    const payload = (await read(launchSnapshotUrl, 900))?.[name];
+    const payload = (await read(launchSnapshotUrl, 300))?.[name];
     const age = Date.now() - payload?.updatedAt;
     if (Array.isArray(payload?.data) && age >= 0 && age <= 7 * day * 1000) {
-      return Response.json({ ...payload, stale: age > 2 * hour * 1000 }, {
-        headers: { 'Cache-Control': 'public, max-age=300' },
+      const stale = age > 2 * hour * 1000;
+      // Give delayed snapshots a short browser lifetime while the next job publishes.
+      return Response.json({ ...payload, stale }, {
+        headers: { 'Cache-Control': 'public, max-age=' + (stale ? 60 : 300) },
       });
     }
   } catch {}

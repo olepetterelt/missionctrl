@@ -26,6 +26,7 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [x] Searchable spacecraft directory with mission highlights, station tracks and JPL light time estimates.
 - [x] Space News with searchable agency and press feeds, saved stories, UTC date browsing, timeline and Artemis coverage links, and a dashboard topic selector.
 - [x] Moon Explorer with 21 simulated orbits, orbital planes, signal times and physical comparisons. Added proportional orbital distances to the 3D Solar System.
+- [x] Dashboard feed status with UTC timestamps and freshness limits for nine sources, plus faster recovery after outages.
 
 ## Next releases
 
