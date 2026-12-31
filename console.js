@@ -117,7 +117,7 @@ async function refresh() {
   } catch {failed=true;}
   finally {busy=false;}
   if(!stopped()){
-    window.dashboardFeeds?.set('dsn',{time:data?.time,stale:failed});
+    window.dashboardFeeds?.set('dsn',{time:data?.time,stale:failed,links:data?.links});
     renderNetwork();
   }
 }

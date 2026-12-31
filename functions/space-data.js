@@ -285,10 +285,19 @@ export async function collectLaunchLibraryFeed(name) {
 const launchSnapshotUrl = 'https://raw.githubusercontent.com/olepetterelt/missionctrl/data/launch-library/launch-library.json';
 async function launchSnapshot(name) {
   try {
-    const payload = (await read(launchSnapshotUrl, 300))?.[name];
+    const snapshots = await read(launchSnapshotUrl, 300);
+    const payload = snapshots?.[name];
     const age = Date.now() - payload?.updatedAt;
     if (Array.isArray(payload?.data) && age >= 0 && age <= 7 * day * 1000) {
       const stale = age > 2 * hour * 1000;
+      // Keep the launch-room link after Artemis leaves the upcoming list.
+      // History has its own timestamp and comes from the same snapshot request.
+      if (name === 'launches' && Array.isArray(snapshots.launchHistory?.data)) {
+        const { data, updatedAt } = snapshots.launchHistory;
+        const recent = data.filter(row => /\bArtemis\s+(III|3)\b/i.test(row?.name)
+          && Date.parse(row.net) <= Date.now() && Date.now() - Date.parse(row.net) < day * 1000);
+        if (recent.length) payload.recent = { updatedAt, data: recent };
+      }
       // Give delayed snapshots a short browser lifetime while the next job publishes.
       return Response.json({ ...payload, stale }, {
         headers: { 'Cache-Control': 'public, max-age=' + (stale ? 60 : 300) },

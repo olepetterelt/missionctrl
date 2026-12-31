@@ -2,6 +2,14 @@
 
 ## 2026-12-31
 
+### Dashboard activity ticker
+
+- Replaced the second UTC clock beside Science operations with a ten-second activity rotation. Kept the navigation clock, device time, pause and wallboard controls. Link each item to its detail page, including the exact antenna when the contact is still available.
+- Draw individual reported NASA DSN downlink rates on a logarithmic scale, clear expired rates and use the same nine-source status dialog for the header count. Distinguish reported and estimated ISS positions. Stop automatic rotation on hover, keyboard focus and reduced motion. Keep manual browsing available.
+- Prioritize geomagnetic storms, imminent launches and the Artemis III launch room. Keep test coverage separate from launch. Carry recent Artemis status from the existing Launch Library snapshot across the transition into launch history, applying the history timestamp independently. A target passing cannot establish liftoff.
+- All 124 Node tests and the Cloudflare worker build passed. Checked responsive layouts from 320 to 1874 pixels, manual and automatic rotation, wallboard, feed dialog, offline behavior, reduced motion, DSN link selection and a simulated Artemis hold in Chromium. Preview and production checks remain. Revert the merged PR to roll back. No new configuration, upstream polling or account required.
+- Verified the preceding signal release in production. All 35 source pages matched and Lucy, Hope and Danuri returned current JPL estimates.
+
 ### Spacecraft light times
 
 - Corrected a dashboard 400 response when NASA reports Lucy. Share the supported Horizons IDs between both antenna views and the fixed-target endpoint. Include Lucy, Hope and Danuri in the signal calculator. Keep contacts without a matched ephemeris visible without requesting an unrelated object.
