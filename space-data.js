@@ -45,7 +45,7 @@
     let busy = false, due = 0, timer, last;
     const interval = minutes * 60000;
     function publish(payload) {
-      window.dashboardFeeds?.set(name,{time:payload?.updatedAt,stale:payload?.stale});
+      window.dashboardFeeds?.set(name,{time:payload?.updatedAt,stale:payload?.stale,data:payload?.data,recent:payload?.recent});
       if (last === undefined || payload?.updatedAt !== last?.updatedAt || payload?.stale !== last?.stale) {
         last = payload;
         render(payload);

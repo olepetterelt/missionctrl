@@ -14,6 +14,7 @@ const flow=l=>(l.rx?'↓ ':'')+(l.tx?'↑ ':'');
 const query=new URLSearchParams(location.search);
 let site=Object.hasOwn(zones,query.get('site'))?query.get('site'):'';
 let data, all=[], events=[], paused=false, failed=false, busy=false, selected, generation=0;
+let requestedContact=query.get('contact');
 const cache=new Map();
 
 function state() {
@@ -105,14 +106,15 @@ async function detail(link) {
   if(link===selected)$('latency').textContent=value?'Current one-way estimate · '+duration(value)+' · JPL Horizons':'Light time unavailable for this contact.';
 }
 function filterSite(next) {
-  site=next;setQuery({site});render();
+  site=next;setQuery({site,contact:null});render();
 }
 function render() {
   if(!data)return;
   const mode=$('filter').value;
   const active=data.links.filter(l=>!site||site===l.site);
   const visible=all.filter(l=>(!site||site===l.site)&&(mode==='all'||(mode==='active'?l.name:l[mode])));
-  const chosen=visible.find(l=>l.key===selected?.key)||visible[0];
+  const chosen=visible.find(l=>l.key===(selected?.key||requestedContact))||visible[0];
+  requestedContact=null;
   const focus=document.activeElement?.dataset.link;
   $('all').setAttribute('aria-pressed',!site);
   $('complexes').replaceChildren(...data.sites.map(name=>{
@@ -130,6 +132,7 @@ function render() {
   $('dishes').replaceChildren(...visible.map(link=>{
     const b=button('',()=>{
       for(const node of $('dishes').children)node.setAttribute('aria-pressed',node===b);
+      setQuery({contact:link.key});
       detail(link);
       if(innerWidth<801)$('complex').scrollIntoView({block:'center'});
     });

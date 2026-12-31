@@ -238,20 +238,20 @@ a.crew-chip:hover,a.crew-chip:focus-visible{box-shadow:inset 0 0 0 1px var(--blu
 <script src="/_shared.js?v=solar-1"></script>
 <script src="/feed-content.js?v=20261231"></script>
 <script>window.dashboardFeeds=new Map();</script>
-<script src="/space-data.js?v=health1"></script>
+<script src="/space-data.js?v=ticker1"></script>
 <link rel="stylesheet" href="/labs/feed-panel.css">
-<script type="module" src="/labs/feed-panel.js"></script>
+<script type="module" src="/labs/feed-panel.js?v=ticker1"></script>
 <script src="/sky-math.js"></script>
 <link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/exploration.css">
 <script defer src="/exploration.js"></script>
-<script defer src="/exploration-live.js"></script>
+<script defer src="/exploration-live.js?v=ticker1"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
-<link rel="stylesheet" href="/operations.css?v=20261230-4">
+<link rel="stylesheet" href="/operations.css?v=ticker1">
 <script defer src="/vendor/satellite-6.0.1.min.js"></script>
-<script type="module" src="/iss-tracker.js?v=20261231-2"></script>
-<link rel="stylesheet" href="/console.css">
-<script type="module" src="/console.js?v=targets1"></script>
+<script type="module" src="/iss-tracker.js?v=ticker1"></script>
+<link rel="stylesheet" href="/console.css?v=ticker1">
+<script type="module" src="/console.js?v=ticker1"></script>
 <link rel="stylesheet" href="/labs/watch.css">
 <script type="module" src="/labs/monitors.js"></script>
 <script type="module" src="/astronauts/dashboard.js"></script>
@@ -264,7 +264,16 @@ a.crew-chip:hover,a.crew-chip:focus-visible{box-shadow:inset 0 0 0 1px var(--blu
 <section id="operations" aria-labelledby="ops-title">
   <header class="ops-head">
     <h1 id="ops-title">Science operations</h1>
-    <div class="ops-clock"><time id="utc">--:--:--</time> <span id="utc-date">UTC</span></div>
+    <div class="activity" role="group" aria-label="Mission activity">
+      <a id="downlinks" href="/deep-space/" aria-label="Deep Space Network signal rates"></a>
+      <a id="activity-link" href="/missions/">
+        <span id="activity-tag">Mission</span><span id="activity-text">Checking for updates…</span>
+      </a>
+      <button id="activity-next" type="button" aria-label="Next activity" title="Next activity" disabled>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+      <button type="button" id="activity-health" aria-haspopup="dialog" aria-controls="feeds-dialog" aria-label="View feed status"><span id="activity-count">–</span></button>
+    </div>
     <div class="ops-actions">
       <button id="pause" type="button" aria-pressed="false" title="Pause console updates"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></svg><span>Pause</span></button>
       <button id="monitors" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20"><path d="M2 5h5m4 0h7M2 15h9m4 0h3"/><circle cx="9" cy="5" r="2"/><circle cx="13" cy="15" r="2"/></svg>Monitors</button>
@@ -558,7 +567,6 @@ a.crew-chip:hover,a.crew-chip:focus-visible{box-shadow:inset 0 0 0 1px var(--blu
 
 <script>
 const PAD=n=>String(n).padStart(2,'0');
-const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DEG=Math.PI/180;
 let LAT_DEG=59.9,LON_DEG=10.7,LAT=59.9*DEG;
 
@@ -621,8 +629,6 @@ document.addEventListener('keydown',event=>{
 function tick(){
   if(consolePaused())return;
   const n=new Date();
-  document.getElementById('utc').textContent=`${PAD(n.getUTCHours())}:${PAD(n.getUTCMinutes())}:${PAD(n.getUTCSeconds())}`;
-  document.getElementById('utc-date').textContent=`${n.getUTCDate()} ${MONTHS[n.getUTCMonth()]} ${n.getUTCFullYear()} UTC`;
   document.getElementById('local-t').textContent=`${PAD(n.getHours())}:${PAD(n.getMinutes())}:${PAD(n.getSeconds())}`;
   const start=Date.UTC(n.getUTCFullYear(),0,0);
   document.getElementById('day-of-year').textContent='Day '+Math.floor((n-start)/86400000);
@@ -1113,7 +1119,7 @@ async function fetchAurora() {
     if(consolePaused())return;
     kpStale = true;
   }
-  window.dashboardFeeds.set('kp',{time:kpReading?.time,stale:kpStale});
+  window.dashboardFeeds.set('kp',{time:kpReading?.time,stale:kpStale,value:kpReading?.value});
   const status = feedStatus(kpReading?.time, kpStale);
   document.getElementById('kp-updated').textContent = weatherStamp(kpReading?.time,kpStale);
   document.getElementById('kp-now').textContent = kpReading?.value.toFixed(1) ?? '—';
@@ -1170,7 +1176,7 @@ async function fetchSolarWind() {
     stale = Date.now() - windReading.time > 15 * 60000;
   } catch {}
   if(consolePaused())return;
-  window.dashboardFeeds.set('wind',{time:windReading?.time,stale});
+  window.dashboardFeeds.set('wind',{time:windReading?.time,stale,value:windReading?.speed});
   document.getElementById('wind-updated').textContent=weatherStamp(windReading?.time,stale);
   if(windReading && !stale)missionEvent('NOAA',windReading.time,'Solar wind · '+Math.round(windReading.speed)+' km/s');
   document.getElementById('wind-now').textContent=windReading?Math.round(windReading.speed)+' km/s':'—';

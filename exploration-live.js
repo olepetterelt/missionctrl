@@ -174,6 +174,8 @@
         meta: row.meta + (row.meta.includes('NASA')?'':' · NASA/JPL-Caltech'),
       }))));
     const photos = groups.flatMap(group => group.value || []).sort((a,b)=>b.stamp-a.stamp);
+    const latest = photos.find(photo => photo.stamp > 0 && photo.stamp <= Date.now());
+    window.dashboardFeeds?.set('mars', {time:latest?.stamp, name:latest?.name.split(' · ')[0]});
     if (!photos.length) return;
     slides = [...photos,archive];
     if (selected) {

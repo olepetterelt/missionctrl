@@ -1,7 +1,9 @@
 import {$,el} from './common.js';
+import {drawTicker} from './ticker.js';
 import {describe,sources} from './feed-state.js';
 
 const dialog=$('feeds-dialog'),open=$('feeds-open'),filter=$('feeds-filter');
+const health=$('activity-health');
 const paused=()=>document.hidden||document.body.classList.contains('paused');
 const entries=Object.keys(sources).map(id=>{
   const row=el('div',null,'feed-line'),meta=el('div'),link=el('a',sources[id][0]),source=el('small');
@@ -38,13 +40,18 @@ function draw(){
   put(open,'Feeds · '+current+'/'+count);
   open.dataset.warn=String(last+missing>0);
   open.title=current+' of '+count+' sources current. View report times and estimates.';
+  put($('activity-count'),current+'/'+count);
+  health.dataset.state=last+missing?'issue':checking?'checking':estimates?'estimate':'current';
+  health.title=open.title;
+  health.setAttribute('aria-label',open.title);
+  drawTicker(window.dashboardFeeds,now,checking,!!frozen);
   if(!dialog.open)return;
   const text=[[current,'current'],[estimates,'estimated'],[last,'last known'],[missing,'unavailable'],[checking,'checking']]
     .filter(([n])=>n>0).map(([n,label])=>n+' '+label).join(' · ');
   put($('feeds-overview'),(frozen?'Paused · ':'')+text);
   $('feeds-empty').hidden=!filter.checked||current!==count;
 }
-open.onclick=()=>{dialog.showModal();draw();};
+health.onclick=open.onclick=()=>{dialog.showModal();draw();};
 filter.onchange=draw;
 document.addEventListener('consolechange',draw);
 document.addEventListener('visibilitychange',draw);

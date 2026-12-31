@@ -286,9 +286,9 @@ function rebuild() {
     const current=isCurrent(latest,base)&&!failed;
     if(!checking)window.dashboardFeeds.set('orbit',{time:Date.parse(station?.epoch),stale:snapshot?.stale||!track});
     if(!current&&track){
-      window.dashboardFeeds.set('position',{time:track[0].time,source:'SGP4 model',estimate:true});
+      window.dashboardFeeds.set('position',{time:track[0].time,source:'SGP4 model',estimate:true,point:track[0]});
     }else if(latest||failed){
-      window.dashboardFeeds.set('position',{time:latest?.time,source:latest?.source,stale:!current});
+      window.dashboardFeeds.set('position',{time:latest?.time,source:latest?.source,stale:!current,point:latest});
     }
   }
   panel.querySelector('.track-key').hidden = !track;

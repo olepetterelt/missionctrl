@@ -4,6 +4,8 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 
 ## Completed
 
+- [x] Dashboard activity ticker with measured DSN signal bars, feed status, deep links, Artemis launch priority and reduced-motion controls.
+
 - [x] Artemis III launch room with full-screen coverage, launch and ground-test schedules, NASA diagrams, rehearsal controls, crew, nearby observations, pad forecast and an optional Artemis II instrument replay.
 
 - [x] Audit all 28 existing pages at desktop and mobile widths with external data both available and blocked. Fix the Eclipses overflow, unneeded location prompt, Solar System dependency failure and stale sitemap entry.
