@@ -81,6 +81,9 @@ function openFlight(f,i=0,user=true) {
   $('mission').textContent=f.title;
   const id='artemis-'+f.id.toLowerCase();
   $('dossier').href='#'+id;
+  const replayId=completed?f.id:'II';
+  $('replay').href='/artemis-replay/?flight='+replayId;
+  $('replay').textContent='Replay Artemis '+replayId+' →';
   const names=Array.from($(id).querySelectorAll('tbody tr'),row=>row.cells[0].textContent+' ('+row.cells[1].textContent.toLowerCase()+')');
   $('crew').hidden=!names.length;
   $('crew').replaceChildren();

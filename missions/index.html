@@ -478,6 +478,12 @@ function openMission(m) {
     a.textContent='Explore flight milestones →';
     a.style.color='#8bcaff';
     desc.append(' ',a);
+    if(m.id==='artemis2'){
+      const replay=a.cloneNode();
+      replay.href='/artemis-replay/?flight=II';
+      replay.textContent='Replay flight →';
+      desc.append(' · ',replay);
+    }
   }
   document.getElementById('m-objectives').innerHTML = m.objectives ? m.objectives.map(o =>
     `<div style="display:flex;gap:8px;margin-bottom:6px;font-size:12px;color:var(--muted2);">
