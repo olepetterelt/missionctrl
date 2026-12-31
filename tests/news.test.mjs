@@ -57,3 +57,24 @@ test('outages use validated per-feed snapshots for at most seven days',async({mo
     else delete globalThis.localStorage;
   }
 });
+
+import {dailyFeature,onRequest} from '../functions/nasa.js';
+test('daily picture can use the public NASA Science feature with date, credit and no upstream markup',async({mock})=>{
+  const page=`<div class="media-detail-hero__media extra">
+    <a href="https://science.nasa.gov/image-article/apod-2026-december-31-feature/"><img src="https://assets.science.nasa.gov/photo.jpg?w=600&amp;h=400" alt="A comet"></a></div>
+    <h2>Stars &amp; Planets</h2><p class="media-detail-hero__description"><strong>Explanation:</strong> Bright <a>comet</a></p>
+    <table><tr><th>Date</th><td>December 31, 2026</td></tr><tr><th>Credit &amp; Copyright</th><td><a>A. Author</a></td></tr></table>`;
+  const item=dailyFeature(page);
+  assert.equal(item.date,'2026-12-31');
+  assert.equal(item.copyright,'A. Author');
+  assert.equal(item.explanation,'Bright comet');
+  assert.equal(item.title,'Stars & Planets');
+  assert.ok(item.url.endsWith('?w=600&h=400'));
+  assert.equal(dailyFeature(page.replace('assets.science.nasa.gov','unrelated.example')),null);
+  assert.equal(dailyFeature('empty'),null);
+  mock.method(globalThis,'fetch',async url=>url.includes('api.nasa.gov')?new Response(null,{status:503}):new Response(page));
+  for(const env of [{},{NASA_API_KEY:'fixture'}]){
+    const response=await onRequest({env,request:new Request('https://missionctrl.test/nasa?endpoint=apod')});
+    assert.deepEqual(await response.json(),item);
+  }
+});
