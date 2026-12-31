@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Weather — MissionCtrl.no</title>
+  <meta name="description" content="Track NOAA storm scales, solar wind, magnetic field and geomagnetic forecasts. Explore recent space weather bulletins.">
+  <link rel="canonical" href="https://missionctrl.no/space-weather/">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <link rel="stylesheet" href="/page-layout.css?v=1">
+  <link rel="stylesheet" href="/labs/labs.css">
+  <link rel="stylesheet" href="./weather.css">
+  <script src="/_shared.js?v=storm-1"></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body data-page="space-weather">
+  <main class="explorer-page">
+    <header class="explorer-header">
+      <h1>Space Weather</h1>
+      <p>NOAA Space Weather Prediction Center · Times in UTC</p>
+    </header>
+    <div class="lab stack">
+      <div class="strip spread">
+        <div class="strip">
+          <a class="action" href="/solar-observatory/">Solar images &amp; flares →</a>
+          <a class="action" href="/aurora/">Aurora forecast →</a>
+          <a class="action" href="/?layers=aurora">3D aurora globe →</a>
+        </div>
+        <button id="refresh">Refresh</button>
+      </div>
+      <section class="frame stack" id="scales">
+        <div class="strip spread"><h2>Storm scales</h2><span class="note" id="scale-status" role="status">Checking NOAA…</span></div>
+        <div id="scale-cards"></div>
+        <div class="strip spread"><p id="effects" class="note"></p><a href="https://www.swpc.noaa.gov/noaa-scales-explanation">NOAA effects guide ↗</a></div>
+        <details>
+          <summary>Three-day outlook</summary>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>UTC date</th><th>Geomagnetic</th><th>Radio R1–2</th><th>Radio R3–5</th><th>Radiation S1+</th></tr></thead>
+              <tbody id="outlook"></tbody>
+            </table>
+          </div>
+          <p class="note">The G value gives the forecast storm level. Percentages show the probability of radio blackout and solar radiation storm levels for each UTC day.</p>
+        </details>
+      </section>
+      <section class="frame stack">
+        <div class="strip spread">
+          <h2>Geomagnetic activity</h2>
+          <div class="strip" id="period"><button data-mode="past">Past 7 days</button><button data-mode="future" aria-pressed="true">Outlook</button></div>
+        </div>
+        <div class="strip note"><span class="key observed">Observed</span><span class="key estimated">Estimated</span><span class="key predicted">Forecast</span><span class="key storm">Kp ≥ 5</span></div>
+        <div id="kp-history" aria-label="Three-hour Kp intervals"></div>
+        <div class="strip spread"><p id="kp-details" class="code" role="status"></p><p class="note" id="peak"></p></div>
+        <p class="note" id="forecast-status">Loading three-hour values…</p>
+      </section>
+      <section class="frame stack" aria-labelledby="solar-heading">
+        <div class="strip spread">
+          <h2 id="solar-heading">Upstream solar wind</h2>
+          <div class="strip">
+            <select id="range" aria-label="Solar wind history"><option value="1">1 hour</option><option value="6" selected>6 hours</option><option value="24">24 hours</option></select>
+            <button id="latest">Latest</button>
+            <button id="export" disabled>Save CSV</button>
+          </div>
+        </div>
+        <div class="strip spread"><span id="sample" class="code"></span><span class="note" id="range-label">Drag the time slider to inspect a sample.</span></div>
+        <div id="plots"></div>
+        <input type="range" id="scrub" min="0" max="360" value="360" aria-label="Inspection time">
+        <p class="note">Negative Bz means the interplanetary magnetic field points south in GSM coordinates. Persistent southward Bz can increase the transfer of energy into Earth’s magnetosphere. Measurements are taken upstream, so conditions at Earth can differ.</p>
+        <p class="note" id="wind-status" role="status">Checking active instruments…</p>
+      </section>
+      <section class="frame stack">
+        <div class="strip spread">
+          <h2>NOAA bulletins</h2>
+          <div class="strip"><input type="search" placeholder="Search reports" id="query" aria-label="Search bulletins">
+            <select id="report-type" aria-label="Bulletin type"><option value="">All types</option><option>Alert</option><option>Watch</option><option>Warning</option><option>Summary</option></select>
+          </div>
+        </div>
+        <p id="alert-status" role="status" class="note">Loading the archive…</p>
+        <div id="reports"></div>
+      </section>
+      <footer class="note">Products from <a href="https://services.swpc.noaa.gov/">NOAA SWPC</a>. Checks repeat every five minutes while visible. For operational decisions, consult <a href="https://www.swpc.noaa.gov/products/alerts-watches-and-warnings">official advisories</a>.</footer>
+    </div>
+  </main>
+</body>
+</html>

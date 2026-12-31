@@ -1,0 +1,41 @@
+#watch-strip{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px;margin:0 0 12px}
+#watch-strip:empty,.wallboard #watch-strip,.wallboard #monitors{display:none}
+#watch-strip a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:11px 14px;border:1px solid #2b3645;border-radius:9px;background:#101720;text-decoration:none;color:#e4f0ff;position:relative;overflow:hidden}
+#watch-strip a:hover,#watch-strip a:focus-visible{border-color:#689cd1;background-color:#142337}
+#watch-strip a:focus-visible{outline-offset:-3px}
+#watch-strip a>*{position:relative;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#watch-strip a:before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:2px;background:var(--tint)}
+#watch-strip b{color:var(--tint);font:600 10px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+#watch-strip b:after{content:'↗';float:right;font-size:12px}
+#watch-strip strong{font:600 clamp(14px,1.24vw,20px)/1.32 var(--mono);letter-spacing:-.035em}
+#watch-strip small{font:12px/1.35 system-ui;color:#b1c0d5}
+#watch-strip a[data-key=artemis]{background-image:linear-gradient(90deg,#0f151f 15%,#0e151eab),url('/assets/artemis/sls-short-stack-roll-out-dec-2026.jpg');background-position:50% 48%;background-size:cover}
+#watch-strip a[data-key=artemis] strong{font:600 14px/1.45 system-ui;letter-spacing:0}
+#watch-strip a[data-key=hazards] strong{word-spacing:.55em}
+#watch-strip a[data-key=hazards] em{font-style:normal}
+#watch-strip .warning{color:#ffbf75}
+#watch-dialog{margin:auto;width:min(94vw,470px);padding:20px;border:1px solid #354965;background:#101720;color:#deedff;border-radius:14px;max-height:90dvh;overflow:auto;color-scheme:dark}
+#watch-dialog::backdrop{background:#01060cd6}
+#watch-dialog form{display:grid;gap:13px}
+#watch-dialog h2{font-size:20px}
+#watch-dialog label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;color:#a8c2dd;font:14px var(--mono)}
+#watch-dialog :is(button,select){background:#1b2838;color:#e6efff;border:1px solid #37485f;min-width:0;border-radius:6px;padding:9px;font:14px system-ui;cursor:pointer}
+#watch-dialog button[type=submit]{background:#1c3956;color:#a2d3ff;border-color:#4983b6}
+#watch-dialog p,#monitor-note{color:#b4c4d7;font:13px/1.55 system-ui}
+#watch-dialog footer{display:flex;gap:8px;flex-wrap:wrap}
+#watch-dialog #reset-watch{margin-right:auto}
+#watch-dialog #watch-warning{color:#ffc98b}
+#watch-warning:empty,#monitor-note:empty{display:none}
+#monitor-note{margin-bottom:10px}
+@media(max-width:980px){
+  #watch-strip{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  #watch-strip{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(76vw,266px);overflow-x:auto;scroll-snap-type:x mandatory;gap:7px;padding-bottom:5px;scrollbar-width:thin}
+  #watch-strip a{scroll-snap-align:start;padding:9px 12px}
+  .ops-actions{flex-wrap:wrap;gap:5px}
+  .ops-actions button{padding:6px 8px;gap:6px}
+  #monitors svg{display:none}
+}
+#watch-strip a[data-key=artemis] strong{display:-webkit-box;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
+#watch-strip a[data-key=hazards] strong{white-space:pre}

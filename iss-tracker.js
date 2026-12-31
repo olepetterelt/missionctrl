@@ -254,11 +254,19 @@ function render() {
   const status = latest ? (current ? 'Report' : 'Last known') + ' · ' + latest.source + ' · ' +
     (current ? stamp(latest.time) : dateStamp(latest.time)) : busy ? 'Checking position…' : 'Position feed unavailable';
   if (byId('iss-updated')) {
-    byId('iss-updated').textContent = status;
-    byId('iss-lat').textContent = latest ? coord(latest.lat,'NS') : '—';
-    byId('iss-lon').textContent = latest ? coord(latest.lon,'EW') : '—';
-    byId('iss-alt').textContent = km(latest);
-    byId('iss-speed').textContent = Number.isFinite(latest?.speed) ? Math.round(latest.speed).toLocaleString()+' km/h' : '—';
+    // Side telemetry always describes now, even when the map is scrubbed forward.
+    // Published velocity is km/h, while SGP4 returns km/s.
+    const estimate=track?.[0];
+    const reading=current||!estimate?latest:estimate;
+    const estimatedSpeed=estimate&&!Number.isFinite(current?latest?.speed:undefined);
+    const speed=estimatedSpeed?estimate.speed*3600:reading?.speed;
+    byId('iss-updated').textContent = !current&&estimate
+      ? 'SGP4 estimate · '+stamp(estimate.time)+' · Report unavailable'
+      : status+(estimatedSpeed?' · Speed estimated':'');
+    byId('iss-lat').textContent = reading ? coord(reading.lat,'NS') : '—';
+    byId('iss-lon').textContent = reading ? coord(reading.lon,'EW') : '—';
+    byId('iss-alt').textContent = km(reading);
+    byId('iss-speed').textContent = Number.isFinite(speed) ? Math.round(speed).toLocaleString()+' km/h' : '—';
   } else if (latest) {
     byId('track-state').textContent += ' · ' + status + (track ? ' · ' + coords(latest) : '');
   }

@@ -241,9 +241,11 @@ canvas{display:block;}
 <link rel="stylesheet" href="/page-layout.css?v=1">
 <link rel="stylesheet" href="/operations.css?v=20261230-4">
 <script defer src="/vendor/satellite-6.0.1.min.js"></script>
-<script type="module" src="/iss-tracker.js?v=20261230-4"></script>
+<script type="module" src="/iss-tracker.js?v=20261231-1"></script>
 <link rel="stylesheet" href="/console.css">
 <script type="module" src="/console.js"></script>
+<link rel="stylesheet" href="/labs/watch.css">
+<script type="module" src="/labs/monitors.js"></script>
 <script type="module" src="/observations.js"></script>
 <script defer src="/agency-news.js"></script>
 </head>
@@ -256,10 +258,21 @@ canvas{display:block;}
     <div class="ops-clock"><time id="utc">--:--:--</time> <span id="utc-date">UTC</span></div>
     <div class="ops-actions">
       <button id="pause" type="button" aria-pressed="false" title="Pause console updates"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></svg><span>Pause</span></button>
+      <button id="monitors" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20"><path d="M2 5h5m4 0h7M2 15h9m4 0h3"/><circle cx="9" cy="5" r="2"/><circle cx="13" cy="15" r="2"/></svg>Monitors</button>
       <button id="layout" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M11 3v14M11 10h7"/></svg>Layout</button>
       <button id="wall" type="button" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg><span>Wallboard</span></button>
     </div>
   </header>
+  <dialog id="watch-dialog" aria-labelledby="watch-heading">
+    <form>
+      <h2 id="watch-heading">Dashboard monitors</h2>
+      <p>Choose up to four shortcuts above the map. Set every slot to None to hide the row. Changes are saved on this device.</p>
+      <p id="watch-warning" role="status"></p>
+      <footer><button type="button" id="reset-watch">Defaults</button><button type="button" id="cancel-watch">Cancel</button><button type="submit">Apply</button></footer>
+    </form>
+  </dialog>
+  <p id="monitor-note" role="status"></p>
+  <nav id="watch-strip" aria-label="Dashboard monitors"></nav>
   <div class="console-grid">
     <section class="card orbit-panel" aria-label="ISS ground track"></section>
     <div class="readouts">
@@ -274,7 +287,7 @@ canvas{display:block;}
         <p class="stamp" id="iss-updated">Acquiring position…</p>
       </section>
       <section class="card weather-readout">
-        <div class="ops-label"><h2>Space weather</h2><a href="/solar-observatory/">Solar Observatory →</a><a href="/aurora/">Aurora →</a></div>
+        <div class="ops-label"><h2>Space weather</h2><a href="/space-weather/">Storm center →</a><a href="/solar-observatory/">Sun →</a></div>
         <div class="weather-grid">
           <div><span>Solar wind · 1 h</span><strong id="wind-now">—</strong><canvas id="wind-chart" role="img" aria-label="Solar wind trend"></canvas><div id="wind-updated" class="stamp">Loading…</div></div>
           <div><span>Geomagnetic Kp · 24 min</span><strong id="kp-now">—</strong><div class="kp-bars" id="kp-bars"></div><div id="kp-updated" class="stamp">Loading…</div></div>
@@ -296,7 +309,7 @@ canvas{display:block;}
   </div>
   <div class="signal-row">
     <section class="card network">
-      <div class="ops-label"><h2>Deep Space Network</h2><a href="https://eyes.nasa.gov/apps/dsn-now/" target="_blank" rel="noopener">NASA DSN ↗</a></div>
+      <div class="ops-label"><h2>Deep Space Network</h2><a href="/deep-space/">Signal tracker →</a><a href="https://eyes.nasa.gov/apps/dsn-now/" target="_blank" rel="noopener">NASA DSN ↗</a></div>
       <div class="site-list"></div>
       <div class="contact-list"></div>
       <div id="signal-detail"></div>
@@ -454,7 +467,7 @@ canvas{display:block;}
 <!-- Near-Earth Asteroids -->
 <div class="row">
   <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--red)"></div><span class="card-title">Near-Earth Asteroid Approaches</span></div>
+    <div class="card-hd"><div class="dot" style="background:var(--red)"></div><span class="card-title">Near-Earth Asteroid Approaches</span><a href="/near-earth-objects/">All flybys →</a></div>
     <div id="asteroid-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
     <div class="imodal" id="asteroid-modal">
       <button class="close-btn" onclick="closeAsteroidModal()">✕</button>
@@ -1110,7 +1123,7 @@ async function fetchAurora() {
   document.getElementById('kp-updated').textContent = weatherStamp(kpReading?.time,kpStale);
   document.getElementById('kp-now').textContent = kpReading?.value.toFixed(1) ?? '—';
   const kp = kpReading?.value;
-  const conditions = kp >= 7 ? 'Strong storm' : kp >= 5 ? 'Storm' : kp >= 3 ? 'Active' : 'Quiet';
+  const conditions = kp >= 7 ? 'Strong storm' : kp >= 5 ? 'Storm' : kp >= 4 ? 'Active' : kp >= 3 ? 'Unsettled' : 'Quiet';
   if(kpReading && !kpStale)missionEvent('NOAA',kpReading.time,'Kp '+kp.toFixed(1)+' · '+conditions);
   if(kpReading)document.getElementById('kp-now').append(feedElement('small','',conditions));
   document.getElementById('geo-badge').textContent = kpReading ? conditions + ' · ' + status : status;
@@ -1196,49 +1209,13 @@ async function fetchSolar() {
 pollFeed(fetchSolar, 600000);
 
 // ── Asteroids ──────────────────────────────────────
-const AU_KM = 149597870.7;
-function approachDate(row) {
-  return new Date((row.julianDate - 2440587.5) * 86400000);
-}
-function openAsteroidModal(row) {
-  document.getElementById('am-name').textContent = row.name;
-  document.getElementById('am-sub').textContent = 'Predicted Earth approach · approximate';
-  const stats = [
-    ['Nominal distance', Math.round(row.distance * AU_KM).toLocaleString() + ' km'],
-    ['Relative speed', row.velocity.toFixed(1) + ' km/s'],
-    ['Time uncertainty', row.uncertainty || 'Unavailable'],
-  ];
-  document.getElementById('am-stats').replaceChildren(...stats.map(([label, value]) => {
-    const cell = feedElement('div', 'modal-stat', '');
-    cell.append(feedElement('div', 'lbl', label), feedElement('div', 'val', value));
-    return cell;
-  }));
-  document.getElementById('am-desc').textContent =
-    'The distance is the nominal prediction from the NASA/JPL orbit solution. The published time is in TDB.';
-  document.getElementById('asteroid-modal').classList.add('open');
-}
 function closeAsteroidModal(){document.getElementById('asteroid-modal').classList.remove('open');}
-spaceData.watch('approaches', 30, payload => {
-  const list = document.getElementById('asteroid-list');
-  const status = feedElement('div', 'space-data-detail', '');
-  spaceData.status(status, payload);
-  const upcoming = (payload?.data ?? []).filter(row => +approachDate(row) > Date.now()).slice(0, 6);
-  list.replaceChildren(status, ...upcoming.map(row => {
-    const button = feedElement('button', 'ast-item', '');
-    button.type = 'button';
-    button.style.cssText = 'width:100%;border:0;background:transparent;color:inherit;text-align:left';
-    const name = feedElement('div', 'an', row.name);
-    const details = feedElement('div', 'ad', approachDate(row).toISOString().slice(0, 10) +
-      ' · ' + Math.round(row.distance * AU_KM).toLocaleString() + ' km nominal miss distance');
-    button.append(name, details);
-    button.addEventListener('click', () => openAsteroidModal(row));
-    return button;
-  }));
-  if (payload && !upcoming.length) list.append(feedElement('div', 'space-data-detail', 'No upcoming approaches in this feed.'));
-});
 
 // ── Active Missions ────────────────────────────────
 const MISSIONS=[
+  {name:'Artemis III',agency:'NASA',icon:'🌙',color:'var(--blue)',status:'Planned',sc:'b-blue',
+    stats:[['Target','2027'],['Crew','4 assigned'],['Duration','14 days planned'],['Orbit','Low Earth']],
+    desc:'Orion would test docking with Blue Moon and Starship in Earth orbit.',href:'/artemis/?flight=III'},
   {name:'ISS',agency:'NASA/Roscosmos/ESA/JAXA/CSA',icon:'🛰',color:'var(--green)',status:'Active',sc:'b-green',
    stats:[['Altitude','~408 km'],['Speed','27,600 km/h'],['In service','Since 1998'],['Modules','17']],
    desc:'The International Space Station is the largest structure humans have built in space. Crews of 7 rotate every ~6 months. Expected to operate until at least 2030.'},
@@ -1246,29 +1223,29 @@ const MISSIONS=[
    stats:[['Orbit','L2 point'],['Distance','1.5M km'],['Launch','Dec 25 2021'],['Mirror','6.5 m']],
    desc:'JWST observes in infrared, seeing through dust clouds and back to the first galaxies. Has exceeded all performance expectations. Fuel for 20+ years.'},
   {name:'Perseverance',agency:'NASA/JPL',icon:'🤖',color:'var(--red)',status:'Active — Mars',sc:'b-red',
-   stats:[['Location','Jezero Crater'],['On Mars','Since Feb 2021'],['Distance','>28 km driven'],['Samples','23 cached']],
-   desc:'Perseverance is caching rock samples in Jezero Crater for eventual return to Earth. Confirmed ancient delta deposits and found organic molecules. 70+ helicopter flights by Ingenuity.'},
+   stats:[['Location','Jezero Crater'],['On Mars','Since Feb 2021'],['Target','Ancient river delta'],['Power','Radioisotope generator']],
+   desc:'Perseverance is caching rock samples in Jezero Crater for eventual return to Earth. Confirmed ancient delta deposits and found organic molecules. Ingenuity completed 72 flights.',href:'/atlas/?body=mars&site=perseverance'},
   {name:'Europa Clipper',agency:'NASA/JPL',icon:'💧',color:'var(--blue)',status:'En route',sc:'b-blue',
    stats:[['Launch','Oct 14 2024'],['Arrival','Apr 2030'],['Target','Europa (Jupiter)'],['Flybys','49 planned']],
    desc:'Will perform 49 close flybys of Europa, which has a subsurface ocean that may harbour life. Carries instruments to assess habitability.'},
   {name:'Voyager 1',agency:'NASA/JPL',icon:'🛸',color:'var(--purple)',status:'Interstellar',sc:'b-purple',
-   stats:[['Distance','~24.3B km'],['Speed','17 km/s'],['Launch','Sep 1977'],['Signal delay','~22.5 hr']],
-   desc:'Most distant human-made object. Crossed into interstellar space in 2012. Still transmitting scientific data 46+ years after launch.'},
+   stats:[['Launch','5 Sep 1977'],['Jupiter','1979'],['Saturn','1980'],['Interstellar','2012']],
+   desc:'Voyager 1 is the most distant human-made object. See JPL’s current estimated one-way signal time in the Deep Space Network viewer.',href:'/deep-space/?craft=-31#delay-tool'},
   {name:'LRO',agency:'NASA/GSFC',icon:'🌕',color:'var(--teal)',status:'Lunar orbit',sc:'b-teal',
    stats:[['Orbit','~50 km polar'],['Launch','Jun 2009'],['Resolution','0.5 m/pixel'],['Data','500TB+']],
-   desc:'Lunar Reconnaissance Orbiter — 16 years of continuous lunar mapping. Confirmed polar water ice. Supporting Artemis landing site selection.'},
+   desc:'Lunar Reconnaissance Orbiter — Lunar mapping since 2009. Confirmed polar water ice. Supporting Artemis landing site selection.'},
   {name:'Curiosity',agency:'NASA/JPL',icon:'🔬',color:'var(--orange)',status:'Active — Mars',sc:'b-orange',
-   stats:[['Location','Gale Crater'],['On Mars','Since Aug 2012'],['Distance','>31 km driven'],['Power','RTG nuclear']],
-   desc:'Confirmed Mars once had conditions for microbial life. Still operating, climbing Mount Sharp well beyond its planned 2-year mission.'},
+   stats:[['Location','Gale Crater'],['On Mars','Since Aug 2012'],['Target','Mount Sharp'],['Power','RTG nuclear']],
+   desc:'Confirmed Mars once had conditions for microbial life. Still operating, climbing Mount Sharp well beyond its planned 2-year mission.',href:'/mars/'},
   {name:'Tiangong',agency:'CNSA',icon:'🏠',color:'var(--red)',status:'Active',sc:'b-red',
    stats:[['Altitude','~390 km'],['Crew','3 taikonauts'],['In service','Since 2021'],['Modules','3']],
-   desc:"China's modular space station. Three modules: Tianhe core, Wentian and Mengtian labs. Crew rotates every ~6 months via Shenzhou. Shenzhou-21 crew currently aboard."},
+   desc:"China's modular space station. Three modules: Tianhe core, Wentian and Mengtian labs. Crew rotates every ~6 months via Shenzhou."},
 ];
 function renderMissions(){
   const el=document.getElementById('mission-list');el.innerHTML='';
   MISSIONS.forEach(m=>{
-    const row=document.createElement('div');row.className='mis-row';
-    row.innerHTML=`<div class="mis-icon" style="background:${m.color}22;">${m.icon}</div>
+    const row=document.createElement('button');row.type='button';row.className='mis-row';row.style.cssText='width:100%;text-align:left;border:0;background:transparent;color:inherit';
+    row.innerHTML=`<div class="mis-icon" style="background:${m.color};color:#12161d;">${m.icon}</div>
       <div style="flex:1;min-width:0;"><div class="mis-name">${m.name}</div><div class="mis-det">${m.agency}</div></div>
       <span class="badge ${m.sc}" style="flex-shrink:0;">${m.status}</span>
       <span style="color:var(--muted2);margin-left:4px;font-size:12px;">›</span>`;
@@ -1282,7 +1259,9 @@ function openMission(m){
   document.getElementById('mm-agency').textContent=m.agency+' · '+m.status;
   document.getElementById('mm-stats').innerHTML=m.stats.map(s=>
     `<div class="modal-stat"><div class="lbl">${s[0]}</div><div class="val">${s[1]}</div></div>`).join('');
-  document.getElementById('mm-desc').textContent=m.desc;
+  const copy=document.getElementById('mm-desc');
+  copy.textContent=m.desc;
+  if(m.href){const link=feedElement('a','','Explore →');link.href=m.href;copy.append(' ',link);}
   document.getElementById('mission-modal').classList.add('open');
   document.getElementById('mission-modal').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -1297,8 +1276,10 @@ function launchCountdown(launch) {
   if (launch.status === 'Success' || launch.status === 'In Flight') return 'Launched';
   if (launch.status === 'Failure' || launch.status === 'Partial Failure') return 'Completed';
   if (launch.status === 'Hold') return 'On hold';
+  if (['TBD','Scrubbed','Cancelled'].includes(launch.status)&&['Second','Minute','Hour'].includes(launch.precision))return launch.status;
   if (!Number.isFinite(launch.net)) return 'TBD';
   const date = new Date(launch.net);
+  if (/^Quarter [1-4]$/.test(launch.precision))return launch.precision+' · '+date.getUTCFullYear();
   if (launch.precision === 'Year') return String(date.getUTCFullYear());
   if (launch.precision === 'Month') return date.toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
   if (launch.precision === 'Day') return date.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
