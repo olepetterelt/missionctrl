@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulate orbits around eight planets and the Moon. Change the altitude, measure orbital speeds and explore planned Artemis III Earth orbits.">
+  <title>Orbit Lab — MissionCtrl.no</title>
+  <link rel="canonical" href="https://missionctrl.no/orbit-lab/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <link rel="stylesheet" href="/page-layout.css?v=1">
+  <link rel="stylesheet" href="/labs/labs.css">
+  <link rel="stylesheet" href="/orbit-lab/lab.css">
+  <script src="/_shared.js?v=20261129-dashboard-feature"></script>
+  <script type="module" src="/orbit-lab/simulator.js"></script>
+</head>
+<body data-page="orbit-lab">
+  <main class="explorer-page">
+    <header class="explorer-header">
+      <h1>Orbit Lab</h1>
+      <p>Change the orbit and watch how altitude affects speed and gravity.</p>
+    </header>
+    <div class="lab stack">
+      <div class="split">
+        <section class="frame stack" id="board" aria-labelledby="headline">
+          <div class="strip spread">
+            <h2 id="headline">Orbital motion</h2><span class="code">Two-body simulation</span>
+          </div>
+          <canvas id="scene" role="img" aria-label="Orbit viewed from above the orbital plane"></canvas>
+          <div class="strip spread">
+            <button class="action" id="play">Play</button>
+            <select id="rate" aria-label="Playback duration"><option value="60">60 s / orbit</option><option value="24" selected>24 s / orbit</option><option value="10">10 s / orbit</option></select>
+            <span class="code" id="elapsed"></span>
+          </div>
+          <input type="range" min="0" max="10000" value="0" id="phase" aria-label="Elapsed fraction of one orbit">
+          <div class="strip spread">
+            <button id="near">Closest point</button><button id="far">Farthest point</button>
+          </div>
+          <dl class="readings" id="readouts">
+            <div><dt>Altitude</dt><dd id="height"></dd></div><div><dt>Speed</dt><dd id="speed"></dd></div><div><dt>Gravity</dt><dd id="gravity"></dd></div>
+          </dl>
+        </section>
+        <section class="frame stack" aria-labelledby="setup">
+          <h2 id="setup">Orbit settings</h2>
+          <label>Example orbit<select id="preset"><option value="">Custom</option></select></label>
+          <label>Central body<select id="world"></select></label>
+          <form class="stack" id="configure">
+            <div class="pair">
+              <label>Low point · km<input id="low" type="number" min="1" max="100000" step="1" required></label>
+              <label>High point · km<input id="high" type="number" min="1" max="100000" step="1" required></label>
+            </div>
+            <div class="strip"><button class="action">Apply orbit</button><button type="button" id="round">Make circular</button></div>
+            <p class="note" id="message" role="status"></p>
+          </form>
+          <dl class="readings" id="summary"></dl>
+          <div>
+            <div class="strip spread"><h3>Speed over one orbit</h3><small>km/s</small></div>
+            <canvas id="curve" role="img" aria-label="Orbital speed over time"></canvas>
+            <p class="note" id="insight"></p>
+          </div>
+          <div class="strip"><button id="copy">Copy orbit link</button><a id="more"></a></div>
+          <input id="manual" aria-label="Orbit link" readonly hidden>
+        </section>
+      </div>
+      <section class="frame stack" aria-labelledby="rehearsal">
+        <h2 id="rehearsal">Artemis III in Earth orbit</h2>
+        <p>NASA plans to park Blue Moon near 440 km. Orion would reach a circular staging orbit near 555 km before rendezvous. The lower vehicle completes each orbit sooner. Compare their periods by loading either example.</p>
+        <div class="strip">
+          <button id="blue">Blue Moon · 440 km</button>
+          <button id="orion">Orion · 555 km</button>
+          <a href="/artemis/?flight=III&amp;step=2">See the mission plan →</a>
+        </div>
+        <p class="note" id="comparison"></p>
+      </section>
+      <details class="frame">
+        <summary>How the simulator works and where the data comes from</summary>
+        <div class="stack">
+          <p>The planet or Moon sits at one focus of the ellipse. Each white dot marks the same amount of elapsed time. The arrow follows the velocity vector. Wider gaps between dots mean faster motion. The body and orbit share one scale. The spacecraft marker is enlarged.</p>
+          <p>Altitude is measured above a sphere with the body’s mean radius. The simulation uses Kepler’s equation to calculate position at each time. For a semi-major axis a and gravitational parameter μ, the period is 2π√(a³/μ). Gravity at radius r is μ/r².</p>
+          <p>These examples ignore atmosphere, rings, terrain, rotation, oblateness, propulsion and other bodies. Some paths would be unsafe or unstable in reality. The Artemis examples model circular orbits at published target altitudes. They do not predict a rendezvous.</p>
+          <p class="note">JPL <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">planet radii</a> · <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">satellite and planet parameters</a> · <a href="https://ssd.jpl.nasa.gov/astro_par.html">astronomical parameters</a> · <a href="https://www.nasa.gov/missions/artemis/nasas-artemis-iii-mission-to-test-future-moon-lander-operations/">NASA Artemis III</a></p>
+          <p class="note">Illustrative globe lighting. Planetary maps from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

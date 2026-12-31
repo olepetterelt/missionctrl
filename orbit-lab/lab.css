@@ -1,0 +1,26 @@
+#scene,#curve{width:100%;display:block;min-width:0}
+#scene{height:clamp(280px,36vw,445px);border-radius:9px;background:#060d17}
+#curve{height:100px;margin:6px auto}
+#board{scroll-margin-top:65px}
+.lab .split{grid-template-columns:minmax(0,1.65fr) minmax(350px,1fr)}
+.lab label{display:grid;gap:5px;color:#b3c6db;font-size:13px;min-width:0}
+.lab .pair,#summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lab .pair{gap:10px}
+.lab #message:empty{display:none}
+.lab select,.lab input{width:100%}
+.lab #rate{width:auto}
+.lab .readings dd,#elapsed{font-variant-numeric:tabular-nums}
+.lab summary{cursor:pointer;color:#8fc8ff}
+.lab details[open] summary{margin-bottom:14px}
+@media(max-width:860px){
+ .lab .split{grid-template-columns:minmax(0,1fr)}
+ #scene{height:clamp(240px,73vw,380px)}
+}
+@media(max-width:500px){
+ #board{gap:8px}
+ #elapsed{flex-basis:100%;text-align:center}
+ .lab .readings div{padding:8px}
+ #readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #readouts dd{font-size:13px}
+ #readouts dt{font-size:10px}
+}

@@ -19,6 +19,7 @@ Keep the dashboard unchanged during this series. Each section can ship independe
 - [x] Near-Earth approach distances, timing uncertainties, filters and links to individual JPL orbit records.
 - [x] Starship flight archive through Flight 16, individual stage outcomes, reflights, comparisons and an Artemis lander guide.
 - [x] Historical timeline with exact date selection, shareable events, linked flight records and keyboard navigation.
+- [x] Orbit Lab with animated two-body motion, speed and gravity, shareable examples and Artemis III staging orbits. Added true diameter scaling and surface comparisons on Planets.
 
 ## Next releases
 
@@ -30,7 +31,7 @@ Keep the dashboard unchanged during this series. Each section can ship independe
 - [ ] Telescope and spacecraft directory with observation highlights, Voyager estimates and signal travel times.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
 - [ ] Agency profiles, news filters, records and archive browsing by date.
-- [ ] Science calculators, simulations, glossary and quiz. Evaluate Earth observation and broadcast coverage.
+- [ ] More science calculators, a glossary and a quiz. Evaluate Earth observation and broadcast coverage.
 - [ ] Separate customizable command center with user-selected monitors.
 - [ ] Repeat accessibility, performance, stale-data, offline and phone checks after each release.
 
