@@ -1,10 +1,11 @@
+import {hasEphemeris,contactNames} from './targets.js';
 import { $, el, button, stats, setQuery, utc } from '../labs/common.js';
 import { canvasContext, disk } from '../labs/geometry.js';
 import { contacts, signalChanges, record } from '../mission-events.js';
 import { pointing, duration, delayAt, bitrate } from './metrics.js';
 
 const zones={Goldstone:'America/Los_Angeles',Madrid:'Europe/Madrid',Canberra:'Australia/Sydney'};
-const names={ESCB:'ESCAPADE Blue',SOHO:'Solar and Heliospheric Observatory',STA:'STEREO A',SWFO:'Space Weather Follow On',MSL:'Curiosity',M20:'Perseverance',MRO:'Mars Reconnaissance Orbiter',ODY:'Mars Odyssey',
+const names={...contactNames,ESCB:'ESCAPADE Blue',SOHO:'Solar and Heliospheric Observatory',STA:'STEREO A',SWFO:'Space Weather Follow On',MSL:'Curiosity',M20:'Perseverance',MRO:'Mars Reconnaissance Orbiter',ODY:'Mars Odyssey',
   JWST:'James Webb Space Telescope',ORX:'OSIRIS-APEX',EURC:'Europa Clipper',PSYC:'Psyche',VGR1:'Voyager 1',
   VGR2:'Voyager 2',JNO:'Juno',NHPC:'New Horizons',LRO:'Lunar Reconnaissance Orbiter',MVN:'MAVEN',
   CHDR:'Chandra',SPP:'Parker Solar Probe',IMAP:'IMAP',RST:'Nancy Grace Roman Space Telescope'};
@@ -22,7 +23,7 @@ function state() {
   $('feed-state').textContent=status+(data?' · '+utc(data.time):'');
 }
 async function delay(id) {
-  if(!(id<0||id===499))return null;
+  if(!hasEphemeris(id))return null;
   const stored=cache.get(id);
   if(stored?.pending)return stored.pending;
   const result=stored&&delayAt(stored,Date.now());

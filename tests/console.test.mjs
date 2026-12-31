@@ -66,3 +66,19 @@ test('board defaults survive corrupted or unavailable storage and duplicate pane
   }
   assert.equal(readBoard(1,undefined).name,'Network');
 });
+
+test('only mapped DSN targets reach Horizons and the new contacts return light times',async t=>{
+  const {hasEphemeris}=await import('../deep-space/targets.js');
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async input=>{
+    const id=Number(new URL(input).searchParams.get('COMMAND').replaceAll("'",""));
+    calls.push(id);
+    return new Response('Target body name: Spacecraft ('+id+')\n1-way_down_LT\n$$SOE\n t1, , , 3,\n t2, , , 4,\n$$EOE');
+  });
+  for(const id of [-49,-62,-155,-176,0,-9999]){
+    const res=await onRequestGet({request:new Request('https://missionctrl.no/dsn?id='+id)});
+    assert.equal(res.ok,hasEphemeris(id));
+    if(res.ok)assert.deepEqual((await res.json()).seconds,[180,240]);
+  }
+  assert.deepEqual(calls,[-49,-62,-155]);
+});
