@@ -10,7 +10,7 @@ const circles=(ctx,x,y,r,color)=>{
 const sprites=new Map();
 function surface(name,tilt,repaint){
   const image=texture(name);
-  if(!image.naturalWidth){
+  if(!image.complete||!image.naturalWidth){
     if(!image.complete)image.onload=repaint;
     return;
   }

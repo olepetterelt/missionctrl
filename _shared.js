@@ -14,6 +14,7 @@ const NAV_GROUPS = [
   { label: 'Missions & Programs', pages: [
     {id:'missions',    label:'Missions',     href:'/missions/'},
     {id:'artemis',     label:'Artemis',      href:'/artemis/'},
+    {id:'artemis-replay',label:'Artemis Replay',href:'/artemis-replay/'},
     {id:'starship',    label:'Starship',     href:'/starship/'},
   ] },
   { label: 'Crew & Orbit', pages: [

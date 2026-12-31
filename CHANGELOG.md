@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### Artemis replay and globe rendering
+
+- Added archived NASA/JPL flight paths for Artemis I and II, with a rotating overview and three lunar flyby close-ups. Link playback, a scrub chart, UTC and elapsed time, altitude, light time and fourteen milestones. Added shareable views and links from the dashboard, mission records, timeline, astronauts, search and navigation.
+- Preserve one-minute positions near the bodies and on each side of the transition to ten-minute samples. Wait for complete texture loads to avoid caching black globes in the replay and Moon Explorer. Use the same guard in Orbit Lab.
+- Confirmed the prior feed status deployment on all 33 production pages with nine current feeds at verification. For this release, all 100 Node tests and the Pages Functions build passed. Checked recorded extrema, flight boundaries, flyby projections and interpolation. Chromium covered views from 320 px to desktop, playback, units, URL restoration, profile and mission links, search, dashboard navigation and a blocked archive followed by a retry.
+- Preview and production checks remain. Positions interpolate archived solutions, including predictions, and exclude launch and splashdown. Revert the merged pull request through GitHub to roll back. No new accounts, configuration or migrations.
+
 ### Dashboard feed status and recovery
 
 - Added a Feeds button to the dashboard event log. It follows nine existing sources, separates modeled ISS positions from reports, shows UTC observation or collection times and age limits, filters out current feeds and follows the pause control.

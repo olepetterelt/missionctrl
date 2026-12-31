@@ -246,6 +246,12 @@ function openAstro(a){
     tour.textContent=a.craft+' · '+a.role+' →';
     tour.style.color='#95caff';
     bio.append(' ',tour);
+    if(a.craft==='Artemis II'){
+      const replay=tour.cloneNode();
+      replay.href='/artemis-replay/?flight=II';
+      replay.textContent='Replay flight →';
+      bio.append(' · ',replay);
+    }
     if(a.source){
       const profile=document.createElement('a');
       profile.href=a.source;

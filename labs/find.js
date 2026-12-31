@@ -1,6 +1,7 @@
 import { el, button } from './common.js';
 
 const keywords={
+  'artemis-replay':'Orion Integrity trajectory NASA JPL playback lunar flyby',
   moons:'moons natural satellites orbital motion compare gravity orbit simulation',
   news:'space news archive by date agency reports saved stories NASA ESA',
   'space-weather':'NOAA SWPC storms geomagnetic solar wind Bz Kp alerts outlook radio blackout',
@@ -73,6 +74,7 @@ export function install(nav,pages,page) {
   for(const id of ['11','12','14','15','16','17'])list.push({href:'/atlas/?body=moon&site=apollo'+id,label:'Apollo '+id,group:'Moon atlas',keys:'landing site'});
   for(const label of ['Perseverance','Curiosity','Spirit','Opportunity','InSight'])list.push({href:'/atlas/?body=mars&site='+label.toLowerCase(),label,group:'Mars atlas',keys:'landing site route'});
   for(const id of ['I','II','III','IV','V'])list.push({href:'/artemis/?flight='+id,label:'Artemis '+id,group:'Flight tour',keys:'moon orion lunar artemis '+['','I','II','III','IV','V'].indexOf(id)});
+  for(const id of ['I','II'])list.push({href:'/artemis-replay/?flight='+id,label:'Replay Artemis '+id,group:'Orion flight path',keys:'Artemis '+id+' replay lunar flyby'});
   for(let id=1;id<=16;id++)list.push({href:'/starship/?flight='+id,label:'Starship Flight '+id,group:'Flight record',keys:'ift '+id});
   for(const [craft,label] of [[-31,'Voyager 1'],[-32,'Voyager 2'],[-170,'JWST'],[-98,'New Horizons'],[-159,'Europa Clipper']]){
     list.push({href:'/deep-space/?craft='+craft+'#delay-tool',label,group:'Signal delay',keys:'light travel time'});
@@ -93,7 +95,7 @@ export function install(nav,pages,page) {
   function current(){
     const url=new URL(location.href);
     const params=new URLSearchParams();
-    for(const k of ['body','site','item','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch','object','event','phase','low','high']){
+    for(const k of ['body','site','item','view','units','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch','object','event','phase','low','high']){
       if(url.searchParams.has(k))params.set(k,url.searchParams.get(k).slice(0,180));
     }
     url.search=params.toString();

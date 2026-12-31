@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay Orion’s Artemis I and II lunar journeys with archived NASA/JPL positions, flyby views, signal times and mission milestones.">
+  <title>Artemis Replay — MissionCtrl.no</title>
+  <link rel="canonical" href="https://missionctrl.no/artemis-replay/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <link rel="stylesheet" href="/page-layout.css?v=1">
+  <link rel="stylesheet" href="/labs/labs.css">
+  <link rel="stylesheet" href="/artemis-replay/replay.css">
+  <script src="/_shared.js?v=replay1"></script>
+  <script type="module" src="/artemis-replay/replay.js"></script>
+</head>
+<body data-page="artemis-replay">
+<main class="explorer-page">
+  <header class="explorer-header"><h1>Artemis replay</h1>
+    <p>Follow Orion from Earth to the Moon and back using archived NASA/JPL navigation data.</p>
+  </header>
+  <div class="lab stack">
+    <div class="strip spread">
+      <div class="strip"><button id="ii">Artemis II · 2026</button><button id="i">Artemis I · 2022</button></div>
+      <div class="strip"><a href="/artemis/?flight=III" class="action">Artemis III plans →</a><button id="copy">Copy replay link</button></div>
+    </div>
+    <input aria-label="Replay link" id="link" readonly hidden>
+    <p id="notice" role="status">Loading the flight archive…</p>
+    <div class="split" id="deck" hidden>
+      <section class="frame stack" aria-label="Trajectory and time controls">
+        <div class="strip spread"><strong id="ship"></strong><div id="views" class="strip"></div></div>
+        <div id="scope">
+          <canvas id="route" aria-label="Orion trajectory. Use the timeline below to change the spacecraft position." role="img"></canvas>
+          <div id="clock"><span id="date"></span><span id="met"></span></div>
+          <div id="key"><span>Traveled</span><span>Remaining</span></div>
+        </div>
+        <div class="strip spread">
+          <div class="strip">
+            <button id="reset" aria-label="Rewind to start">Reset</button><button id="play">Play</button>
+            <select id="rate" aria-label="Playback speed">
+              <option value="1">1 min / sec</option><option value="5">5 min / sec</option>
+              <option value="60">1 h / sec</option><option value="360">6 h / sec</option>
+              <option value="1440">1 day / sec</option>
+            </select>
+          </div>
+          <button id="units">Use miles</button>
+        </div>
+        <dl class="readings" id="instruments">
+          <div><dt>Earth center</dt><dd id="earth"></dd></div>
+          <div><dt>Moon altitude</dt><dd id="alt"></dd></div>
+          <div><dt>One-way light</dt><dd id="delay"></dd></div>
+        </dl>
+        <div>
+          <div class="strip spread"><label class="code" for="seek" id="metric">Earth range</label><span id="tick" class="note"></span></div>
+          <canvas id="chart" aria-hidden="true"></canvas>
+          <input type="range" id="seek" step="1">
+          <div class="strip spread note"><span id="first"></span><span id="last"></span></div>
+        </div>
+        <p class="note" id="explain"></p>
+      </section>
+      <aside class="frame stack" aria-label="Mission milestones">
+        <div class="strip spread"><h2>Flight log</h2><a id="mission" class="note">Mission details →</a></div>
+        <div id="events" class="stack"></div>
+        <div id="story"><span class="code" id="chapter"></span><h3 id="headline"></h3><p id="description"></p></div>
+        <div class="strip spread"><a id="source">NASA report</a><a id="coverage">Day’s news →</a></div>
+      </aside>
+    </div>
+    <section class="frame stack">
+      <h3>Flight archive</h3>
+      <div id="bounds" class="strip spread"></div>
+      <p>Positions begin after launch and stop before splashdown. The replay interpolates between archived navigation solutions. Milestone times mark approximate points on the track. NASA may report different times and surface distances.</p>
+      <p class="note">JPL Horizons · Earth-centered J2000 ecliptic coordinates sampled every minute near Earth and the Moon and every ten minutes in cruise. Lunar altitude uses a mean radius of 1,737.4 km. Light time uses the distance to Earth’s center, independent of station visibility or processing delays.</p>
+<p class="note">Illustrative globe lighting. Planetary maps from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <div class="strip"><a id="jpl" href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> · <a href="/artemis/">Artemis program</a> · <a href="/atlas/?body=moon">Moon atlas</a> · <a href="/orbit-lab/">Orbit Lab</a></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

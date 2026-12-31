@@ -79,7 +79,7 @@ export function diagram(scene,curve,o,repaint){
   const size=Math.ceil(radius*2*ratio);
   const drawBody=()=>{
     dot(ctx,cx,cy,radius,o.color);
-    if(img.naturalWidth){
+    if(img.complete&&img.naturalWidth){
       ctx.drawImage(globe(img,size),cx-radius,cy-radius,2*radius,2*radius);
     }
   };

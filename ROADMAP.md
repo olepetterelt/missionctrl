@@ -27,6 +27,7 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [x] Space News with searchable agency and press feeds, saved stories, UTC date browsing, timeline and Artemis coverage links, and a dashboard topic selector.
 - [x] Moon Explorer with 21 simulated orbits, orbital planes, signal times and physical comparisons. Added proportional orbital distances to the 3D Solar System.
 - [x] Dashboard feed status with UTC timestamps and freshness limits for nine sources, plus faster recovery after outages.
+- [x] Artemis I and II flight replays with archived JPL navigation, three flyby views, timeline bookmarks and linked range measurements.
 
 ## Next releases
 
