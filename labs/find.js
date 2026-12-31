@@ -1,6 +1,7 @@
 import { el, button } from './common.js';
 
 const keywords={
+  'orbit-lab':'orbit simulator kepler speed gravity period moon altitude physics calculator',
   artemis:'sls orion lunar landing moon', 'deep-space':'dsn signals radio antennas goldstone madrid canberra horizons voyager delay',
   'mars-rovers':'perseverance curiosity raw cameras pictures nasa', mars:'gale crater weather pressure temperature curiosity',
   'solar-observatory':'sun corona space weather flares solar wind', 'solar-system':'orbits distance light time',
@@ -86,11 +87,15 @@ export function install(nav,pages,page) {
   function current(){
     const url=new URL(location.href);
     const params=new URLSearchParams();
-    for(const k of ['body','site','item','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch','object','event']){
+    for(const k of ['body','site','item','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch','object','event','phase','low','high']){
       if(url.searchParams.has(k))params.set(k,url.searchParams.get(k).slice(0,180));
     }
     url.search=params.toString();
     const context=['item','flight','planet','rover','track','site','a','b','object','event'].map(k=>params.get(k)).filter(Boolean);
+    if(page==='orbit-lab'){
+      if(params.has('body'))context.push(params.get('body'));
+      if(params.has('low')&&params.has('high'))context.push(params.get('low')+' × '+params.get('high')+' km');
+    }
     if(page==='starship'&&params.has('compare'))context.push('vs '+params.get('compare'));
     if(params.has('sol'))context.push('Sol '+params.get('sol'));
     if(params.has('step'))context.push('Step '+params.get('step'));

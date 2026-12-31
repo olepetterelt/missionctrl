@@ -426,7 +426,8 @@ function injectNav() {
 
   if(page&&page!=='dashboard'){
     NAV_GROUPS.find(group=>group.label==='Solar System').pages.push(
-      {id:'atlas',label:'Moon & Mars Atlas',href:'/atlas/'}
+      {id:'atlas',label:'Moon & Mars Atlas',href:'/atlas/'},
+      {id:'orbit-lab',label:'Orbit Lab',href:'/orbit-lab/'}
     );
     NAV_GROUPS.find(group=>group.label==='Missions & Programs').pages.push(
       {id:'deep-space',label:'Deep Space Network',href:'/deep-space/'}

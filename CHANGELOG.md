@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### Orbit Lab and planet comparisons
+
+- Added an animated two-body orbit model for the eight planets and the Moon. Kepler motion, a speed chart, altitude, gravity, time controls and shareable settings use JPL mean radii and gravitational parameters. The Artemis III examples model parked and staging orbits using NASA’s published altitudes. They omit maneuvers and rendezvous.
+- Replaced arbitrary planet icon sizes with mean-diameter scaling, added comparison modes, distinguished sidereal rotation from solar days and corrected mixed radius conventions. Connected the lab to planet profiles, Artemis, Satellites and non-dashboard search. Set search assets to revalidate to reduce the chance of stale results after a release.
+- Verified the Starship and timeline production release, including the flight search link on a second run. The Starship schedule returned four entries flagged as last available. All 61 Node tests passed, including orbital energy, angular momentum, repeated periods, extremes and invalid inputs. Compiled the Pages worker and checked the sitemap against all 31 page routes. Chromium checks covered those routes at desktop and phone widths with blocked and replayed feeds. Exercised all eight example orbits, playback, reduced motion, input validation, sharing via the URL, proportional disk sizing, the Artemis round trip and search locally.
+- Remaining checks cover the Cloudflare deployment. The model excludes atmosphere, terrain, other bodies and maneuvers. Revert the merged GitHub pull request and merge the resulting PR to roll back. No setup or schema changes.
+
 ### Starship flight records and timeline navigation
 
 - Replaced the stale Flight 12 target and grouped flights with individual Launch Library records through Flight 16. Show separate ship and booster outcomes, launch intervals, orbital identifiers, hardware reuse and a shareable comparison. Keep future launches in a separate live schedule. Added Artemis III docking context and removed the outdated claim that Starship was the only lunar lander under development.
