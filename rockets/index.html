@@ -144,9 +144,9 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 <script>
 const ROCKETS=[
   {name:'Starship',operator:'SpaceX',tag:'spacex',status:'development',color:'var(--amber)',sc:'b-amber',
-   height:'121 m',leo:'150,000 kg',gto:'21,000+ kg',thrust:'74,360 kN',stages:2,reusable:true,firstFlight:'2023 (test)',flights:'Test flights',
-   desc:'SpaceX designed Starship around two reusable stages, the Super Heavy booster and the Starship spacecraft. Designed for Mars missions, lunar landings (Artemis HLS) and point-to-point Earth travel. Still in test flight phase with several high-altitude flights.',
-   features:['Designed to recover both stages','150,000 kg LEO payload target','Designed for human Mars missions','Selected as NASA Artemis lunar lander (HLS)','Methane/LOX propellant — producible on Mars','Ambitious mechazilla catch system for booster']},
+   height:'121 m',leo:'150,000 kg',gto:'21,000+ kg',thrust:'74,360 kN',stages:2,reusable:true,firstFlight:'2023 (test)',flights:'16 integrated (Dec 2026)',
+   desc:'SpaceX designed Starship around two reusable stages, the Super Heavy booster and the Starship spacecraft. Designed for Mars missions, lunar landings (Artemis HLS) and point-to-point Earth travel. Flight 14 deployed Starlink satellites into orbit. Flight 16 returned both stages to Starbase. Figures here describe design targets and vary by configuration.',
+   features:['Designed to recover both stages','150,000 kg LEO payload target','Designed for human Mars missions','One of two Artemis lander designs in development','Methane/LOX propellant — producible on Mars','Ambitious mechazilla catch system for booster']},
   {name:'Falcon 9',operator:'SpaceX',tag:'spacex',status:'active',color:'var(--blue)',sc:'b-blue',
    height:'70 m',leo:'22,800 kg',gto:'8,300 kg',thrust:'7,607 kN',stages:2,reusable:true,firstFlight:'2010',flights:'350+',
    desc:'The world\'s most frequently flown orbital rocket. Partially reusable — the first stage booster lands propulsively and is reflown. Some boosters have flown 20+ times. Cornerstone of SpaceX commercial dominance and NASA crew/cargo operations.',
@@ -247,6 +247,13 @@ function openRocket(r){
     link.style.color='#85c6ff';
     link.textContent='Explore the Artemis III mission plan →';
     desc.append(' ',link);
+  }
+  if(r.name==='Starship'){
+    const archive=document.createElement('a');
+    archive.href='/starship/';
+    archive.style.color='#85c6ff';
+    archive.textContent='Compare the flights →';
+    desc.append(' ',archive);
   }
   document.getElementById('m-features').innerHTML=r.features.map(f=>`<div style="display:flex;gap:8px;margin-bottom:6px;font-size:12px;color:var(--muted2);"><span style="color:${r.color};flex-shrink:0;">›</span><span>${f}</span></div>`).join('');
   document.getElementById('modal').classList.add('open');

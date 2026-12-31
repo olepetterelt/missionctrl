@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31
+
+### Starship flight records and timeline navigation
+
+- Replaced the stale Flight 12 target and grouped flights with individual Launch Library records through Flight 16. Show separate ship and booster outcomes, launch intervals, orbital identifiers, hardware reuse and a shareable comparison. Keep future launches in a separate live schedule. Added Artemis III docking context and removed the outdated claim that Starship was the only lunar lander under development.
+- Connected Artemis, Rockets, search and the historical timeline. Added six dated records including the Artemis II flyby and Artemis III rollout. The scrubber selects the nearest matching event. Added keyboard controls, date search, filtered navigation and links that restore the selected event.
+- Confirmed the observing and flyby tools on missionctrl.no, including saved-site journal actions and the production ISS pass endpoint. Passed 57 Node tests and compiled the Pages worker. Checked 30 routes with feeds blocked and replayed in Chromium. Exercised comparison, reloading selected flights, filter changes, timeline controls, search and cross-links at phone and desktop widths.
+- This flight archive uses a dated December 30 snapshot. Future flight summaries require editorial updates. Verify the deployed routes and upcoming schedule after publication. Roll back with Revert on the merged GitHub PR and merge the resulting PR. No configuration changes.
+
 ## 2026-12-30
 
 ### Observing Calendar and near-Earth encounters

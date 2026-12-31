@@ -17,17 +17,19 @@ Keep the dashboard unchanged during this series. Each section can ship independe
 - [x] Launch site map, rocket comparisons, launch changes and calendar export.
 - [x] Seven-night viewing planner, private observation journal and direct entry from ISS, pairing, eclipse and meteor events.
 - [x] Near-Earth approach distances, timing uncertainties, filters and links to individual JPL orbit records.
+- [x] Starship flight archive through Flight 16, individual stage outcomes, reflights, comparisons and an Artemis lander guide.
+- [x] Historical timeline with exact date selection, shareable events, linked flight records and keyboard navigation.
 
 ## Next releases
 
 - [ ] Additional moons and scale controls in the Solar System.
-- [ ] Missions and Starship flight histories, upcoming objectives and source-linked milestones. Extend Artemis coverage as ground tests and flight operations occur.
+- [ ] Additional mission histories and source-linked milestones. Update the Starship archive as new flights occur. Extend Artemis coverage as ground tests and flight operations occur.
 - [ ] Astronaut biographies, crew rotations, vehicles and station histories.
 - [ ] Satellite tracking tools and local observing conditions.
 - [ ] Space weather center with storm history, solar imagery, effects and source freshness.
 - [ ] Telescope and spacecraft directory with observation highlights, Voyager estimates and signal travel times.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
-- [ ] Historical timeline, agency profiles, news filters, records and archive browsing by date.
+- [ ] Agency profiles, news filters, records and archive browsing by date.
 - [ ] Science calculators, simulations, glossary and quiz. Evaluate Earth observation and broadcast coverage.
 - [ ] Separate customizable command center with user-selected monitors.
 - [ ] Repeat accessibility, performance, stale-data, offline and phone checks after each release.
