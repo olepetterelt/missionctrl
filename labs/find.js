@@ -6,7 +6,7 @@ const keywords={
   'solar-observatory':'sun corona space weather flares solar wind', 'solar-system':'orbits distance light time',
   sky:'stargazing meteor showers planets',aurora:'northern lights kp solar wind', 'near-earth-objects':'asteroids close approaches',
   exoplanets:'transits alien worlds comparison discovery', 'moon-planner':'lunar phases moonrise moonset',
-  satellites:'iss passes orbital tracks', 'observing-calendar':'events tonight stargazing', launches:'schedule countdown rockets'
+  satellites:'iss passes orbital tracks', 'observing-calendar':'events tonight stargazing journal observations dark sky seven nights', launches:'schedule countdown rockets'
 };
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const style=`
@@ -85,11 +85,11 @@ export function install(nav,pages,page) {
   function current(){
     const url=new URL(location.href);
     const params=new URLSearchParams();
-    for(const k of ['body','site','item','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch']){
+    for(const k of ['body','site','item','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch','object']){
       if(url.searchParams.has(k))params.set(k,url.searchParams.get(k).slice(0,180));
     }
     url.search=params.toString();
-    const context=['item','flight','planet','rover','track','site','a','b'].map(k=>params.get(k)).filter(Boolean);
+    const context=['item','flight','planet','rover','track','site','a','b','object'].map(k=>params.get(k)).filter(Boolean);
     if(params.has('sol'))context.push('Sol '+params.get('sol'));
     if(params.has('step'))context.push('Step '+params.get('step'));
     if(page==='deep-space'&&params.has('craft'))context.push(document.querySelector('#destination option:checked')?.textContent);

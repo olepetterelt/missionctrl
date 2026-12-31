@@ -1,8 +1,8 @@
 (() => {
   const { watch, status, eventDate, eventUpcoming } = spaceData;
+  const number = new Intl.NumberFormat('en-GB');
   const day = 86400000;
   const deg = Math.PI / 180;
-  const au = 149597870.7;
   const dateTime = new Intl.DateTimeFormat('en-GB', {
     weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
     timeZone: 'UTC', timeZoneName: 'short',
@@ -10,7 +10,6 @@
   const dayLabel = new Intl.DateTimeFormat('en-GB', {
     weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC',
   });
-  const number = new Intl.NumberFormat('en-GB');
   const bearings = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
   const bearing = az => bearings[Math.round(((az % 360) + 360) % 360 / 45) % 8];
   const select = id => document.getElementById(id);
@@ -54,13 +53,22 @@
     if (window.SITE_LOC) update(window.SITE_LOC);
   }
 
+  function plan(row,target,time,notes){
+    const action=feedElement('button','explorer-button','Add to journal');
+    action.type='button';
+    action.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('plan-observation',{detail:{target,time,notes}})));
+    row.append(action);return row;
+  }
+
   function observingCalendar() {
     listing('eclipses', 'eclipses', 1440, rows => rows.filter(row => row.peak > Date.now()).slice(0, 4).map(row => {
       const types = { A: 'Annular', T: 'Total', H: 'Hybrid', P: 'Partial', N: 'Penumbral' };
-      return entry((types[row.type] || 'Upcoming') + ' ' + row.kind + ' eclipse',
-        dateTime.format(row.peak) + ' · Approximate global maximum', [['Check the visibility map', row.url]]);
+      const name=(types[row.type] || 'Upcoming')+' '+row.kind+' eclipse';
+      return plan(entry(name,
+        dateTime.format(row.peak) + ' · Approximate global maximum', [['Check the visibility map', row.url]]),name,row.peak,'Global maximum. Check local visibility and use proper solar protection for solar eclipses.');
     }), 'No upcoming eclipses in this catalog.');
 
+    if(!window.SITE_LOC)select('passes-source').textContent='Choose a location to calculate visible ISS passes.';
     let activeRequest;
     const passCache = new Map();
     async function showPasses(location) {
@@ -89,8 +97,8 @@
         note.textContent = 'N2YO · Predicted passes · Checked ' + dateTime.format(record.checked);
         const passes = record.passes.filter(row => [row.startUTC, row.maxAz, row.maxEl, row.maxUTC].every(Number.isFinite) &&
           row.startUTC * 1000 > Date.now()).sort((a,b) => a.startUTC - b.startUTC);
-        list.replaceChildren(...passes.map(row => entry(dateTime.format((row.startVisibility || row.startUTC) * 1000),
-          'At peak, face ' + bearing(row.maxAz) + ' · look ' + Math.round(row.maxEl) + '° up · ' + dateTime.format(row.maxUTC * 1000))));
+        list.replaceChildren(...passes.map(row => plan(entry(dateTime.format((row.startVisibility || row.startUTC) * 1000),
+          'At peak, face ' + bearing(row.maxAz) + ' · look ' + Math.round(row.maxEl) + '° up · ' + dateTime.format(row.maxUTC * 1000)), 'ISS pass', (row.startVisibility || row.startUTC)*1000, 'Peak '+Math.round(row.maxEl)+'° · '+bearing(row.maxAz))));
         if (!passes.length) list.append(entry('No predicted visible ISS passes in the next seven days.', ''));
       } catch {
         if (!controller.signal.aborted) note.textContent = 'ISS pass predictions unavailable.';
@@ -107,9 +115,9 @@
       }
       select('pairs-source').textContent = 'Calculated estimates · Planets within 5° above 10° elevation after dusk.';
       const list = select('pairs-entries');
-      list.replaceChildren(...pairs.map(row => entry(row.a + ' and ' + row.b,
+      list.replaceChildren(...pairs.map(row => plan(entry(row.a + ' and ' + row.b,
         dateTime.format(row.time) + ' · face ' + bearing(row.az) + ' · look ' + Math.round(row.alt) +
-        '° up · separation about ' + row.separation.toFixed(1) + '°')));
+        '° up · separation about ' + row.separation.toFixed(1) + '°'),row.a+' and '+row.b,row.time,'Face '+bearing(row.az)+' · elevation '+Math.round(row.alt)+'°')));
       if (!pairs.length) list.append(entry('No qualifying pairings in the next seven days.', ''));
     });
   }
@@ -176,19 +184,6 @@
     }), 'No previous launches reported.');
   }
 
-  function nearEarthObjects() {
-    listing('neos', 'approaches', 30, rows => rows
-      .map(row => ({ ...row, timestamp: (row.julianDate - 2440587.5) * day }))
-      .filter(row => row.timestamp > Date.now() && row.timestamp <= Date.now() + 7 * day)
-      .sort((a,b) => a.timestamp - b.timestamp)
-      .map(row => entry(row.name,
-        dateTime.format(row.timestamp).replace('UTC', 'TDB') + ' · ' +
-        number.format(Math.round(row.distance * au)) + ' km · ' + (row.distance * au / 384400).toFixed(2) +
-        ' lunar distances' + (row.uncertainty ? ' · Timing uncertainty ' + row.uncertainty : ''),
-        [['JPL object record', 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=' + encodeURIComponent(row.name)]])),
-    'No close approaches in the published seven-day window.');
-  }
-
   function moonPlanner() {
     const phases = ['New Moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full Moon',
       'Waning gibbous', 'Last quarter', 'Waning crescent'];
@@ -221,7 +216,7 @@
 
   const pages = {
     'observing-calendar': observingCalendar, 'space-stations': stationPage, 'launch-replay': launchReplay,
-    'near-earth-objects': nearEarthObjects, 'moon-planner': moonPlanner,
+    'moon-planner': moonPlanner,
   };
   pages[document.body.dataset.page]?.();
 })();

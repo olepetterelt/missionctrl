@@ -19,9 +19,18 @@ function render() {
     row.append(feedElement('strong','',shower.name),
       feedElement('div','explorer-detail stamp','Peak '+day.format(Date.parse(shower.date))+' · '+rate));
     if (location) {
-      const window = viewingWindow(shower,location,now,skyMath);
-      row.append(feedElement('div','explorer-detail',window ?
-        'Approx. '+time.format(window.start)+' – '+time.format(window.end)+' UTC' : 'No qualifying window near peak'));
+      const interval = viewingWindow(shower,location,now,skyMath);
+      row.append(feedElement('div','explorer-detail',interval ?
+        'Approx. '+time.format(interval.start)+' – '+time.format(interval.end)+' UTC' : 'No qualifying window near peak'));
+      if (!dashboard && interval && $('session-log')) {
+        const action = feedElement('button','explorer-button','Add to journal');
+        action.type = 'button';
+        action.onclick = () => window.dispatchEvent(new CustomEvent('plan-observation',{detail:{
+          target:shower.name, time:interval.start,
+          notes:(location.name||'Selected location')+' · Window ends '+time.format(interval.end)+' UTC. '+rate+' under ideal conditions.'
+        }}));
+        row.append(action);
+      }
     }
     list.append(row);
   }
