@@ -1,6 +1,4 @@
-// Only accept missions with a known JPL spacecraft ID. No caller-supplied URLs or dates.
-const missions = new Set([499,-9,-21,-211,-231,-31,-32,-43,-61,-64,-74,-76,-79,-82,-85,-95,-98,-110,-111,-112,-113,
-  -121,-143,-144,-146,-151,-159,-168,-170,-189,-202,-203,-227,-234,-236,-253,-255]);
+import {hasEphemeris} from '../deep-space/targets.js';
 const hour = 3600000;
 
 export function lightTimes(text, id) {
@@ -14,7 +12,7 @@ export function lightTimes(text, id) {
 export async function onRequestGet({request}) {
   const params = new URL(request.url).searchParams;
   const id = params.has('id') ? Number(params.get('id')) : null;
-  if (id!==null && !missions.has(id)) return new Response(null,{status:400});
+  if (id!==null && !hasEphemeris(id)) return new Response(null,{status:400});
   const start = Math.floor(Date.now()/hour)*hour;
   const stamp = t=>new Date(t).toISOString().slice(0,16).replace('T',' ');
   const query = new URLSearchParams({

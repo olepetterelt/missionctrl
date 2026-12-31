@@ -1,3 +1,4 @@
+import {hasEphemeris,contactNames} from './deep-space/targets.js';
 import {record,contacts,signalChanges} from './mission-events.js';
 import {setupBoards} from './wallboards.js';
 
@@ -34,7 +35,7 @@ window.recordMission=item=>{
 earlyEvents.splice(0).forEach(window.recordMission);
 log();
 
-const names={MSL:'Curiosity',M20:'Perseverance',MRO:'Mars Reconnaissance Orbiter',ODY:'Mars Odyssey',
+const names={...contactNames,MSL:'Curiosity',M20:'Perseverance',MRO:'Mars Reconnaissance Orbiter',ODY:'Mars Odyssey',
   JWST:'James Webb Space Telescope',ORX:'OSIRIS-APEX',EURC:'Europa Clipper',PSYC:'Psyche',VGR1:'Voyager 1',
   VGR2:'Voyager 2',JNO:'Juno',NHPC:'New Horizons',LRO:'Lunar Reconnaissance Orbiter',MVN:'MAVEN',
   CHDR:'Chandra',SPP:'Parker Solar Probe',IMAP:'IMAP',RST:'Nancy Grace Roman Space Telescope'};
@@ -43,7 +44,7 @@ const rate=n=>n>=1e6?+(n/1e6).toFixed(2)+' Mbps':n>=1e3?+(n/1e3).toFixed(2)+' kb
 const estimates=new Map();
 let data,site,key,busy=false,failed=false;
 async function lightTime(link,target) {
-  if (!(link.id<0)) return;
+  if (!hasEphemeris(link.id)) return;
   const cache=estimates.get(link.id);
   const now=Date.now();
   let result=cache?.start<=now && now<cache.start+3600000 ? cache : null;

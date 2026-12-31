@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### Spacecraft light times
+
+- Corrected a dashboard 400 response when NASA reports Lucy. Share the supported Horizons IDs between both antenna views and the fixed-target endpoint. Include Lucy, Hope and Danuri in the signal calculator. Keep contacts without a matched ephemeris visible without requesting an unrelated object.
+- Verified all three target names and current one-way light times against JPL Horizons. DSN CAPS ID −176 resolves to a GRAIL stage in Horizons, and the CAPSTONE −1176 ephemeris has expired. Leave its estimate unavailable.
+- All 118 tests and the worker build passed. Replayed NASA station XML in Chromium with fixture delays and checked mobile width, unsupported contacts and dashboard selection. Check the live function after deployment. Revert the merged PR to undo.
+- Confirmed the preceding launch room release on all 35 production pages, including aligned Artemis navigation, NOAA and MET Norway data, countdown, full screen, fallback, diagrams, archive and outage cases. YouTube playback itself remains unverified.
+
 ### Artemis III launch room and navigation repair
 
 - Added a full-screen launch room linked from Artemis, the dashboard, site search and navigation. Flight milestones, practice controls, NASA diagrams, crew profiles, dispatches and a separately labeled Artemis II instrument replay stay available alongside the player.
