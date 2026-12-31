@@ -24,6 +24,7 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [x] Space weather center with NOAA storm scales, outlook, activity history, synchronized solar wind charts, CSV, bulletins and links to solar imagery.
 - [x] Satellite sky paths, illumination windows, playback, calendar export and journal drafts. Unified UTC lists for visible passes.
 - [x] Searchable spacecraft directory with mission highlights, station tracks and JPL light time estimates.
+- [x] Space News with searchable agency and press feeds, saved stories, UTC date browsing, timeline and Artemis coverage links, and a dashboard topic selector.
 
 ## Next releases
 
@@ -32,7 +33,7 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [ ] Astronaut biographies, crew rotations, vehicles and station histories.
 - [ ] Local observing conditions including cloud cover when available.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
-- [ ] Agency profiles, news filters, records and archive browsing by date.
+- [ ] Agency profiles and records.
 - [ ] More science calculators, a glossary and a quiz. Evaluate Earth observation and broadcast coverage.
 - [ ] Repeat accessibility, performance, stale-data, offline and phone checks after each release.
 

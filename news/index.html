@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Latest space news from NASA, ESA, SpaceX and more. Live feed with NASA Picture of the Day.">
+<meta name="description" content="Browse space news by topic, publisher and UTC date. Follow Artemis, NASA and ESA updates and save stories in your browser.">
 <meta name="theme-color" content="#0b0d12">
 <meta property="og:title" content="Space News — MissionCtrl.no">
-<meta property="og:description" content="Latest space news from NASA, ESA, SpaceX and more. Live feed with NASA Picture of the Day.">
+<meta property="og:description" content="Browse space news by topic, publisher and UTC date. Follow Artemis, NASA and ESA updates and save stories in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://missionctrl.no/news/">
 <meta property="og:site_name" content="MissionCtrl.no">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Space News — MissionCtrl.no">
-<meta name="twitter:description" content="Latest space news from NASA, ESA, SpaceX and more. Live feed with NASA Picture of the Day.">
+<meta name="twitter:description" content="Browse space news by topic, publisher and UTC date. Follow Artemis, NASA and ESA updates and save stories in your browser.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Space News — MissionCtrl.no</title>
 <script src="/_shared.js?v=20261129-dashboard-feature"></script>
@@ -32,253 +32,80 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
 .page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
 .page-title{font-size:22px;font-weight:500;margin-bottom:4px;}
 .page-sub{font-size:13px;color:var(--muted2);}
-.section-title{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
-.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:500;}
-.b-blue{background:rgba(74,158,255,.1);color:var(--blue);border:1px solid rgba(74,158,255,.2);}
-.b-green{background:rgba(46,212,122,.1);color:var(--green);border:1px solid rgba(46,212,122,.2);}
-.b-amber{background:rgba(240,165,0,.1);color:var(--amber);border:1px solid rgba(240,165,0,.2);}
-.b-red{background:rgba(232,64,64,.1);color:var(--red);border:1px solid rgba(232,64,64,.2);}
-.b-purple{background:rgba(139,92,246,.1);color:var(--purple);border:1px solid rgba(139,92,246,.2);}
-.layout{display:grid;grid-template-columns:1fr 320px;gap:20px;}
-@media(max-width:900px){.layout{grid-template-columns:1fr;}}
-.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
-.filter-btn{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:11px;color:var(--muted2);cursor:pointer;transition:all .15s;}
-.filter-btn:hover,.filter-btn.active{background:rgba(74,158,255,.1);color:var(--blue);border-color:rgba(74,158,255,.3);}
-.news-featured{display:block;color:inherit;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:16px;cursor:pointer;transition:all .15s;}
-.news-featured:hover{border-color:var(--border2);background:var(--bg3);}
-.news-featured-label{font-size:10px;font-weight:500;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;margin-bottom:8px;}
-.news-featured-title{font-size:16px;font-weight:500;margin-bottom:8px;line-height:1.4;}
-.news-featured-title:hover{color:var(--blue);}
-.news-featured-desc{font-size:12px;color:var(--muted2);line-height:1.65;margin-bottom:10px;}
-.news-featured-meta{font-size:11px;color:var(--muted2);}
-.news-item{color:inherit;text-decoration:none;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;}
-.news-item:last-child{border-bottom:none;}
-.news-item:hover .news-item-title{color:var(--blue);}
-.news-item-title{font-size:13px;font-weight:500;margin-bottom:4px;line-height:1.4;transition:color .15s;}
-.news-item-meta{font-size:11px;color:var(--muted2);}
-.news-item-badge{flex-shrink:0;margin-top:3px;}
 .sidebar-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;}
 .sidebar-title{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);margin-bottom:12px;}
-.source-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}
-.source-item:last-child{border-bottom:none;}
-.source-name{color:var(--text);}
-.source-link{color:var(--blue);font-size:11px;text-decoration:none;}
-.source-link:hover{text-decoration:underline;}
-.trending-item{padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted2);cursor:pointer;}
-.trending-item:last-child{border-bottom:none;}
-.trending-item:hover{color:var(--text);}
-.trending-num{color:var(--blue);font-family:var(--mono);margin-right:8px;}
 .apod-img{width:100%;border-radius:6px;object-fit:cover;height:160px;cursor:pointer;margin-bottom:8px;}
 .apod-title{font-size:12px;font-weight:500;margin-bottom:4px;}
 .apod-link{color:var(--blue);font-size:11px;}
-.apod-desc,.apod-unavailable{font-size:11px;color:var(--muted2);line-height:1.5;}
-
-@media(max-width:700px){
-  .layout,.grid2,.grid3{grid-template-columns:1fr!important;}
-  .mission-grid,.planet-grid,.comet-grid,.astro-grid,.sat-grid,.rocket-grid,.agency-grid{grid-template-columns:1fr!important;}
-  .detail-grid,.modal-grid,.sg{grid-template-columns:1fr 1fr!important;}
-  .stat-grid{grid-template-columns:1fr 1fr!important;}
-  .modal{padding:16px!important;}
-  .next-launch{grid-template-columns:1fr!important;}
-  .countdown{text-align:left!important;}
-  .cd-units{justify-content:flex-start!important;}
-  .compare-table{font-size:10px!important;}
-  .compare-table th,.compare-table td{padding:5px!important;}
-}
+.apod-desc,.apod-unavailable{font-size:12px;color:var(--muted2);line-height:1.55}
 </style>
 <script src="/space-data.js"></script>
 <script defer src="/space-catalogs.js"></script>
 <link rel="stylesheet" href="/space-data.css">
-<script defer src="/agency-news.js"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/news/desk.css">
+<script type="module" src="/news/desk.js"></script>
 </head>
 <body data-page="news">
-<div class="page" role="main">
+<main class="page">
   <div class="page-header">
-    <div>
-      <h1 class="page-title">Space News</h1>
-      <div class="page-sub">Latest from across the space industry — live from multiple sources</div>
+    <div><h1 class="page-title">Space News</h1>
+      <p class="page-sub">Mission reports, science and industry coverage · Times in UTC</p>
     </div>
-    <div style="font-size:11px;color:var(--muted2);margin-top:4px;" id="last-updated"></div>
+    <div class="row modes" id="editions">
+      <button data-view="latest" aria-pressed="true">Latest</button>
+      <button data-view="archive">By date</button>
+      <button data-view="saved">Saved <span id="saved-count">0</span></button>
+    </div>
   </div>
-
   <div class="layout">
-    <div>
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterNews('all',this)">All</button>
-        <button class="filter-btn" onclick="filterNews('artemis',this)">Artemis</button>
-        <button class="filter-btn" onclick="filterNews('mars',this)">Mars</button>
-        <button class="filter-btn" onclick="filterNews('china',this)">China</button>
-        <button class="filter-btn" onclick="filterNews('spacex',this)">SpaceX</button>
-        <button class="filter-btn" onclick="filterNews('iss',this)">ISS</button>
-        <button class="filter-btn" onclick="filterNews('science',this)">Science</button>
+    <section aria-label="News reader" id="reader">
+      <div id="tools">
+        <div class="row" id="archive-controls" hidden>
+          <button id="previous-day" aria-label="Previous day">←</button>
+          <input type="date" id="date" aria-label="Publication date in UTC" min="1957-10-04">
+          <button id="next-day" aria-label="Next day">→</button>
+          <button id="today">Today</button>
+        </div>
+        <div class="row filters">
+          <input type="search" id="query" placeholder="Find a mission, person or story" aria-label="Search loaded stories" maxlength="100">
+          <select id="publisher" aria-label="Publisher"><option value="">All publishers</option></select>
+          <button id="clear">Reset filters</button>
+        </div>
+        <div class="row" id="topics" aria-label="Topics"></div>
       </div>
-
-      <div class="section-title">Featured</div>
-      <div id="featured-news"></div>
-
-      <div class="section-title" style="margin-top:20px;">Latest Articles</div>
-      <div id="news-list"></div>
-
-      <div style="text-align:center;margin-top:20px;">
-        <button onclick="loadMore()" style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:8px 20px;color:var(--muted2);cursor:pointer;font-size:12px;" id="load-more-btn">Load more</button>
+      <div class="row spread">
+        <p id="counts" role="status"></p>
+        <div class="row"><button id="incoming" hidden>Show new stories</button><button id="refresh">Refresh</button></div>
       </div>
-    </div>
-
-    <div>
+      <p id="notice" role="status"></p>
+      <div id="articles"></div>
+      <div class="row" id="pagination">
+        <button id="more" hidden>Show more</button><button id="older" hidden>Load more from this date</button>
+      </div>
+    </section>
+    <aside>
+      <div class="sidebar-card" id="sources">
+        <h2 class="sidebar-title">Source status</h2>
+        <p id="summary">Checking feeds…</p>
+        <div id="checks"></div>
+      </div>
+      <div class="sidebar-card">
+        <h2 class="sidebar-title">Mission coverage</h2>
+        <a class="event" href="/news/?topic=Artemis">Artemis updates <span>Latest →</span></a>
+        <a class="event" href="/news/?date=2026-04-01&amp;topic=Artemis">Artemis II launch <span>1 Apr 2026</span></a>
+        <a class="event" href="/news/?date=2026-04-11&amp;topic=Artemis">Artemis II return coverage <span>11 Apr 2026</span></a>
+        <a class="event" href="/artemis/?flight=III">Artemis III <span>Flight plan →</span></a>
+        <a class="event" href="/news/?topic=Mars">Mars missions <span>Latest →</span></a>
+        <a class="event" href="/timeline/">Explore more dates <span>Timeline →</span></a>
+      </div>
       <div class="sidebar-card" id="apod-card">
-        <div class="sidebar-title">NASA — Picture of the Day</div>
-        <div id="apod-content"><div style="color:var(--muted2);font-size:11px;">Loading...</div></div>
+        <h2 class="sidebar-title">NASA · Picture of the Day</h2>
+        <div id="apod-content">Loading…</div>
       </div>
-
-      <div class="sidebar-card">
-        <div class="sidebar-title">Trending Topics</div>
-        <div id="trending"></div>
-      </div>
-
-      <div class="sidebar-card">
-        <div class="sidebar-title">News Sources</div>
-        <div class="source-item"><span class="source-name">NASA News</span><a class="source-link" href="https://nasa.gov/news" target="_blank">Visit →</a></div>
-        <div class="source-item"><span class="source-name">SpaceNews</span><a class="source-link" href="https://spacenews.com" target="_blank">Visit →</a></div>
-        <div class="source-item"><span class="source-name">Ars Technica Space</span><a class="source-link" href="https://arstechnica.com/space" target="_blank">Visit →</a></div>
-        <div class="source-item"><span class="source-name">SpaceflightNow</span><a class="source-link" href="https://spaceflightnow.com" target="_blank">Visit →</a></div>
-        <div class="source-item"><span class="source-name">The Planetary Society</span><a class="source-link" href="https://planetary.org" target="_blank">Visit →</a></div>
-        <div class="source-item"><span class="source-name">NASASpaceFlight</span><a class="source-link" href="https://nasaspaceflight.com" target="_blank">Visit →</a></div>
-        <div class="source-item"><span class="source-name">Space.com</span><a class="source-link" href="https://space.com" target="_blank">Visit →</a></div>
-      </div>
-    </div>
+    </aside>
   </div>
-</div>
-
-<script>
-const TRENDING = [
-  'Artemis II splashdown','Chang\'e-7 water ice','Lunar south pole race','Mars Sample Return delay','Starship HLS certification','Europa ocean habitability','ISS deorbit planning','Solar cycle 25 peak',
-];
-
-let allNews = [];
-let lastNewsUpdate;
-let matchesNews = () => true;
-let page = 0;
-const PAGE_SIZE = 6;
-
-function getCategoryBadge(tag) {
-  const map = {artemis:'b-blue',mars:'b-red',china:'b-amber',spacex:'b-blue',iss:'b-green',science:'b-purple'};
-  return feedElement('span', 'badge ' + (map[tag] || 'b-blue'), tag);
-}
-
-async function fetchNews() {
-  try {
-    const r = await fetch('https://api.spaceflightnewsapi.net/v4/articles/?limit=20&format=json');
-    if(!r.ok) throw new Error();
-    const d = await r.json();
-    if(d.results && d.results.length) {
-      const articles = d.results.filter(a => typeof a?.title === 'string' && a.title.trim() && feedLink(a.url));
-      if (!articles.length) throw new Error('No valid news articles');
-      allNews = articles.map((a,i) => ({
-        title: a.title, site: a.news_site,
-        date: new Date(a.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
-        url: feedLink(a.url), featured: i === 0,
-        tag: a.title.toLowerCase().includes('artemis')?'artemis':
-             a.title.toLowerCase().includes('mars')?'mars':
-             a.title.toLowerCase().includes('china')||a.title.toLowerCase().includes('chang')?'china':
-             a.title.toLowerCase().includes('spacex')||a.title.toLowerCase().includes('starship')?'spacex':
-             a.title.toLowerCase().includes('iss')||a.title.toLowerCase().includes('station')?'iss':'science',
-        desc: a.summary || '',
-      }));
-      lastNewsUpdate = new Date();
-      document.getElementById('last-updated').textContent = 'Spaceflight News API · Checked ' + lastNewsUpdate.toLocaleString();
-    }
-  } catch {
-    document.getElementById('last-updated').textContent = lastNewsUpdate
-      ? 'Spaceflight News API · Last available ' + lastNewsUpdate.toLocaleString()
-      : 'Spaceflight News API unavailable';
-  }
-  renderNews();
-}
-
-function filterNews(tag, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  page = 0;
-  matchesNews = n => tag === 'all' || n.tag === tag;
-  renderNews();
-}
-
-function makeNewsCard(article, featured = false) {
-  const card = externalFeedLink(article.url, '');
-  card.className = featured ? 'news-featured' : 'news-item';
-  const badge = getCategoryBadge(article.tag);
-  const metadata = [article.site, article.date].filter(Boolean).join(' · ');
-  if (featured) {
-    const meta = feedElement('div', 'news-featured-meta', article.date + ' ');
-    meta.append(badge);
-    card.append(
-      feedElement('div', 'news-featured-label', 'Featured · ' + article.site),
-      feedElement('div', 'news-featured-title', article.title),
-      feedElement('div', 'news-featured-desc', article.desc),
-      meta
-    );
-  } else {
-    const content = feedElement('div', '', '');
-    content.style.cssText = 'flex:1;min-width:0;';
-    content.append(
-      feedElement('div', 'news-item-title', article.title),
-      feedElement('div', 'news-item-meta', metadata)
-    );
-    const label = feedElement('div', 'news-item-badge', '');
-    label.append(badge);
-    card.append(label, content);
-  }
-  return card;
-}
-
-function visibleNews() {
-  const articles = allNews.filter(matchesNews);
-  const featured = articles.find(n => n.featured) || articles[0];
-  return { featured, rest: articles.filter(n => n !== featured) };
-}
-
-function renderNews() {
-  const {featured, rest} = visibleNews();
-  const featuredSlot = document.getElementById('featured-news');
-  const list = document.getElementById('news-list');
-  featuredSlot.replaceChildren(...(featured ? [makeNewsCard(featured, true)] : []));
-  const shown = (page + 1) * PAGE_SIZE;
-  list.replaceChildren(...rest.slice(0, shown).map(article => makeNewsCard(article)));
-  if (!featured) list.textContent = 'No matching articles.';
-  document.getElementById('load-more-btn').style.display = rest.length > shown ? 'inline-block' : 'none';
-}
-
-function loadMore() {
-  page++;
-  const {rest} = visibleNews();
-  const start = page * PAGE_SIZE;
-  const list = document.getElementById('news-list');
-  list.append(...rest.slice(start, start + PAGE_SIZE).map(article => makeNewsCard(article)));
-  if (start + PAGE_SIZE >= rest.length) document.getElementById('load-more-btn').style.display = 'none';
-}
-
-function renderTrending() {
-  const el = document.getElementById('trending');
-  el.replaceChildren(...TRENDING.map((topic, i) => {
-    const item = feedElement('div', 'trending-item', '');
-    item.append(feedElement('span', 'trending-num', String(i + 1).padStart(2, '0')), document.createTextNode(topic));
-    item.addEventListener('click', () => filterByKeyword(topic));
-    return item;
-  }));
-}
-
-function filterByKeyword(kw) {
-  matchesNews = n => n.title.toLowerCase().includes(kw.toLowerCase());
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  page = 0;
-  renderNews();
-}
-
-fetchNews();
-renderAPOD(document.getElementById('apod-content'));
-renderTrending();
-setInterval(fetchNews, 300000);
-</script>
+  <div data-space-data-anchor></div>
+</main>
 </body>
 </html>

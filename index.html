@@ -162,6 +162,9 @@ canvas{display:block;}
 .mis-det{font-size:10px;color:var(--muted2);}
 
 /* news */
+#news-topic,#news-new{background:#162234;border:1px solid #354d67;color:#a8d5ff;border-radius:5px;font:12px system-ui;padding:5px 7px;cursor:pointer;max-width:100%}
+#news-new{margin:6px 0}
+#news-list{overflow-wrap:anywhere;font-size:12px;line-height:1.5}
 .news-item{display:block;text-decoration:none;color:inherit;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;}
 .news-item:last-child{border-bottom:none;}
 .news-item:hover .news-title{color:var(--blue);}
@@ -397,7 +400,14 @@ canvas{display:block;}
     <div id="live-milestone"></div>
   </section>
   <div class="card">
-    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Top stories</span><span style="font-size:10px;color:var(--muted2);margin-left:auto;"><a href="/news/" style="color:var(--blue);text-decoration:none;">More →</a></span></div>
+    <div class="card-hd"><div class="dot" style="background:var(--blue)"></div><span class="card-title">Top stories</span>
+      <select id="news-topic" aria-label="Top stories topic" style="margin-left:auto">
+        <option value="">All topics</option><option>Artemis</option><option>Moon</option><option>Mars</option><option>ISS</option>
+        <option>SpaceX</option><option>China</option><option>Launches</option><option>Science</option>
+      </select>
+      <a id="news-more" href="/news/" style="color:var(--blue);text-decoration:none;font-size:12px">More →</a>
+    </div>
+    <button id="news-new" hidden>Show new stories</button>
     <div class="lbl" id="news-updated"></div><div id="news-list"><div style="color:var(--muted2);font-size:11px;">Loading…</div></div>
   </div>
   <div class="card">
@@ -1407,36 +1417,10 @@ setInterval(() => {
 },1000);
 spaceData.watch('launches', 15, renderLaunches);
 
-// Space news
-let newsTime;
-async function fetchNews() {
-  const list = document.getElementById('news-list');
-  const status = document.getElementById('news-updated');
-  try {
-    const data = await getFeed('https://api.spaceflightnewsapi.net/v4/articles/?limit=6&format=json');
-    if (!Array.isArray(data.results)) throw new Error('Invalid news feed');
-    const articles = [];
-    for (const article of data.results) {
-      const url = feedLink(article.url);
-      if (!url || !article.title) continue;
-      const item = feedElement('a','news-item','');
-      item.href = url;
-      const date = new Date(article.published_at);
-      const metadata = [article.news_site, Number.isFinite(date.getTime()) ? date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : ''];
-      item.append(feedElement('div','news-title',article.title),feedElement('div','news-meta',metadata.filter(Boolean).join(' · ')));
-      articles.push(item);
-    }
-    if (data.results.length && !articles.length) throw new Error('No valid articles');
-    if (!list.contains(document.activeElement)) list.replaceChildren(...articles.slice(0,3));
-    if (!articles.length) list.textContent = 'No recent articles reported.';
-    newsTime = Date.now();
-    status.textContent = feedStatus(newsTime, false);
-  } catch {
-    status.textContent = feedStatus(newsTime, true);
-    if (!newsTime) list.textContent = 'News feed unavailable.';
-  }
-}
-pollFeed(fetchNews, 300000);
+// Keep headlines stable while the reader is looking at them.
+import('/news/briefing.js').then(({update})=>pollFeed(update,300000)).catch(()=>{
+  document.getElementById('news-list').textContent='Open More to browse news.';
+});
 
 spaceData.watch('events', 30, payload => {
   const lead = !payload?.stale && payload?.data.find(event=>['Second','Minute','Hour','Day'].includes(event.precision) &&

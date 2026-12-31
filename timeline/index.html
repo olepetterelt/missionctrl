@@ -504,6 +504,13 @@ function showDetails(e){
     const a=document.createElement('a');
     a.href=e.link[1];a.textContent=e.link[0]+' →';panel.append(a);
   }
+  if(e.date>='2020-01-01'&&e.date<=new Date().toISOString().slice(0,10)){
+    const archive=document.createElement('a');
+    archive.href='/news/?date='+e.date;
+    archive.textContent='News from this day →';
+    archive.style.display='block';
+    panel.append(archive);
+  }
   const nav=document.createElement('div');nav.className='detail-nav';
   for(const [label,offset] of [['← Previous',-1],['Next →',1],['Back to list',0]]){
     const b=document.createElement('button');
