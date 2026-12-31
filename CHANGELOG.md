@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### Observing conditions
+
+- Added an optional 48-hour forecast to the observing calendar, with dashboard and search links. Compare hourly cloud cover, temperature, wind and precipitation with ten-minute viewing criteria. The longest matching run can open a journal draft.
+- Request a rounded 0.1° grid only on demand, use a fixed MET Norway endpoint with provider identification and expiry-aware caching, and credit the adapted data. Keep the seven-night sky plan usable independently of weather.
+- Confirmed all 34 pages from the crew release in production and verified the dashboard, search, station diagrams and spacewalk profile links there. A delayed GitHub schedule caused old feed labels. Ran the existing refresh workflow and confirmed updated snapshots on the public data branch.
+- All 111 Node tests and the worker build passed. Checked forecast selection, privacy, missing data, stale dates, the year boundary, example changes, journal drafting and offline behavior in Chromium or unit tests. Preview and production provider checks remain. Forecasts cannot guarantee visibility. Revert the merged GitHub PR to roll back. No new credentials or migrations.
+
 ### Crew directory, station modules and Expedition 75
 
 - Replaced the static astronaut cards with 21 searchable biographies, an agency and mission filter, sortable career data, accessible profile dialogs and shareable two-person comparisons. Updated the histories of Fincke, Pettit, Kononenko and Whitson and separated completed flight totals from assignments. Linked dashboard crew records, station names and global search to the new views.

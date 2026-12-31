@@ -70,6 +70,7 @@ export function install(nav,pages,page) {
   let memory=false,savedOnly=false,loaded=false,objects=[],cursor=-1;
   const labels=Object.fromEntries(pages.map(p=>[p.id,p.label]));
   const list=pages.map(p=>({href:p.href,label:p.label,group:'Page',keys:keywords[p.id]||''}));
+  list.push({href:'/observing-calendar/#conditions',label:'Cloud forecast',group:'Observing Calendar',keys:'sky conditions wind precipitation weather 48 hours'});
   for(const name of ['Moon','Phobos','Deimos','Io','Europa','Ganymede','Callisto','Mimas','Enceladus','Tethys','Dione','Rhea','Titan','Iapetus','Miranda','Ariel','Umbriel','Titania','Oberon','Proteus','Triton']){
     list.push({href:'/moons/?moon='+name,label:name,group:'Moon Explorer',keys:'natural satellite orbit'});
   }

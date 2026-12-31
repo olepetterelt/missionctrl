@@ -29,12 +29,12 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [x] Dashboard feed status with UTC timestamps and freshness limits for nine sources, plus faster recovery after outages.
 - [x] Artemis I and II flight replays with archived JPL navigation, three flyby views, timeline bookmarks and linked range measurements.
 - [x] Search and compare 21 astronaut profiles, explore ISS and Tiangong modules and visiting vehicles, and review selected crew rotations and Expedition 75 spacewalks.
+- [x] On-demand cloud forecasts, hourly weather and sky criteria for the next 48 hours, with journal drafts.
 
 ## Next releases
 
 - [ ] Additional mission histories and source-linked milestones. Update the Starship archive as new flights occur. Extend Artemis coverage as ground tests and flight operations occur.
 - [ ] Extend the station history to earlier expeditions and retired stations. Keep dated biographies and spacewalk records up to date.
-- [ ] Local observing conditions including cloud cover when available.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
 - [ ] Agency profiles and records.
 - [ ] More science calculators, a glossary and a quiz. Evaluate Earth observation and broadcast coverage.
