@@ -85,7 +85,7 @@ async function load(append=false) {
   }
   const next=append?page+1:0;
   const name=rover==='curiosity'?'Curiosity':'Perseverance';
-  for(const key of ['curiosity','perseverance']) $(key).setAttribute('aria-pressed',key===rover);
+  for(const key of ['curiosity','perseverance']) $('camera-'+key).setAttribute('aria-pressed',key===rover);
   $('archive').href='https://mars.nasa.gov/'+(rover==='curiosity'?'msl':'mars2020')+'/multimedia/raw-images/';
   $('sol').value=sol;
   $('notice').textContent='Contacting the '+name+' archive…';
@@ -98,6 +98,14 @@ async function load(append=false) {
     if(id!==request) return;
     $('notice').replaceChildren('NASA gallery unavailable. ',button('Retry',()=>load(append)));
     if(!append) {
+      if(rover==='perseverance'){
+        const fallback=el('p','Perseverance archive unavailable. ');
+        const story=el('a','Read the featured mission story →');
+        story.href='#perseverance';
+        fallback.append(story);
+        $('slides').replaceChildren(fallback);
+        return;
+      }
       const img=el('img'), fig=el('figure');
       img.src='/assets/curiosity-twilight-pia26805.jpg';
       img.alt='Curiosity twilight image';img.style.cursor='default';
@@ -120,7 +128,7 @@ async function load(append=false) {
 }
 $('lookup').onsubmit=e=>{e.preventDefault();sol=String(+$('sol').value);load();};
 $('latest').onclick=()=>{sol='';load();};
-for(const key of ['curiosity','perseverance']) $(key).onclick=()=>{rover=key;sol='';load();};
+for(const key of ['curiosity','perseverance']) $('camera-'+key).onclick=()=>{rover=key;sol='';load();};
 $('more').onclick=()=>load(true);
 $('camera').onchange=()=>filter();
 $('next').onclick=()=>{stop();show(current+1);};

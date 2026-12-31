@@ -118,7 +118,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;fon
         <div id="visible-list"><div style="color:var(--muted2);font-size:11px;">Loading sky...</div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><div class="dot" style="background:var(--blue);"></div><span class="card-title">ISS Passes</span></div>
+        <div class="card-hd"><div class="dot" style="background:var(--blue);"></div><span class="card-title">ISS Passes · UTC</span><a style="color:var(--blue)" href="/satellites/#planner">Sky chart →</a></div>
         <div style="font-size:10px;color:var(--muted2);margin-bottom:8px;" id="pass-location"></div>
         <div id="pass-list"><div style="color:var(--muted2);font-size:11px;">Computing...</div></div>
       </div>
@@ -155,7 +155,7 @@ window.onLocationReady = function(loc) {
   document.getElementById('sky-location').textContent =
     (loc.name || `${loc.lat.toFixed(2)}°, ${loc.lon.toFixed(2)}°`) + ' — click objects for details';
   document.getElementById('pass-location').textContent =
-    'Passes visible from ' + (loc.name || `${loc.lat.toFixed(1)}°N`);
+    'Predicted for ' + (loc.name || `${loc.lat.toFixed(1)}°`);
   computePasses();
   computeSunMoon();
   drawSky();
@@ -371,30 +371,32 @@ canvas.addEventListener('click',e=>{
   if(hit)openSkyModal(hit);
 });
 
+let requestNumber=0;
 async function computePasses(){
   const el=document.getElementById('pass-list');
-  if(!window.SITE_LOC){el.textContent='Set a location for visible ISS passes.';return;}
-  el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Fetching passes...</div>';
+  const loc=window.SITE_LOC,request=++requestNumber;
+  if(!loc){el.textContent='Set a location for visible ISS passes.';return;}
+  const note=text=>{el.textContent=text;};
+  note('Fetching passes…');
   try{
-    const alt=Math.round((window.SITE_LOC?.alt)||100);
-    const url=`/n2yo?type=passes&id=25544&lat=${userLat}&lon=${userLon}&alt=${alt}&days=10&minEl=10`;
-    const r=await fetch(url);
-    if(!r.ok)throw new Error('Pass request failed');
-    const {passes}=await r.json();
-    if(!Array.isArray(passes))throw new Error('Invalid pass data');
-    if(!passes.length){el.innerHTML='<div style="color:var(--muted2);font-size:11px;">No visible passes in next 10 days.</div>';return;}
-    el.innerHTML='';
-    passes.slice(0,6).forEach(p=>{
-      const start=new Date(p.startUTC*1000);
-      const dayStr=start.toDateString()===new Date().toDateString()?'Today':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][start.getDay()];
-      const dur=Math.round((p.endUTC-p.startUTC)/60);
+    const query=new URLSearchParams({type:'passes',id:25544,lat:loc.lat,lon:loc.lon,alt:Math.round(loc.alt??100),days:10,minVisibility:10});
+    const [r,{visualPasses}]=await Promise.all([fetch('/n2yo?'+query,{signal:AbortSignal.timeout(12000)}),import('/satellites/visible.js')]);
+    if(!r.ok)throw Error('Pass request failed');
+    const passes=visualPasses((await r.json()).passes);
+    if(request!==requestNumber)return;
+    if(!passes.length)return note('No visible passes in the next 10 days.');
+    const fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
+    el.replaceChildren();
+    for(const p of passes.slice(0,6)){
       const item=document.createElement('div');item.className='pass-item';
-      item.innerHTML=`<div class="pass-time">${dayStr} ${String(start.getHours()).padStart(2,'0')}:${String(start.getMinutes()).padStart(2,'0')}</div>
-        <div class="pass-detail">Max elevation: ${p.maxEl}° · Duration: ${dur} min · <span style="color:var(--green);">Visible</span></div>`;
-      el.appendChild(item);
-    });
-  }catch(e){
-    el.innerHTML='<div style="color:var(--muted2);font-size:11px;">Pass data unavailable — check back later.</div>';
+      const title=document.createElement('div');title.className='pass-time';
+      title.textContent=p.ongoing?'In progress':fmt.format(p.startUTC*1000);
+      const detail=document.createElement('div');detail.className='pass-detail';
+      detail.textContent='Max '+Math.round(p.maxEl)+'° · '+p.length+' · Predicted visible';
+      item.append(title,detail);el.append(item);
+    }
+  }catch{
+    if(request===requestNumber)note('Pass data unavailable. Try the sky chart.');
   }
 }
 
@@ -427,6 +429,7 @@ drawSky();
 computePasses();
 computeSunMoon();
 setInterval(computeSunMoon, 60000);
+setInterval(()=>{if(!document.hidden&&window.SITE_LOC)computePasses();},1800000);
 setInterval(()=>{if(!window.chartTime && !document.hidden)drawSky();},10000);
 window.addEventListener('resize',drawSky);
 </script>

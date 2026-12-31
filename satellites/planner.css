@@ -1,0 +1,74 @@
+.page{--blue:#88c7ff;--muted2:#a2b2c6;--mono:ui-monospace,Consolas,monospace}
+.page a{color:var(--blue);text-underline-offset:3px}
+#planner,#directory{scroll-margin-top:80px}
+.page .space-data-panel :is(h2,h3),#craft-dialog h2{margin:0;font-size:18px;letter-spacing:-.02em}
+.flight-bar,.flight-actions,.track-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flight-bar{justify-content:space-between;margin-bottom:16px}
+.flight-filters{display:grid;grid-template-columns:1.25fr 1.2fr .85fr .85fr 1.1fr;gap:10px;margin:10px 0}
+.flight-filters label{min-width:0;font-size:12px;color:#aec1d6}
+.page :is(#planner,#directory,#craft-dialog) :is(select,button,input[type=search]){
+  background:#16212f;color:#deebfb;border:1px solid #32465d;border-radius:6px;
+  padding:7px 10px;font:inherit;max-width:100%;min-height:36px;cursor:pointer
+}
+.flight-filters select{display:block;margin-top:5px;width:100%}
+.page #planner button:is(:hover,[aria-pressed=true]),.page #directory button:hover,.page #craft-dialog button:hover{
+  color:#d1eaff;border-color:#589ee0;background:#192f48
+}
+#flight-results:not([hidden]){
+  display:grid;grid-template-columns:minmax(190px,.8fr) minmax(255px,1.15fr) minmax(326px,1.25fr);
+  gap:clamp(12px,2vw,26px);margin:14px 0;align-items:center
+}
+#flight-list{display:grid;gap:6px;overflow:auto;max-height:352px;scrollbar-width:thin;padding:4px;align-self:start}
+.page #flight-list button{display:grid;text-align:left;gap:6px;line-height:1.4;font-size:13px}
+.page #flight-list small,#flight-light,#craft-count,#craft-meta,#flight-badge,.track-legend{color:#adbed4;font-size:12px}
+#sky-chart{min-width:0;background:#09131f;border:1px solid #20364e;border-radius:9px;padding:8px}
+#sky-track{display:block;width:100%;max-width:340px;margin:auto}
+.track-legend{justify-content:center;font-size:11px;margin:6px 0}
+.track-legend span::before{display:inline-block;content:'';width:10px;height:3px;vertical-align:middle;background:#74baff;margin-right:4px}
+.track-legend span:nth-child(2)::before{background:#9b96c7}
+.track-legend span:nth-child(3)::before{background:#54e4bd}
+#planner .possible{color:#60ddbb}
+#pass-note,#pass-source,#flight-details,#craft-dialog{line-height:1.55;overflow-wrap:anywhere}
+#pass-source{margin-top:12px}
+#flight-stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
+.page #flight-stops button{display:grid;gap:5px;padding:9px 2px;font:13px var(--mono)}
+#flight-stops small{color:#afc3d9;text-transform:uppercase}
+#flight-stops span{color:var(--blue)}
+#flight-time{width:100%;accent-color:#ffcb5c;display:block;height:28px;cursor:pointer}
+#flight-position{font:12px var(--mono);color:#ffda93}
+#flight-details .flight-actions{margin-top:15px}
+#planner #flight-plan{background:#193754;border-color:#396e9a}
+.pass-guide{margin-top:10px;font-size:12px;color:#b5c5da;line-height:1.6}
+.pass-guide p{max-width:88ch;margin-top:6px}
+.pass-guide summary{cursor:pointer;color:var(--blue)}
+#directory input[type=search]{width:min(280px,100%);cursor:text}
+#craft-count{margin-left:auto}
+.sat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:10px;margin-top:16px}
+.page #directory .sat-card{position:relative;display:flex;flex-direction:column;align-items:start;text-align:left;
+  gap:6px;padding:16px;background:linear-gradient(125deg,#132237,#101620);border:1px solid #273a52;overflow:hidden}
+.sat-card small{color:var(--tint);font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.sat-card strong{font-size:17px}
+.sat-card span{font-size:12px;line-height:1.55;color:#bccce0}
+.sat-card em{font:12px var(--mono);margin-top:auto;padding-top:10px;color:var(--tint)}
+#craft-dialog{margin:auto;width:min(560px,92%);border:1px solid #354962;border-radius:12px;background:#111923;color:#deebfb;padding:22px}
+#craft-dialog::backdrop{background:#000a}
+#craft-story{font-size:15px;margin:14px 0}
+#craft-details{margin:16px 0}
+#craft-details div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #2d3c50}
+#craft-details dt{color:#afc3d9}
+#craft-details dd{font-family:var(--mono);text-align:right}
+#craft-links{gap:14px}
+@media(max-width:910px){
+  .flight-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #flight-results:not([hidden]){grid-template-columns:minmax(245px,1fr) minmax(300px,1.25fr)}
+  #flight-list{grid-column:1/-1;display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+  .page #flight-list button{flex:0 0 auto;min-width:174px;scroll-snap-align:start}
+}
+@media(max-width:650px){
+  #flight-results:not([hidden]){grid-template-columns:minmax(0,1fr)}
+  .flight-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flight-filters label:last-child{grid-column:1/-1}
+  #sky-track{max-width:260px}
+  #craft-count{margin-left:0}
+  .page #planner select{padding-inline:5px}
+}

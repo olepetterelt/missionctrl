@@ -164,3 +164,18 @@ const prev=window.onLocationReady;
 window.onLocationReady=loc=>{prev?.(loc);$('week-location').value='saved';week();};
 window.addEventListener('plan-observation',e=>select(e.detail));
 week();
+
+// Transfer only a short-lived draft in this tab. Saving still requires the form.
+if(location.hash==='#pass-draft'){
+  try{
+    const draft=JSON.parse(sessionStorage.getItem('mc.passDraft'));
+    sessionStorage.removeItem('mc.passDraft');
+    const age=Date.now()-draft.created;
+    if(!(age>=0&&age<120000))throw Error('Expired');
+    const [entry]=validateArchive([{...draft,id:'draft',status:'Planned'}]);
+    select({target:entry.target,time:entry.time,notes:entry.notes});
+    if(!locked)feedback('Pass ready to review. Save the entry to add it to your journal.');
+  }catch{feedback('Draft unavailable. Select a pass again in the satellite planner.',true);}
+  history.replaceState(null,'','#session-log');
+  $('session-log').scrollIntoView();
+}

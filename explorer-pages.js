@@ -80,7 +80,7 @@
       note.textContent = 'Checking N2YO visible-pass predictions…';
       list.replaceChildren();
       const params = new URLSearchParams({
-        type: 'passes', id: '25544', lat: location.lat, lon: location.lon, days: '7', minEl: '10',
+        type: 'passes', id: '25544', lat: location.lat, lon: location.lon, days: '7', minVisibility: '10',
       });
       const key = params.toString();
       try {
@@ -95,10 +95,16 @@
         }
         if (controller.signal.aborted) return;
         note.textContent = 'N2YO · Predicted passes · Checked ' + dateTime.format(record.checked);
-        const passes = record.passes.filter(row => [row.startUTC, row.maxAz, row.maxEl, row.maxUTC].every(Number.isFinite) &&
-          row.startUTC * 1000 > Date.now()).sort((a,b) => a.startUTC - b.startUTC);
-        list.replaceChildren(...passes.map(row => plan(entry(dateTime.format((row.startVisibility || row.startUTC) * 1000),
-          'At peak, face ' + bearing(row.maxAz) + ' · look ' + Math.round(row.maxEl) + '° up · ' + dateTime.format(row.maxUTC * 1000)), 'ISS pass', (row.startVisibility || row.startUTC)*1000, 'Peak '+Math.round(row.maxEl)+'° · '+bearing(row.maxAz))));
+        const {visualPasses}=await import('/satellites/visible.js');
+        if(controller.signal.aborted)return;
+        const passes=visualPasses(record.passes);
+        list.replaceChildren(...passes.map(row=>{
+          const peak=Number.isFinite(row.maxUTC)&&row.maxUTC>=row.startUTC&&row.maxUTC<=row.endUTC&&Number.isFinite(row.maxAz);
+          const note=peak?'Peak '+Math.round(row.maxEl)+'° · '+bearing(row.maxAz)+' · '+dateTime.format(row.maxUTC*1000):
+            'Maximum elevation '+Math.round(row.maxEl)+'°';
+          return plan(entry((row.ongoing?'In progress · ':'')+dateTime.format(row.startUTC*1000),note),
+            'ISS pass',row.startUTC*1000,note);
+        }));
         if (!passes.length) list.append(entry('No predicted visible ISS passes in the next seven days.', ''));
       } catch {
         if (!controller.signal.aborted) note.textContent = 'ISS pass predictions unavailable.';
