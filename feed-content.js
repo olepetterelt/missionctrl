@@ -22,10 +22,17 @@ function externalFeedLink(url, text) {
 }
 
 async function renderAPOD(container, imageTextLimit = 180) {
+  const fallback=()=>{
+    const message=feedElement('div','apod-unavailable','Image unavailable. ');
+    const link=externalFeedLink('https://science.nasa.gov/apod/', 'Visit NASA →');
+    link.className='apod-link';
+    message.append(link);
+    container.replaceChildren(message);
+  };
   try {
-    const response = await fetch('/nasa?endpoint=apod');
+    const response = await fetch('/nasa?endpoint=apod',{signal:AbortSignal.timeout(14000)});
     if (!response.ok) throw new Error('APOD request failed');
-    const { media_type, title, explanation, url, hdurl } = await response.json();
+    const { media_type, title, explanation, url, hdurl, date, copyright, article, alt } = await response.json();
     const mediaUrl = feedLink(url);
     if (!mediaUrl || typeof title !== 'string' || !title.trim() ||
         (media_type !== 'image' && media_type !== 'video')) {
@@ -38,24 +45,22 @@ async function renderAPOD(container, imageTextLimit = 180) {
     const summary = text.length > limit ? text.slice(0, limit) + '…' : text;
     const heading = feedElement('div', 'apod-title', title);
     const description = feedElement('div', 'apod-desc', summary);
+    const credit=feedElement('div','apod-desc',[date,copyright].filter(Boolean).join(' · '));
+    const source=externalFeedLink(feedLink(article)||'https://science.nasa.gov/apod/','NASA Science →');
+    source.className='apod-link';
     if (isImage) {
       const link = externalFeedLink(feedLink(hdurl) || mediaUrl, '');
       link.title = 'Open full-size image';
       const image = feedElement('img', 'apod-img', '');
+      image.onerror=fallback;
+      image.alt = alt||title;
       image.src = mediaUrl;
-      image.alt = title;
       link.append(image);
-      container.replaceChildren(link, heading, description);
+      container.replaceChildren(link, heading, credit, description, source);
     } else {
       const link = externalFeedLink(mediaUrl, 'Watch →');
       link.className = 'apod-link';
-      container.replaceChildren(heading, description, link);
+      container.replaceChildren(heading, credit, description, link);
     }
-  } catch {
-    const message = feedElement('div', 'apod-unavailable', 'APOD unavailable. ');
-    const link = externalFeedLink('https://apod.nasa.gov', 'Visit APOD →');
-    link.className = 'apod-link';
-    message.append(link);
-    container.replaceChildren(message);
-  }
+  } catch {fallback();}
 }

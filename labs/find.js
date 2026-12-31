@@ -1,6 +1,7 @@
 import { el, button } from './common.js';
 
 const keywords={
+  news:'space news archive by date agency reports saved stories NASA ESA',
   'space-weather':'NOAA SWPC storms geomagnetic solar wind Bz Kp alerts outlook radio blackout',
   'orbit-lab':'orbit simulator kepler speed gravity period moon altitude physics calculator',
   artemis:'sls orion lunar landing moon', 'deep-space':'dsn signals radio antennas goldstone madrid canberra horizons voyager delay',

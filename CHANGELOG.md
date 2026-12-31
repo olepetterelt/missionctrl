@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### News archive and dashboard topic selection
+
+- Combined NASA, ESA and Spaceflight News API stories with UTC date browsing, publisher and topic filters, search, source status and a local reading list. Replaced fixed trending topics and substring checks that treated “mission” as an ISS story. Kept the picture of the day, ISS images and original publisher links.
+- Added Artemis launch and splashdown coverage, recent timeline links and a dashboard topic menu. Offer incoming headlines explicitly to keep the list stable. Check the date archive against UTC day boundaries and show cached source ages on outages.
+- Verified the previous satellite release on all 32 production pages after propagation, including pass playback, journal transfer, UTC lists and rover fallback. All 79 Node tests and the Pages Functions build passed for this release. Local Chromium checks covered seven source feeds, filters, saved story persistence, April 1 launch coverage, interrupted requests, blocked feeds, small screens, incoming stories and navigation from Artemis, the dashboard and the timeline.
+- The preview passed the reading list, archive and dashboard checks. A missing daily image led to a NASA Science fallback when the keyed endpoint is unavailable. Verified the parser on the December 31 page, including date and credit. All 80 tests and the worker build passed. Remaining checks cover the updated Cloudflare build and production. Archive coverage varies by publisher and date. Saving keeps stories in this browser. Revert the merged PR in GitHub and merge the revert PR to roll back. No new account, configuration or migration required.
+
 ### Satellite pass planner, spacecraft profiles and observing fixes
 
 - Replaced the short pass list with a sky chart, time scrubber, replay, peak and lighting filters, seven example cities, calendar export and an optional journal draft. Added links from the dashboard, Night Sky and Observing Calendar. Unified those three visible-pass lists on UTC, including ongoing passes and short durations. Corrected the N2YO minimum-visibility parameter name while accepting older links.
