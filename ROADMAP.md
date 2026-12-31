@@ -25,10 +25,10 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [x] Satellite sky paths, illumination windows, playback, calendar export and journal drafts. Unified UTC lists for visible passes.
 - [x] Searchable spacecraft directory with mission highlights, station tracks and JPL light time estimates.
 - [x] Space News with searchable agency and press feeds, saved stories, UTC date browsing, timeline and Artemis coverage links, and a dashboard topic selector.
+- [x] Moon Explorer with 21 simulated orbits, orbital planes, signal times and physical comparisons. Added proportional orbital distances to the 3D Solar System.
 
 ## Next releases
 
-- [ ] Additional moons and scale controls in the Solar System.
 - [ ] Additional mission histories and source-linked milestones. Update the Starship archive as new flights occur. Extend Artemis coverage as ground tests and flight operations occur.
 - [ ] Astronaut biographies, crew rotations, vehicles and station histories.
 - [ ] Local observing conditions including cloud cover when available.

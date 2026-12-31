@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare 21 moons around six planets. Turn the orbital plane, follow simulated motion, and measure distances, signal times, sizes and surface gravity.">
+  <title>Moon Explorer — MissionCtrl.no</title>
+  <link rel="canonical" href="https://missionctrl.no/moons/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/explorer-pages.css">
+  <link rel="stylesheet" href="/page-layout.css?v=1">
+  <link rel="stylesheet" href="/labs/labs.css">
+  <link rel="stylesheet" href="/moons/moons.css">
+  <script src="/_shared.js?v=moon1"></script>
+  <script type="module" src="/moons/scene.js"></script>
+</head>
+<body data-page="moons">
+<main class="explorer-page">
+  <header class="explorer-header">
+    <h1>Moon Explorer</h1>
+    <p>Follow 21 moons around six planets. Compare their sizes and see how fast each one travels.</p>
+  </header>
+  <div class="lab stack">
+    <div class="strip spread">
+      <div id="parents" class="strip" aria-label="Planet"></div>
+      <div class="strip"><a id="solar" class="action" href="/solar-system/">3D Solar System →</a><button id="share">Copy view link</button></div>
+    </div>
+    <div class="split">
+      <section class="frame stack" id="plot" aria-label="Orbital simulation">
+        <div class="strip spread">
+          <h2 id="system"></h2>
+          <div class="strip">
+            <select id="fit" aria-label="Orbit framing"><option value="all">Fit all orbits</option><option value="moon">Selected orbit</option></select>
+            <button id="physical" aria-pressed="false">True sizes</button>
+          </div>
+        </div>
+        <canvas id="map" role="img" aria-label="Moon orbits"></canvas>
+        <div class="strip spread">
+          <span class="code" id="elapsed"></span>
+          <span id="scale" class="note"></span>
+        </div>
+        <div class="strip" id="motion">
+          <button id="play" class="action">Play</button>
+          <select id="rate" aria-label="Simulation rate">
+            <option value="600">10 min / s</option><option value="3600">1 h / s</option>
+            <option value="21600" selected>6 h / s</option><option value="86400">1 day / s</option>
+          </select>
+          <button id="period">+1 orbit</button><button id="reset">Reset time</button>
+        </div>
+        <input type="range" id="time" min="0" max="10000" step="1" value="0" aria-label="Simulated time">
+        <div class="strip spread" id="angles">
+          <label>Tilt <input type="range" id="tilt" min="0" max="90" value="32"></label>
+          <label>Rotate <input type="range" id="angle" min="0" max="360" value="15"></label>
+          <button id="above">Top view</button><button id="edge">Edge view</button>
+        </div>
+        <p class="note">Drag to turn the view. Select a moon on the map or in the list. Positions illustrate orbital motion and are unsuitable for planning observations.</p>
+      </section>
+      <section class="frame stack" aria-label="Selected moon">
+        <div id="choices" class="strip"></div>
+        <div class="strip spread"><h2 id="name"></h2><span class="code" id="direction"></span></div>
+        <p id="about"></p>
+        <dl class="readings" id="motion-data"></dl>
+        <p class="note">Distances and one-way light times are measured from the planet’s center. An orbit here is one modeled revolution.</p>
+        <div id="links" class="strip"></div>
+      </section>
+    </div>
+    <section class="frame stack" id="compare" aria-label="Compare moons">
+      <div class="strip spread">
+        <h2>Compare moons</h2>
+        <div class="strip"><label for="other">Compare with</label><select id="other"></select></div>
+      </div>
+      <div class="comparison">
+        <div id="spheres"></div>
+        <div class="scroll">
+          <table><thead><tr><th>Property</th><th id="a"></th><th id="b"></th></tr></thead><tbody id="properties"></tbody></table>
+        </div>
+      </div>
+      <p class="note" id="ratio"></p>
+    </section>
+    <details class="frame">
+      <summary>How the simulation works</summary>
+      <p>Each moon follows its own two-body ellipse. The model uses the combined gravitational parameter of the planet and moon. The starting phases are illustrative. The model omits precession, other bodies, oblateness and resonant interactions.</p>
+      <p>Orbital sizes use the same distance scale within each system. The display treats the published local reference planes as one plane within each group. The Earth–Moon system uses the ecliptic. Inclinations above 90° indicate retrograde motion relative to the reference plane. Planet textures, ring bands, lighting and moon colors are illustrative. In true-size mode the model uses mean radii, so a moon can be smaller than a pixel. The selection reticle stays visible.</p>
+      <p>Sources include <a href="https://ssd.jpl.nasa.gov/sats/elem/">JPL mean elements</a>, <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">satellite parameters</a>, <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">planet parameters</a> and <a href="https://science.nasa.gov/solar-system/moons/">NASA’s moon guide</a>. Textures from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

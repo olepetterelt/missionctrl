@@ -2,6 +2,14 @@
 
 ## 2026-12-31
 
+### Moon Explorer and Solar System distance scale
+
+- Added orbital simulations for 21 moons around six planets, with adjustable viewing angles, true-size and marker modes, time controls, physical comparisons, contextual links and shareable settings. Integrated with global search, planets, the 3D Solar System, Artemis and Orbit Lab. Reused the two-body solver and orthographic texture projection.
+- Added a proportional orbital distance setting, optional enlarged bodies, view links retaining scale choices and overlap checks for labels in the Solar System. Updated the camera before projecting labels.
+- Confirmed all 32 pages of the news release in production, including archived Artemis coverage, reading list, incoming updates and the daily picture on both pages. The launch snapshot was over two hours old. Ran the existing public workflow, verified fresh records on the data branch and retained stale labels during edge cache propagation.
+- Verified 84 tests, including orbit closure, the path at 25 positions on every orbit, light time, gravitational speeds and opposite orbital directions for Triton and Proteus. Compiled the worker and tested all 21 profiles, playback, sharing, search, Orbit Lab integration, proportional spacing and mobile selection in Chromium.
+- Remaining checks cover Cloudflare preview and production. The viewer uses a simplified shared plane and illustrative phases. Use Horizons for observation planning. Revert the merged PR and merge the revert through GitHub to roll back. No setup or migration required.
+
 ### News archive and dashboard topic selection
 
 - Combined NASA, ESA and Spaceflight News API stories with UTC date browsing, publisher and topic filters, search, source status and a local reading list. Replaced fixed trending topics and substring checks that treated “mission” as an ISS story. Kept the picture of the day, ISS images and original publisher links.

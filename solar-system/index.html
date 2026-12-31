@@ -123,6 +123,7 @@ input[type=range]{width:100px;accent-color:var(--blue);}
       <button class="ctrl-btn" id="btn-orbits" onclick="toggleOrbits()">Orbits</button>
       <button class="ctrl-btn" id="btn-labels" onclick="toggleLabels()">Labels</button>
       <button class="ctrl-btn" id="btn-asteroids" onclick="toggleAsteroids()">Asteroids</button>
+      <button class="ctrl-btn" id="btn-spacing" aria-pressed="false" title="Use the same distance scale for every orbit">Proportional distances</button>
       <button class="ctrl-btn" onclick="resetCamera()">Reset cam</button>
     </div>
     <div class="ctrl-row" style="margin-top:6px;">
@@ -134,6 +135,7 @@ input[type=range]{width:100px;accent-color:var(--blue);}
   <div class="ctrl-card" >
     <div class="ctrl-title">Follow a planet</div>
     <div class="ctrl-btns" id="planet-btns"></div>
+    <a href="/moons/" style="display:block;margin-top:7px;font-size:12px">Moon Explorer →</a>
   </div>
   <div class="ctrl-card">
     <div class="ctrl-title">Signal path · geometric estimate</div>
@@ -152,6 +154,7 @@ input[type=range]{width:100px;accent-color:var(--blue);}
     <div id="pi-stats"></div>
     <a href="https://ssd.jpl.nasa.gov/sats/discovery.html" style="font-size:10px">JPL moon counts · Dec 2026</a>
     <div class="pi-desc" id="pi-desc">—</div>
+    <a id="system-moons" href="/moons/" style="font-size:12px">Explore moon orbits →</a>
     <button class="ctrl-btn" style="margin-top:10px;width:100%;" onclick="closePlanetInfo()">Close</button>
   </div>
 </div>
@@ -278,11 +281,29 @@ const rotationDays=[58.646,243.025,0.99727,1.02596,.41354,.444,.718,.671];
 const textureLoader=new THREE.TextureLoader();
 const textureFiles=['mercury','venus_atmosphere','earth','mars','jupiter','saturn','uranus','neptune'];
 let sizeMultiplier = 1;
+let proportional=params.get('spacing')==='linear';
+// In proportional mode each astronomical unit spans 20 world units.
+const spacing=(pd,a)=>proportional?20:pd.distance/a;
+function modeLabel(){
+  control('time-mode').textContent=(realTime?'Approximate JPL positions':'Simulated UTC')+
+    (proportional?' · proportional distances · bodies enlarged':' · sizes and distances scaled');
+}
+function overview(){
+  return proportional?Math.min(4500,1330/Math.min(1,camera.aspect)):120;
+}
+function setSpacing(){
+  control('btn-spacing').setAttribute('aria-pressed',String(proportional));
+  control('btn-spacing').classList.toggle('active',proportional);
+  asteroidGroup.scale.setScalar(proportional?1.28:1);
+  drawnYear=undefined;
+  if(follow<0){targetFocus.set(0,0,0);targetSpherical.radius=overview();}
+  modeLabel();
+}
 function orbitPath(pd,jd) {
   const points=[];
   for(let j=0;j<=256;j++){
     const pos=skyMath.heliocentric(jd,pd.name,j/256*Math.PI*2);
-    const scale=pd.distance/pos.a;
+    const scale=spacing(pd,pos.a);
     points.push(pos.x*scale,pos.z*scale,-pos.y*scale);
   }
   return new THREE.Float32BufferAttribute(points,3);
@@ -331,7 +352,7 @@ function buildPlanets() {
 
     // Label
     const label = document.createElement('div');
-    label.style.cssText = `position:fixed;pointer-events:none;font-size:10px;color:rgba(255,255,255,0.5);font-family:monospace;white-space:nowrap;transform:translate(-50%,-150%);`;
+    label.style.cssText = `position:fixed;pointer-events:none;font-size:11px;color:#cae1f4;text-shadow:0 1px 3px #000;font-family:monospace;white-space:nowrap;transform:translate(-50%,-150%);`;
     label.textContent = pd.name;
     document.body.appendChild(label);
     labelDivs.push(label);
@@ -368,7 +389,7 @@ window.addEventListener('mousemove', e => {
   prevMouse={x:e.clientX,y:e.clientY};
 });
 canvas.addEventListener('wheel', e => {
-  targetSpherical.radius = Math.max(2, Math.min(600, targetSpherical.radius + e.deltaY*0.2));
+  targetSpherical.radius = Math.max(2, Math.min(proportional?4800:600, targetSpherical.radius*Math.exp(e.deltaY*.0018)));
   e.preventDefault();
 }, {passive:false});
 
@@ -386,7 +407,7 @@ canvas.addEventListener('touchmove', e => {
   }
   if(e.touches.length===2){
     const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-    targetSpherical.radius=Math.max(2,Math.min(600,targetSpherical.radius+(lastTouchDist-d)*0.5));
+    targetSpherical.radius=Math.max(2,Math.min(proportional?4800:600,targetSpherical.radius*lastTouchDist/Math.max(d,1)));
     lastTouchDist=d;
   }
   e.preventDefault();
@@ -434,7 +455,7 @@ function resetCamera() {
   closePlanetInfo();
   collapsePanel();
   targetFocus.set(0,0,0);
-  targetSpherical = {theta:0.4, phi:1.0, radius:120};
+  targetSpherical = {theta:0.4, phi:1.0, radius:overview()};
 }
 
 // Planet info
@@ -443,6 +464,8 @@ function openPlanetInfo(p) {
   document.getElementById('pi-name').textContent = pd.name;
   document.getElementById('pi-name').style.color = '#'+pd.color.toString(16).padStart(6,'0');
   document.getElementById('pi-type').textContent = pd.type;
+  document.getElementById('system-moons').hidden=!pd.moons;
+  document.getElementById('system-moons').href='/moons/?planet='+pd.name;
   document.getElementById('pi-stats').innerHTML = [
     ['Moons', pd.moons],
     ['Day length', pd.dayLen],
@@ -463,12 +486,12 @@ function showNow() {
   simTime = Date.now();
   control('epoch').value=new Date(simTime).toISOString().slice(0,10);
   control('speed-val').textContent='Now';
-  document.getElementById('time-mode').textContent = 'Approximate JPL positions · sizes and distances scaled';
+  modeLabel();
 }
 function setSpeed(v) {
   realTime = false;
   speedMultiplier = v;
-  document.getElementById('time-mode').textContent = 'Simulated UTC · sizes and distances scaled';
+  modeLabel();
   document.getElementById('speed-slider').value = Math.log10(Math.max(0.01,v));
   document.getElementById('speed-val').textContent = v?Number(v.toPrecision(3))+' d/s':'Paused';
 }
@@ -530,6 +553,8 @@ control('share').onclick=async()=>{
   const url=new URL(location.href);
   url.search=new URLSearchParams({at:new Date(simTime).toISOString(),from:control('from').value,to:control('to').value});
   if(follow>=0)url.searchParams.set('track',PLANET_DATA[follow].name);
+  if(proportional)url.searchParams.set('spacing','linear');
+  if(sizeMultiplier!==1)url.searchParams.set('size',sizeMultiplier);
   try {
     await navigator.clipboard.writeText(url.href);
     control('share').textContent='Link copied';
@@ -537,6 +562,13 @@ control('share').onclick=async()=>{
   }catch{window.prompt('Copy this view link',url.href);}
 };
 let drawnYear,measurementStamp=0;
+control('btn-spacing').onclick=()=>{proportional=!proportional;setSpacing();};
+setSpacing();
+if(follow<0&&proportional)spherical.radius=overview();
+if(params.has('size')&&Number(params.get('size'))>=.5&&Number(params.get('size'))<=5){
+  control('size-slider').value=params.get('size');
+  control('size-slider').dispatchEvent(new Event('input'));
+}
 function measure(positions) {
   const a=positions[control('from').value], b=positions[control('to').value];
   const au=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z),km=au*149597870.7,seconds=km/299792.458;
@@ -560,7 +592,7 @@ function animate() {
   planetMeshes.forEach((p,i) => {
     if(drawnYear!==year)orbitLines[i].geometry.setAttribute('position',orbitPath(p.pd,jd));
     const position = skyMath.heliocentric(jd, p.pd.name);
-    const scale = p.pd.distance / position.a;
+    const scale = spacing(p.pd,position.a);
     p.mesh.position.set(position.x * scale, position.z * scale, -position.y * scale);
     positions[p.pd.name]=position;
     p.mesh.rotation.y=((jd-2451545)/rotationDays[i]%1)*Math.PI*2;
@@ -582,15 +614,19 @@ function animate() {
   else focusTarget.lerp(targetFocus,.08);
   updateCamera();
 
-  // Update labels
+  // Update the camera matrix before projection so labels follow the frame.
+  camera.updateMatrixWorld();
   if(showLabels) {
+    const visibleLabels=[];
     planetMeshes.forEach((p, i) => {
       const worldPos = new THREE.Vector3();
       p.mesh.getWorldPosition(worldPos);
       const screenPos = worldPos.clone().project(camera);
       const x = (screenPos.x * 0.5 + 0.5) * window.innerWidth;
       const y = (-(screenPos.y) * 0.5 + 0.5) * (window.innerHeight - 48) + 48;
-      if(screenPos.z < 1 && screenPos.z > -1 && i!==follow) {
+      if(screenPos.z < 1 && screenPos.z > -1 && i!==follow&&
+        !visibleLabels.some(point=>Math.abs(x-point.x)<56&&Math.abs(y-point.y)<15)) {
+        visibleLabels.push({x,y});
         p.label.style.display = 'block';
         p.label.style.left = x+'px';
         p.label.style.top = y+'px';
@@ -610,7 +646,9 @@ animate();
 // Resize
 window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight-48);
+  const wasFit=proportional&&follow<0&&targetSpherical.radius===overview();
   camera.aspect = window.innerWidth / (window.innerHeight-48);
+  if(wasFit)targetSpherical.radius=overview();
   camera.updateProjectionMatrix();
 });
 }

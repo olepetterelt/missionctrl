@@ -1,6 +1,7 @@
 import { el, button } from './common.js';
 
 const keywords={
+  moons:'moons natural satellites orbital motion compare gravity orbit simulation',
   news:'space news archive by date agency reports saved stories NASA ESA',
   'space-weather':'NOAA SWPC storms geomagnetic solar wind Bz Kp alerts outlook radio blackout',
   'orbit-lab':'orbit simulator kepler speed gravity period moon altitude physics calculator',
@@ -66,6 +67,9 @@ export function install(nav,pages,page) {
   let memory=false,savedOnly=false,loaded=false,objects=[],cursor=-1;
   const labels=Object.fromEntries(pages.map(p=>[p.id,p.label]));
   const list=pages.map(p=>({href:p.href,label:p.label,group:'Page',keys:keywords[p.id]||''}));
+  for(const name of ['Moon','Phobos','Deimos','Io','Europa','Ganymede','Callisto','Mimas','Enceladus','Tethys','Dione','Rhea','Titan','Iapetus','Miranda','Ariel','Umbriel','Titania','Oberon','Proteus','Triton']){
+    list.push({href:'/moons/?moon='+name,label:name,group:'Moon Explorer',keys:'natural satellite orbit'});
+  }
   for(const id of ['11','12','14','15','16','17'])list.push({href:'/atlas/?body=moon&site=apollo'+id,label:'Apollo '+id,group:'Moon atlas',keys:'landing site'});
   for(const label of ['Perseverance','Curiosity','Spirit','Opportunity','InSight'])list.push({href:'/atlas/?body=mars&site='+label.toLowerCase(),label,group:'Mars atlas',keys:'landing site route'});
   for(const id of ['I','II','III','IV','V'])list.push({href:'/artemis/?flight='+id,label:'Artemis '+id,group:'Flight tour',keys:'moon orion lunar artemis '+['','I','II','III','IV','V'].indexOf(id)});

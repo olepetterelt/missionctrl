@@ -33,6 +33,7 @@ const NAV_GROUPS = [
   { label: 'Solar System', pages: [
     {id:'solar-observatory',label:'Solar Observatory',href:'/solar-observatory/'},
     {id:'solar-system',label:'3D Solar System',href:'/solar-system/'},
+    {id:'moons',label:'Moon Explorer',href:'/moons/'},
     {id:'planets',     label:'Planets',      href:'/planets/'},
     {id:'near-earth-objects',label:'Near-Earth Objects',href:'/near-earth-objects/'},
     {id:'comets',      label:'Comets',       href:'/comets/'},
