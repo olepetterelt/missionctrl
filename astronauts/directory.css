@@ -1,0 +1,45 @@
+.lab>section+section{margin-top:26px}
+#crew,#astro-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+#crew h3{font-size:14px;color:#a8cefa}
+#crew ul{list-style:none;padding:0;margin:7px 0 0}
+#crew li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+#crew li small{text-align:right}
+#crew li a{font-size:13px}
+#crew li .link,#pair .link{background:transparent;border:0;color:#85c6ff;text-decoration:underline;text-underline-offset:3px}
+#crew li .link{font:inherit;text-align:left;padding:0;min-height:0}
+#crew li .link:hover{background:transparent;text-decoration:underline}
+#filter{flex:1 1 260px}
+#astro-grid .astro-card{border:1px solid var(--line);border-radius:10px;background:#10161f;padding:12px;max-width:590px}
+.astro-card button.open{display:block;padding:0;text-align:left;background:none;border:0;width:100%}
+.astro-card button.open:hover{background:none}
+.open strong{font-size:17px;display:block}
+.open small{display:block;min-height:38px;margin-top:3px}
+.astro-card .compare{width:100%;margin-top:9px;padding:3px;min-height:32px}
+.card-facts{display:grid;grid-template-columns:1fr 1.2fr 1fr;border-top:1px solid var(--line);gap:4px;padding-top:9px;margin-top:4px}
+.card-facts span{font:14px var(--mono);color:#d5e8fa}
+.card-facts small{display:block;font:10px var(--mono);text-transform:uppercase;margin:0 0 5px;min-height:0}
+#pair>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px solid var(--line);padding:7px 0;align-items:center}
+#pair span{font:14px var(--mono)}
+#pair button{text-align:left;padding:0}
+#compare-heading{font-size:15px}
+#modal{width:min(580px,95vw);max-height:86dvh;border:1px solid #34506d;border-radius:12px;background:#111922;color:#deebf7;padding:clamp(14px,2vw,24px);overflow:auto}
+#modal::backdrop{background:#010610c9}
+#modal form{margin:0}
+#modal h2{margin-bottom:4px}
+#modal a{font-size:13px}
+#modal .stack{gap:12px}
+#modal .readings{grid-template-columns:repeat(3,1fr)}
+#m-flights>div{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0}
+#m-flights small{display:block}
+#m-records:empty{display:none}
+#m-records{color:#afc5de;font-size:13px}
+#links{border-top:1px solid var(--line);padding-top:12px;gap:14px}
+body:has(#modal[open]){overflow:hidden}
+@media(max-width:500px){
+  #crew li{font-size:13px}
+  #crew li small{font-size:10px}
+  #modal .readings div{padding:8px 4px}
+  #modal dt{font-size:9px;letter-spacing:0}
+  #modal dd{font-size:13px}
+  #m-flights>div{font-size:12px;grid-template-columns:35px minmax(0,1fr) auto}
+}

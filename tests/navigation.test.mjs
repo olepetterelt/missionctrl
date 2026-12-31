@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import { byName } from '../astronauts/model.js';
 import { readFileSync } from 'node:fs';
 import { delayAt, duration, pointing, bitrate } from '../deep-space/metrics.js';
 
@@ -39,6 +40,12 @@ test('profile links refer to catalog records and include Artemis III and Changâ€
   const list=JSON.parse(readFileSync('labs/profiles.json','utf8'));
   for(const [page,name] of list) {
     const html=readFileSync(page+'/index.html','utf8');
+    if(page==='astronauts'){
+      assert.equal(byName(name)?.name,name);
+      assert.match(html,/src="\/astronauts\/directory.js"/);
+      assert.match(readFileSync('astronauts/directory.js','utf8'),/byName\(params.get\('item'\)\)/);
+      continue;
+    }
     assert.ok(html.includes(name));
     assert.ok(html.includes('requestedProfile'));
   }

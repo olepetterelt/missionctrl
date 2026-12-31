@@ -1,0 +1,27 @@
+.station-lab{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.station-lab .split{grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr)}
+#schematic{position:relative;display:grid;align-items:center;isolation:isolate;background:radial-gradient(ellipse at center,#112941,#080e16 90%);border:1px solid #2e4055;border-radius:10px;min-height:280px}
+#schematic svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#schematic button{justify-self:center;width:93%;padding:5px 1px;position:relative;font-size:clamp(11px,1vw,14px);background:#182534;border-radius:9px;border-color:#45627d;min-height:46px;overflow-wrap:normal}
+#schematic button:hover,#schematic button[aria-pressed=true]{background:#163956;border-color:#75c1ff;color:#cce9ff;box-shadow:0 0 12px #4886bf44}
+#schematic button span{font:11px var(--mono);position:absolute;top:-8px;right:0;background:#74e5d1;border-radius:8px;color:#0a1b27;min-width:17px;padding:2px}
+#schematic [data-last] span{background:#ffc581}
+#station-info{display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+#station-info h2{margin:0}
+#vehicles{border-top:1px solid #2c3847;padding-top:10px}
+#vehicles p{font-size:13px}
+#module-select,#eva-filter{max-width:100%}
+#station-extra{font-size:13px;color:#bccbdc}
+#walks{margin-top:22px}
+#walks summary{font-size:17px;font-weight:600;cursor:pointer}
+#walks .strip{margin-top:15px}
+#walks table{width:100%;text-align:left}
+#walks td,#walks th{white-space:normal;font:13px system-ui;padding:9px 3px}
+.station-lab :focus-visible{outline:2px solid #8ccaff;outline-offset:2px}
+@media(max-width:950px){.station-lab .split{grid-template-columns:minmax(0,1fr)}#station-info{gap:7px}}
+@media(max-width:650px){#schematic button{font-size:clamp(9px,2.78vw,11px);letter-spacing:-.03em;overflow-wrap:anywhere}#schematic button[data-long]{font-size:0}#schematic button[data-long]::before{content:attr(data-long);font-size:11px}#schematic button span{font-size:10px;right:0}#station-map{padding:9px}}
+.rotation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
+.rotation-grid article{border-top:1px solid var(--line);padding-top:12px}
+.rotation-grid h3{margin:3px 0 8px}
+.rotation-grid p{color:#bac9d8;margin-bottom:8px}
+#walks,#rotations{scroll-margin-top:68px}

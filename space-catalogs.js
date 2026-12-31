@@ -30,10 +30,6 @@
       panel(anchor, 'ISS photography from the NASA archive', 'images', 1440, rows => rows.map(row =>
         item(row.name, [row.date.slice(0,10), row.credit].filter(Boolean).join(' · '), row.url)));
       break;
-    case 'astronauts':
-      panel(anchor, 'Crew currently reported in space', 'crew', 30, rows => rows.map(row =>
-        item(row.name, [row.station || 'Station unlisted', row.expedition, row.role, row.agency].filter(Boolean).join(' · '), row.url)));
-      break;
     case 'comets':
       panel(anchor, 'Comets with recent orbital solutions', 'comets', 1440, rows => rows.slice(0, 12).map(row =>
         item(row.name, 'Perihelion ' + row.perihelion + ' · ' + row.distance.toFixed(2) + ' AU from the Sun')));

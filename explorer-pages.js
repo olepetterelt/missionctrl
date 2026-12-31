@@ -128,59 +128,6 @@
     });
   }
 
-  function stationPage() {
-    const feeds = new Map();
-    const names = { iss: /international space station|\biss\b/i, tiangong: /tiangong/i };
-    const namesFor = { iss: 'International Space Station', tiangong: 'Tiangong' };
-    function render() {
-      for (const [id, match] of Object.entries(names)) {
-        const station = feeds.get('stationStatus')?.data.find(row => match.test(row.name));
-        const list = select(id + '-entries');
-        list.replaceChildren();
-        const source = select(id + '-source');
-        const rows = [];
-        for (const [name, label] of [['stationStatus','Dockings'], ['crew','Crew'], ['events','Schedule']]) {
-          if (!feeds.has(name)) continue;
-          const part = feedElement('span', 'explorer-source', '');
-          status(part, feeds.get(name));
-          rows.push(label + ' · ', part, document.createElement('br'));
-        }
-        if (rows.length) source.replaceChildren(...rows);
-        list.append(entry('Docked spacecraft', station
-          ? number.format(station.docked) + ' reported docked' : 'Current docking count unavailable.',
-          station ? [['Station record', station.url]] : []));
-        for (const vehicle of station?.vehicles ?? []) {
-          list.append(entry(vehicle.name, [vehicle.port, vehicle.mission].filter(Boolean).join(' · '),
-            [['Docking record', vehicle.url]]));
-        }
-        if (station && (station.vehicles?.length ?? 0) < station.docked) {
-          list.append(entry('Docking list incomplete', 'The source reports more docked vehicles than it identifies by name.'));
-        }
-        const crew = feeds.get('crew')?.data.filter(person => match.test(person.station || ''));
-        const crewRow = entry('Current crew', !crew ? 'Current roster unavailable.'
-          : !crew.length ? 'No crew assignments published for ' + namesFor[id] + '.' : '');
-        if (crew?.length) {
-          const roster = feedElement('ul', '', '');
-          roster.append(...crew.map(person => feedElement('li', '', person.name +
-            ([person.role, person.agency].filter(Boolean).length ? ' · ' + [person.role, person.agency].filter(Boolean).join(' · ') : ''))));
-          crewRow.append(roster);
-        }
-        list.append(crewRow);
-        const upcoming = feeds.get('events')?.data.filter(row =>
-          row.stations?.some(name => match.test(name)) && eventUpcoming(row));
-        list.append(entry('Upcoming events', !upcoming ? 'Schedule unavailable.'
-          : !upcoming.length ? 'No events published in the current schedule.' : 'Published times can change.'));
-        for (const row of upcoming?.slice(0, 6) ?? []) {
-          list.append(entry(row.name, [eventDate(row.date, row.precision), row.type].filter(Boolean).join(' · '),
-            [['Event details', row.url], ['Webcast', row.webcast]]));
-        }
-      }
-    }
-    for (const feed of ['stationStatus', 'crew', 'events']) {
-      watch(feed, 30, payload => { feeds.set(feed, payload); render(); });
-    }
-  }
-
   function launchReplay() {
     listing('launches', 'launchHistory', 180, rows => rows.map(row => {
       const firstReplay = row.vid_urls?.find(video => feedLink(video.url))?.url;
@@ -221,7 +168,7 @@
   }
 
   const pages = {
-    'observing-calendar': observingCalendar, 'space-stations': stationPage, 'launch-replay': launchReplay,
+    'observing-calendar': observingCalendar, 'launch-replay': launchReplay,
     'moon-planner': moonPlanner,
   };
   pages[document.body.dataset.page]?.();

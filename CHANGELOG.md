@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+### Crew directory, station modules and Expedition 75
+
+- Replaced the static astronaut cards with 21 searchable biographies, an agency and mission filter, sortable career data, accessible profile dialogs and shareable two-person comparisons. Updated the histories of Fincke, Pettit, Kononenko and Whitson and separated completed flight totals from assignments. Linked dashboard crew records, station names and global search to the new views.
+- Added selectable diagrams of 14 ISS and three Tiangong modules with launch years and functions. Match vehicles only to reported ports and keep uncertain assignments visible. Added a 2026 rotation summary and nine dated spacewalks from NASA with crew filtering and durations.
+- Verified all 34 production pages for the Artemis replay release and played both trajectories. For this release, all 107 Node tests and the Pages worker build passed. Checked the 19 linked biography and mission sources. Chromium covered station and profile links, search, comparison persistence, keyboard dismissal, filters, failed and stale feeds and viewport widths from 320 px to 1440 px. Corrected the position of docking badges on narrow buttons.
+- Remaining checks cover Cloudflare and production. Station diagrams show selected connections. Reports may lag real transfers, and biographical records are dated, with rounded mission lengths. Revert the merged PR in GitHub to roll back. No new configuration or migration.
+
 ### Artemis replay and globe rendering
 
 - Added archived NASA/JPL flight paths for Artemis I and II, with a rotating overview and three lunar flyby close-ups. Link playback, a scrub chart, UTC and elapsed time, altitude, light time and fourteen milestones. Added shareable views and links from the dashboard, mission records, timeline, astronauts, search and navigation.

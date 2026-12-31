@@ -2,6 +2,8 @@ import { el, button } from './common.js';
 
 const keywords={
   'artemis-replay':'Orion Integrity trajectory NASA JPL playback lunar flyby',
+  'space-stations':'iss tiangong station modules docking ports spacewalks expedition 75',
+  astronauts:'astronauts biographies cosmonauts crews missions spacesuits EVA comparison',
   moons:'moons natural satellites orbital motion compare gravity orbit simulation',
   news:'space news archive by date agency reports saved stories NASA ESA',
   'space-weather':'NOAA SWPC storms geomagnetic solar wind Bz Kp alerts outlook radio blackout',
@@ -95,11 +97,11 @@ export function install(nav,pages,page) {
   function current(){
     const url=new URL(location.href);
     const params=new URLSearchParams();
-    for(const k of ['body','site','item','view','units','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch','object','event','phase','low','high']){
+    for(const k of ['body','site','item','station','module','walker','view','units','flight','step','planet','compare','rover','sol','craft','track','at','from','to','a','b','launch','object','event','phase','low','high']){
       if(url.searchParams.has(k))params.set(k,url.searchParams.get(k).slice(0,180));
     }
     url.search=params.toString();
-    const context=['item','flight','planet','rover','track','site','a','b','object','event'].map(k=>params.get(k)).filter(Boolean);
+    const context=['item','station','module','walker','flight','planet','rover','track','site','a','b','object','event'].map(k=>params.get(k)).filter(Boolean);
     if(page==='orbit-lab'){
       if(params.has('body'))context.push(params.get('body'));
       if(params.has('low')&&params.has('high'))context.push(params.get('low')+' × '+params.get('high')+' km');
