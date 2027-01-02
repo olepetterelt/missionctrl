@@ -51,10 +51,28 @@ function display(now,manual=false){
   }
   link.classList.toggle('urgent',item?.priority>=2);
 }
+const banner=$('mission-alert');
+let dismissed;
+try{dismissed=sessionStorage.getItem('missionctrl.dismissedArtemis');}catch{}
+banner.querySelector('button').onclick=()=>{
+  dismissed=banner.dataset.phase;
+  banner.hidden=true;
+  try{sessionStorage.setItem('missionctrl.dismissedArtemis',dismissed);}catch{}
+};
+function updateBanner(item){
+  const phase=item?.priority===3?'launch':item?.priority===2?'coverage':item?.priority===1?'recent':'';
+  banner.hidden=!phase||phase===dismissed;
+  if(!banner.hidden){
+    banner.dataset.phase=phase;
+    const text=banner.querySelector('span');
+    if(text.textContent!==item.text)text.textContent=item.text;
+  }
+}
 export function drawTicker(feeds,now,checking,paused){
   if(paused){next.disabled=true;return;}
   signals(feeds,now);
   items=activities(feeds,now);
+  updateBanner(items.find(item=>item.id==='artemis'));
   if(!items.length&&checking)items.push({id:'loading',tag:'Mission',text:'Checking for updates…',href:'/missions/',priority:0});
   display(now);
 }

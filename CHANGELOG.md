@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-02
+
+### Artemis launch readiness
+
+- Link the selectable SLS diagram to rehearsal milestones, distinguish pad and crew configurations and illustrate both docking tests, entry and parachute descent in a rotatable 3D sequence. These models explain the plan, not a real-time vehicle state.
+- Add optional split-screen webcasts, a timestamped NASA log, explicit launch and practice hold guidance and a dismissible dashboard alert. Preserve current coverage as listings roll over.
+- All 126 Node tests and the worker build passed. Tested 320–1920 px, full screen, configuration changes, scene playback, endpoint failures and two stubbed video frames in Chromium. Actual video availability and publisher permissions remain unverified. Check preview and production. Use Revert on the merged PR to roll back.
+
 ## 2026-12-31
 
 ### Dashboard activity ticker

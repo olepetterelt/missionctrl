@@ -170,3 +170,39 @@ body:has(.theater) { overflow:hidden; }
   #room .patch { display:none }
   #room .clocks div { display:grid; gap:1px }
 }
+#room #advisory,#room #hold-info { color:var(--gold); font-size:12px; margin-top:6px }
+#room #status.hold { color:#ffd2aa; border-color:#c97644; background:#4c251a }
+#room .video:has(#secondary:not([hidden])) #player iframe { width:50% }
+#room #secondary iframe { left:50%; width:50%; border-left:2px solid var(--line) }
+#room .systems { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:14px }
+#room .stack-grid { display:grid; grid-template-columns:minmax(100px,45%) 1fr; align-items:center; gap:12px; margin:14px 0 }
+#room #vehicle,#room .sim-stage { width:100%; height:clamp(300px,26vw,460px); background-color:#080f19; border:1px solid var(--line); border-radius:6px; overflow:hidden }
+#room #vehicle { background-image:linear-gradient(#20364b66 1px,transparent 1px),linear-gradient(90deg,#20364b66 1px,transparent 1px);background-size:23px 23px }
+#vehicle g[role] { cursor:pointer }
+#vehicle g[role]:hover,#vehicle g[aria-pressed=true] { filter:drop-shadow(0 0 6px #71ccff); stroke:#77dfff; stroke-width:2 }
+#room #parts { display:grid; gap:7px }
+#room #parts button { display:flex; gap:12px; padding:12px; align-items:center; text-align:left }
+#room #parts span { color:var(--ice); font:12px var(--code) }
+#room #parts [aria-pressed=true] { background:#153851; border-color:#549ed8 }
+#room #parts :disabled { opacity:.45; cursor:default }
+#room .sim-stage { position:relative; margin:14px 0 }
+#scene { display:block; width:100%; height:100%; touch-action:pan-y; cursor:grab }
+#view-name { position:absolute; top:12px; left:12px; pointer-events:none; font:12px var(--code); background:#08111dd4; padding:6px 10px; border-radius:4px }
+#room .slider { display:grid; grid-template-columns:74px 1fr; align-items:center; font-size:12px; color:var(--muted); margin-top:6px }
+#room #scene-note,#room #part-note { color:#cbd9ec; font-size:13px; margin:8px 0 }
+#room #reports { display:block; overflow:auto; max-height:183px; margin-top:9px }
+#room #reports a { display:grid; grid-template-columns:238px 1fr; gap:8px; padding:9px 0; align-items:baseline }
+#room #reports small { margin:0; font:11px var(--code) }
+#room #log-note { margin-top:6px }
+@media(max-width:850px){
+  #room .systems {grid-template-columns:1fr}
+  #room #reports a {grid-template-columns:1fr;gap:4px}
+  #room .video:has(#secondary:not([hidden])) {aspect-ratio:8/9}
+  #room .video:has(#secondary:not([hidden])) #player iframe {width:100%;height:50%}
+  #room #secondary iframe {left:0;top:50%;width:100%;height:50%;border-left:0;border-top:2px solid var(--line)}
+}
+@media(max-width:470px){
+  #room #parts button {padding:9px 5px;font-size:12px;gap:6px}
+  #room .stack-grid {gap:7px}
+  #room #vehicle {height:275px}
+}
