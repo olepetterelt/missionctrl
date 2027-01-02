@@ -337,6 +337,14 @@ async function smallBodySnapshot(name, request, env) {
   });
 }
 
+function currentResponse(name,payload,now){
+  // Many pages reuse the same station elements. Never cache beyond their
+  // remaining upstream lifetime, or extend the stale fallback's lifetime.
+  const remaining=Math.floor(feeds[name].ttl-(now-payload.updatedAt)/1000);
+  const ttl=name==='stations'?Math.min(900,remaining):0;
+  return Response.json(payload,{headers:{'Cache-Control':ttl>0?'public, max-age='+ttl:'no-store'}});
+}
+
 export async function onRequestGet({ request, waitUntil, env }) {
   const name = new URL(request.url).searchParams.get('feed');
   if (smallBodyNames.has(name)) return smallBodySnapshot(name, request, env);
@@ -377,7 +385,7 @@ export async function onRequestGet({ request, waitUntil, env }) {
   } catch {}
   const now = Date.now();
   if (previous && now - previous.updatedAt < feed.ttl * 1000) {
-    return Response.json(previous, { headers: { 'Cache-Control': 'no-store' } });
+    return currentResponse(name,previous,now);
   }
   try {
     if (cooldown) throw new Error('Source retry deferred');
@@ -388,7 +396,7 @@ export async function onRequestGet({ request, waitUntil, env }) {
         headers: { 'Cache-Control': 'public, max-age=604800' },
       })).catch(() => {}));
     }
-    return Response.json(payload, { headers: { 'Cache-Control': 'no-store' } });
+    return currentResponse(name,payload,Date.now());
   } catch (error) {
     if (cache && error.retryIn) {
       waitUntil(cache.put(cooldownKey, new Response('', {

@@ -92,3 +92,22 @@ test('NASA rollover photos accept Date: and never link to yesterday in the expla
   assert.equal(item.copyright,'NASA');
   assert.ok(item.url.endsWith('primary.jpg'));
 });
+test('station cache expiry respects remaining life and failed refreshes',async t=>{
+  let age=0;
+  const now=Date.now();
+  t.mock.method(Date,'now',()=>now);
+  t.mock.method(globalThis,'fetch',async()=>new Response(null,{status:503}));
+  const old=globalThis.caches;
+  globalThis.caches={default:{match:async key=>key.url.includes('cooldown')?null:Response.json(data(now-age))}};
+  try{
+    for(const [elapsed,expected] of [[0,900],[10800000-45000,45],[10800000,0]]){
+      age=elapsed;
+      const result=await space({request:request('stations')});
+      assert.equal(result.headers.get('cache-control'),expected?'public, max-age='+expected:'no-store');
+      if(!expected)assert.equal((await result.json()).stale,true);
+    }
+  }finally{
+    if(old===undefined)delete globalThis.caches;
+    else globalThis.caches=old;
+  }
+});

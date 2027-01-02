@@ -20,7 +20,7 @@ export function dailyFeature(html){
   const explanation=plain(body.match(/<p[^>]*media-detail-hero__description[^>]*>([\s\S]*?)<\/p>/i)?.[1]).replace(/^Explanation:\s*/i,'');
   let credit,stamp;
   for(const [,label,value] of body.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>\s*<td\b[^>]*>([\s\S]*?)<\/td>/gi)){
-    if(/^credit|copyright/i.test(plain(label)))credit=plain(value);
+    if(/^credit|copyright/i.test(plain(label)))credit=plain(value).replace(/ +([,:])/g,'$1');
     if(/^date:?$/i.test(plain(label)))stamp=Date.parse(plain(value)+' UTC');
   }
   if(!title||!url||!Number.isFinite(stamp))return null;
