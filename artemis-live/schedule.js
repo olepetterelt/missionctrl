@@ -25,6 +25,11 @@ export function retainWebcasts(previous,next){
     return artemis(row)&&youtube(row.webcast)&&age>=0&&age<86400000&&!next.data.some(x=>x.name===row.name);
   });
 }
+function matchesRecent(feed,now){
+  if(!feed||feed.stale||!Number.isFinite(feed.updatedAt)||now-feed.updatedAt>7200000)return;
+  const row=feed.recent?.find(e=>artemis(e)&&precise(e.precision)&&Date.parse(e.date)<=now&&now-Date.parse(e.date)<86400000);
+  if(row)return {row,updated:feed.updatedAt};
+}
 export function schedule(feeds,now){
   const matches=name=>{
     const feed=feeds[name];
@@ -45,7 +50,8 @@ export function schedule(feeds,now){
   const go=exact&&!launch.stale&&row.status?.id===1;
   const next=events.find(x=>!x.stale&&Date.parse(x.row.date)>now);
   // Do not jump to a later briefing while the ground test or the launch is underway.
-  const recent=events.findLast(x=>!x.stale&&Date.parse(x.row.date)<=now);
+  const saved=matchesRecent(feeds.events,now);
+  const recent=events.findLast(x=>!x.stale&&Date.parse(x.row.date)<=now)||saved;
   const nearLaunch=exact&&Math.abs(net-now)<86400000;
   let clock=null;
   if(go&&net>now&&(nearLaunch||!next||net<=Date.parse(next.row.date)))clock={label:'Until launch target',time:net,launch:true};

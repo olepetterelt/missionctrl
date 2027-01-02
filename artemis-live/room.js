@@ -1,3 +1,6 @@
+import {advisory,logRows,sequenceParts} from './operations.js';
+import {inspect} from './stack.js';
+import {scene} from './scene.js';
 import {$,el,button} from '../labs/common.js';
 import {youtube,schedule,remaining,eventTitle} from './schedule.js';
 import {people} from '../astronauts/people.js';
@@ -36,22 +39,46 @@ function poster(){
   $('backup').hidden=!!choice;
   if(choice)$('external').href='https://www.youtube.com/watch?v='+choice.code;
 }
+let secondary,options=[];
+function player(source,muted=false){
+  const frame=el('iframe');
+  frame.src='https://www.youtube-nocookie.com/embed/'+source.code+'?autoplay=1&playsinline=1&rel=0'+(muted?'&mute=1':'');
+  frame.title=source.label;
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen=true;
+  return frame;
+}
+function split(source){
+  secondary=source;
+  $('secondary').hidden=!source;
+  $('secondary').replaceChildren(...(source?[player(source,true)]:[]));
+  $('dual').textContent=source?'Single screen':'Split screen';
+  $('dual').setAttribute('aria-pressed',String(!!source));
+  $('dual').hidden=!active;
+}
+function openInput(side){
+  $('side-label').hidden=!active;
+  $('side').checked=side;
+  $('input').showModal();
+}
+$('dual').onclick=()=>{
+  if(secondary)return split(null);
+  const other=options.find(s=>s.code!==active?.code);
+  if(other)split(other);else openInput(true);
+};
 function play(){
   if(!choice)return;
   active=choice;
-  const frame=el('iframe');
-  frame.src='https://www.youtube-nocookie.com/embed/'+choice.code+'?autoplay=1&playsinline=1&rel=0';
-  frame.title=choice.label;
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.allowFullscreen=true;
-  $('player').replaceChildren(frame);
+  if(secondary?.code===choice.code)split(null);
+  $('dual').hidden=false;
+  $('player').replaceChildren(player(choice));
   $('poster').hidden=true;
   $('stop').hidden=false;
   $('stop').focus({preventScroll:true});
 }
 function sources(streams){
   // Keep an open player even when its listing rolls off the feed.
-  const options=[...new Map([active,custom,...streams].filter(Boolean).map(s=>[s.code,s])).values()];
+  options=[...new Map([active,custom,...streams].filter(Boolean).map(s=>[s.code,s])).values()];
   choice=active||options.find(s=>s.code===selectedCode)||options[0];
   channels.hidden=options.length<2;
   channels.replaceChildren(...options.map((s,i)=>new Option((i+1)+' · '+s.label,s.code)));
@@ -67,20 +94,24 @@ function sources(streams){
 $('play').onclick=play;
 $('stop').onclick=()=>{
   active=null;
+  split(null);
   $('player').replaceChildren();
   $('poster').hidden=false;
   $('stop').hidden=true;
   sources(info.streams);
 };
-$('add').onclick=()=>$('input').showModal();
+$('add').onclick=()=>openInput(false);
 $('cancel').onclick=()=>$('input').close();
 $('custom').onsubmit=e=>{
   e.preventDefault();
   const code=youtube($('address').value.trim());
   if(!code){$('invalid').textContent='Enter an HTTPS YouTube watch, live or short video link.';return;}
+  const side=active&&$('side').checked;
+  if(side&&code===active.code){$('invalid').textContent='Choose a different video for the second screen.';return;}
   $('invalid').textContent='';
   $('input').close();
   e.target.reset();
+  if(side)return split({code,label:'Second webcast'});
   selectedCode=code;
   active=choice=custom={code,label:'Custom webcast'};
   sources(info.streams);
@@ -91,11 +122,15 @@ const feeds={};
 const et=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',timeStyle:'medium'});
 const day=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'2-digit',month:'short'});
 const stamp=t=>new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC';
-let info,minute=-1;
+let info,minute=-1,posts=[],checkedNews=false;
 function update(){
   const now=Date.now();
   info=schedule(feeds,now);
   const {launch,clock,recent,go}=info;
+  $('advisory').textContent=advisory(info,now);
+  $('advisory').hidden=!$('advisory').textContent;
+  $('status').classList.toggle('hold',launch?.row.status?.id===5);
+  renderLog(now);
   const row=launch?.row;
   const date=row?spaceData.eventDate(row.net,row.net_precision?.name):'Pending';
   const status=row?.status?.abbrev||'TBD';
@@ -162,6 +197,7 @@ function step(index){
   Array.from($('steps').children,(b,i)=>b.setAttribute('aria-pressed',String(index===i)));
   $('explain').textContent=steps[index][2];
   show(steps[index][3]);
+  scene(index===5?2:index===4?1:0);
 }
 steps.forEach(([name,metric],i)=>{
   const b=button('',()=>step(i));
@@ -189,17 +225,21 @@ function hold(){
   clearInterval(timer);
   timer=null;
   $('run').textContent='Start';
+  $('hold-info').hidden=true;
 }
 function practice(){
   const s=600-scrub.value;
   const i=sequence.findLastIndex(([t])=>t>=s);
+  if($('sim').textContent===mark(s)&&$('configuration').value==='test')return;
   $('sim').textContent=mark(s);
+  $('configuration').value='test';
+  inspect(sequenceParts[i]);
   $('milestones').value=i;
   $('explain').textContent=sequence[i][2];
   if(s===29)hold();
 }
 $('run').onclick=()=>{
-  if(timer)return hold();
+  if(timer){hold();$('hold-info').hidden=false;return;}
   if(+scrub.value===571)scrub.value=0;
   const start=performance.now(),offset=+scrub.value;
   $('run').textContent='Hold';
@@ -219,7 +259,7 @@ function guide(test){
   $('practice').hidden=!test;
   $('steps').hidden=test;
   reference.href='https://www.nasa.gov/missions/artemis/'+(test?'nasas-artemis-iii-short-stack-tanking-test-countdown-explained/':'nasas-artemis-iii-mission-to-test-future-moon-lander-operations/');
-  if(test)practice();else step(1);
+  if(test){$('sim').textContent='';practice();}else step(1);
 }
 $('plan').onclick=()=>guide(false);
 $('test').onclick=()=>guide(true);
@@ -243,18 +283,38 @@ $('load').onclick=async()=>{
   }
 };
 
-async function dispatches(){
-  if(document.hidden)return;
-  const result=await Promise.allSettled(['artemis','lunar'].map(news));
-  const posts=result.flatMap(f=>f.value||[]).sort((a,b)=>b.date-a.date);
-  if(posts.length)$('reports').replaceChildren(...[...new Map(posts.map(p=>[p.href,p])).values()].slice(0,4).map(post=>{
-    const a=el('a',post.title);
-    a.href=post.href;
-    a.target='_blank';
-    a.rel='noopener';
-    a.prepend(el('small',stamp(post.date)));
+function renderLog(now){
+  const rows=logRows(posts,feeds.events,now);
+  if(!rows.length&&!checkedNews)return;
+  const log=$('reports');
+  if(log.contains(document.activeElement))return;
+  const signature=JSON.stringify(rows);
+  if(log.dataset.items===signature)return;
+  log.dataset.items=signature;
+  if(!rows.length){
+    log.textContent='No recent reports available. Open the NASA mission blog for updates.';
+    return;
+  }
+  const offset=log.scrollTop;
+  log.replaceChildren(...rows.map(row=>{
+    const a=el('a',row.title);
+    a.href=row.href;a.target='_blank';a.rel='noopener';
+    a.prepend(el('small',row.source+' · '+stamp(row.date)));
     return a;
   }));
+  log.scrollTop=offset;
+}
+let checkingNews=false,lastCheck=0;
+async function dispatches(){
+  if(document.hidden||checkingNews||Date.now()-lastCheck<120000)return;
+  checkingNews=true;
+  const result=await Promise.allSettled(['artemis','lunar'].map(news));
+  const latest=result.flatMap(f=>f.value||[]);
+  if(latest.length)posts=latest;
+  lastCheck=Date.now();checkedNews=true;checkingNews=false;
+  $('log-note').textContent=(latest.length?'NASA dispatches · Checked ':'NASA feed unavailable · Last attempt ')+stamp(lastCheck);
+  renderLog(lastCheck);
 }
 dispatches();
-setInterval(dispatches,10*60000);
+setInterval(dispatches,180000);
+document.addEventListener('visibilitychange',dispatches);

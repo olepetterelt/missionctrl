@@ -1,5 +1,5 @@
 import {$,el} from './common.js';
-import {drawTicker} from './ticker.js';
+import {drawTicker} from './ticker.js?v=alert1';
 import {describe,sources} from './feed-state.js';
 
 const dialog=$('feeds-dialog'),open=$('feeds-open'),filter=$('feeds-filter');

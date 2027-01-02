@@ -240,14 +240,14 @@ a.crew-chip:hover,a.crew-chip:focus-visible{box-shadow:inset 0 0 0 1px var(--blu
 <script>window.dashboardFeeds=new Map();</script>
 <script src="/space-data.js?v=ticker1"></script>
 <link rel="stylesheet" href="/labs/feed-panel.css">
-<script type="module" src="/labs/feed-panel.js?v=ticker1"></script>
+<script type="module" src="/labs/feed-panel.js?v=alert1"></script>
 <script src="/sky-math.js"></script>
 <link rel="stylesheet" href="/space-data.css">
 <link rel="stylesheet" href="/exploration.css">
 <script defer src="/exploration.js"></script>
 <script defer src="/exploration-live.js?v=ticker1"></script>
 <link rel="stylesheet" href="/page-layout.css?v=1">
-<link rel="stylesheet" href="/operations.css?v=ticker1">
+<link rel="stylesheet" href="/operations.css?v=alert1">
 <script defer src="/vendor/satellite-6.0.1.min.js"></script>
 <script type="module" src="/iss-tracker.js?v=ticker1"></script>
 <link rel="stylesheet" href="/console.css?v=ticker1">
@@ -281,6 +281,10 @@ a.crew-chip:hover,a.crew-chip:focus-visible{box-shadow:inset 0 0 0 1px var(--blu
       <button id="wall" type="button" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg><span>Wallboard</span></button>
     </div>
   </header>
+  <aside id="mission-alert" hidden>
+    <a href="/artemis-live/"><strong>Artemis III</strong><span></span><b>Open launch room →</b></a>
+    <button type="button" aria-label="Dismiss Artemis banner">×</button>
+  </aside>
   <dialog id="watch-dialog" aria-labelledby="watch-heading">
     <form>
       <h2 id="watch-heading">Dashboard monitors</h2>

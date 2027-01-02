@@ -4,6 +4,8 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 
 ## Completed
 
+- [x] Artemis launch readiness with interactive SLS hardware, 3D mission illustrations, split-screen viewing, event log and hold guidance.
+
 - [x] Dashboard activity ticker with measured DSN signal bars, feed status, deep links, Artemis launch priority and reduced-motion controls.
 
 - [x] Artemis III launch room with full-screen coverage, launch and ground-test schedules, NASA diagrams, rehearsal controls, crew, nearby observations, pad forecast and an optional Artemis II instrument replay.

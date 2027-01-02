@@ -296,3 +296,9 @@ body.wallboard > .dash {max-width:none;padding:1.6vw}
   #operations .ops-actions svg {display:none}
   #operations .ops-actions button {padding-inline:6px}
 }
+#mission-alert:not([hidden]) { display:flex; gap:10px; align-items:center; padding:8px 14px; margin-bottom:12px; border:1px solid #395477; border-radius:8px; background:linear-gradient(95deg,#131f32,#101723df),url('/assets/artemis/sls-short-stack-roll-out-dec-2026.jpg') center 40% / cover }
+#mission-alert a { display:flex; flex:1; gap:5px 16px; align-items:center; flex-wrap:wrap; color:#c7ddf6 }
+#mission-alert strong { color:#ffcf87; font:600 13px var(--mono); text-transform:uppercase }
+#mission-alert b { margin-left:auto; color:#92cbff }
+#mission-alert button { cursor:pointer; border:0; color:#dbeaff; background:none; font-size:21px; min-width:34px; min-height:34px }
+@media(max-width:630px){ #mission-alert b{width:100%} }

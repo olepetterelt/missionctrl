@@ -78,3 +78,21 @@ test('the station endpoint fixes the upstream, omits caller headers and reports 
   const result=await onRequestGet({request:new Request('https://missionctrl.no/pad-weather?ids=ZZZZ',{headers:{Cookie:'example=1'}})});
   assert.equal(result.status,503);
 });
+
+import {advisory,logRows,sequenceParts,partList} from '../artemis-live/operations.js';
+test('holds, target passage and old snapshots do not imply liftoff',()=>{
+  const held=schedule({launches:feed({...launch,status:{id:5}})},now);
+  assert.match(advisory(held,now),/on hold/);
+  assert.match(advisory(schedule({launches:feed(launch)},start),start),/passed/);
+  assert.match(advisory(schedule({launches:{...feed(launch),stale:true}},now),now),/Saved/);
+  assert.ok(sequenceParts.every(i=>i>=2&&i<partList.length));
+});
+test('log distinguishes scheduled events from unique published NASA dispatches',()=>{
+  const post={href:'https://www.nasa.gov/missions/artemis/',date:now-100,title:'Dispatch'};
+  const rows=logRows([post,post,{...post,href:'https://other.example/test'}],feed(event),now);
+  assert.deepEqual(rows.map(r=>r.source),['Scheduled','NASA']);
+  assert.deepEqual(logRows([],{...feed(event),stale:true},now),[]);
+  const current=schedule({events:{...feed({...event,date:new Date(start+3600000).toISOString()}),recent:[event]}},start);
+  assert.equal(current.clock,null);
+  assert.equal(current.recent.row.name,event.name);
+});

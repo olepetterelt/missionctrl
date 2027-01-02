@@ -8,10 +8,10 @@
   <link rel="canonical" href="https://missionctrl.no/artemis-live/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/explorer-pages.css">
-  <link rel="stylesheet" href="/artemis-live/room.css">
+  <link rel="stylesheet" href="/artemis-live/room.css?v=ops2">
   <script src="/_shared.js?v=room1"></script>
   <script src="/space-data.js"></script>
-  <script type="module" src="/artemis-live/room.js"></script>
+  <script type="module" src="/artemis-live/room.js?v=ops2"></script>
 </head>
 <body data-page="artemis-live">
 <main id="room">
@@ -44,12 +44,12 @@
             </div>
             <small>NASA · SLS rollout, Dec 2026</small>
           </div>
-          <div id="player"></div>
+          <div id="player"></div><div id="secondary" hidden></div>
         </div>
         <div class="line toolbar">
           <select id="channels" aria-label="Webcast source" hidden></select>
           <button id="stop" hidden>Close feed</button>
-          <button id="add">+ YouTube link</button>
+          <button id="dual" hidden>Split screen</button><button id="add">+ YouTube link</button>
           <a id="external" target="_blank" rel="noopener" hidden>YouTube</a>
           <a href="https://www.nasa.gov/live/" target="_blank" rel="noopener">NASA Live</a>
           <a href="https://plus.nasa.gov/" target="_blank" rel="noopener">NASA+</a>
@@ -59,6 +59,7 @@
             <h2>Watch a YouTube feed</h2>
             <label for="address">Paste a video or livestream link. It stays in this tab.</label>
             <input id="address" type="url" placeholder="https://www.youtube.com/live/…" required>
+            <label id="side-label" hidden><input id="side" type="checkbox"> Play alongside the current feed (starts muted)</label>
             <p id="invalid" role="alert"></p>
             <div class="line"><button type="button" id="cancel">Cancel</button><button class="action">Watch feed</button></div>
           </form>
@@ -69,7 +70,7 @@
           <div class="line spread"><span class="tag" id="kind">Mission schedule</span><span id="status">Checking</span></div>
           <div id="count">--:--:--</div>
           <div id="target">Waiting for schedule</div>
-          <small id="checked"></small>
+          <small id="checked"></small><p id="advisory" hidden></p>
         </section>
         <section class="panel guide">
           <div class="line tabs"><button id="plan" aria-pressed="true">Flight plan</button><button id="test" aria-pressed="false">Tanking test</button></div>
@@ -77,6 +78,7 @@
           <div id="practice" hidden>
             <div class="line"><strong id="sim"></strong><button id="run">Start</button><button id="reset">Reset</button>
             <select id="speed" aria-label="Practice speed"><option value="1">1×</option><option value="10">10×</option></select></div>
+            <small id="hold-info" hidden>Practice hold · The test clock is paused locally. Resume when the broadcast countdown restarts.</small>
             <input id="scrub" type="range" aria-label="Seconds into practice" min="0" max="571" value="0">
             <small>Practice only · Stops at T−29s. Match the webcast manually and pause for holds.</small>
             <select id="milestones" aria-label="Jump to tanking milestone"></select>
@@ -92,6 +94,45 @@
       <div class="line spread"><small id="observed">Checking NOAA reports…</small>
         <details id="metar" hidden><summary>Raw METAR</summary><code id="raw"></code></details></div>
     </section>
+    <section class="panel">
+      <div class="line spread"><h2>Mission log</h2><a href="https://www.nasa.gov/artemis-iii-news-and-updates/" target="_blank" rel="noopener">Mission blog</a></div>
+      <small id="log-note">NASA publication times and scheduled events in UTC</small><div id="reports"><a href="https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/">NASA tanking test coverage announcement</a></div>
+    </section>
+    <div class="systems">
+      <section class="panel">
+        <div class="line spread"><h2>Inside SLS</h2>
+          <select id="configuration" aria-label="Rocket configuration"><option value="test">Tanking test</option><option value="flight">Crew flight</option></select>
+        </div>
+        <div class="stack-grid">
+          <svg id="vehicle" aria-label="Select a Space Launch System component" viewBox="42 0 250 515">
+            <defs>
+              <linearGradient id="steel"><stop stop-color="#7790a9"/><stop offset=".32" stop-color="#fff"/><stop offset=".75" stop-color="#c5d5e7"/><stop offset="1" stop-color="#667487"/></linearGradient>
+              <linearGradient id="foam"><stop stop-color="#a64921"/><stop offset=".3" stop-color="#ffae60"/><stop offset=".64" stop-color="#dc7837"/><stop offset="1" stop-color="#873510"/></linearGradient>
+              <linearGradient id="nozzle"><stop stop-color="#202738"/><stop offset=".44" stop-color="#aec3da"/><stop offset="1" stop-color="#324156"/></linearGradient>
+              <pattern id="rib" patternUnits="userSpaceOnUse" width="4" height="20"><path stroke="#803013" d="M1 0v20"/></pattern>
+            </defs>
+            <path d="M80 183v307m-5-307h10m-10 307h10M95 496h144" stroke="#6493be" stroke-width="1.3"/>
+          </svg>
+          <div id="parts"></div>
+        </div>
+        <h3 id="part-title" class="tag"></h3><p id="part-note"></p>
+        <small>Schematic · <a href="https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/" target="_blank" rel="noopener">NASA test procedure</a></small>
+      </section>
+      <section class="panel" id="simulation">
+        <div class="line spread"><h2>Orion in 3D</h2><span class="tag">Illustration</span></div>
+        <div class="sim-stage">
+          <canvas id="scene" aria-label="Orion mission illustration. Drag to rotate or use the camera slider."></canvas>
+          <span id="view-name"></span>
+        </div>
+        <div class="line spread">
+          <select id="scene-mode" aria-label="Mission scene"><option>Blue Moon docking</option><option>Starship docking</option><option>Atmospheric entry</option><option>Pacific descent</option></select>
+          <button id="animate">Play sequence</button>
+        </div>
+        <label class="slider">Progress<input type="range" id="progress" min="0" max="100" value="38"></label>
+        <label class="slider">Camera<input type="range" id="angle" min="-75" max="75" value="-18"></label>
+        <p id="scene-note"></p><small>Planned sequence · Sizes, timing and distances are illustrative. No live flight telemetry.</small>
+      </section>
+    </div>
     <div class="lower">
       <section class="panel drawings">
         <div class="line spread"><h2>Mission diagrams</h2><select id="figure" aria-label="Select diagram"></select></div>
@@ -125,10 +166,6 @@
         <div class="line"><button id="replay">Play</button><input type="range" id="minute" min="0" step="1" aria-label="Minutes into archive"><button id="flyby">Lunar flyby</button></div>
         <small>Archive playback · 3 flight hours per second · Distances use body centers except for altitude. Body sizes exaggerated.</small>
       </div>
-    </section>
-    <section class="panel">
-      <div class="line spread"><h2>NASA dispatches</h2><a href="https://www.nasa.gov/artemis-iii-news-and-updates/" target="_blank" rel="noopener">Mission blog</a></div>
-      <div id="reports"><a href="https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/">NASA tanking test coverage announcement</a></div>
     </section>
     <footer class="line spread"><a href="/artemis/?flight=III">← Artemis program</a><a href="https://aviationweather.gov/data/metar/?id=KTTS,KXMR" target="_blank" rel="noopener">NOAA Aviation Weather</a><a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2</a></footer>
   </div>
