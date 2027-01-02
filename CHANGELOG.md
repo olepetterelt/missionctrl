@@ -6,7 +6,7 @@
 
 - Add a dedicated globe, USGS earthquake snapshots, recorded EONET events and storm tracks, and a seven-day Aqua MODIS daytime cloud selector. Use the same optional layers on the dashboard and Satellites without requesting data until enabled.
 - Validate coordinates, dates and sources in a fixed Cloudflare endpoint. Distinguish archived reports, data gaps and current satellite estimates.
-- All 130 tests and the worker build passed. Verified real response fixtures, layer failure recovery controls, storm scrubbing and layouts from 320 to 1920 px in Chromium. Check preview and production upstream access. Revert this PR to roll back.
+- All 130 tests and the worker build passed. Verified real response fixtures, layer failure recovery controls, storm scrubbing and layouts from 320 to 1920 px in Chromium. USGS and clouds responded in preview. EONET timed out so the site now includes a clearly dated backup for those categories. Retest the fallback in preview and check production. Revert this PR to roll back.
 - Verified the preceding Artemis release in preview and production, including rehearsal and split-screen controls with stubbed video.
 
 ### Artemis launch readiness

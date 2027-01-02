@@ -40,7 +40,7 @@ export async function onRequestGet({request}){
   else return invalid();
   const ttl=quake?180:1800,headers={'Cache-Control':'public, max-age='+ttl};
   try{
-    const res=await fetch(url,{signal:AbortSignal.timeout(11000),cf:{cacheEverything:true,cacheTtl:ttl}});
+    const res=await fetch(url,{signal:AbortSignal.timeout(cloud?11000:6000),cf:{cacheEverything:true,cacheTtl:ttl}});
     if(!res.ok)throw Error();
     if(cloud){
       if(!res.headers.get('Content-Type')?.startsWith('image/png'))throw Error();

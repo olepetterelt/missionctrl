@@ -111,7 +111,7 @@ export function eventLayers(panel,options,invalidate,running){
       const line=document.createElement('div');
       line.style.color=types[layer][1];
       const {events:rows,generated,error}=record||{};
-      const label=generated?'24 h ending '+stamp(generated):'NASA archive';
+      const label=generated?'24 h ending '+stamp(generated):record?.saved?'NASA archive saved 2 Jan 2027':'NASA archive';
       line.textContent=types[layer][0]+' · '+(rows?rows.length+' · '+label:error?'Unavailable':'Loading…');
       if(error){
         const retry=document.createElement('button');
@@ -137,9 +137,18 @@ export function eventLayers(panel,options,invalidate,running){
   async function load(layer){
     records.set(layer,{});render();
     try{
-      const response=await fetch('/earth-data?layer='+layer);
-      if(!response.ok)throw Error();
-      const data=await response.json();
+      let data;
+      try{
+        const response=await fetch('/earth-data?layer='+layer,{signal:AbortSignal.timeout(7500)});
+        if(!response.ok)throw Error();
+        data=await response.json();
+      }catch{
+        if(layer==='quake')throw Error();
+        const backup=await fetch('/earth/'+layer+'.json');
+        if(!backup.ok)throw Error();
+        data=await backup.json();
+        data.saved=true;
+      }
       for(const event of data.events)event.layer=layer;
       records.set(layer,data);
     }catch{records.set(layer,{error:true});}
