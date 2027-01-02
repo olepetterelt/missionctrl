@@ -2,6 +2,13 @@
 
 ## 2027-01-02
 
+### Earth feed access and shareable views
+
+- Fetch public EONET reports directly from NASA when an event category is selected. This avoids timeouts seen from Cloudflare. Omit credentials and referrer, validate reports and fall back to dated local records. Keep the previous endpoint compatible with cached clients.
+- Preserve enabled Earth layers, cloud date and earthquake magnitude threshold in the URL. Keep a selected storm and its slider synchronized as other layers finish loading. Expand the ground track when the report column is hidden.
+- All 135 Node tests and the worker build passed. Verified all three NASA categories with live responses, simulated source loss, filtering, date selection and phone widths in Chromium. Check the production content security policy and live feeds after preview. Revert this pull request to restore the previous source path.
+- Deep Space Radar passed preview and public smoke tests, including all eight JPL trajectories, a fresh NASA report, full screen, playback and fallback after blocked requests.
+
 ### Deep Space Radar
 
 - Add a rotatable seven-mission position map with three distance scales, a full-screen display, playback and shared target links. Separate estimated light travel and range rates from actual time-stamped DSN reports.
