@@ -2,6 +2,13 @@
 
 ## 2027-01-02
 
+### Deep Space Radar
+
+- Add a rotatable seven-mission position map with three distance scales, a full-screen display, playback and shared target links. Separate estimated light travel and range rates from actual time-stamped DSN reports.
+- Retrieve one fixed JPL Horizons target at a time with weekly date ranges, verify the origin, frame, units and epochs, and use a dated 75-day set if refresh fails. Suppress extrapolation beyond each set.
+- All 134 Node tests and the Pages build passed. Chromium checks covered 320–1920 px, reduced motion, full screen, rotation, timeline controls and blocked feeds. Compare the preview and production trajectory sets and DSN reports. Use GitHub Revert on this merge to roll back.
+- Confirmed the previous Earth release on production with USGS and Aqua imagery, including all three dated EONET fallbacks.
+
 ### Earth observations
 
 - Add a dedicated globe, USGS earthquake snapshots, recorded EONET events and storm tracks, and a seven-day Aqua MODIS daytime cloud selector. Use the same optional layers on the dashboard and Satellites without requesting data until enabled.

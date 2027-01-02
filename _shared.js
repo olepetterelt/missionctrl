@@ -426,6 +426,7 @@ function injectNav() {
       {id:'orbit-lab',label:'Orbit Lab',href:'/orbit-lab/'}
     );
     NAV_GROUPS.find(group=>group.label==='Missions & Programs').pages.push(
+      {id:'radar',label:'Deep Space Radar',href:'/radar/'},
       {id:'deep-space',label:'Deep Space Network',href:'/deep-space/'}
     );
   }
