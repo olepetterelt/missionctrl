@@ -16,6 +16,7 @@
   <url><loc>https://missionctrl.no/planets/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missionctrl.no/comets/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missionctrl.no/exoplanets/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://missionctrl.no/earth/</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://missionctrl.no/satellites/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://missionctrl.no/reentry/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://missionctrl.no/sky/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
