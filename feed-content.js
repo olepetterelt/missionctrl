@@ -52,9 +52,17 @@ async function renderAPOD(container, imageTextLimit = 180) {
       const link = externalFeedLink(feedLink(hdurl) || mediaUrl, '');
       link.title = 'Open full-size image';
       const image = feedElement('img', 'apod-img', '');
-      image.onerror=fallback;
       image.alt = alt||title;
-      image.src = mediaUrl;
+      image.onerror=()=>{
+        if(image.src===mediaUrl)return fallback();
+        image.src=mediaUrl;
+      };
+      const preview=new URL(mediaUrl);
+      if(preview.origin==='https://assets.science.nasa.gov'&&preview.pathname.startsWith('/dynamicimage/')&&+preview.searchParams.get('w')>768){
+        preview.searchParams.delete('h');
+        preview.searchParams.set('w','768');
+      }
+      image.src=preview.href;
       link.append(image);
       container.replaceChildren(link, heading, credit, description, source);
     } else {

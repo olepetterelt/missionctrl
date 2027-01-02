@@ -121,6 +121,7 @@
   }
 
   async function load(feed, format) {
+    if(window.spaceData?.publication)return spaceData.publication(feed,format);
     const response = await fetch('/exploration-feed?feed=' + feed, { signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('Feed unavailable');
     return response[format]();

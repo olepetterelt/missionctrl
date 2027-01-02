@@ -104,6 +104,7 @@ function renderNetwork() {
 }
 async function refresh() {
   if (busy || stopped())return;
+  lastNetworkPoll=Date.now();
   busy=true;
   try {
     const res=await fetch('/dsn',{signal:AbortSignal.timeout(12000)});
@@ -121,7 +122,12 @@ async function refresh() {
     renderNetwork();
   }
 }
-setInterval(refresh,45000);
+// Leave the dedicated network instrument and wallboard at 45 s.
+let lastNetworkPoll=0;
+setInterval(()=>{
+  if(stopped())return;
+  if(document.body.classList.contains('wallboard')||Date.now()-lastNetworkPoll>=89000)refresh();
+},45000);
 for (const type of ['visibilitychange','consolechange'])document.addEventListener(type,()=>{
   if(!stopped()){log();refresh();}
 });

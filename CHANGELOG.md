@@ -2,6 +2,13 @@
 
 ## 2027-01-02
 
+### Operations request budget
+
+- Share one launch snapshot across dashboard panels and publish all four launch room views together. Group daily science data, NASA dispatches, agency news and rover photos. Preserve per-source dates, retry paths and single-feed URLs for other pages.
+- Check the schedule every 15 minutes outside event windows and every five minutes near a launch, webcast, hold or feed outage. Keep the second-by-second clock local. Check the DSN overview every 90 seconds and retain 45 seconds on the wallboard and dedicated network page.
+- Restore NASA photos with rollover images, a colon after the date label and no article link. Avoid using yesterday’s article from the explanation. Request a smaller image when NASA supports it and keep the original link.
+- Initial production sample counted 19 dashboard Function responses and eight launch room responses. All 141 Node tests and the Pages worker build passed. Verify cold browser requests, image loading, fallback and layouts in preview and production. Revert this merge via GitHub to restore the original polling and picture parser. No new bindings or paid services.
+
 ### Earth feed access and shareable views
 
 - Fetch public EONET reports directly from NASA when an event category is selected. This avoids timeouts seen from Cloudflare. Omit credentials and referrer, validate reports and fall back to dated local records. Keep the previous endpoint compatible with cached clients.
