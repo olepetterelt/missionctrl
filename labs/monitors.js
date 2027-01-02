@@ -80,9 +80,7 @@ async function fetchData(id){
   if(id==='hazards')return currentScales();
   if(id==='artemis'){
     const reports=await Promise.allSettled(['lunar','artemis'].map(async feed=>{
-      const response=await fetch('/exploration-feed?feed='+feed,{signal:AbortSignal.timeout(10000)});
-      if(!response.ok)throw Error();
-      const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
+      const xml=new DOMParser().parseFromString(await spaceData.publication(feed),'application/xml');
       return [...xml.querySelectorAll('item')].map(post=>({
         title:post.querySelector('title')?.textContent?.trim(),
         time:Date.parse(post.querySelector('pubDate')?.textContent)

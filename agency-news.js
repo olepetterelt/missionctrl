@@ -49,10 +49,14 @@
       if (document.hidden || busy) return;
       busy = true;
       try {
-        const response = await fetch('/exploration-feed?feed=' + key, { signal: AbortSignal.timeout(12000) });
-        if (!response.ok) throw new Error('Feed unavailable');
+        let xml;
+        if(window.spaceData?.publication)xml=await spaceData.publication(key);
+        else {
+          const response=await fetch('/exploration-feed?feed='+key,{signal:AbortSignal.timeout(12000)});
+          if(!response.ok)throw Error('Feed unavailable');
+          xml=await response.text();
+        }
         // NASA Science sometimes omits the separator between two RSS namespace declarations.
-        const xml = await response.text();
         const rss = key === 'science' ? xml.replace(/<rss\b[^>]*>/i,
           tag => tag.replace(/"(?=xmlns:)/g, '" ')) : xml;
         const feed = new DOMParser().parseFromString(rss, 'application/xml');

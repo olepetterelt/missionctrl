@@ -10,6 +10,13 @@ export function youtube(value){
     return /^[\w-]{11}$/.test(code)?code:null;
   }catch{return null;}
 }
+// Keep the launch-day cadence for test webcasts, holds and the first day after flight.
+export function refreshMinutes(info,now){
+  const launch=info?.launch;
+  if(!launch||launch.stale||info.recent||launch.row.status?.id===5)return 5;
+  const near=time=>Number.isFinite(time)&&Math.abs(time-now)<=86400000+15*60000;
+  return near(info.clock?.time)||near(Date.parse(launch.row.net))?5:15;
+}
 export function remaining(ms){
   const s=Math.max(0,Math.ceil(ms/1000));
   return (s>=86400?Math.floor(s/86400)+'d ':'')+

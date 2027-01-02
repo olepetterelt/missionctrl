@@ -10,8 +10,29 @@ const sources = {
   perseverance: ['https://mars.nasa.gov/rss/api/?feed=raw_images&category=mars2020&feedtype=json&ver=1.2&num=12&page=0&order=sol+desc', 'application/json', 1800],
 };
 
-export async function onRequestGet({ request }) {
-  const feed = new URL(request.url).searchParams.get('feed');
+const pairs={
+  dispatches:['artemis','lunar'],
+  headlines:['science','esa'],
+  roverPhotos:['curiosity','perseverance']
+};
+
+export async function onRequestGet({request}){
+  const feed=new URL(request.url).searchParams.get('feed');
+  if(!Object.hasOwn(pairs,feed))return single(feed);
+  const names=pairs[feed];
+  const entries=await Promise.all(names.map(async name=>{
+    const response=await single(name);
+    return [name,response.ok?await response.text():null];
+  }));
+  const ttl=Math.min(...names.map(name=>sources[name][2]));
+  // Avoid retaining partial failures for the full feed lifetime.
+  return Response.json(Object.fromEntries(entries),{headers:{
+    'Cache-Control':entries.every(([,item])=>item)?'public, max-age='+ttl:'no-store',
+    'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"
+  }});
+}
+
+async function single(feed) {
   if (!Object.hasOwn(sources, feed)) return new Response('Unknown feed', { status: 404 });
   const [url, type, ttl] = sources[feed];
   const headers = {

@@ -14,17 +14,20 @@ export function dailyFeature(html){
   if(start<0)return null;
   const body=html.slice(start,start+35000).split('</table>')[0];
   const title=plain(body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)?.[1]);
-  const article=plain(body.match(/href="(https:\/\/science\.nasa\.gov\/image-article\/apod-[^"]+)"/i)?.[1]);
+  const article=plain(body.split(/<h2\b/i)[0].match(/href="(https:\/\/science\.nasa\.gov\/image-article\/apod-[^"]+)"/i)?.[1]);
   const url=plain(body.match(/<img\b[^>]*\bsrc="(https:\/\/(?:assets\.)?science\.nasa\.gov\/[^"]+)"/i)?.[1]);
   const alt=plain(body.match(/<img\b[^>]*\balt="([^"]*)"/i)?.[1]);
   const explanation=plain(body.match(/<p[^>]*media-detail-hero__description[^>]*>([\s\S]*?)<\/p>/i)?.[1]).replace(/^Explanation:\s*/i,'');
   let credit,stamp;
   for(const [,label,value] of body.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>\s*<td\b[^>]*>([\s\S]*?)<\/td>/gi)){
-    if(/^credit|copyright/i.test(plain(label)))credit=plain(value);
-    if(plain(label)==='Date')stamp=Date.parse(plain(value)+' UTC');
+    if(/^credit|copyright/i.test(plain(label)))credit=plain(value).replace(/ +([,:])/g,'$1');
+    if(/^date:?$/i.test(plain(label)))stamp=Date.parse(plain(value)+' UTC');
   }
-  if(!title||!article||!url||!Number.isFinite(stamp))return null;
-  return {title,article,url,alt,date:new Date(stamp).toISOString().slice(0,10),
+  if(!title||!url||!Number.isFinite(stamp))return null;
+  // Rollover images have no article anchor. NASA supports YYMMDD permalinks.
+  const date=new Date(stamp).toISOString().slice(0,10);
+  const link=article||'https://science.nasa.gov/apod/?date='+date.slice(2).replaceAll('-','');
+  return {title,article:link,url,alt,date,
     copyright:credit||'',explanation:explanation.slice(0,550),media_type:'image'};
 }
 

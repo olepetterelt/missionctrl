@@ -283,28 +283,34 @@ export async function collectLaunchLibraryFeed(name) {
 }
 
 const launchSnapshotUrl = 'https://raw.githubusercontent.com/olepetterelt/missionctrl/data/launch-library/launch-library.json';
+function listing(snapshots,name,now){
+  const payload=snapshots?.[name];
+  const age=now-payload?.updatedAt;
+  if(!Array.isArray(payload?.data)||!Number.isFinite(age)||age<0||age>7*day*1000)return null;
+  const result={...payload,stale:age>2*hour*1000};
+  // Keep the webcast after launch. History carries its own freshness clock.
+  if(name==='launches'&&Array.isArray(snapshots.launchHistory?.data)){
+    const {data,updatedAt}=snapshots.launchHistory;
+    const recent=data.filter(row=>/\bArtemis\s+(III|3)\b/i.test(row?.name)
+      &&Date.parse(row.net)<=now&&now-Date.parse(row.net)<day*1000);
+    if(recent.length)result.recent={updatedAt,data:recent};
+  }
+  return result;
+}
+
 async function launchSnapshot(name) {
   try {
-    const snapshots = await read(launchSnapshotUrl, 300);
-    const payload = snapshots?.[name];
-    const age = Date.now() - payload?.updatedAt;
-    if (Array.isArray(payload?.data) && age >= 0 && age <= 7 * day * 1000) {
-      const stale = age > 2 * hour * 1000;
-      // Keep the launch-room link after Artemis leaves the upcoming list.
-      // History has its own timestamp and comes from the same snapshot request.
-      if (name === 'launches' && Array.isArray(snapshots.launchHistory?.data)) {
-        const { data, updatedAt } = snapshots.launchHistory;
-        const recent = data.filter(row => /\bArtemis\s+(III|3)\b/i.test(row?.name)
-          && Date.parse(row.net) <= Date.now() && Date.now() - Date.parse(row.net) < day * 1000);
-        if (recent.length) payload.recent = { updatedAt, data: recent };
-      }
-      // Give delayed snapshots a short browser lifetime while the next job publishes.
-      return Response.json({ ...payload, stale }, {
-        headers: { 'Cache-Control': 'public, max-age=' + (stale ? 60 : 300) },
-      });
-    }
-  } catch {}
-  return null;
+    const snapshots=await read(launchSnapshotUrl,300);
+    const now=Date.now();
+    const names=name==='flightDesk'?['launches','events','artemis','launchHistory','crew']:[name];
+    const records=Object.fromEntries(names.map(id=>[id,listing(snapshots,id,now)]));
+    const values=Object.values(records);
+    if(!values.some(Boolean))return null;
+    const ttl=values.some(v=>!v||v.stale)?60:300;
+    return Response.json(names.length===1?records[name]:records,{
+      headers:{'Cache-Control':'public, max-age='+ttl}
+    });
+  } catch {return null;}
 }
 
 const smallBodyNames = new Set(['approaches', 'comets', 'fireballs']);
@@ -331,9 +337,35 @@ async function smallBodySnapshot(name, request, env) {
   });
 }
 
+function currentResponse(name,payload,now){
+  // Many pages reuse the same station elements. Never cache beyond their
+  // remaining upstream lifetime, or extend the stale fallback's lifetime.
+  const remaining=Math.floor(feeds[name].ttl-(now-payload.updatedAt)/1000);
+  const ttl=name==='stations'?Math.min(900,remaining):0;
+  return Response.json(payload,{headers:{'Cache-Control':ttl>0?'public, max-age='+ttl:'no-store'}});
+}
+
 export async function onRequestGet({ request, waitUntil, env }) {
   const name = new URL(request.url).searchParams.get('feed');
   if (smallBodyNames.has(name)) return smallBodySnapshot(name, request, env);
+  if(name==='flightDesk'){
+    return await launchSnapshot(name) || new Response(null,{status:503,headers:{'Cache-Control':'no-store'}});
+  }
+  if(name==='almanac'){
+    // Fixed sources only. Reuse the individual caches, cooldowns and stale flags.
+    const entries=await Promise.all(['eclipses','exoplanets','showers'].map(async id=>{
+      try{
+        const url=new URL('/space-data?feed='+id,request.url);
+        const result=await onRequestGet({request:new Request(url),waitUntil,env});
+        if(result.ok)return [id,await result.json()];
+      }catch{}
+      return [id,null];
+    }));
+    const complete=entries.every(([,item])=>item&&!item.stale);
+    return Response.json(Object.fromEntries(entries),{
+      headers:{'Cache-Control':complete?'public, max-age=3600':'no-store'}
+    });
+  }
   if (launchLibraryFeeds.includes(name)) {
     const response = await launchSnapshot(name);
     if (response) return response;
@@ -353,7 +385,7 @@ export async function onRequestGet({ request, waitUntil, env }) {
   } catch {}
   const now = Date.now();
   if (previous && now - previous.updatedAt < feed.ttl * 1000) {
-    return Response.json(previous, { headers: { 'Cache-Control': 'no-store' } });
+    return currentResponse(name,previous,now);
   }
   try {
     if (cooldown) throw new Error('Source retry deferred');
@@ -364,7 +396,7 @@ export async function onRequestGet({ request, waitUntil, env }) {
         headers: { 'Cache-Control': 'public, max-age=604800' },
       })).catch(() => {}));
     }
-    return Response.json(payload, { headers: { 'Cache-Control': 'no-store' } });
+    return currentResponse(name,payload,Date.now());
   } catch (error) {
     if (cache && error.retryIn) {
       waitUntil(cache.put(cooldownKey, new Response('', {

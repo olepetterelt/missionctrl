@@ -2,9 +2,9 @@ import {advisory,logRows,sequenceParts} from './operations.js';
 import {inspect} from './stack.js';
 import {scene} from './scene.js';
 import {$,el,button} from '../labs/common.js';
-import {youtube,schedule,remaining,eventTitle} from './schedule.js';
+import {youtube,schedule,remaining,eventTitle,refreshMinutes} from './schedule.js?v=budget1';
 import {people} from '../astronauts/people.js';
-import {news} from '../artemis/news.js';
+import {news} from '../artemis/news.js?v=budget1';
 import './weather.js';
 
 const room=$('room'),full=$('full');
@@ -161,7 +161,9 @@ function tick(){
 tick();
 setInterval(tick,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){update();tick();}});
-for(const name of ['artemis','events','launches','launchHistory'])spaceData.watch(name,5,value=>{feeds[name]=value;update();});
+spaceData.watch(['artemis','events','launches','launchHistory'],
+  (next,now)=>Object.values(next).some(v=>!v||v.stale)?5:refreshMinutes(schedule(next,now),now),
+  next=>{Object.assign(feeds,next);update();});
 
 const figures=[
   ['Flight profile','2-artemis-iii-con-ops-oct2026.jpg','Planned rendezvous, docking tests and return to Earth · NASA'],
@@ -304,11 +306,12 @@ function renderLog(now){
   }));
   log.scrollTop=offset;
 }
-let checkingNews=false,lastCheck=0;
+let checkingNews=false,lastCheck=0,newsRetry=false;
 async function dispatches(){
-  if(document.hidden||checkingNews||Date.now()-lastCheck<120000)return;
+  if(document.hidden||checkingNews||Date.now()-lastCheck<(newsRetry?120000:840000))return;
   checkingNews=true;
   const result=await Promise.allSettled(['artemis','lunar'].map(news));
+  newsRetry=result.some(r=>r.status==='rejected');
   const latest=result.flatMap(f=>f.value||[]);
   if(latest.length)posts=latest;
   lastCheck=Date.now();checkedNews=true;checkingNews=false;

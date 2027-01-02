@@ -15,15 +15,69 @@
     return previous && Date.now() - previous.updatedAt < storedFor ? previous : null;
   }
 
+  // Only the operations views need these groups. Other pages keep their
+  // single-feed requests. Late-loading panels share the same completed read.
+  const groups=new Map();
+  function grouped(){
+    const page=document.body?.dataset?.page;
+    return page==='dashboard'||page==='artemis-live';
+  }
+  function bundle(endpoint,key){
+    const path=endpoint+'?feed='+key;
+    const existing=groups.get(path);
+    if(existing&&Date.now()<existing.until)return existing.promise;
+    const entry={until:Infinity};
+    entry.promise=(async()=>{
+      try{
+        const response=await fetch(path,{signal:AbortSignal.timeout(16000)});
+        if(!response.ok)throw Error('Group unavailable');
+        const result=await response.json();
+        // Allow scripts loaded in different phases to join this read.
+        entry.until=Date.now()+30000;
+        return result;
+      }catch{
+        entry.until=Date.now()+30000;
+        return null;
+      }
+    })();
+    groups.set(path,entry);
+    return entry.promise;
+  }
+  const pairs={artemis:'dispatches',lunar:'dispatches',science:'headlines',esa:'headlines',
+    curiosity:'roverPhotos',perseverance:'roverPhotos'};
+  async function publication(name,format='text'){
+    if(grouped()&&Object.hasOwn(pairs,name)){
+      const pair=await bundle('/exploration-feed',pairs[name]);
+      if(pair){
+        if(typeof pair[name]!=='string')throw Error('Publication unavailable');
+        return format==='json'?JSON.parse(pair[name]):pair[name];
+      }
+    }
+    const response=await fetch('/exploration-feed?feed='+encodeURIComponent(name),{signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw Error('Publication unavailable');
+    return response[format]();
+  }
+  async function readFeed(name){
+    if(grouped()){
+      const key=['launches','launchHistory','events','crew','artemis'].includes(name)?'flightDesk':
+        ['eclipses','exoplanets','showers'].includes(name)?'almanac':null;
+      if(key){
+        const data=await bundle('/space-data',key);
+        if(data?.[name])return data[name];
+        // A failed almanac member already used its upstream retry policy.
+        if(key==='almanac'&&data)throw Error('Observation unavailable');
+      }
+    }
+    const response=await fetch('/space-data?feed='+encodeURIComponent(name),{signal:AbortSignal.timeout(16000)});
+    if(!response.ok)throw Error('Feed unavailable');
+    return response.json();
+  }
+
   async function load(name) {
     if (inFlight.has(name)) return inFlight.get(name);
     const request = (async () => {
       try {
-        const response = await fetch('/space-data?feed=' + encodeURIComponent(name), {
-          signal: AbortSignal.timeout(16000),
-        });
-        if (!response.ok) throw new Error('Feed unavailable');
-        const value = await response.json();
+        const value = await readFeed(name);
         const age = Date.now() - value.updatedAt;
         if (!Number.isFinite(value.updatedAt) || age < -60000 || age >= storedFor || value.data == null) throw new Error('Invalid feed');
         if (launchFeeds.has(name) && age > 7200000) value.stale = true;
@@ -42,41 +96,49 @@
   }
 
   function watch(name, minutes, render) {
-    let busy = false, due = 0, timer, last;
-    const interval = minutes * 60000;
-    function publish(payload) {
-      window.dashboardFeeds?.set(name,{time:payload?.updatedAt,stale:payload?.stale,data:payload?.data,recent:payload?.recent});
-      if (last === undefined || payload?.updatedAt !== last?.updatedAt || payload?.stale !== last?.stale) {
-        last = payload;
-        render(payload);
+    // Launch Room publishes all four schedule views together so there is
+    // never a moment with a new clock and an old webcast selection.
+    const multiple=Array.isArray(name);
+    const names=multiple?name:[name];
+    let busy=false,due=0,timer,last;
+    const result=values=>multiple?Object.fromEntries(names.map((id,i)=>[id,values[i]])):values[0];
+    function publish(values){
+      names.forEach((id,i)=>{
+        const payload=values[i];
+        window.dashboardFeeds?.set(id,{time:payload?.updatedAt,stale:payload?.stale,data:payload?.data,recent:payload?.recent});
+      });
+      if(!last||values.some((v,i)=>v?.updatedAt!==last[i]?.updatedAt||v?.stale!==last[i]?.stale)){
+        last=values;
+        render(result(values));
       }
     }
-    const cached = saved(name);
-    if (cached) publish({ ...cached, stale: true });
+    const cached=names.map(saved);
+    if(cached.some(Boolean))publish(cached.map(item=>item?{...item,stale:true}:null));
     function schedule(){
       clearTimeout(timer);
-      if (!document.hidden && !busy) timer = setTimeout(refresh, Math.max(0,due-Date.now()));
+      if(!document.hidden&&!busy)timer=setTimeout(refresh,Math.max(0,due-Date.now()));
     }
-    async function refresh() {
-      if (document.hidden || busy) return;
-      if (Date.now() < due) return schedule();
-      busy = true;
-      try {
-        const payload = await load(name);
-        // A transient outage should not leave a long-interval panel blank for hours.
-        const retry = !payload || payload.stale;
-        due = Date.now() + (retry ? Math.min(interval, 15 * 60000) : interval);
-        if (!retry && launchFeeds.has(name)) {
-          due = Math.min(due,payload.updatedAt + 7200001);
-        }
-        publish(payload);
-      } finally {
-        busy = false;
+    async function refresh(){
+      if(document.hidden||busy)return;
+      if(Date.now()<due)return schedule();
+      busy=true;
+      try{
+        const values=await Promise.all(names.map(load));
+        const now=Date.now();
+        const period=(typeof minutes==='function'?minutes(result(values),now):minutes)*60000;
+        due=now+period;
+        values.forEach((payload,i)=>{
+          if(!payload||payload.stale)due=Math.min(due,now+15*60000);
+          else if(launchFeeds.has(names[i]))due=Math.min(due,payload.updatedAt+7200001);
+        });
+        publish(values);
+      }finally{
+        busy=false;
         schedule();
       }
     }
     refresh();
-    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('visibilitychange',schedule);
   }
 
   function status(target, payload) {
@@ -163,5 +225,5 @@
     });
   }
 
-  window.spaceData = { watch, status, eventDate, eventUpcoming, item, panel };
+  window.spaceData = { watch, publication, status, eventDate, eventUpcoming, item, panel };
 })();
