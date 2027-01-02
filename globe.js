@@ -1,6 +1,7 @@
 import {predict} from './iss-orbit.js?v=20261230-3';
-import {project,sample,surface} from './sphere.js?v=2';
-import {layerMenu} from './earth-layers.js';
+import {project,sample,surface} from './sphere.js?v=3';
+import {layerMenu} from './earth-layers.js?v=3';
+import {plotEvents} from './earth/events.js';
 
 const targets=new Map([[25544,'ISS'],[48274,'Tiangong'],[20580,'Hubble'],[25994,'Terra'],[27424,'Aqua'],[27386,'Envisat']]);
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
@@ -36,7 +37,9 @@ export function createGlobe(panel) {
   for (const [id,name] of targets) craft.add(new Option(name,id));
   let textures,loading=false,active=false,drag,request,frameKey,base=0,frozen,stale;
   let rows=[], paths=new Map(), selected=25544;
+  let hits=[],start;
   const layers=layerMenu(panel,latitude=>{
+    if(Number.isFinite(latitude?.lat))Object.assign(camera,{lat:latitude.lat,lon:latitude.lon,follow:false});
     if (Number.isFinite(latitude))Object.assign(camera,{lat:latitude,zoom:1,follow:false});
     frameKey=null;
     schedule();
@@ -145,6 +148,7 @@ export function createGlobe(panel) {
       }
       ctx.shadowBlur=0;ctx.setLineDash([]);
     }
+    hits=plotEvents(ctx,screen,layers);
     // Draw the selected vehicle first so nearby labels never cover it.
     const occupied=[];
     const pin=(point,label,color,primary)=>{
@@ -207,6 +211,7 @@ export function createGlobe(panel) {
     camera.zoom=clamp(camera.zoom+delta,.75,2.4);schedule();
   }
   canvas.onpointerdown=e=>{
+    start=[e.clientX,e.clientY];
     canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];
   };
   canvas.onpointermove=e=>{
@@ -214,6 +219,13 @@ export function createGlobe(panel) {
     const ratio=135/(canvas.clientHeight*camera.zoom);
     rotate((drag[0]-e.clientX)*ratio,(e.clientY-drag[1])*ratio);
     drag=[e.clientX,e.clientY];
+  };
+  canvas.onpointerup=e=>{
+    if(!start||Math.hypot(start[0]-e.clientX,start[1]-e.clientY)>6)return;
+    const rect=canvas.getBoundingClientRect();
+    const distance=p=>Math.hypot(p.x+rect.left-e.clientX,p.y+rect.top-e.clientY);
+    const nearest=hits.sort((a,b)=>distance(a)-distance(b))[0];
+    if(nearest&&distance(nearest)<13)layers.pick(nearest.event);
   };
   canvas.onlostpointercapture=()=>{drag=null;schedule();};
   canvas.onkeydown=e=>{
@@ -240,7 +252,7 @@ export function createGlobe(panel) {
   document.addEventListener('setorbit',({detail})=>{select(detail.id);mode(detail.globe);});
   let tick=0;
   setInterval(()=>{if(!paused() && (++tick%10===0 || !reduced.matches))schedule();},1000);
-  mode(!!document.querySelector('#operations'));
+  mode(!!document.querySelector('#operations, #observations'));
   return {update(payload){
     stale=payload?.stale ?? true;
     rows=payload?.data || [];

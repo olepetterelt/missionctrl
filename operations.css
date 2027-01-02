@@ -302,3 +302,14 @@ body.wallboard > .dash {max-width:none;padding:1.6vw}
 #mission-alert b { margin-left:auto; color:#92cbff }
 #mission-alert button { cursor:pointer; border:0; color:#dbeaff; background:none; font-size:21px; min-width:34px; min-height:34px }
 @media(max-width:630px){ #mission-alert b{width:100%} }
+
+.event-tools {min-width:0;font:13px/1.55 system-ui;color:#c2d2e6;overflow-wrap:anywhere}
+.event-tools [hidden],.event-tools[hidden] {display:none}
+.event-tools a {color:#80c6ff}
+.event-tools select {min-width:0;max-width:100%;padding:7px;color:#e7efff;background:#121e2d;border:1px solid #37485e;border-radius:6px}
+.event-tools button {background:#142131;color:#d6e9ff;border:1px solid #344458;cursor:pointer;border-radius:6px;padding:7px}
+.event-results select {width:100%;margin-block:8px}
+.event-meta,.event-status,.cloud-control {margin-block:6px}
+.track-time {display:flex;align-items:center;gap:10px}
+.track-time input {min-width:0;flex:1}
+.earth-list {overscroll-behavior:contain}

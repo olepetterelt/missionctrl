@@ -48,6 +48,11 @@ export function surface(size,camera,sun,day,night,layers) {
       pixels[k+2]=day.data[p+2]*brightness+night.data[p+2]*dark+rim*255+24;
       const uLon=lon-Math.floor(lon);
       const vLat=row/day.height;
+      if(layers.cloud && layers.cloudPixels) {
+        const idx=4*(Math.min(319,Math.floor(vLat*320))*640+Math.floor(uLon*640));
+        const opacity=layers.cloudPixels[idx+3]/255;
+        for(let c=0;c<3;c++)pixels[k+c]+=opacity*(layers.cloudPixels[idx+c]-pixels[k+c]);
+      }
       if(layers.grid && (Math.abs(uLon*12-Math.round(uLon*12))<2/size ||
           Math.abs(vLat*6-Math.round(vLat*6))<2/size)){
         pixels[k]+=38;pixels[k+1]+=50;pixels[k+2]+=60;

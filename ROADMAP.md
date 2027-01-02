@@ -4,6 +4,8 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 
 ## Completed
 
+- [x] Earth Observations with dated Aqua cloud fraction, USGS earthquake reports, NASA EONET storms, fires and volcanoes on all 3D globes.
+
 - [x] Artemis launch readiness with interactive SLS hardware, 3D mission illustrations, split-screen viewing, event log and hold guidance.
 
 - [x] Dashboard activity ticker with measured DSN signal bars, feed status, deep links, Artemis launch priority and reduced-motion controls.
@@ -43,7 +45,7 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 - [ ] Extend the station history to earlier expeditions and retired stations. Keep dated biographies and spacewalk records up to date.
 - [ ] Comet, debris and reentry views with uncertainty and distance context.
 - [ ] Agency profiles and records.
-- [ ] More science calculators, a glossary and a quiz. Evaluate Earth observation and broadcast coverage.
+- [ ] More science calculators, a glossary and a quiz. Evaluate broadcast coverage.
 - [ ] Repeat accessibility, performance, stale-data, offline and phone checks after each release.
 
 ## Release checks

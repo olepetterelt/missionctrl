@@ -1,3 +1,4 @@
+import {eventLayers} from './earth/events.js';
 import {manifest,stamp} from './solar-observatory/data.js';
 
 export function layerMenu(panel,invalidate) {
@@ -24,6 +25,7 @@ export function layerMenu(panel,invalidate) {
   const info=panel.querySelector('.polar-status'), oval=panel.querySelector('#oval');
   new ResizeObserver(()=>menu.style.setProperty('--menu-height',Math.max(110,stage.clientHeight-60)+'px')).observe(stage);
   const options={};
+  const update=eventLayers(panel,options,invalidate,running);
   const inputs=menu.querySelectorAll('input');
   let busy=false,last=0;
   function running(){
@@ -54,6 +56,7 @@ export function layerMenu(panel,invalidate) {
     inset.hidden=!options.corona;
     info.hidden=!options.aurora;
     if(options.aurora!== (oval.getAttribute('aria-pressed')==='true'))oval.click();
+    update();
     corona();
     invalidate();
   }
@@ -73,8 +76,8 @@ export function layerMenu(panel,invalidate) {
     options.overlay=detail.pixels;
     invalidate();
   });
-  for(const type of ['visibilitychange','consolechange'])document.addEventListener(type,corona);
-  panel.addEventListener('modechange',corona);
+  for(const type of ['visibilitychange','consolechange'])document.addEventListener(type,()=>{corona();update();});
+  panel.addEventListener('modechange',()=>{corona();update();});
   setInterval(corona,60000);
   for(const el of inputs)options[el.name]=el.checked;
   return options;

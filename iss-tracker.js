@@ -1,6 +1,6 @@
 import { report, isCurrent, forecast, segments, nightBoundary } from './iss-orbit.js?v=20261230-3';
 
-import {createGlobe} from './globe.js?v=2';
+import {createGlobe} from './globe.js?v=3';
 
 const panel = document.querySelector('.orbit-panel');
 panel.innerHTML = `

@@ -22,6 +22,7 @@ const NAV_GROUPS = [
     {id:'astronauts',  label:'Astronauts',   href:'/astronauts/'},
     {id:'space-stations',label:'Space Stations',href:'/space-stations/'},
     {id:'satellites',  label:'Satellites',   href:'/satellites/'},
+    {id:'earth',label:'Earth Observations',href:'/earth/'},
     {id:'reentry',     label:'Reentry',      href:'/reentry/'},
   ] },
   { label: 'Skywatching', pages: [

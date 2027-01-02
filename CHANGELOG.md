@@ -2,6 +2,13 @@
 
 ## 2027-01-02
 
+### Earth observations
+
+- Add a dedicated globe, USGS earthquake snapshots, recorded EONET events and storm tracks, and a seven-day Aqua MODIS daytime cloud selector. Use the same optional layers on the dashboard and Satellites without requesting data until enabled.
+- Validate coordinates, dates and sources in a fixed Cloudflare endpoint. Distinguish archived reports, data gaps and current satellite estimates.
+- All 130 tests and the worker build passed. Verified real response fixtures, layer failure recovery controls, storm scrubbing and layouts from 320 to 1920 px in Chromium. Check preview and production upstream access. Revert this PR to roll back.
+- Verified the preceding Artemis release in preview and production, including rehearsal and split-screen controls with stubbed video.
+
 ### Artemis launch readiness
 
 - Link the selectable SLS diagram to rehearsal milestones, distinguish pad and crew configurations and illustrate both docking tests, entry and parachute descent in a rotatable 3D sequence. These models explain the plan, not a real-time vehicle state.
