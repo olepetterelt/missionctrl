@@ -1,0 +1,43 @@
+#radar {margin-bottom:16px}
+#radar:fullscreen,#radar.expanded {background:#090e16;padding:clamp(10px,2vw,28px);overflow:auto}
+#radar.expanded {position:fixed;inset:0;z-index:99999}
+#radar .split {grid-template-columns:minmax(0,1fr) minmax(300px,28%)}
+#radar .split>.stack:first-child {grid-template-rows:1fr auto}
+.scope {position:relative;border:1px solid #29415c;border-radius:12px;overflow:hidden;min-height:clamp(460px,41vw,630px);background:#040c18}
+#map {width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#map:active {cursor:grabbing}
+#map:focus-visible {outline:2px solid #83e4ff;outline-offset:-4px}
+.scope .overlay,.scope .legend {position:absolute;left:14px;right:14px;pointer-events:none;display:flex;gap:5px;justify-content:space-between;flex-wrap:wrap;font:12px/1.5 var(--mono);color:#a2bdd6;text-shadow:0 1px 3px #000}
+.scope .overlay {top:12px}
+.scope .legend {bottom:10px;font-size:11px}
+.scope .overlay strong {color:#74f1df}
+#radar .playbar input {min-width:60px;flex:1}
+#roster {display:grid;gap:6px}
+#roster button {display:flex;align-items:center;justify-content:space-between;text-align:left;padding:11px;gap:5px}
+#roster button[aria-pressed=true] {color:#89fdea;background:#102d34;border-color:#3a9a98;box-shadow:inset 3px 0 #54efcc}
+#roster button span {font:12px var(--mono);color:#bbd9f2}
+#roster button i {display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;background:#7593b0}
+#roster button i.contact {background:#70edc5;box-shadow:0 0 8px #46efab}
+#signal {gap:8px;padding:14px;font-size:13px}
+#signal a {font-size:12px}
+#radar .readings {grid-template-columns:repeat(5,minmax(0,1fr))}
+#radar dd {font-size:clamp(13px,1.18vw,18px)}
+#explain {color:#b8c9de;padding:15px 0}
+@media(max-width:1000px){#radar .readings {grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}}
+@media(max-width:820px){
+ #radar .split {grid-template-columns:minmax(0,1fr)}
+ .scope {min-height:clamp(370px,95vw,520px)}
+ #roster {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #roster button {flex-wrap:wrap;font-size:12px;padding:8px}
+ #radar .strip button,#radar select {padding:7px;font-size:13px;min-height:38px}
+ #radar .readings {grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+ .scope .overlay {font-size:11px}
+}
+#radar,#explain {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#radar .scope {min-height:clamp(440px,35vw,590px)}
+#radar:fullscreen .scope,#radar.expanded .scope {min-height:max(420px,calc(100dvh - 355px))}
+@media(max-width:820px){
+ #radar .scope {min-height:clamp(370px,95vw,520px)}
+ #radar>.strip:first-child>.strip {display:contents}
+ #radar>.strip:first-child {justify-content:start}
+}

@@ -1,6 +1,7 @@
 import { el, button } from './common.js';
 
 const keywords={
+  radar:'deep space radar spacecraft orbits signal light time voyage voyager webb parker europa clipper lucy new horizons',
   earth:'globe wildfires earthquakes USGS storm tracks volcanoes NASA EONET cloud cover MODIS',
   'artemis-live':'Artemis III 3 NASA launch room live stream webcast countdown pad weather tanking telemetry SLS Orion',
   'artemis-replay':'Orion Integrity trajectory NASA JPL playback lunar flyby',

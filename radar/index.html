@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Space Radar — MissionCtrl.no</title>
+<meta name="description" content="Compare seven deep space missions on a rotatable 3D map with JPL position estimates, signal travel times and NASA antenna contacts.">
+<link rel="canonical" href="https://missionctrl.no/radar/">
+<link rel="icon" href="/favicon.svg">
+<script src="/_shared.js?v=radar"></script>
+<link rel="stylesheet" href="/mars-layout.css">
+<link rel="stylesheet" href="/page-layout.css?v=1">
+<link rel="stylesheet" href="/labs/labs.css">
+<link rel="stylesheet" href="/radar/map.css">
+<script type="module" src="/radar/radar.js"></script>
+</head>
+<body data-page="radar">
+<main class="page">
+<h1 class="page-title">Deep Space Radar</h1>
+<p class="page-sub">Track seven spacecraft from Webb to the Voyagers. Choose a mission to see how long a signal takes to cross the distance.</p>
+<div id="radar" class="lab stack">
+ <div class="strip spread">
+  <div class="strip">
+   <select id="scale" aria-label="Map distance scale">
+    <option value="log">Log distance</option>
+    <option value="linear">True scale</option>
+    <option value="focus">Fit selected</option>
+   </select>
+   <select id="origin" aria-label="Map center"><option>Earth</option><option>Sun</option></select>
+   <button id="reset">Top view</button>
+   <button id="pause" aria-pressed="false">Pause</button>
+  </div>
+  <button id="expand">Full screen</button>
+ </div>
+ <div class="split">
+  <div class="stack">
+   <div class="scope">
+    <canvas id="map" aria-label="Projected spacecraft positions. Drag or use the arrow keys to rotate. Choose a mission from the list for numeric readings." tabindex="0"></canvas>
+    <div class="overlay"><strong class="code" id="map-name"></strong><time id="epoch"></time></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <div class="strip playbar">
+    <button id="now">Now</button>
+    <input type="range" aria-label="Position estimate time" id="scrub" step="60000">
+    <button id="play">Play 1 day/s</button>
+   </div>
+  </div>
+  <aside class="stack" aria-label="Mission selection">
+   <div class="strip spread"><h2>Flight roster</h2><span class="code">One-way delay</span></div>
+   <div id="roster"></div>
+   <section class="frame stack" id="signal">
+    <div class="strip spread"><h3>NASA contacts</h3><a href="/deep-space/">All antennas →</a></div>
+    <p id="link-status">Requesting station report…</p>
+    <div id="links" class="strip"></div>
+   </section>
+  </aside>
+ </div>
+ <section class="frame stack">
+  <div class="strip spread"><h2 id="craft-title">Position estimates</h2><span class="code" id="mission"></span></div>
+  <dl class="readings" id="readings"></dl>
+  <p class="note" id="source" role="status">Loading JPL Horizons data…</p>
+ </section>
+</div>
+<div class="lab stack frame" id="explain">
+ <h3>Reading the display</h3>
+ <p>Drag to rotate the view. Rings lie in the ecliptic plane. Log distance spreads nearby objects apart. True scale keeps distances proportional before projection. Fit selected zooms to one target and hides distant objects. Symbols are enlarged.</p>
+ <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> provides modeled positions in the J2000 ecliptic frame at three-hour intervals. Coordinates between samples are interpolated. Distances use all three dimensions. Positive range rate means the spacecraft is moving farther from Earth.</p>
+ <p>One-way time is the estimated Earth distance divided by light speed. The return estimate doubles that time and excludes processing delays. The moving dot illustrates a signal at compressed speed. Only the <a href="/deep-space/">Deep Space Network</a> report shows recent radio activity.</p>
+</div>
+</main>
+</body>
+</html>

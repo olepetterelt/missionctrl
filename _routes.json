@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/earth-data", "/nasa", "/n2yo", "/exploration-feed", "/space-data", "/dsn", "/science", "/conditions", "/pad-weather"],
+  "include": ["/radar-data", "/earth-data", "/nasa", "/n2yo", "/exploration-feed", "/space-data", "/dsn", "/science", "/conditions", "/pad-weather"],
   "exclude": []
 }

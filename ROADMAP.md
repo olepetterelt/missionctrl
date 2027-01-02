@@ -4,6 +4,8 @@ Keep dashboard tools optional and connect them to detailed views. Each section c
 
 ## Completed
 
+- [x] Deep Space Radar with JPL position estimates, travel times, playback and separate Deep Space Network activity.
+
 - [x] Earth Observations with dated Aqua cloud fraction, USGS earthquake reports, NASA EONET storms, fires and volcanoes on all 3D globes.
 
 - [x] Artemis launch readiness with interactive SLS hardware, 3D mission illustrations, split-screen viewing, event log and hold guidance.
