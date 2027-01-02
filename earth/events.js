@@ -1,3 +1,4 @@
+import {fetchReports} from './reports.js';
 import {cloudMap} from './cloud.js';
 
 const types={
@@ -20,6 +21,9 @@ export function eventLayers(panel,options,invalidate,running){
     <div class="event-filters"></div>
     <div class="cloud-control" hidden><label>Aqua MODIS <select aria-label="Cloud observation day"></select></label>
       <span role="status"></span> <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview ↗</a></div>
+    <label class="min-quake" hidden>Earthquakes <select aria-label="Minimum magnitude">
+      <option value="2.5">M2.5 and up</option><option value="4">M4 and up</option><option value="5">M5 and up</option><option value="6">M6 and up</option>
+    </select></label>
     <div class="event-status" role="status"></div>
     <div class="event-results" hidden>
       <select aria-label="Select reported event"></select>
@@ -51,6 +55,19 @@ export function eventLayers(panel,options,invalidate,running){
     }
   }
   for(let i=1;i<=7;i++)dates.add(new Option(date(Date.now()-day*i)));
+  const magnitude=find('.min-quake select');
+  if([...dates.options].some(o=>o.value===params.get('date')))dates.value=params.get('date');
+  if([...magnitude.options].some(o=>o.value===params.get('mag')))magnitude.value=params.get('mag');
+  function link(){
+    const url=new URL('/earth/',location.origin);
+    for(const [key,input] of controls)if(input.checked)url.searchParams.append('layer',key);
+    if(!url.searchParams.has('layer'))url.searchParams.set('layer','none');
+    if(options.cloud)url.searchParams.set('date',dates.value);
+    if(options.quake&&+magnitude.value>2.5)url.searchParams.set('mag',magnitude.value);
+    if(!features)root.lastElementChild.href=url.href;
+    else if(url.href!==location.href)history.replaceState(null,'',url);
+  }
+  magnitude.onchange=()=>{render();link();};
   let token=0,requested,active,events=[];
   async function loadCloud(){
     if(requested===dates.value)return;
@@ -72,7 +89,7 @@ export function eventLayers(panel,options,invalidate,running){
       message.textContent='No image available. Try an earlier date.';
     }
   }
-  dates.onchange=loadCloud;
+  dates.onchange=()=>{loadCloud();link();};
   function focus(aim){
     const meta=find('.event-meta');
     meta.replaceChildren();
@@ -110,7 +127,8 @@ export function eventLayers(panel,options,invalidate,running){
       const record=records.get(layer);
       const line=document.createElement('div');
       line.style.color=types[layer][1];
-      const {events:rows,generated,error}=record||{};
+      const {generated,error}=record||{};
+      const rows=layer==='quake'?record?.events?.filter(e=>e.mag>=+magnitude.value):record?.events;
       const label=generated?'24 h ending '+stamp(generated):record?.saved?'NASA archive saved 2 Jan 2027':'NASA archive';
       line.textContent=types[layer][0]+' · '+(rows?rows.length+' · '+label:error?'Unavailable':'Loading…');
       if(error){
@@ -132,23 +150,17 @@ export function eventLayers(panel,options,invalidate,running){
     });
     find('.event-results').hidden=!events.length;
     if(!events.includes(active))select(events[0],true);
-    else focus(false);
+    else {
+      picker.value=String(events.indexOf(active));
+      const selected=scroll?.children[picker.value];
+      selected?.setAttribute('aria-pressed','true');
+      focus(false);
+    }
   }
   async function load(layer){
     records.set(layer,{});render();
     try{
-      let data;
-      try{
-        const response=await fetch('/earth-data?layer='+layer,{signal:AbortSignal.timeout(7500)});
-        if(!response.ok)throw Error();
-        data=await response.json();
-      }catch{
-        if(layer==='quake')throw Error();
-        const backup=await fetch('/earth/'+layer+'.json');
-        if(!backup.ok)throw Error();
-        data=await backup.json();
-        data.saved=true;
-      }
+      const data=await fetchReports(layer);
       for(const event of data.events)event.layer=layer;
       records.set(layer,data);
     }catch{records.set(layer,{error:true});}
@@ -158,7 +170,9 @@ export function eventLayers(panel,options,invalidate,running){
     if(!panel.classList.contains("show-globe")){root.hidden=true;return;}
     if(!running())return;
     root.hidden=!features&&![...controls.values()].some(input=>input.checked);
+    magnitude.parentElement.hidden=!options.quake;
     cloud.hidden=!options.cloud;
+    link();
     if(options.cloud)loadCloud();
     for(const [layer,input] of controls){
       if(layer!=='cloud'&&input.checked&&!records.has(layer))load(layer);
